@@ -11,8 +11,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#ステータスとロードマップ)
-[![Unit tests: 676 passing](https://img.shields.io/badge/unit%20tests-676%20passing-brightgreen.svg)](#再現手順)
-[![Coverage: 54%](https://img.shields.io/badge/coverage-54%25-yellow.svg)](#再現手順)
+[![Unit tests: 859 passing](https://img.shields.io/badge/unit%20tests-859%20passing-brightgreen.svg)](#再現手順)
+[![Coverage: 53%](https://img.shields.io/badge/coverage-53%25-yellow.svg)](#再現手順)
 
 > *“忘却とは削除ではない。解像度の低下である。”*
 
@@ -97,7 +97,7 @@ Python パッケージ2つ、CLI、MCP サーバー、そして上記の数値�
 | `src/artificial_memory/` | 製品ランタイム: SQLite/Postgres ストア、解像度階層、MSC コンテキストコンパイラ、決定論的コプロセッサ、CLI（`lethe`）、MCP サーバー、FastAPI サービス | 動作する。既定設定は保守的（制限事項を参照） |
 | `src/artificial_memory_gen/` | 研究用コンパイラ（R6/R7/V4）: クエリアナライザ、closure エンジン、オペレータ、P2 アリーナのプレイヤー | 研究コード。**製品パッケージとは未統合** |
 | `scripts/benchmarks/` | 採点器、アリーナ、レジストリ検証、再現用エントリポイント | 多くのランはローカル Ollama + Reader モデルが必要 |
-| `tests/unit/` | 680件。CI のゲート | 676 pass、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
+| `tests/unit/` | CI のゲート | 859 pass、2 skipped（任意の `[vector]` extra / faiss 不在）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
 
 学習コードもモデル重みもありません。取り込みはすべて決定論的で、モデルは回答時
 （および一部の研究用検索経路）にのみ使います。
@@ -183,6 +183,7 @@ A/B 計測の結果、同じ312問で Reader の方が **+10.31pt** 高かった
 | Reader 側の支持検証（追加1コール） | 大規模で +0.45pt、77勝 / 113敗 | 却下 |
 | 決定論的な日付バインディング | 天井 23% 対 パイプライン 61% | 天井により却下 |
 | ランタイム自身の検索スタックからの hybrid fill | 44.0% 対 54.0% | 却下（到達可能性 ≠ 変換） |
+| Reader プロンプトへの時間アンカー注入 | cat-2 の24問で 70.8% → 50.0%。5件悪化 / 0件改善、すべて interval 型 gold | 却下。Reader は既に構文を再現できていた |
 | 無関係な recency fill の除去（M15.3） | 42.0% (1/5) → 40.0% (0/5) | 逆効果。ノブはオフのまま |
 | R8.1 LongMemEval dev 250 | 56件のオーバーライドで 250/250 | 開発セット飽和。引用不可 |
 
@@ -298,11 +299,13 @@ lethe timeline
 - **否定をモデル化しない。** "Nothing has been chosen yet" も、日本語と同じく
   決定の手がかりとして扱われます。マーカーは決定論的な語彙一致であり、
   パーサではありません。
-- **テストカバレッジは 54%。** `artificial_memory_gen` や `compiler/eval` の多くの
+- **テストカバレッジは 53%。** `artificial_memory_gen` や `compiler/eval` の多くの
   研究モジュールは、CI ではなくベンチマークスクリプトでしか実行されません。
-- **型検査はクリーンではない。** `mypy` は約1.4千件の指摘を出します（大半は
-  型注釈のないサードパーティデコレータと stub 不足）。Ruff はクリーンで、
-  CI でブロックします。
+  CI は実測値 53.34% を下限（53%）として強制します。下限であって目標ではありません。
+- **型検査はクリーンではない。** `mypy` は 1,087 件の指摘を出します（大半は
+  型注釈のないサードパーティデコレータと stub 不足）。ベースラインと
+  `scripts/check_mypy_ratchet.py` により**悪化は CI でブロック**し、件数が減った
+  ときにベースラインを下げます。Ruff はクリーンで、CI でブロックします。
 - **2つのスタックが1つのリポジトリに併存。** `artificial_memory` と
   `artificial_memory_gen` は未統合で、`RuntimeFacade` は95メソッド（公開89）を
   抱えています。`compiler/stages` の10クラスはすべて既定パイプラインに配線済み
@@ -313,7 +316,12 @@ lethe timeline
   `python -m artificial_memory.api.server` は `127.0.0.1` にバインドし、
   `LETHE_ENABLE_AUTH=1` は公開ルート以外でセッションまたは API キーを実際に
   検証します（この変更以前はフラグを立てても何も保護していませんでした）。
-  ただし TLS、レート制限、ユーザー分離、WebSocket 認証はまだありません。
+  `/ws` もハンドシェイク時に同じ認証を要求します（ヘッダー、またはブラウザ用の
+  `?token=` / `?api_key=`）。任意の強化として `LETHE_RATE_LIMIT=<回/分>` で
+  プロセス内スライディングウィンドウ制限（ワーカー単位で分散なし）を有効化でき、
+  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` で uvicorn を TLS 配信にできます。
+  ただしユーザー分離はまだなく、TLS とレート制限は実配備に対して CI で検証して
+  いません。
 - **ベンチマークスクリプトはローカルモデルを必要とします**（Ollama、Reader モデル、
   必要に応じて埋め込み）。CI はユニットテストのみで、上の表は再現しません。
 
@@ -383,10 +391,10 @@ cross-encoder はこの開発機では一度も計測できていません（PyP
 ## 再現手順
 
 ```bash
-# 1. ユニットテスト（680件収集; 676 pass, 2 xfail, 2 xpass）
+# 1. ユニットテスト（859 pass, 2 skipped, 2 xfail, 2 xpass）
 pytest tests/unit/
 
-# 2. カバレッジ（2026-10-26 計測で 54%）
+# 2. カバレッジ（2026-11-02 計測で 53.34%。CI は 53% を下限として強制）
 pytest tests/unit/ --cov=artificial_memory --cov=artificial_memory_gen
 
 # 3. Lint
@@ -418,7 +426,7 @@ python scripts/benchmarks/three_layer_report.py
 
 ## ステータスとロードマップ
 
-**現在: v0.3.2、実験的。** V3 の三層診断標準と V4 の計測訂正は完了しています。この
+**現在: v0.3.3、実験的。** V3 の三層診断標準と V4 の計測訂正は完了しています。この
 ブランチでは、アリーナが明らかにした製品側の配線ギャップも塞ぎました:
 
 - 計測上より良い検索設定を既定にしました（`--lexical/--no-lexical`、
@@ -427,21 +435,30 @@ python scripts/benchmarks/three_layer_report.py
   会話を必要としなくなりました。
 - 決定・理由・タイムラインの手がかりを日英両対応にしました。
 - 埋め込みモデルを毎回の CLI 起動時ではなく、初回利用時に読み込むようにしました。
-- 解像度をまたぐ厳密な重複（同一 memory id、または空白正規化後に完全一致する
-  本文）をコンテキストから除去しました。実測では2ターンのトピックで4段階の
-  検索結果20行のうち、同一 id 15行・同一本文1行が重複していました。コンテキストは
-  4パーツに収まります。
+- 解像度をまたぐ重複をコンテキストから除去します: 同一 memory id、空白正規化後の
+  完全一致、および同程度の長さの保守的な言い換え（トークン包含率 ≥ 0.9 または
+  Jaccard ≥ 0.85）。実質的に長い本文は追加情報を失わないよう残します。実測では
+  2ターンのトピックで4段階の検索結果20行のうち、同一 id 15行・同一本文1行が
+  重複していました。コンテキストは 4パーツに収まります。
+- 任意の埋め込みベース重複統合（`LETHE_SEMANTIC_DEDUPE=1`、`[vector]` extra が
+  必要）。ベクトルはコンテキスト構築ごとに計算し本文単位でキャッシュします。閾値は
+  既定でコサイン 0.9 です。既定はオフで、`sentence-transformers` が無い場合は警告を
+  出して語彙ベースのまま動作します。
 - API をループバック既定にし、`LETHE_ENABLE_AUTH=1` が実際に認証を強制するように
-  しました（それまではフラグを立てても保護されませんでした）。
+  しました（それまではフラグを立てても保護されませんでした）。`/ws` も
+  ハンドシェイク時に同じ認証を要求します（ヘッダー、またはブラウザ用の
+  `?token=` / `?api_key=`）。`LETHE_RATE_LIMIT` と TLS 証明書/鍵の変数も任意の
+  強化として利用できます。
 
 引き続き対応予定:
 
 1. 研究パッケージと製品パッケージの統合、95メソッドの facade の縮小。
    （計測注記: `compiler/stages` の10クラスはすべて既定パイプラインに配線済みで、
    死んだ stage モジュールは見つかりませんでした。）
-2. 言い換えレベルの近重複の統合。上記の重複除去は完全一致のみで、
-   RAW/EPISODE/SEMANTIC の再表現まではマージしません。
-3. 配備向け API 強化（TLS、レート制限、ユーザー分離、WebSocket 認証）。
+2. **ユーザー分離。** 認証・レート制限・TLS はプロセス単位で、ストアは所有者ごとに
+   行を分割していません。
+3. **実配備の検証。** Kubernetes マニフェストは実クラスタに適用されておらず、TLS と
+   レート制限も負荷試験されていません。
 
 これらに精度の約束は付けません。受け入れるか却下するかは、デモではなく
 V4_PROGRAM に書かれた対応比較の計測で決めます。
@@ -466,7 +483,7 @@ V4_PROGRAM に書かれた対応比較の計測で決めます。
   title = {Lethe Akribeia: An Experimental Cognitive Long-Term Memory System for AI},
   author = {Yato-Works},
   year = {2026},
-  version = {0.3.2},
+  version = {0.3.3},
   url = {https://github.com/Yato-Works/Lethe-Akribeia}
 }
 ```

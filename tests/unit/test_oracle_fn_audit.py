@@ -88,9 +88,11 @@ def test_the_audit_only_picks_questions_the_flag_and_the_reader_disagree_on() ->
         {"question_id": "q4", "is_correct": False, "oracle_recall": False, "answer_source": "committed: t"},
     ]
     other = [{**row, "is_correct": True} for row in rows]
-    tmp = Path(tempfile.mkdtemp(prefix="ofn-"))
-    a_path, b_path = tmp / "a.json", tmp / "b.json"
-    a_path.write_text(json.dumps({"model": "big", "results": rows}), encoding="utf-8")
-    b_path.write_text(json.dumps({"model": "small", "results": other}), encoding="utf-8")
-    disputed = of.load_runs(str(a_path), str(b_path))
+    # Context manager rather than a bare mkdtemp: repeated runs otherwise leave
+    # one ofn-* directory per test in TEMP.
+    with tempfile.TemporaryDirectory(prefix="ofn-") as tmp:
+        a_path, b_path = Path(tmp) / "a.json", Path(tmp) / "b.json"
+        a_path.write_text(json.dumps({"model": "big", "results": rows}), encoding="utf-8")
+        b_path.write_text(json.dumps({"model": "small", "results": other}), encoding="utf-8")
+        disputed = of.load_runs(str(a_path), str(b_path))
     assert set(disputed) == {"q1"}

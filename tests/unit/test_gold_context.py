@@ -59,14 +59,12 @@ def _write_run(tmp: Path, rows: list[dict]) -> str:
 
 def test_unresolved_means_wrong_uncommitted_and_evidence_present() -> None:
     """The three conditions the census used, spelled out so the input cannot drift."""
-    tmp = Path(tempfile.mkdtemp(prefix="goldctx-"))
     rows = [
         {"question_id": "q1", "is_correct": False, "answer_source": "reader"},   # in
         {"question_id": "q2", "is_correct": True, "answer_source": "reader"},    # right
         {"question_id": "q3", "is_correct": False, "answer_source": "committed: t"},  # claimed
         {"question_id": "q4", "is_correct": False, "answer_source": "reader"},   # no evidence
     ]
-    run_file = _write_run(tmp, rows)
     dataset = {
         "q1": {"evidence_ids": ["D1:3"], "turns": TURNS},
         "q2": {"evidence_ids": ["D1:3"], "turns": TURNS},
@@ -79,7 +77,11 @@ def test_unresolved_means_wrong_uncommitted_and_evidence_present() -> None:
         "q3": "[D9:1 on 1:56 pm on 8 May, 2023] Caroline: I visited the botanical garden last Saturday.",
         "q4": "[D9:1 on 1:56 pm on 8 May, 2023] Caroline: Nothing relevant here.",
     }
-    assert gc.unresolved_qids(run_file, dataset, contexts) == ["q1"]
+    # Context manager rather than a bare mkdtemp: repeated runs otherwise leave
+    # one goldctx-* directory per test in TEMP.
+    with tempfile.TemporaryDirectory(prefix="goldctx-") as tmp:
+        run_file = _write_run(Path(tmp), rows)
+        assert gc.unresolved_qids(run_file, dataset, contexts) == ["q1"]
 
 
 def test_the_four_cells_are_the_four_outcomes() -> None:

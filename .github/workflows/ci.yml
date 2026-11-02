@@ -38,17 +38,18 @@ jobs:
       - name: Lint with ruff (blocking)
         run: ruff check src/ tests/
 
-      - name: Type check with mypy (report only)
-        # NOT a gate yet. `mypy src/artificial_memory` reports ~1.4k findings even
-        # with --no-site-packages, dominated by untyped third-party decorators
-        # (click/typer/fastapi) and missing stubs. Keeping it visible until the
-        # count reaches zero is more honest than hiding it behind success.
-        continue-on-error: true
-        run: mypy src/artificial_memory
+      - name: Type check with mypy (ratchet)
+        # mypy is not clean yet: the committed baseline records the current
+        # debt (~1.1k findings, mostly untyped third-party decorators and
+        # missing stubs). The ratchet fails when the count grows; lower the
+        # baseline in the same PR whenever the count drops.
+        run: python scripts/check_mypy_ratchet.py
 
       - name: Run unit tests with coverage
         env:
           PYTHONPATH: src
+        # fail_under lives in pyproject.toml ([tool.coverage.report]); it is a
+        # floor at the measured total, not a target.
         run: |
           pytest tests/unit -q \
             --cov=artificial_memory \

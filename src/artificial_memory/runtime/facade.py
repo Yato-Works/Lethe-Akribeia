@@ -231,6 +231,12 @@ class RuntimeConfig:
     # only where the note fires (0/180 elsewhere), so other categories
     # are structurally untouched.  Default off: frozen semantics.
     conflict_fill_ablation: bool = False
+    # Optional embedding-based dedupe in the context builder. Off by default:
+    # it needs the [vector] extra (sentence-transformers/torch), and the
+    # measured default path stays lexical-only. Enable with
+    # LETHE_SEMANTIC_DEDUPE=1.
+    semantic_dedupe: bool = False
+    semantic_dedupe_threshold: float = 0.9
     # deepseek_session tuning (only used when retrieval_strategy="deepseek_session")
     session_gate_pool: int = 100     # post-gate candidate pool size (K=100 winner)
     candidate_window: int = 450      # pre-gate fetch window (450 >= S4 store size)
@@ -272,6 +278,7 @@ class RuntimeConfig:
         for env_name, field_name in (
             ("LETHE_LEXICAL_RECALL", "lexical_recall"),
             ("LETHE_CONFLICT_SURFACING", "conflict_surfacing"),
+            ("LETHE_SEMANTIC_DEDUPE", "semantic_dedupe"),
         ):
             raw = os.environ.get(env_name)
             if raw is None or not raw.strip():
@@ -441,6 +448,9 @@ class ArtificialMemoryRuntime:
             },
             conflict_surfacing=self.config.conflict_surfacing,
             conflict_fill_ablation=self.config.conflict_fill_ablation,
+            semantic_dedupe=self.config.semantic_dedupe,
+            semantic_threshold=self.config.semantic_dedupe_threshold,
+            embedding_model=self.config.embedding_model,
         )
         self.memory_compiler = IncrementalMemoryCompiler(
             self.store, self.compressor, self.topic_classifier

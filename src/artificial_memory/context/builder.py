@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+import importlib.util
+import logging
+import math
+import re
+from collections.abc import Callable, Sequence
+from typing import Any, cast
+
 import tiktoken
 
 from artificial_memory.core.interfaces import ContextBuilder, MemoryStore
@@ -14,6 +21,142 @@ from artificial_memory.core.ir import (
 from artificial_memory.core.models import Memory, RecallLevel
 from artificial_memory.core.tokens import bpe_tokens
 from artificial_memory.recall.engine import BasicRecallEngine
+
+logger = logging.getLogger(__name__)
+
+EmbeddingFn = Callable[[str], Sequence[float]]
+
+# Words that carry little discriminative content. They are ignored only for the
+# paraphrase-overlap test; the original text still reaches the context verbatim.
+_STOPWORDS = frozenset({
+    "a", "about", "all", "also", "an", "and", "any", "are", "as", "at", "be",
+    "been", "being", "but", "by", "can", "could", "did", "do", "does", "each",
+    "every", "for", "from", "had", "has", "have", "he", "her", "here", "him",
+    "his", "i", "if", "in", "into", "is", "it", "its", "just", "may", "me",
+    "might", "more", "most", "not", "of", "on", "or", "other", "our", "she",
+    "should", "so", "some", "such", "than", "that", "the", "their", "them",
+    "then", "there", "these", "they", "this", "those", "to", "very", "was",
+    "we", "were", "what", "when", "where", "which", "who", "will", "with",
+    "would", "you", "your",
+})
+
+_WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
+
+
+def content_fingerprint(text: str) -> frozenset[str]:
+    """Return the discriminative token set used for paraphrase matching.
+
+    Punctuation and stopwords are dropped. Japanese text becomes character
+    runs, which is enough to detect near-identical restatements without a
+    morphological analyzer.
+    """
+    words = _WORD_RE.findall(text.lower())
+    return frozenset(
+        word for word in words if len(word) > 1 and word not in _STOPWORDS
+    )
+
+
+def _fingerprints_are_paraphrases(
+    left: frozenset[str],
+    right: frozenset[str],
+) -> bool:
+    if len(left) < 2 or len(right) < 2:
+        return False
+
+    smaller, larger = sorted((len(left), len(right)))
+    # A much longer candidate may carry additional facts. Keeping both is the
+    # safe default: this pass only merges restatements of comparable size.
+    if smaller / larger < 0.7:
+        return False
+
+    intersection = len(left & right)
+    containment = intersection / smaller
+    jaccard = intersection / len(left | right)
+    return containment >= 0.9 or jaccard >= 0.85
+
+
+def is_paraphrase_duplicate(left: str, right: str) -> bool:
+    """True when two memory bodies are conservative paraphrases of each other.
+
+    This is intentionally stricter than "share a topic". It merges subset /
+    superset restatements (``"User lives in Kyoto"`` vs
+    ``"The user lives in Kyoto, Japan"``) and near-identical wordings, but not
+    two different facts with the same sentence shape
+    (``"Alice lives in Kyoto"`` vs ``"Alice lives in Osaka"``). Candidates that
+    differ in length by more than 30% are never merged, so extra information is
+    not discarded.
+    """
+    return _fingerprints_are_paraphrases(
+        content_fingerprint(left), content_fingerprint(right)
+    )
+
+
+def cosine_similarity(left: Sequence[float], right: Sequence[float]) -> float:
+    """Cosine similarity with a safe zero-vector result."""
+    dot = sum(a * b for a, b in zip(left, right, strict=False))
+    left_norm = math.sqrt(sum(a * a for a in left))
+    right_norm = math.sqrt(sum(b * b for b in right))
+    if left_norm == 0.0 or right_norm == 0.0:
+        return 0.0
+    return dot / (left_norm * right_norm)
+
+
+def sentence_transformer_embedding(model_name: str) -> EmbeddingFn:
+    """Lazy sentence-transformers embedding function.
+
+    Importing torch and loading weights is deferred until the first call, so a
+    deployment that never enables semantic dedupe does not pay the cost.
+    """
+    model: Any = None
+
+    def embed(text: str) -> Sequence[float]:
+        nonlocal model
+        if model is None:
+            from artificial_memory.memory.embeddings import get_sentence_transformer
+
+            model = get_sentence_transformer(model_name)
+        encoded = model.encode(text, normalize_embeddings=True)
+        return cast("list[float]", encoded.tolist())
+
+    return embed
+
+
+class SemanticDuplicateIndex:
+    """Cosine-similarity duplicate index for context candidates.
+
+    Vectors are cached by body, so the same memory is embedded once per context
+    build. The index is per-build, not global: enabling semantic dedupe must not
+    make one query's candidate set affect another.
+    """
+
+    def __init__(
+        self,
+        embedding_fn: EmbeddingFn,
+        threshold: float = 0.9,
+    ) -> None:
+        if not 0.0 <= threshold <= 1.0:
+            raise ValueError(f"threshold must be in [0, 1], got {threshold}")
+        self.embedding_fn = embedding_fn
+        self.threshold = threshold
+        self._cache: dict[str, Sequence[float]] = {}
+        self._vectors: list[Sequence[float]] = []
+
+    def _embed(self, text: str) -> Sequence[float]:
+        vector = self._cache.get(text)
+        if vector is None:
+            vector = self.embedding_fn(text)
+            self._cache[text] = vector
+        return vector
+
+    def is_duplicate(self, text: str) -> bool:
+        vector = self._embed(text)
+        return any(
+            cosine_similarity(vector, previous) >= self.threshold
+            for previous in self._vectors
+        )
+
+    def add(self, text: str) -> None:
+        self._vectors.append(self._embed(text))
 
 
 class TokenCounter:
@@ -98,11 +241,28 @@ class EnhancedContextBuilder:
         budget_ratios: dict[PriorityTier, float] | None = None,
         conflict_surfacing: bool = False,
         conflict_fill_ablation: bool = False,
+        semantic_dedupe: bool = False,
+        semantic_threshold: float = 0.9,
+        embedding_fn: EmbeddingFn | None = None,
+        embedding_model: str = "all-MiniLM-L6-v2",
     ):
         self.store = store
         self.recall_engine = recall_engine
         self.token_counter = TokenCounter(encoding_name)
         self.budget_ratios = budget_ratios
+        self.semantic_threshold = semantic_threshold
+        self.embedding_fn = embedding_fn
+        if semantic_dedupe and self.embedding_fn is None:
+            if importlib.util.find_spec("sentence_transformers") is None:
+                logger.warning(
+                    "Semantic dedupe was requested but sentence-transformers is "
+                    "not installed; falling back to lexical dedupe. Install the "
+                    "[vector] extra or pass an embedding_fn."
+                )
+                semantic_dedupe = False
+            else:
+                self.embedding_fn = sentence_transformer_embedding(embedding_model)
+        self.semantic_dedupe = semantic_dedupe
         # Opt-in conflict surfacing (V4 4.24): one NOTE line naming both
         # conflicting values with provenance, added only when the query names
         # the (entity, property) key.  Purely additive; no value is merged.
@@ -142,22 +302,46 @@ class EnhancedContextBuilder:
 
         # Deduplicate across the resolution ladder. The same memory record can
         # be returned by several recall levels, and different resolutions can
-        # carry byte-identical text; both used to be appended twice and paid
-        # for twice out of the same token budget. Only exact-id and
-        # whitespace-normalized-exact-content matches are dropped, so no
-        # information is lost.
+        # carry byte-identical or paraphrased text; both used to be appended
+        # twice and paid for twice out of the same token budget.
+        #
+        # Three rules, in increasing cost:
+        #   1. the same memory id is kept once;
+        #   2. whitespace-normalized exact text is kept once;
+        #   3. conservative paraphrase restatements of comparable length are
+        #      kept once (``is_paraphrase_duplicate``). A candidate that carries
+        #      materially more text is kept, because dropping it would lose the
+        #      extra information.
         seen_ids: set[int] = set()
         seen_content: set[str] = set()
+        seen_fingerprints: list[frozenset[str]] = []
+        semantic_index = (
+            SemanticDuplicateIndex(self.embedding_fn, self.semantic_threshold)
+            if self.semantic_dedupe and self.embedding_fn is not None
+            else None
+        )
 
         def already_present(mem: Memory) -> bool:
             if mem.id is not None and mem.id in seen_ids:
                 return True
-            return " ".join(mem.content.split()) in seen_content
+            normalized = " ".join(mem.content.split())
+            if normalized in seen_content:
+                return True
+            fingerprint = content_fingerprint(mem.content)
+            if any(
+                _fingerprints_are_paraphrases(fingerprint, previous)
+                for previous in seen_fingerprints
+            ):
+                return True
+            return semantic_index is not None and semantic_index.is_duplicate(mem.content)
 
         def remember(mem: Memory) -> None:
             if mem.id is not None:
                 seen_ids.add(mem.id)
             seen_content.add(" ".join(mem.content.split()))
+            seen_fingerprints.append(content_fingerprint(mem.content))
+            if semantic_index is not None:
+                semantic_index.add(mem.content)
 
         # 0. Conflict surfacing (opt-in, V4 4.24, measured on the product
         # path): the NOTE is detected over the current-state memories and

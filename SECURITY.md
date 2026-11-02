@@ -4,7 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| 0.1.x   | ✅ |
+| 0.3.x   | ✅ (current) |
+| < 0.3   | ❌ |
 
 ## Reporting a Vulnerability
 
@@ -12,7 +13,7 @@ Please report security vulnerabilities responsibly:
 
 1. **Do NOT open a public GitHub issue** for security vulnerabilities.
 2. Open a private security advisory via GitHub:
-   <https://github.com/Yato-Works/artificial-memory/security/advisories/new>
+   <https://github.com/Yato-Works/Lethe-Akribeia/security/advisories/new>
 3. Include: description, affected components, reproduction steps, and
    suggested mitigation if available.
 
@@ -26,6 +27,19 @@ within **7 days**.
   otherwise ephemeral values are generated and sessions/keys rotate on restart.
 - **Auth**: authentication is disabled by default (`enable_auth=False`) for
   local development. Always enable it when exposing the API beyond localhost.
+  WebSocket clients should prefer the `Authorization` / `X-API-Key` headers;
+  the `?token=` / `?api_key=` query fallback exists for browsers but query
+  strings can be captured by proxy and access logs.
+- **Transport**: the server serves plain HTTP unless `LETHE_SSL_CERTFILE` and
+  `LETHE_SSL_KEYFILE` are both set. Set them (and terminate TLS at a proxy if you
+  prefer) before exposing the service.
+- **Rate limiting**: `LETHE_RATE_LIMIT=<requests/minute>` enables a per-process
+  sliding window keyed by API key, falling back to client IP. It is not distributed:
+  with multiple workers or replicas each process keeps its own budget, so use a
+  shared gateway limiter for a real deployment. `/health` and CORS preflight are
+  exempt.
+- **Isolation**: authentication is not per-user data isolation. Stores are not
+  partitioned by owner; do not run mutually untrusted tenants in one instance.
 - **Data at rest**: memory stores (SQLite / PostgreSQL) are not encrypted by
   the runtime. Use disk-level encryption for sensitive deployments.
 - **Federation**: memory exchange between nodes is experimental; do not rely

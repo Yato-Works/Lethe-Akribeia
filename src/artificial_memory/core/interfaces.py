@@ -197,22 +197,22 @@ class Compressor(Protocol):
     """Interface for compressing memories at different resolutions."""
 
     @abstractmethod
-    def compress_light(self, content: str, metadata: dict) -> tuple[str, dict]:
+    def compress_light(self, content: str, metadata: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         """Light compression: almost original, just remove redundancy."""
         ...
 
     @abstractmethod
-    def compress_episode(self, content: str, metadata: dict) -> tuple[str, dict]:
+    def compress_episode(self, content: str, metadata: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         """Episode compression: 'what happened in this conversation'."""
         ...
 
     @abstractmethod
-    def compress_semantic(self, content: str, metadata: dict) -> tuple[str, dict]:
+    def compress_semantic(self, content: str, metadata: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         """Semantic compression: 'what was decided/resulted'."""
         ...
 
     @abstractmethod
-    def compress_long_term(self, content: str, metadata: dict) -> tuple[str, dict]:
+    def compress_long_term(self, content: str, metadata: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         """Long-term compression: abstract summary for long-term retention."""
         ...
 

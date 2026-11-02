@@ -103,6 +103,7 @@ nli = [
     "torch>=2.2",
 ]
 all = [
+    # web
     "fastapi>=0.110",
     "uvicorn>=0.29",
     "websockets>=12.0",
@@ -110,19 +111,41 @@ all = [
     "python-multipart>=0.0.9",
     "jinja2>=3.1",
     "aiofiles>=24.0",
+    # postgres
     "psycopg[binary]>=3.1",
     "psycopg-pool>=3.1",
     "pgvector>=0.2",
+    # vector
     "faiss-cpu>=1.7.4",
     "sentence-transformers>=2.2",
+    # llm
     "ollama>=0.3",
     "openai>=1.30",
+    # mcp
+    "mcp>=1.0,<2.0",
+    # benchmarks
     "nltk>=3.8",
+    "scipy>=1.11",
+    # nli (heavy: pulls torch)
+    "transformers>=4.40",
+    "torch>=2.2",
+    # operator
+    "kopf>=1.37",
+    "kubernetes>=30.0",
 ]
 
 [build-system]
 requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+# The ontology tables are runtime data, not optional documentation: the
+# registry raises OntologyError when any of them is missing. They live under
+# the package so an installed wheel behaves like an editable checkout.
+"artificial_memory.ontology" = ["data/*.yaml"]
 
 [tool.ruff]
 target-version = "py311"
@@ -152,6 +175,17 @@ strict = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["artificial_memory", "artificial_memory_gen"]
+
+[tool.coverage.report]
+# Measured 53.34% on 2026-11-02. This is a floor, not a target: new code is
+# expected to bring its own tests, and the floor is raised when the measured
+# total rises. Coverage is reported over both packages, including research
+# modules exercised only by benchmark scripts.
+fail_under = 53
+show_missing = false
 
 [tool.pre-commit]
 # Pre-commit configuration is in .pre-commit-config.yaml

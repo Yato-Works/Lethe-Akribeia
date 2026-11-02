@@ -7,6 +7,145 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Deterministic temporal anchor injection (measured, rejected — off by default).**
+  `artificial_memory.temporal.anchor_injection` resolves relative time expressions
+  ("yesterday", "two weeks ago", "last Friday") against the session date carried in
+  each evidence-line header. It is calendar arithmetic only: pure functions, no model
+  calls, no clock reads, and it returns `None` rather than guessing on ambiguous
+  phrases ("soon", "recently", "a while ago"). `eval_locomo_full.py --anchor-mode
+  {off,header,inline}` wires it into the reader prompt: `header` only tells the reader
+  to resolve the expressions itself, `inline` writes the resolved date next to each
+  phrase. `off` is the default and leaves the prompt byte-identical to the measured
+  configuration, so every stored run still reproduces.
+- `scripts/benchmarks/anchor_ab.py` runs the three arms paired on the same questions
+  with the same frozen reader and reports McNemar plus a bootstrap CI of the paired
+  difference, split by gold *shape* — interval construction ("the week before X"),
+  absolute date, or not a date — so a treatment that only fires on date questions
+  can be told apart from one that leaks into everything, and so a treatment that
+  destroys interval answers cannot hide inside an overall number. `--reuse`
+  re-renders the report from finished artifacts with zero model calls.
+- `tests/unit/test_anchor_injection.py` (20 tests) and `tests/unit/test_anchor_ab_report.py`
+  (5 tests) pin the arithmetic, the abstention contract, the byte-identical default
+  prompt, the paired alignment, and the rule that a non-significant move is not a win.
+- **Conservative paraphrase dedupe in the context builder.**
+  `context/builder.py` now drops cross-resolution restatements in addition to exact
+  ids and exact normalized text. The rule is deliberately lexical and conservative:
+  comparable-length token sets with containment ≥ 0.9 or Jaccard ≥ 0.85 are merged,
+  while a body carrying materially more text (length ratio < 0.7) is retained. This
+  `tests/unit/test_context_dedup.py` pins the merge, the same-shape/different-fact
+  non-merge, the longer-body non-merge, and the templated-entity false positive.
+- **Optional embedding-based semantic dedupe.** `LETHE_SEMANTIC_DEDUPE=1` (requires
+  the `[vector]` extra) enables a per-build cosine-similarity index
+  (`SemanticDuplicateIndex`, default threshold 0.9) in the context builder. Vectors
+  are cached by body; the index is per-build, not global. With
+  `sentence-transformers` absent the builder logs a warning and keeps lexical dedupe.
+  The default stays lexical; stored memories are not rewritten, so this is duplicate
+  suppression in context, not a semantic memory merger.
+- **Opt-in API hardening.** `LETHE_RATE_LIMIT=<requests/minute>` installs a
+  dependency-free per-process sliding-window limiter (keyed by API key or client IP,
+  `/health` and preflight exempt, 429 + `Retry-After` when exceeded).
+  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS and are rejected
+  unless set together. Both are documented as per-process/opt-in, and neither is
+  verified against a live deployment.
+- **WebSocket handshake authentication.** When `LETHE_ENABLE_AUTH=1`, `/ws` now
+  applies the same session/API-key check as the HTTP middleware. Browser clients can
+  pass `?token=` / `?access_token=` or `?api_key=`; other clients can use the normal
+  `Authorization` / `X-API-Key` headers. A rejected handshake closes with code 1008
+  before `accept()`. The root `/` route also reports the package version instead of a
+  hard-coded `1.0.0`.
+- **mypy regression ratchet and coverage floor.** `scripts/check_mypy_ratchet.py`
+  compares the current strict-mypy count against `mypy_baseline.json` (1,087 findings
+  plus a 25-error tolerance for platform/package differences) and fails above that;
+  CI now runs it as a blocking step. `[tool.coverage.report]`
+  sets `fail_under = 53`, the measured total, so new code cannot silently lower
+  coverage.
+
+### Rejected
+- **Temporal anchor injection loses accuracy; H1 is refuted.** Paired A/B on 24 LoCoMo
+  category-2 questions (conv-48 excluded), `qwen2.5:7b-instruct`, temperature 0, seed 42,
+  72 reader calls, 172 s: `off` 17/24 (70.8%), `header` 16/24 (66.7%, b=1 c=0),
+  `inline` 12/24 (50.0%, b=5 c=0, paired diff 95% CI [−37.5, −4.2]pt, McNemar
+  p=0.0625). **All five breaks are interval-gold questions** ("the week before
+  21 January 2022"): the reader was already reproducing the construction the gold is
+  written in, and resolving it replaced the scored tokens with a bare date
+  (interval gold 6/8 → 1/8). Absolute-date questions were unchanged (9/12 in both
+  arms) and non-date questions unchanged (2/4), so the treatment did not even help
+  where it was supposed to. This independently reproduces
+  `design_docs/re_engineering_sprint/experiments/REJECTED_explicit_date_branch.md`
+  (net −30, FIXED 3 / BROKE 33) at a different intervention point — prompt annotation
+  instead of engine logic — which means the earlier rejection was not a localisation
+  bug. Full protocol, confounds and verdict rule:
+  `design_docs/v4_world_class/ANCHOR_AB_PROTOCOL.md`. The flags stay as the
+  reproduction path; both arms remain off.
+
+### Fixed
+- **Three unit tests no longer leave a temp directory behind on every run.**
+  `test_failure_ceiling.py` (`fc-*`), `test_gold_context.py` (`goldctx-*`) and
+  `test_oracle_fn_audit.py` (`ofn-*`) called `tempfile.mkdtemp` outside a
+  `TemporaryDirectory` block, so each run added one directory to `TEMP` per test.
+  On one development machine that had accumulated to 2,761 `fc-*`, 348 `goldctx-*`
+  and 345 `ofn-*` directories. All three now use `tempfile.TemporaryDirectory`,
+  which stays `tempfile`-based: the section 6 scorecard tests deliberately avoid
+  pytest's `tmp_path` because its shared root is not writable everywhere.
+- **The API module no longer imports an undeclared, unused `slowapi`.**
+  `api/server.py` imported `Limiter`/`get_remote_address` at module scope but never
+  created a limiter, so `import artificial_memory.api.server` raised
+  `ModuleNotFoundError` for anyone who installed the declared `[web]` extra, and
+  `tests/unit/test_api_defaults.py` could not even be collected. Removing the dead
+  import restores the API import and the test module; real rate limiting remains
+  unimplemented and is still listed as a deployment limitation.
+- **Ontology tables are now declared as package data.** `pyproject.toml` gained
+  `[tool.setuptools.package-data]` and a `MANIFEST.in`, so the 18
+  `ontology/data/*.yaml` tables travel with the wheel instead of existing only in
+  an editable checkout. `tests/unit/test_packaging_data.py` pins both declarations.
+- **README no longer ends with a stray `セキュリティ強化改善内容` line**, and the
+  Japanese README now says v0.3.3 (it still said v0.3.2).
+
+### Security
+- **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
+  handshake accepts a session/API key from headers or query parameters and closes
+  with 1008 otherwise. TLS and rate limiting are now opt-in; per-user isolation
+  remains queued.
+- **`/chat` and `/chat/stream` now reject empty/whitespace-only and oversized
+  messages with a 400**, using the exported `MAX_CHAT_MESSAGE_LENGTH`;
+  `/cli/execute` enforces `MAX_CLI_COMMAND_LENGTH`. The earlier draft also stripped
+  HTML tags with `re.sub(r"<[^>]+>", ...)` only when the result was ≥20% shorter;
+  that was removed because it corrupted legitimate code snippets and is not an XSS
+  control for a JSON API. The unused `safe_command` sanitizer in `/cli/execute` was
+  removed too. Tests cover the validation and the angle-bracket pass-through.
+
+### Changed
+- **README test and coverage numbers re-measured (2026-11-01).** 735 tests
+  collected: 728 pass, 2 skipped (the `[vector]` extra / faiss is absent on this
+  machine), 2 xfail, 2 xpass. Coverage is 53%. The badges and the reproduction
+  block still said 676 passing / 680 collected / 54%.
+- **README test counts re-measured again (2026-11-02).** 859 pass, 2 skipped,
+  2 xfail, 2 xpass; coverage 53.34%. The badge and reproduction block now say 859,
+  and the token/dedupe/WebSocket/semantic/rate-limit/ratchet tests account for the
+  increase.
+- **`SPEC.md` rewritten to separate design intent from measured status.** The spec
+  still carried a `v0.3.0` title, a `113/113 pass` status table, `Phase 1–8 ✅`,
+  `Kubernetes Native ✅`, `150x faster`, `<100ms`, and `720+ tests, 100%
+  deterministic`. None of those are supported by the current artifacts. The rewritten
+  document labels each capability as Implemented / Partial / Experimental / Design
+  only, points accuracy claims at README and V4_PROGRAM, and states explicitly that
+  the `150x` figure is withdrawn. The Kubernetes section now says the CRDs and Helm
+  chart are scaffolding with no verified controller or cluster test.
+- **Package version is consistent again.** `artificial_memory.__version__` said
+  `0.3.2` while `pyproject.toml` and README said `0.3.3`; it is now `0.3.3`. The
+  FastAPI app also reports the package version in its OpenAPI document instead of a
+  hard-coded `1.0.0`.
+- **`CONTRIBUTING.md` and `SECURITY.md` point at this repository.** Both still used
+  the old `Yato-Works/artificial-memory` URL; the clone path, advisory URL, supported
+  version table (`0.1.x`), test path (`tests/unit/`), and mypy note are corrected.
+- **The `all` extra now actually covers the optional groups.** `mcp`, `operator`,
+  `benchmarks` (`scipy`), and `nli` were missing from `all` even though they exist as
+  separate extras. `slowapi` remains absent because the API has no rate limiter.
+- **Root-level probe outputs are gitignored.** `core_mypy*.txt`, `mypy_out.txt`,
+  `test*.txt`, `tmp_out.txt`, `unit_test_out.txt`, `*.bak`, and
+  `benchmark_results/anchor_ab/` are local command output, not sources.
+
 ## [0.3.3] - 2026-10-28
 
 ### Added

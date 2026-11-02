@@ -31,6 +31,7 @@ ENV/
 # Testing & Linting
 .pytest_cache/
 .pytest_tmp/
+/pytest-of-*/
 .coverage
 coverage.xml
 htmlcov/
@@ -141,6 +142,9 @@ scripts/benchmarks/evaluate_committer_*.py
 scripts/benchmarks/failure_taxonomy.py
 scripts/benchmarks/test_linguistic_precision_engine.py
 
+# CI quality gate (committed, unlike the ad-hoc check_*.py probes above).
+!/scripts/check_mypy_ratchet.py
+
 # Ad-hoc scratch and tool caches created at the repository root.
 # They are outputs of local probes, not sources.
 /fc-*/
@@ -152,6 +156,8 @@ scripts/benchmarks/test_linguistic_precision_engine.py
 /test_import.py
 /test_import2.py
 /tools.inspect.py
+/anchor_pilot.txt
+/anchor_n24.txt
 
 # Local reproduction caches. These are generated (frozen contexts / verdicts)
 # and are inputs, not results; regenerate them with the scripts named in
@@ -173,6 +179,17 @@ scripts/benchmarks/test_linguistic_precision_engine.py
 !/benchmark/results/p2_external/controlled/controlled_20261025_135405/
 !/benchmark/results/p2_external/controlled/controlled_20261025_140731/
 
+# Root-level capture files from local type-check / test probes.
+# These are command output, not sources; keep them out of review diffs.
+/core_mypy*.txt
+/mypy_out.txt
+/test.txt
+/test_comp_out.txt
+/test_output.txt
+/tmp_out.txt
+/unit_test_out.txt
+*.bak
+/benchmark_results/anchor_ab/
 
 
 

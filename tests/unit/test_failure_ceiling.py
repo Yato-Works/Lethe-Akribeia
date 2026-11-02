@@ -40,9 +40,13 @@ def row(qid: str, correct: bool, *, oracle: bool = True, committed: bool = False
 
 def run(rows: list[dict], model: str = "big") -> dict:
     data = {"model": model, "results": rows}
-    path = Path(tempfile.mkdtemp(prefix="fc-")) / "run.json"
-    path.write_text(json.dumps(data), encoding="utf-8")
-    return fc.load_run(str(path))
+    # TemporaryDirectory (not pytest's tmp_path) for the same reason as the §6
+    # tests: the shared pytest temp root is not writable in every environment.
+    # It is a context manager so repeated runs do not leave fc-*/run.json behind.
+    with tempfile.TemporaryDirectory(prefix="fc-") as tmp:
+        path = Path(tmp) / "run.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        return fc.load_run(str(path))
 
 
 def test_every_failure_lands_in_exactly_one_bucket() -> None:

@@ -1,0 +1,60 @@
+# Source distribution contents.
+#
+# The runtime needs the ontology YAML tables; everything else here is either
+# documentation, reproducibility tooling, or packaging metadata. Local
+# environments, downloaded datasets, and generated benchmark artifacts are
+# deliberately pruned: they are large, machine-specific, and reproducible from
+# the scripts named in design_docs/v4_world_class/V4_PROGRAM.md.
+
+include LICENSE
+include README.md
+include README.ja.md
+include CHANGELOG.md
+include SECURITY.md
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include SPEC.md
+include pyproject.toml
+include uv.lock
+
+recursive-include src/artificial_memory/ontology/data *.yaml
+recursive-include tests *.py *.yaml
+recursive-include scripts *.py *.sql *.json
+recursive-include docs *.md *.jpg *.gif
+recursive-include design_docs *.md
+recursive-include benchmark_config *.json
+recursive-include k8s *.yaml *.yml
+
+# Never ship local environments, datasets, or generated run artifacts.
+prune .venv
+prune .venv-benchmarks
+prune .mypy_cache
+prune .ruff_cache
+prune .pytest_cache
+prune .git
+prune .github
+prune datasets
+prune third_party
+prune benchmark_results
+prune benchmark
+prune ablation_results
+prune am_benchmarks
+prune experiment_runs
+prune redteam_results
+prune data-gym-cache
+prune scratch
+prune baseline
+prune vector_index
+prune audit_logs
+prune memory_files
+prune dist
+prune build
+prune brain
+prune pytest-of-*
+
+global-exclude *.py[cod]
+global-exclude __pycache__/*
+global-exclude *.db
+global-exclude *.sqlite
+global-exclude *.sqlite3
+global-exclude *.bak

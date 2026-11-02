@@ -24,7 +24,7 @@ class BudgetAllocation:
         return self.high + self.medium + self.low
 
     def get_for_tier(self, tier: PriorityTier) -> int:
-        return getattr(self, tier.value)
+        return int(getattr(self, tier.value))
 
 
 class ContextPart(BaseModel):

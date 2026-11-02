@@ -774,23 +774,64 @@ def _enumeration_probe_turns(question: str, all_turns, retriever,
 
 
 def build_reader_prompt(question: str, context: str, enum_contract: str = "off",
-                        no_abstain: bool = False, prompt_style: str = "concise") -> str:
+                        no_abstain: bool = False, prompt_style: str = "concise",
+                        anchor_mode: str = "off") -> str:
     """Evidence-first reader prompt.
 
     Modes:
       - 'concise' (default): Modern, direct prompt without 23 lines of confusing rules.
         Reduces token waste and prevents LLM attention drift on 7B/8B readers.
       - 'legacy': The historic rule-heavy prompt with 7 explicit numbered constraints.
+
+    ``anchor_mode`` is the temporal-anchor A/B switch (default 'off' keeps the
+    prompt byte-identical to the measured configuration):
+      - 'off':    context exactly as the compiler produced it.
+      - 'header': prepend a session-date block and ask the reader to resolve
+                  relative expressions itself (instruction only).
+      - 'inline': resolve the arithmetic deterministically and write the absolute
+                  date next to each relative phrase (computation removed).
+
+    **Measured negative — do not turn on.** On 24 category-2 questions both
+    treatments lost accuracy: `header` −4.2pt, `inline` −20.8pt (5 broken /
+    0 fixed). Every break was a question whose gold is an interval construction
+    ("the week before 21 January 2022"); the reader was already reproducing that
+    construction, and resolving it replaced the scored tokens with a bare date
+    (interval gold 6/8 → 1/8). Absolute-date questions were unchanged (9/12) and
+    non-date questions unchanged (2/4). The flags stay
+    as the reproduction path for that result — see
+    `design_docs/v4_world_class/ANCHOR_AB_PROTOCOL.md`.
     """
+    from artificial_memory.temporal.anchor_injection import (
+        annotate_context,
+        temporal_anchor_block,
+    )
+
+    anchor_block = ""
+    if anchor_mode == "inline":
+        context = annotate_context(context)
+    elif anchor_mode == "header":
+        anchor_block = temporal_anchor_block(context)
+
     if prompt_style == "concise":
-        prompt_parts = [
-            f"=== VERIFIED EVIDENCE ===\n{context}\n",
+        instructions = (
             "=== INSTRUCTIONS ===\n"
             "- Answer the question using ONLY facts directly established in the evidence above.\n"
             "- If the question asks for activities, events, or items, list ALL distinct matching items comma-separated.\n"
             "- Attribute events only to the specific speaker asked about.\n"
+        )
+        if anchor_mode == "inline":
+            instructions += (
+                "- A date in parentheses after a relative expression is that "
+                "expression already resolved; use it directly.\n"
+            )
+        instructions += (
             "- Output ONLY the concise final answer value (place, date, number, name, or comma-separated list). Never output full sentences or reasoning."
-        ]
+        )
+        prompt_parts = []
+        if anchor_block:
+            prompt_parts.append(anchor_block)
+        prompt_parts.append(f"=== VERIFIED EVIDENCE ===\n{context}\n")
+        prompt_parts.append(instructions)
         if no_abstain:
             prompt_parts.append(
                 "- Answer from the evidence shown. If the evidence covers it, state it; only state 'not mentioned' if completely unmentioned."
@@ -868,7 +909,8 @@ def build_reader_prompt(question: str, context: str, enum_contract: str = "off",
         )
 
     return (
-        base_prompt
+        (anchor_block + "\n" if anchor_block else "")
+        + base_prompt
         + abstain_clause
         + contract
         + hint_text
@@ -1358,7 +1400,8 @@ def run(args) -> None:
                     q["question"], ctx_text,
                     enum_contract=getattr(args, "enum_contract", "off"),
                     no_abstain=getattr(args, "no_abstain", False),
-                    prompt_style=getattr(args, "prompt_style", "concise"))
+                    prompt_style=getattr(args, "prompt_style", "concise"),
+                    anchor_mode=getattr(args, "anchor_mode", "off"))
                 if dump_dir is not None:
                     # Audit surface: the exact text the reader is about to see.
                     # Gold is deliberately NOT written here (leakage boundary);
@@ -1498,6 +1541,7 @@ def run(args) -> None:
         "cond": args.cond, "cats": args.cats, "limit": args.limit,
         "num_ctx": args.num_ctx, "second_pass": getattr(args, "second_pass", False),
         "prompt_style": getattr(args, "prompt_style", "concise"),
+        "anchor_mode": getattr(args, "anchor_mode", "off"),
         "enum_contract": getattr(args, "enum_contract", "off"),
         "speaker_first": getattr(args, "speaker_first", False),
         # Measurement knobs are recorded so no artifact can claim a default it
@@ -1567,6 +1611,12 @@ def main() -> None:
     ap.add_argument("--prompt-style", default="concise", choices=["concise", "legacy"],
                     help="prompt style for the reader: 'concise' (default, modern and minimal) "
                          "or 'legacy' (historic 23-rule prompt)")
+    ap.add_argument("--anchor-mode", default="off",
+                    choices=["off", "header", "inline"],
+                    help="temporal anchor treatment: 'off' (default) is the measured "
+                         "prompt; 'header' adds a session-date instruction block; "
+                         "'inline' writes the deterministically resolved absolute "
+                         "date next to each relative expression (0 LLM calls)")
     ap.add_argument("--enum-contract", default="off",
                     choices=["off", "count", "evidence", "attribute"],
                     help="one extra enumeration clause in the reader prompt; "

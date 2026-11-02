@@ -11,8 +11,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#status-and-roadmap)
-[![Unit tests: 676 passing](https://img.shields.io/badge/unit%20tests-676%20passing-brightgreen.svg)](#reproduction)
-[![Coverage: 54%](https://img.shields.io/badge/coverage-54%25-yellow.svg)](#reproduction)
+[![Unit tests: 859 passing](https://img.shields.io/badge/unit%20tests-859%20passing-brightgreen.svg)](#reproduction)
+[![Coverage: 53%](https://img.shields.io/badge/coverage-53%25-yellow.svg)](#reproduction)
 
 > *“Forgetting is not deletion. It is loss of resolution.”*
 
@@ -99,7 +99,7 @@ the numbers above.
 | `src/artificial_memory/` | The product runtime: SQLite/Postgres store, resolution tiers, MSC context compiler, deterministic co-processors, CLI (`lethe`), MCP server, FastAPI service. | Works; default configuration is conservative (see limitations) |
 | `src/artificial_memory_gen/` | The research compiler (R6/R7/V4): query analyzer, closure engine, operators, P2 arena players. | Research code; **not merged** with the product package |
 | `scripts/benchmarks/` | Scorers, arena, registry verifier, reproduction entry points. | Required a local Ollama + reader model for most runs |
-| `tests/unit/` | 680 tests; the CI gate. | 676 pass, 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
+| `tests/unit/` | The CI gate. | 859 pass, 2 skipped (optional `[vector]` extra / faiss absent), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
 
 There is no training code and no model weights in this repository. All ingestion is
 deterministic; models are used at answer time and, in some research paths, for
@@ -189,6 +189,7 @@ and then rejected on measurement.
 | Reader-side support verifier (one extra call) | +0.45pt at scale, 77 won / 113 lost | Rejected |
 | Deterministic date binding | Ceiling 23% vs a 61% pipeline | Rejected by its own ceiling |
 | Hybrid fill from the runtime's own recall stack | 44.0% vs 54.0% | Rejected; reachability ≠ conversion |
+| Temporal anchor injection in the reader prompt | 70.8% → 50.0% on 24 cat-2 questions; 5 broken / 0 fixed, all interval-gold | Rejected; the reader already reproduces the construction |
 | Removing unrelated recency fill mass (M15.3) | 42.0% (1/5) → 40.0% (0/5) | Inverted; knob stays off |
 | R8.1 LongMemEval dev 250 | 250/250 with 56 overrides | Dev saturation, not citable |
 
@@ -306,10 +307,14 @@ These are current, measured, and mostly queued for the next milestones.
 - **Cue detection does not model negation.** "Nothing has been chosen yet" still
   registers as a decision cue, in Japanese and English alike. The markers are
   deterministic word matches, not a parser.
-- **Test coverage is 54%.** Many research modules (`artificial_memory_gen`,
-  `compiler/eval`) are exercised only by benchmark scripts, not by CI.
-- **Type checking is not clean.** `mypy` reports ~1.4k findings, dominated by
-  untyped third-party decorators and missing stubs. Ruff is clean and blocking.
+- **Test coverage is 53%.** Many research modules (`artificial_memory_gen`,
+  `compiler/eval`) are exercised only by benchmark scripts, not by CI. The measured
+  53.34% is enforced as a floor in `pyproject.toml`; it is a floor, not a target.
+- **Type checking is not clean.** `mypy` reports 1,087 findings, dominated by
+  untyped third-party decorators and missing stubs. A committed baseline and
+  `scripts/check_mypy_ratchet.py` make **regressions blocking** while the existing
+  debt stays visible; the baseline is lowered whenever the count drops. Ruff is
+  clean and blocking.
 - **Two stacks, one repo.** `artificial_memory` and `artificial_memory_gen` are not
   merged; `RuntimeFacade` carries 95 methods (89 public). All 10 `compiler/stages`
   classes are wired into the default pipeline — measured, not dead — so the
@@ -320,8 +325,13 @@ These are current, measured, and mostly queued for the next milestones.
   accepted only with credentials disabled. `python -m artificial_memory.api.server`
   binds `127.0.0.1`, and `LETHE_ENABLE_AUTH=1` now actually enforces a session or
   API key on every non-public route (before this change the flag protected
-  nothing). There is still no TLS, rate limiting, per-user isolation, or WebSocket
-  authentication.
+  nothing). `/ws` now enforces the same check on the handshake (headers, or
+  `?token=` / `?api_key=` for browsers, which cannot set WebSocket headers).
+  Optional hardening exists: `LETHE_RATE_LIMIT=<requests/minute>` enables an
+  in-process sliding-window limiter (per worker, not distributed), and
+  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS. There is still
+  no per-user isolation, and TLS/rate limiting are not exercised against a real
+  deployment in CI.
 - **Benchmark scripts need local models** (Ollama, a reader model, optionally
   embeddings). CI runs unit tests only; it does not reproduce the tables.
 
@@ -395,14 +405,17 @@ untested, not refuted.
 ## Reproduction
 
 ```bash
-# 1. Unit tests (680 collected; 676 pass, 2 xfail, 2 xpass)
+# 1. Unit tests (859 pass, 2 skipped, 2 xfail, 2 xpass)
 pytest tests/unit/
 
-# 2. Coverage (measured 54% on 2026-10-26)
+# 2. Coverage (measured 53.34% on 2026-11-02; CI floor 53%)
 pytest tests/unit/ --cov=artificial_memory --cov=artificial_memory_gen
 
 # 3. Lint
 ruff check src/ tests/
+
+# 3b. mypy regression ratchet (committed baseline: 1,087 findings)
+python scripts/check_mypy_ratchet.py
 
 # 4. Verify the 21 canonical v0.3.0 metrics and their artifacts
 python scripts/benchmarks/verify_registry.py
@@ -440,23 +453,31 @@ that the arena exposed:
   active conversation;
 - decision/reason/timeline cues are bilingual (Japanese and English);
 - the embedding model loads lazily instead of on every CLI invocation;
-- exact cross-resolution duplicates (same memory id, or the same body after
-  whitespace normalization) are removed from the context. Measured on a two-turn
-  topic: 20 recall rows across four levels contained 15 repeated ids and 1 repeated
-  body; the compiled context is now 4 parts;
+- cross-resolution duplicates are removed from the context: same memory id, same
+  body after whitespace normalization, and conservative paraphrase restatements of
+  comparable length (token containment ≥ 0.9 or Jaccard ≥ 0.85). A body carrying
+  materially more text is retained, so extra facts are not discarded. Measured on a
+  two-turn topic: 20 recall rows across four levels contained 15 repeated ids and 1
+  repeated body; the compiled context is now 4 parts;
+- optional embedding-based dedupe (`LETHE_SEMANTIC_DEDUPE=1`, requiring the
+  `[vector]` extra). Vectors are computed per context build and cached by body;
+  the threshold defaults to cosine 0.9. It is off by default, and if
+  `sentence-transformers` is missing the builder logs a warning and stays lexical;
 - the API is loopback-only by default and `LETHE_ENABLE_AUTH=1` now actually
-  enforces a session/API key (before this change the flag protected nothing).
+  enforces a session/API key (before this change the flag protected nothing). `/ws`
+  enforces the same credential on the handshake, via headers or `?token=` /
+  `?api_key=` for browser clients. `LETHE_RATE_LIMIT` and the TLS cert/key variables
+  are available as opt-in hardening.
 
 Still queued:
 
 1. Merge the research and product packages; shrink the 95-method facade. (Measured
    note: all 10 `compiler/stages` classes are wired into the default pipeline; no
    dead stage module was found.)
-2. Merge paraphrase-level near-duplicates. The dedupe above only removes exact ids
-   and exact normalized text; it does not merge a fact re-expressed at
-   RAW/EPISODE/SEMANTIC.
-3. Deployment hardening for the API (TLS, rate limits, per-user isolation,
-   WebSocket authentication).
+2. **Per-user isolation.** Rate limiting, auth, and TLS are per-process; stores do
+   not partition rows by owner.
+3. **Live deployment verification.** The Kubernetes manifests have not been applied
+   to a real cluster, and TLS/rate limiting have not been load-tested.
 
 No accuracy promise is attached to any of these. Each will be accepted or rejected
 on the paired measurement described in V4_PROGRAM, not on a demo.

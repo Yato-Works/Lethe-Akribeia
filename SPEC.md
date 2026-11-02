@@ -1,148 +1,226 @@
-# Lethe-Akribeia — Technical Specification (v0.3.0)
+# Lethe-Akribeia — Technical Specification (v0.3.3)
 
-> **A Deterministic Cognitive Long-Term Memory Runtime for Persistent AI Systems**
+> **An experimental cognitive long-term memory runtime for persistent AI systems**
 > *Forget by compression. Recall by resolution. Reason with provenance.*
 
 ---
 
-## 🎯 Vision Statement
+## How to read this document
 
-Lethe-Akribeia (formerly Artificial Memory) is not merely a "better RAG" — it is a **general-purpose cognitive memory runtime** that manages persistent AI memory throughout its entire lifecycle. It implements human-like memory with progressive compression, adaptive recall, temporal interval algebra, deterministic mathematical co-processors, and full provenance tracking back to verbatim conversational turns.
+This file describes **design intent and current implementation status**. It is not a
+release note and it is not the measurement log.
+
+- For **measured numbers**, the authoritative sources are [`README.md`](README.md),
+  [`benchmark_results/RESULTS_REGISTRY.md`](benchmark_results/RESULTS_REGISTRY.md),
+  and [`design_docs/v4_world_class/V4_PROGRAM.md`](design_docs/v4_world_class/V4_PROGRAM.md).
+- Status labels used below:
+  - **Implemented** — code exists in the default package and is exercised by unit tests
+    or the CLI/MCP path.
+  - **Partial** — code exists but a documented limitation, opt-in flag, or unmeasured
+    transfer keeps it from being a default capability.
+  - **Experimental** — present, but not production-hardened and not covered by a
+    reproducible CI measurement.
+  - **Design only** — described here as a direction; no verified implementation ships.
+- **No performance number in this document is a guarantee.** Numbers in the
+  "Performance" section are targets or single-run observations, labelled as such.
+
+This project is **alpha / experimental**. It is not state of the art, and several
+numbers published in earlier releases were re-scored lower. See README's
+*Measurement status* warning before quoting anything.
+
+---
+
+## 🎯 Vision
+
+Lethe-Akribeia (formerly Artificial Memory) is a long-term memory runtime that treats
+memory as a lifecycle rather than a retrieval index. The design intent is human-like
+memory: progressive compression instead of deletion, adaptive recall, temporal
+interval reasoning, deterministic co-processors, and provenance back to verbatim
+conversational turns.
+
+The honest current headline (see README for caveats): **54.94% official LoCoMo F1**
+with two non-default settings, and **53.0% vs 51.0% for Simple RAG** on one
+200-question synthetic arena.
 
 ---
 
 ## 🏗️ Architecture Overview
 
+The shipped runtime is the lower half of this diagram; the upper interfaces exist but
+have different maturity levels.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Lethe-Akribeia (v0.3.0)                     │
-│         Cognitive Memory Runtime for Persistent AI Systems      │
+│              Lethe-Akribeia (v0.3.3, experimental)             │
 ├─────────────────────────────────────────────────────────────────┤
-│  CLI (am/lethe)  │  HTTP REST API   │  WebSocket   │  Web UI    │
+│  CLI (am/lethe)   │  HTTP REST API   │  WebSocket  │  MCP       │
+│  Implemented      │  Implemented     │ Implemented │ Implemented│
+│                   │  (loopback-only) │ (no auth)   │ (priority) │
 ├─────────────────────────────────────────────────────────────────┤
-│                    Runtime Facade (Unified Entry Point)         │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐               │
-│  │   Recall    │ │   Context   │ │ Autonomous  │               │
-│  │   Runtime   │ │ MSC Compiler│ │ Committer   │               │
-│  └─────────────┘ └─────────────┘ └─────────────┘               │
+│                    Runtime Facade (unified entry point)         │
+│  Recall Runtime │ MSC Context Compiler │ Autonomous Committer    │
+│  Implemented    │ Implemented          │ Implemented, opt-in      │
 ├─────────────────────────────────────────────────────────────────┤
-│           Protein Memory Compilation & Fuser Layer              │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐               │
-│  │ Conversat.  │ │   Session   │ │ Multi-Channel│               │
-│  │  IR Extract │ │    Fuser    │ │ Wide Slicer │               │
-│  └─────────────┘ └─────────────┘ └─────────────┘               │
+│              Compiler / Memory Compilation Layer                │
+│  Conversational  │  Session Fuser   │  Multi-Channel Slicer      │
+│  IR Extraction   │  Experimental    │  Experimental              │
 ├─────────────────────────────────────────────────────────────────┤
-│           Deterministic Reasoning Engines (Zero-LLM)            │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐               │
-│  │ Subsystem A │ │ Subsystem B │ │ Subsystem C │               │
-│  │ Counting &  │ │  Temporal   │ │ Relational  │               │
-│  │ Aggregation │ │   Algebra   │ │  Traverser  │               │
-│  └─────────────┘ └─────────────┘ └─────────────┘               │
-│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐               │
-│  │ Subsystem H │ │ Linguistic  │ │ Polar/Event │               │
-│  │ Arithmetic  │ │  Precision  │ │  Verifier   │               │
-│  │  Difference │ │ Normalizer  │ │  (E & D)    │               │
-│  └─────────────┘ └─────────────┘ └─────────────┘               │
+│         Deterministic Co-processors (ingestion: zero LLM)       │
+│  Counting &      │  Temporal        │  Relational / Evidence     │
+│  Aggregation     │  Algebra         │  Binding & Refusal Gates   │
 ├─────────────────────────────────────────────────────────────────┤
 │                    IR Layer (Intermediate Representation)       │
-│  ┌─────────────────┐  ┌─────────────────┐                      │
-│  │    Memory IR    │  │   Context IR    │                      │
-│  └─────────────────┘  └─────────────────┘                      │
+│  Memory IR       │  Context IR (MSC)                              │
 ├─────────────────────────────────────────────────────────────────┤
-│  SQLite (Local)  │  PostgreSQL / pgvector  │  FAISS / Vectors  │
+│  SQLite (default) │ PostgreSQL/pgvector (optional) │ FAISS (optional) │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+Not shown because it is **not implemented as a product surface**: a Web UI
+(no `StaticFiles`/template app ships), and a reconciled Kubernetes operator
+controller (only CRD/Helm scaffolding exists; see *Distributed & Enterprise*).
+
+The repository actually contains **two packages**:
+
+- `src/artificial_memory/` — the product runtime described here.
+- `src/artificial_memory_gen/` — research compiler and arena players (R6/R7/V4).
+  It is **not merged** with the product package. `RuntimeFacade` carries 95 methods
+  (89 public); the merge is planned, not done.
 
 ---
 
 ## 🧠 Core Memory System
 
-### Memory Resolution Model (6 Levels)
+### Memory Resolution Model (6 levels)
 
-| Level | Name | Compression Ratio | Use Case |
-|-------|------|-------------------|----------|
+| Level | Name | Intended compression | Content |
+|-------|------|----------------------|---------|
 | 0 | **RAW** | 1.0x | Original conversation, verbatim |
-| 1 | **LIGHT** | ~2-3x | Redundancy removal, fillers preserved |
-| 2 | **EPISODE** | ~5-10x | "What happened" - narrative summary |
-| 3 | **SEMANTIC** | ~20-50x | "What was decided" - decisions, facts |
-| 4 | **LONG_TERM** | ~100x+ | Abstract patterns, principles |
-| 5 | **DEEP_LONG_TERM** | ~500x+ | Core beliefs, identity, values |
+| 1 | **LIGHT** | ~2–3x | Redundancy/filler removal, structure preserved |
+| 2 | **EPISODE** | ~5–10x | "What happened" narrative summary |
+| 3 | **SEMANTIC** | ~20–50x | Decisions, facts, outcomes |
+| 4 | **LONG_TERM** | ~100x+ | Abstract durable patterns |
+| 5 | **DEEP_LONG_TERM** | ~500x+ | Deep-archive summary for rarely used memories |
+
+Compression ratios are **design targets**, not measured constants. The default
+pipeline writes the lower levels and consolidates upward as memory ages and is reused.
+Decay is triggered by turn age, access recency/frequency, and a Utility/Token budget
+score.
 
 ### Key Principles
 
-1. **Forget = Resolution Down** — Not deletion, but progressive compression
-2. **Progressive Recall** — Expand resolution only when tokens provide utility
-3. **Conversation Preservation** — Tone, fillers, hesitation preserved at RAW
-4. **Context IR** — Dense intermediate representation for LLM
-5. **Human-like Recall** — Adaptive resolution based on age/importance/relevance
-6. **Provenance Tracking** — Every memory traces to source conversation/message
-7. **Evidence ≠ Belief** — Explicit contradiction detection, belief state separate
-8. **Memory Evolution** — Memories change; history preserved; healing possible
+1. **Forget = Resolution Down** — not deletion; progressive compression.
+2. **Progressive Recall** — expand resolution only when tokens provide utility.
+3. **Conversation Preservation** — tone and fillers remain available at RAW.
+4. **Context IR** — a dense intermediate representation for the LLM.
+5. **Human-like Recall** — adaptive resolution based on age/importance/relevance.
+6. **Provenance Tracking** — every memory traces to source conversation/message.
+7. **Evidence ≠ Belief** — beliefs are mutable interpretations; evidence is immutable
+   and versioned. Contradiction detection is explicit, not implicit.
+8. **Memory Evolution** — memories change; history is preserved; recompilation/healing
+   is possible.
+9. **Deterministic ingestion** — write-time LLM calls are zero: regex, syntactic
+   parsing, and a token inverted index.
 
 ---
 
-## 🔍 Advanced Retrieval & Recall
+## 🔍 Retrieval & Recall
 
-### Recall Levels
-- **Level 0** (CURRENT_ONLY) — Only active, current-resolution memories
-- **Level 1** (CURRENT_AND_LIGHT) — Active + light compressed
-- **Level 2** (STANDARD) — Current + light + episode
-- **Level 3** (DEEP) — All except deep long-term
-- **Level 4** (EXHAUSTIVE) — All resolutions including archived
+### Recall levels
 
-### Search Capabilities
-- **Vector Search** — FAISS (local) / pgvector (PostgreSQL) with hybrid keyword+vector
-- **Temporal Queries** — Time-travel with `valid_from`/`valid_until`
-- **Associative Memory** — Graph-based associations with dependency tracking
-- **Provenance Tracking** — Full traceability from memory → source conversation
-- **Counterfactual Recall** — Measure memory influence, not just relevance
+- **Level 0** (`CURRENT_ONLY`) — active, current-resolution memories only.
+- **Level 1** (`CURRENT_AND_LIGHT`) — active + light compressed.
+- **Level 2** (`STANDARD`) — current + light + episode.
+- **Level 3** (`DEEP`) — all except deep long-term.
+- **Level 4** (`EXHAUSTIVE`) — all resolutions including archived.
 
-### Context Runtime
-- **Priority-based Budget Allocation** — HIGH (50%), MEDIUM (35%), LOW (15%)
-- **Token Optimization** — Utility/token scoring for optimal context packing
-- **System Prompt Generation** — Auto-generated from topic context
+### Search capabilities and status
+
+| Capability | Status | Notes |
+|:---|:---|:---|
+| Vector search (FAISS / pgvector) | Partial | Optional extras; faiss-specific tests skip when absent |
+| Hybrid lexical + vector retrieval | Implemented | IDF-weighted lexical channel is **on by default** (`--no-lexical` disables) |
+| Temporal queries (`valid_from`/`valid_until`) | Implemented | Time-travel helpers in `temporal/` |
+| Associative memory / dependency graph | Implemented | Association + impact analysis |
+| Provenance tracking | Implemented | Memory → source conversation/message |
+| Counterfactual recall (influence scoring) | Partial | Implemented; not part of the default accuracy claim |
+| Refusal / attribution string gates | Rejected | Measured −1.11 to −5.34pt; not enabled |
+| Deterministic temporal anchor injection | Rejected | Paired A/B: 70.8% → 50.0%; off by default |
+
+### Context runtime
+
+- Priority-based budget allocation (HIGH 50% / MEDIUM 35% / LOW 15%).
+- Utility/token scoring for context packing.
+- System-prompt generation from topic context.
+- Cross-resolution duplicate removal: same memory id, same body after whitespace
+  normalization, and conservative lexical paraphrases of comparable length (token
+  containment ≥ 0.9 or Jaccard ≥ 0.85). A materially longer body is retained so
+  extra facts are not discarded.
+- Optional embedding-based dedupe (`LETHE_SEMANTIC_DEDUPE=1`, requires the `[vector]`
+  extra). Vectors are computed per context build, cached by body, and compared with
+  cosine similarity at a 0.9 default threshold. When `sentence-transformers` is
+  absent the builder logs a warning and falls back to lexical dedupe. It is off by
+  default and is not a memory merger: the stored memories are not rewritten.
 
 ---
 
 ## 🤖 LLM Integration
 
-### Multi-Provider Support
-| Provider | Models | Features |
-|----------|--------|----------|
-| **Ollama** (local-first) | llama3.1, etc. | Privacy, offline, custom models |
-| **OpenAI** | gpt-4o, etc. | High quality, function calling |
+| Provider | Status | Notes |
+|:---|:---|:---|
+| **Ollama** (local-first) | Implemented | Privacy/offline/custom models; used by benchmark scripts |
+| **OpenAI** | Implemented | Optional `[llm]` extra |
 
-### Chat Features
-- Streaming responses
-- Context-aware with automatic recall
-- Configurable recall level per request
-- Token usage tracking
+Chat features: streaming responses, context-aware automatic recall, configurable recall
+level per request, token-usage tracking. These require the `[web]` and `[llm]` extras.
+
+Benchmark reproduction additionally needs local models (Ollama, a reader model,
+optionally embeddings). CI runs unit tests only and does **not** reproduce the tables.
 
 ---
 
 ## 🔐 Multi-User & Security
 
-### Authentication
-- User registration & login (JWT)
-- Session management with secure tokens
-- API keys with scopes & expiration
-- Role-based access control
+### Implemented
 
-### Isolation
-- Topic-level memory isolation per user/project
-- Tenant support (logical / schema / physical)
+- User registration/login with JWT.
+- Session management and API keys with scopes/expiration.
+- Role-based access control.
+- Per-topic memory isolation.
+- `LETHE_ENABLE_AUTH=1` actually enforces a session or API key on non-public routes.
+
+### Limitations (current, documented)
+
+- Authentication is **disabled by default** (`enable_auth=False`) for local development.
+- API binds `127.0.0.1` by default and CORS defaults to localhost origins.
+- **No per-user isolation.** The API is not a production deployment target yet.
+- Optional in-process rate limiting: `LETHE_RATE_LIMIT=<requests/minute>` (0 or unset
+  disables). It is per worker, not distributed; behind N uvicorn workers each worker
+  has its own budget.
+- Optional TLS: `LETHE_SSL_CERTFILE` and `LETHE_SSL_KEYFILE` must be set together;
+  uvicorn then serves HTTPS. Neither path is exercised against a real deployment in
+  CI.
+- WebSocket `/ws` enforces the same session/API-key check as the HTTP middleware
+  when `enable_auth` is on. Browser clients may pass `?token=` or `?api_key=`
+  because the WebSocket API cannot set custom headers; other clients can use the
+  `Authorization` / `X-API-Key` headers.
+- Data at rest (SQLite/PostgreSQL) is not encrypted by the runtime.
+- Federation is experimental; do not rely on it in adversarial environments until
+  cryptographic provenance is implemented.
 
 ---
 
 ## 📊 Observability & Research Platform
 
-### Real-time Metrics
-- Compression ratios per memory
-- Recall accuracy & latency
-- Token costs per conversation
-- Memory evolution events
+### Metrics
 
-### Experiment Framework
+- Compression ratios per memory.
+- Recall accuracy/latency (as recorded by benchmark harnesses).
+- Token costs per conversation.
+- Memory evolution events.
+
+### Experiment framework
+
 ```python
 config = ExperimentConfig(
     name="comparison",
@@ -161,20 +239,27 @@ runner = ExperimentRunner(config)
 results = await runner.run_all_experiments()
 ```
 
-### Built-in Capabilities
-| Component | Purpose |
-|-----------|---------|
-| **Benchmark Harness** | Reproducible quantitative evaluation |
-| **Ablation Framework** | Component removal studies |
-| **Red-Team Suite** | Adversarial robustness testing |
-| **Memory Debugger** | Explain selection/rejection/expansion |
-| **AM-Specific Benchmarks** | Temporal, contradiction, false memory, compression loss |
+### Built-in research tooling
+
+| Component | Status | Purpose |
+|:---|:---|:---|
+| Benchmark harness | Implemented | Reproducible quantitative evaluation |
+| Registry verifier | Implemented | 21 canonical v0.3.0 metrics; `scripts/benchmarks/verify_registry.py` |
+| Ablation framework | Partial | Exists in research scripts; no single CI gate |
+| Red-team suite | Partial | Research code; not a product guarantee |
+| Memory debugger | Implemented | Explain selection/rejection/expansion |
+| AM-specific benchmarks | Implemented | Temporal, contradiction, false-memory, compression-loss probes |
 
 ---
 
-## 🌐 Distributed & Enterprise (Phase 7+)
+## 🌐 Distributed & Enterprise (experimental)
 
-### Kubernetes Operator
+> **Status: Experimental.** The YAML/Helm artifacts are scaffolding. There is no
+> verified operator controller in `src/`, no kind/k3s integration test in CI, and no
+> horizontal-scaling measurement. Treat this section as a design sketch.
+
+### Kubernetes scaffolding
+
 ```yaml
 apiVersion: memory.artificialmemory.dev/v1
 kind: ArtificialMemoryCluster
@@ -193,241 +278,248 @@ spec:
     governance: enabled
 ```
 
-### CRDs Managed
-- `ArtificialMemoryCluster` — Cluster orchestration
-- `MemoryStore` — Storage backend (PostgreSQL + pgvector)
-- `MemoryWorker` — Compilation/consolidation workers
-- `RecallWorker` — Query processing workers
-- `VectorIndex` — Distributed vector index shards
+### CRD manifests present
 
-### Federation (Multi-Agent)
-- Policy-driven memory exchange
-- Trust levels: UNTRUSTED → LOW → MEDIUM → HIGH → TRUSTED
-- Provenance-preserving transfer
-- Expiration & revocation support
+- `ArtificialMemoryCluster` — cluster orchestration (schema only).
+- `MemoryStore` — storage backend (PostgreSQL + pgvector).
+- `MemoryWorker` — compilation/consolidation workers.
+- `RecallWorker` — query-processing workers.
+- `VectorIndex` — distributed vector index shards.
+
+Helm chart: `k8s/helm/artificial-memory-operator/` (templates for deployment, config,
+ingress, network policy, PDB, Ollama). **Not verified against a live cluster.**
+
+### Federation (multi-agent)
+
+- Policy-driven memory exchange — **experimental**.
+- Intended trust levels: UNTRUSTED → LOW → MEDIUM → HIGH → TRUSTED.
+- Provenance-preserving transfer and expiration/revocation — design intent.
 
 ### Governance
-- Classification labels (PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED)
-- Permission policies per domain (MEMORY, RECALL, ADMIN)
-- Audit logging with tamper-evident records
-- Retention policies (time-based, size-based, event-driven)
+
+- Classification labels (PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED).
+- Permission policies per domain (MEMORY, RECALL, ADMIN).
+- Audit logging with tamper-evident records.
+- Retention policies (time-based, size-based, event-driven).
+
+These modules exist under `governance/`, but their production hardening is not
+measured.
 
 ---
 
 ## 🛠️ Development & Operations
 
-### Technology Stack
+### Technology stack
+
 | Layer | Technology |
 |-------|------------|
 | Language | Python 3.11+ |
 | Core | Pydantic v2, FastAPI, SQLite/PostgreSQL |
-| Vector | FAISS (local), pgvector (distributed) |
-| Embeddings | sentence-transformers (all-MiniLM-L6-v2) |
+| Vector | FAISS (optional local), pgvector (optional) |
+| Embeddings | sentence-transformers (`all-MiniLM-L6-v2`, optional) |
 | Async | asyncio, uvicorn |
 | CLI | Click + Rich |
 | Testing | pytest, pytest-asyncio, pytest-cov |
-| Linting | Ruff (fast, Rust-based) |
-| Type Checking | mypy (strict mode) |
+| Linting | Ruff (clean and blocking) |
+| Type checking | mypy (strict config; **not clean**: 1,087 findings, ratcheted) |
 
 ### Commands
+
 ```bash
 # Development
 pip install -e ".[dev]"
-pytest tests/ -v
+pytest tests/unit/ -q
 ruff check src/ tests/
-mypy src/artificial_memory
+python scripts/check_mypy_ratchet.py   # fail above 1,087 baseline + tolerance
+
+# Optional interfaces
+pip install -e ".[web,mcp,llm]"
+python -m artificial_memory.mcp
+python -m artificial_memory.api.server   # binds 127.0.0.1
 
 # Docker
 docker-compose up -d
 
-# Production
-docker build -t artificial-memory .
-docker run -d -p 8000:8000 artificial-memory
-
-# Kubernetes
+# Kubernetes scaffolding (not production-verified)
 helm install artificial-memory ./k8s/helm/artificial-memory-operator
 ```
 
 ---
 
-## 📈 Performance Characteristics
+## 📈 Performance
 
-| Metric | Target | Notes |
-|--------|--------|-------|
-| Recall Latency | < 100ms | With vector index warm |
-| Compression Ratio | 10-500x | Depending on resolution level |
-| Memory Footprint | < 500MB | For 1M memories (compressed) |
-| Horizontal Scaling | Linear | Add recall/compilation workers |
-| Vector Search | 150x faster | With HNSW vs flat FAISS |
+**These are targets or single-run observations, not guarantees.** The project has
+not published a controlled latency/memory benchmark, and the LoCoMo/arena numbers are
+the only accuracy measurements with committed artifacts.
+
+| Metric | Value | Nature |
+|:---|:---|:---|
+| Recall latency | < 100 ms target | Design target; no committed latency benchmark |
+| Compression ratio | 10–500x | Depends on resolution level; target range |
+| Memory footprint | < 500 MB for 1M memories | Design target; not measured |
+| Horizontal scaling | Linear claim | Not measured |
+| Vector search | "150x faster" | **Withdrawn/unverified claim** — do not cite |
+| Official LoCoMo F1 | 54.94% current best | Measured with two non-default settings; see README |
+| 200-question arena | 53.0% vs 51.0% Simple RAG | Single run per player, synthetic arena |
+
+The previously advertised "150x faster with HNSW vs flat FAISS" has no committed
+artifact in this repository and should not be treated as a result.
 
 ---
 
-## 🔬 Research Differentiators
+## 🔬 Research Differentiators (status-qualified)
 
-| Capability | Standard RAG | Artificial Memory |
-|------------|--------------|-------------------|
-| Progressive Compression | ❌ | ✅ 6 levels |
-| Temporal Queries | ❌ | ✅ Time travel |
-| Belief vs Evidence | ❌ | ✅ Explicit separation |
-| Contradiction Detection | ❌ | ✅ Multi-strategy |
-| Memory Healing | ❌ | ✅ Auto-recompile |
-| Provenance Chain | ❌ | ✅ Full traceability |
-| Counterfactual Recall | ❌ | ✅ Influence scoring |
-| Federated Exchange | ❌ | ✅ Trust policies |
-| Kubernetes Native | ❌ | ✅ Operator + CRDs |
+| Capability | Standard RAG | This project | Status |
+|:---|:---:|:---:|:---|
+| Progressive compression | ❌ | ✅ | Implemented (6 levels) |
+| Temporal queries | ❌ | ✅ | Implemented |
+| Belief vs evidence | ❌ | ✅ | Implemented |
+| Contradiction detection | ❌ | ✅ | Implemented; product-path transfer partial |
+| Memory healing | ❌ | ✅ | Implemented; not in default accuracy claim |
+| Provenance chain | ❌ | ✅ | Implemented |
+| Counterfactual recall | ❌ | ✅ | Implemented; not a default capability |
+| Federated exchange | ❌ | ⚠️ | Experimental |
+| Kubernetes-native | ❌ | ⚠️ | Manifests only; no verified controller |
+
+"Standard RAG" is a comparison shorthand, not a measured baseline for every row. The
+only controlled head-to-head in this repository is the 200-question synthetic arena in
+README.
 
 ---
 
 ## 📦 Package Structure
 
 ```
-src/artificial_memory/
-├── cli/                 # CLI commands (30+ commands)
-├── api/                 # FastAPI REST + WebSocket
-├── mcp/                 # MCP server (priority interface)
-├── runtime/             # Unified facade (ALL interfaces)
-├── core/
-│   ├── models/          # 30+ Pydantic models
-│   ├── interfaces/      # Protocols (MemoryStore, etc.)
-│   ├── ir/              # MemoryIR, ContextIR
-│   └── adapters/        # Legacy ↔ IR conversion
-├── memory/
-│   ├── compiler/        # 10-stage pipeline
-│   ├── consolidation/   # Compression scheduler
-│   ├── belief/          # Belief engine
-│   ├── contradiction/   # Detection & resolution
-│   ├── evolution/       # Revise, merge, split, heal
-│   ├── dependency/      # Graph + impact analysis
-│   ├── counterfactual/  # Influence scoring
-│   ├── integrity/       # Semantic preservation
-│   ├── stale/           # Staleness detection
-│   ├── healing/         # Auto-repair
-│   ├── federation/      # Multi-agent exchange
-│   ├── trust/           # Trust policies
-│   ├── tenancy/         # Multi-tenant isolation
-│   └── governance/      # Audit, retention, policy
-├── recall/
-│   ├── engine/          # Basic recall
-│   ├── adaptive/        # Utility-based recall
-│   └── human_recall/    # Human-like simulation
-├── context/
-│   ├── builder/         # Context IR construction
-│   └── ir_compiler/     # NL → IR compiler
-├── temporal/
-│   ├── time_travel/     # State at timestamp
-│   ├── belief_history/  # Belief evolution
-│   ├── context_reconstruction/  # Historical contexts
-│   └── impact_analysis/ # Change simulation
-├── storage/
-│   ├── sqlite_store.py  # SQLite implementation
-│   └── postgres_store.py # PostgreSQL + pgvector
-├── auth/                # JWT, sessions, API keys
-├── llm/                 # Provider abstraction
-├── observability/       # Metrics collection
-├── governance/          # Enterprise policies
-├── experiments/         # Benchmark/ablation/redteam
-├── topic/               # Classification
-└── compression/         # Rule-based compressor
+src/
+├── artificial_memory/          # product runtime
+│   ├── cli/                    # lethe / am CLI
+│   ├── api/                    # FastAPI REST + WebSocket
+│   ├── mcp/                    # MCP server
+│   ├── runtime/                # facade (unified entry point)
+│   ├── core/                   # models, interfaces, IR, adapters
+│   ├── compiler/               # deterministic pipeline + 10 stages
+│   │   ├── stages/
+│   │   └── eval/               # scoring/statistics (benchmark-only)
+│   ├── memory/                 # compiler, consolidation, belief,
+│   │                           # contradiction, evolution, dependency,
+│   │                           # counterfactual, integrity, stale, healing,
+│   │                           # federation, provenance, vector search
+│   ├── recall/                 # engine, adaptive, human recall, lexical
+│   ├── context/                # builder, allocator, IR compiler
+│   ├── temporal/               # time travel, belief history,
+│   │                           # context reconstruction, impact analysis,
+│   │                           # anchor injection (off by default)
+│   ├── storage/                # sqlite_store, postgres_store
+│   ├── auth/                   # JWT, sessions, API keys
+│   ├── llm/                    # provider abstraction
+│   ├── observability/          # metrics
+│   ├── metrics/                # collector
+│   ├── governance/             # audit, retention, tenancy, trust
+│   ├── ontology/               # versioned YAML knowledge tables
+│   ├── research/               # research runners
+│   ├── skills/                 # committer, evidence binding, gates
+│   ├── topic/                  # classification
+│   └── compression/            # rule-based compressor
+└── artificial_memory_gen/      # research compiler (not merged)
 ```
 
 ---
 
-## 📊 Current Status (v0.1.0)
+## 📊 Current Status (measured)
 
-| Component | Status | Tests |
-|-----------|--------|-------|
-| Core Memory CRUD | ✅ Complete | 10/10 pass |
-| Conversation Logging | ✅ Complete | 10/10 pass |
-| Compression (4 levels) | ✅ Complete | 10/10 pass |
-| Vector Search (FAISS) | ✅ Complete | 12/12 pass |
-| Recall Engine | ✅ Complete | 10/10 pass |
-| Context Builder | ✅ Complete | 10/10 pass |
-| Memory Compiler | ✅ Complete | 10/10 pass |
-| Topic Classification | ✅ Complete | 10/10 pass |
-| Memory Evolution | ✅ Complete | 28/28 pass |
-| Belief Engine | ✅ Complete | 28/28 pass |
-| Contradiction Detection | ✅ Complete | 28/28 pass |
-| Temporal Queries | ✅ Complete | 25/25 pass |
-| Integrity & Healing | ✅ Complete | 25/25 pass |
-| Federation | ✅ Complete | 15/15 pass |
-| Governance | ✅ Complete | 15/15 pass |
-| **Total** | **✅ 113/113 pass** | |
+Source: `pytest tests/unit/` on 2026-11-02, and README's measured-status section.
+
+| Measure | Value |
+|:---|:---|
+| Version | 0.3.3 |
+| Unit tests (pytest summary) | 859 passed, 2 skipped, 2 xfailed, 2 xpassed |
+| Skipped reason | optional `[vector]` / faiss absent |
+| xfail / xpass | 2 documented non-capabilities / 2 rejected experiments that already pass |
+| Coverage | 53% (53.34% measured 2026-11-02; CI floor 53%) |
+| Ruff | Clean and blocking |
+| mypy | Not clean: 1,087 findings; ratcheted so it cannot grow |
+| Registry verifier | 21/21 PASS |
+| Official LoCoMo F1 | 54.94% (two non-default settings) |
+| Arena | 53.0% vs 51.0% Simple RAG (n=200, single run) |
+
+There is **no** "113/113 pass" or "720+ tests at 100% deterministic guarantee" claim.
+Those figures were earlier snapshots or aspirational statements and are superseded by
+the measured counts above.
 
 ---
 
 ## 🚀 Roadmap
 
-### Phase 1 — Foundation ✅
-- Memory IR & Context IR formal definitions
-- Legacy Memory ↔ MemoryIR lossless adapter
-- Runtime Facade (unified entry point)
-- Deterministic Compiler Pipeline
+Status here is about **delivery evidence**, not code presence.
 
-### Phase 2 — Advanced Memory Runtime ✅
-- Adaptive Recall (utility/token optimization)
-- Memory Evolution Engine (revision, merge, split)
-- Contradiction Detection & Belief State
-- Dependency Graph & Impact Analysis
+### Phase 1 — Foundation — Implemented
+- Memory IR & Context IR definitions; legacy ↔ IR adapter; runtime facade;
+  deterministic compiler pipeline.
 
-### Phase 3 — Memory Integrity ✅
-- Integrity Metrics (semantic preservation)
-- Stale Memory Detection
-- Memory Healing (auto-recompile)
-- Counterfactual Recall Engine
+### Phase 2 — Advanced memory runtime — Implemented
+- Adaptive recall; evolution (revision/merge/split); contradiction & belief state;
+  dependency graph & impact analysis.
 
-### Phase 4 — Temporal & Debugging ✅
-- Memory Time Travel (state/belief/context at timestamp)
-- Memory Debugger (selection/rejection/expansion explanations)
-- Decision Trace & Impact Analysis
+### Phase 3 — Memory integrity — Implemented, partial validation
+- Integrity metrics; stale detection; healing; counterfactual recall. These are not
+  all part of the default accuracy claim.
 
-### Phase 5 — Research Platform ✅
-- Benchmark Harness (reproducible experiments)
-- Ablation Framework
-- Red-Team Suite (adversarial testing)
-- AM-Specific Synthetic Benchmarks
+### Phase 4 — Temporal & debugging — Implemented
+- Time travel (state/belief/context at timestamp); memory debugger; decision trace and
+  impact analysis.
 
-### Phase 6 — Multi-Agent & Enterprise ✅
-- Federated Memory Exchange
-- Trust Policies & Governance
-- Tenant Isolation & Audit
-- Retention Policies
+### Phase 5 — Research platform — Implemented
+- Benchmark harness; ablation scripts; red-team suite; AM-specific probes; 21-metric
+  registry with a verifier.
 
-### Phase 7 — Distributed Runtime ✅
-- PostgreSQL / pgvector Backend
-- Distributed Vector Indexing
-- Worker Architecture (queue-based compilation)
-- Horizontal Scaling
+### Phase 6 — Multi-agent & enterprise — Experimental
+- Federated exchange, trust policies, tenant isolation, audit, retention. Code exists;
+  production hardening and adversarial validation are incomplete.
 
-### Phase 8 — Kubernetes ✅
-- Kubernetes Operator (CRDs + reconciliation)
-- Helm Chart for deployment
-- Integration tests with kind/k3s (in progress)
-- Production hardening (network policies, PDBs)
+### Phase 7 — Distributed runtime — Design only / unverified
+- PostgreSQL/pgvector store exists as an optional backend. Distributed vector indexing,
+  queue-based worker architecture, and horizontal scaling have **not** been measured.
 
-### Phase 9 — Deterministic Cognitive Memory & Autonomous Committer (v0.3.0) ✅
-- Zero-LLM Ingestion (Axiom 1: Write LLM = 0)
-- Protein Session Fuser & Multi-Channel Slicing
-- Deterministic Memory Engine (Subsystems A, B, C, D, E, F, G, H)
-- Linguistic Precision Normalizer (Axiom 2: Generalizable Normalization)
-- 720+ Automated Unit & Integration Tests (100% Deterministic Guarantee)
+### Phase 8 — Kubernetes — Scaffolding only
+- CRDs and Helm chart are present. No operator controller in `src/`, no kind/k3s
+  integration test in CI, no production-hardening evidence.
 
-### Phase 10+ — Future
-- Distributed consistency proofs
-- Cryptographic provenance chains
-- Neurosymbolic reasoning integration
-- Edge deployment optimization
+### Phase 9 — Deterministic cognitive memory & autonomous committer (v0.3.0) — Implemented, measured
+- Zero-LLM ingestion; session fuser and multi-channel slicing (experimental);
+  deterministic co-processors; linguistic precision normalizer.
+- Test count is **measured at 859 passing**, not "720+ at 100%".
+- The autonomous committer was A/B'd and made **opt-in** because it cost points on
+  LoCoMo; the reader scored +10.31pt higher on the same 312 claims.
+
+### Phase 10+ — Future (design only)
+- Distributed consistency proofs; cryptographic provenance chains; neurosymbolic
+  reasoning; edge deployment optimization.
+
+### Known work still queued
+1. Merge `artificial_memory` and `artificial_memory_gen`; shrink the 95-method facade.
+2. Per-user isolation across the stores. Auth, TLS, and rate limiting are
+   process-level; rows are not partitioned by owner.
+3. Live deployment verification: apply the Kubernetes manifests to a real cluster and
+   load-test TLS/rate limiting (neither is exercised in CI).
+4. Lower the mypy baseline toward zero and raise coverage beyond 53%; both are
+   currently ratcheted rather than clean.
+5. Verify the Kubernetes scaffolding against a live cluster, or remove the claim.
+
+No accuracy promise is attached to any roadmap item. Each change is accepted or
+rejected on the paired measurement protocol described in V4_PROGRAM, not on a demo.
 
 ---
 
 ## 📄 License
 
-MIT License — See [LICENSE](LICENSE) for details.
+MIT License — see [LICENSE](LICENSE).
 
 ---
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, ground rules, testing, and PR process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, ground rules, testing, and the PR
+process.
 
 ---
 
@@ -435,14 +527,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, ground rules, test
 
 ```bibtex
 @software{lethe-akribeia,
-  title = {Lethe-Akribeia: Cognitive Memory Runtime},
-  subtitle = {A Deterministic Cognitive Long-Term Memory System for Persistent AI},
+  title = {Lethe-Akribeia: An Experimental Cognitive Long-Term Memory Runtime},
+  subtitle = {A Deterministic Memory System for Persistent AI},
   author = {Yato-Works and Contributors},
   year = {2026},
+  version = {0.3.3},
   url = {https://github.com/Yato-Works/Lethe-Akribeia}
 }
 ```
 
 ---
 
-*Built with ❤️ for the future of persistent, grounded AI cognition.*
+*Built for persistent, grounded AI cognition — with its limitations left visible.*

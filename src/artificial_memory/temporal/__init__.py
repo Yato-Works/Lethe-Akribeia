@@ -1,5 +1,16 @@
 from __future__ import annotations
 
+from .anchor_injection import (
+    RelativeDate,
+    annotate_context,
+    annotate_line,
+    find_relative_dates,
+    format_absolute_date,
+    parse_session_date,
+    resolve_relative_phrase,
+    session_dates,
+    temporal_anchor_block,
+)
 from .belief_history import (
     BeliefEvolution,
     BeliefHistoryEngine,
@@ -64,4 +75,14 @@ __all__ = [
     "ImpactPrediction",
     "DependencyCycle",
     "create_impact_analyzer",
+    # Deterministic temporal anchor injection (calendar arithmetic only).
+    "RelativeDate",
+    "parse_session_date",
+    "resolve_relative_phrase",
+    "find_relative_dates",
+    "format_absolute_date",
+    "annotate_line",
+    "annotate_context",
+    "session_dates",
+    "temporal_anchor_block",
 ]

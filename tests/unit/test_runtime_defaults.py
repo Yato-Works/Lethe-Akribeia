@@ -46,6 +46,22 @@ def test_env_accepts_overrides_and_ignores_empty_values(monkeypatch) -> None:
     assert config.database_path == "somewhere.db"
 
 
+def test_semantic_dedupe_is_off_by_default() -> None:
+    # Lexical dedupe is the measured default; embeddings need the [vector]
+    # extra and are opt-in.
+    config = RuntimeConfig()
+    assert config.semantic_dedupe is False
+    assert config.semantic_dedupe_threshold == 0.9
+
+
+def test_env_can_enable_semantic_dedupe(monkeypatch) -> None:
+    monkeypatch.setenv("LETHE_SEMANTIC_DEDUPE", "1")
+    assert RuntimeConfig.from_env().semantic_dedupe is True
+
+    monkeypatch.setenv("LETHE_SEMANTIC_DEDUPE", "off")
+    assert RuntimeConfig.from_env().semantic_dedupe is False
+
+
 @pytest.mark.skipif(not FAISS_AVAILABLE, reason="faiss not installed")
 def test_vector_search_does_not_load_the_model_at_construction(tmp_path: Path) -> None:
     class _Store:

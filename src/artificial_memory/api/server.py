@@ -2,8 +2,12 @@ from __future__ import annotations
 
 import logging
 import os
+import time
+from collections import deque
+from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import datetime
+from threading import Lock
 from typing import Any
 
 import uvicorn
@@ -16,9 +20,10 @@ from fastapi import (
     WebSocketDisconnect,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
+from artificial_memory import __version__ as _PACKAGE_VERSION
 from artificial_memory.auth.models import UserRole
 from artificial_memory.core.models import (
     MemoryStatus,
@@ -64,6 +69,78 @@ def cors_configuration(raw: str | None = None) -> tuple[list[str], bool]:
     return origins, True
 
 
+class RateLimiter:
+    """Small in-process sliding-window limiter.
+
+    Deliberately dependency-free. It is per-worker, not distributed: running
+    uvicorn with N workers gives each worker its own budget. That is documented
+    as a deployment limitation, not hidden behind a "production ready" claim.
+    """
+
+    def __init__(self, limit: int, window_seconds: float = 60.0) -> None:
+        if limit <= 0:
+            raise ValueError("limit must be positive")
+        if window_seconds <= 0:
+            raise ValueError("window_seconds must be positive")
+        self.limit = limit
+        self.window_seconds = window_seconds
+        self._hits: dict[str, deque[float]] = {}
+        self._lock = Lock()
+
+    def allow(self, key: str) -> tuple[bool, float]:
+        """Return ``(allowed, retry_after_seconds)`` for one request."""
+        now = time.monotonic()
+        cutoff = now - self.window_seconds
+        with self._lock:
+            bucket = self._hits.setdefault(key, deque())
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+
+            if len(bucket) >= self.limit:
+                retry_after = max(0.0, bucket[0] + self.window_seconds - now)
+                return False, retry_after
+
+            bucket.append(now)
+            return True, 0.0
+
+    def reset(self) -> None:
+        with self._lock:
+            self._hits.clear()
+
+
+def rate_limit_configuration(raw: str | None = None) -> int:
+    """Parse ``LETHE_RATE_LIMIT`` as requests per minute (0 disables)."""
+    if raw is None:
+        raw = os.environ.get("LETHE_RATE_LIMIT", "")
+    raw = raw.strip()
+    if not raw:
+        return 0
+    try:
+        limit = int(raw)
+    except ValueError as exc:
+        raise ValueError(f"LETHE_RATE_LIMIT must be an integer, got {raw!r}") from exc
+    if limit < 0:
+        raise ValueError(f"LETHE_RATE_LIMIT must be >= 0, got {limit}")
+    return limit
+
+
+def tls_configuration() -> dict[str, str]:
+    """Return uvicorn TLS kwargs from the environment.
+
+    Both ``LETHE_SSL_CERTFILE`` and ``LETHE_SSL_KEYFILE`` must be set together.
+    With neither set, uvicorn serves plain HTTP (the default, loopback-only).
+    """
+    certfile = os.environ.get("LETHE_SSL_CERTFILE", "").strip()
+    keyfile = os.environ.get("LETHE_SSL_KEYFILE", "").strip()
+    if not certfile and not keyfile:
+        return {}
+    if not certfile or not keyfile:
+        raise ValueError(
+            "LETHE_SSL_CERTFILE and LETHE_SSL_KEYFILE must be set together"
+        )
+    return {"ssl_certfile": certfile, "ssl_keyfile": keyfile}
+
+
 #: Routes that keep working without credentials even when auth is enabled.
 PUBLIC_PATHS = frozenset({"/", "/health", "/ui", "/docs", "/redoc", "/openapi.json"})
 
@@ -98,6 +175,31 @@ def credentials_valid(
             return True
 
     return False
+
+
+def websocket_credentials_valid(
+    auth_service: Any,
+    headers: Any,
+    query_params: Any,
+) -> bool:
+    """Validate a WebSocket handshake credential.
+
+    Browsers cannot set custom headers on ``WebSocket`` connections, so the
+    handshake also accepts ``?token=<session>`` / ``?access_token=<session>``
+    and ``?api_key=<key>``. Non-browser clients can keep using the normal
+    ``Authorization`` / ``X-API-Key`` headers. The same session/API-key
+    validation as the HTTP middleware is used.
+    """
+    authorization = headers.get("authorization")
+    api_key = headers.get("x-api-key")
+
+    token = query_params.get("token") or query_params.get("access_token")
+    if token and not authorization:
+        authorization = f"Bearer {token}"
+    if not api_key:
+        api_key = query_params.get("api_key")
+
+    return credentials_valid(auth_service, authorization, api_key)
 
 
 class AppState:
@@ -171,7 +273,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Artificial Memory / Context Runtime",
     description="Cognitive Runtime for LLMs - HTTP API",
-    version="1.0.0",
+    version=_PACKAGE_VERSION,
     lifespan=lifespan,
 )
 
@@ -215,6 +317,42 @@ async def enforce_auth(request: Request, call_next):
         status_code=401,
         headers={"WWW-Authenticate": "Bearer"},
     )
+
+
+_rate_limit_per_minute = rate_limit_configuration()
+rate_limiter: RateLimiter | None = (
+    RateLimiter(_rate_limit_per_minute) if _rate_limit_per_minute > 0 else None
+)
+
+
+@app.middleware("http")
+async def enforce_rate_limit(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
+    """Apply ``LETHE_RATE_LIMIT`` requests/minute per API key or client IP.
+
+    Disabled when the variable is unset or 0. Health checks and CORS preflight
+    are exempt so orchestration probes do not consume the budget.
+    """
+    if (
+        rate_limiter is None
+        or request.method == "OPTIONS"
+        or request.url.path == "/health"
+    ):
+        return await call_next(request)
+
+    key = request.headers.get("x-api-key")
+    if not key and request.client is not None:
+        key = request.client.host
+    allowed, retry_after = rate_limiter.allow(key or "unknown")
+    if not allowed:
+        return JSONResponse(
+            {"detail": "Rate limit exceeded"},
+            status_code=429,
+            headers={"Retry-After": str(max(1, int(retry_after)))},
+        )
+    return await call_next(request)
 
 
 # Pydantic models for API
@@ -323,7 +461,7 @@ ws_manager = ConnectionManager()
 async def root():
     return {
         "name": "Artificial Memory / Context Runtime",
-        "version": "1.0.0",
+        "version": _PACKAGE_VERSION,
         "description": "Cognitive Runtime for LLMs",
         "docs": "/docs",
         "health": "/health",
@@ -872,6 +1010,16 @@ async def export_metrics(state: AppState = Depends(get_app_state)):
 # WebSocket endpoint
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket, state: AppState = Depends(get_app_state)):
+    if state.runtime.config.enable_auth and not websocket_credentials_valid(
+        state.auth_service,
+        websocket.headers,
+        websocket.query_params,
+    ):
+        # 1008 = policy violation. Reject before accept so the handshake fails
+        # instead of opening an unauthenticated channel.
+        await websocket.close(code=1008)
+        return
+
     await ws_manager.connect(websocket)
     try:
         while True:
@@ -1117,6 +1265,17 @@ async def revoke_api_key(key_id: int, authorization: str = None, state: AppState
 
 
 # Chat endpoints
+
+#: Reject oversized chat payloads before they reach the LLM provider. This is a
+#: request-size guard, not a security boundary; deployments are expected to put
+#: the service behind their own gateway.
+MAX_CHAT_MESSAGE_LENGTH = 10_000
+
+#: Reject oversized CLI command strings before they reach the (currently
+#: stubbed) execution path.
+MAX_CLI_COMMAND_LENGTH = 1_000
+
+
 class ChatRequest(BaseModel):
     message: str
     topic_path: str | None = None
@@ -1126,6 +1285,25 @@ class ChatRequest(BaseModel):
     max_tokens: int = 4000
     stream: bool = False
     use_context: bool = True
+
+
+def _validate_chat_request(req: ChatRequest) -> None:
+    """Reject empty or oversized chat payloads with a 400 response.
+
+    Whitespace-only messages are rejected here rather than in the model so the
+    caller gets an actionable 400 instead of a generic validation error.
+    """
+    if not req.message or not req.message.strip():
+        raise HTTPException(status_code=400, detail="Empty message not allowed")
+
+    if len(req.message) > MAX_CHAT_MESSAGE_LENGTH:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Message too long: {len(req.message)} characters "
+                f"(max {MAX_CHAT_MESSAGE_LENGTH})"
+            ),
+        )
 
 
 class ChatResponse(BaseModel):
@@ -1141,6 +1319,12 @@ class ChatResponse(BaseModel):
 @app.post("/chat", response_model=ChatResponse)
 async def chat(req: ChatRequest, state: AppState = Depends(get_app_state)):
     """Chat with LLM using Context Runtime."""
+    _validate_chat_request(req)
+
+    # No HTML/script stripping here: this is a JSON API, so output escaping
+    # belongs to the consumer. A regex tag-stripper corrupts legitimate code
+    # snippets (for example "if a < b > c") and is not an XSS control.
+
     result = await state.llm_manager.chat(
         user_message=req.message,
         topic_path=req.topic_path,
@@ -1162,6 +1346,8 @@ async def chat(req: ChatRequest, state: AppState = Depends(get_app_state)):
 @app.post("/chat/stream")
 async def chat_stream(req: ChatRequest, state: AppState = Depends(get_app_state)):
     """Stream chat response."""
+    _validate_chat_request(req)
+
     # For streaming, we use Server-Sent Events
     from fastapi.responses import StreamingResponse
 
@@ -1197,6 +1383,15 @@ class CLICommandRequest(BaseModel):
 
 @app.post("/cli/execute")
 async def execute_cli(req: CLICommandRequest, state: AppState = Depends(get_app_state)):
+    # This endpoint is still a catalogue rather than an executor, so there is
+    # nothing to sanitise yet. When execution is wired up, use an explicit
+    # allowlist of command names instead of shell-metacharacter stripping.
+    if not req.command or not req.command.strip():
+        raise HTTPException(status_code=400, detail="Empty command not allowed")
+
+    if len(req.command) > MAX_CLI_COMMAND_LENGTH:
+        raise HTTPException(status_code=400, detail="Command too long")
+
     # This would integrate with the CLI - for now return available commands
     return {
         "available_commands": [
@@ -1229,4 +1424,11 @@ if __name__ == '__main__':
             host,
             "enabled" if auth_enabled else "disabled",
         )
-    uvicorn.run(app, host=host, port=port)
+    tls = tls_configuration()
+    uvicorn.run(
+        app,
+        host=host,
+        port=port,
+        ssl_certfile=tls.get("ssl_certfile"),
+        ssl_keyfile=tls.get("ssl_keyfile"),
+    )

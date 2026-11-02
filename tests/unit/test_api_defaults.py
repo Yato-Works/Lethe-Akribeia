@@ -8,9 +8,11 @@ lets any page read a locally running instance. These tests pin the replacement.
 from __future__ import annotations
 
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
+import pytest
 from fastapi.testclient import TestClient
+from starlette.websockets import WebSocketDisconnect
 
 import artificial_memory.api.server as server
 from artificial_memory.api.server import (
@@ -19,6 +21,7 @@ from artificial_memory.api.server import (
     cors_configuration,
     credentials_valid,
     is_public_path,
+    websocket_credentials_valid,
 )
 
 
@@ -123,3 +126,267 @@ def test_middleware_is_pass_through_when_auth_is_disabled(monkeypatch) -> None:
     response = client.get("/memory")
 
     assert response.status_code == 422
+
+
+class TestRateLimiter:
+    def test_rejects_non_positive_limit(self) -> None:
+        with pytest.raises(ValueError, match="limit"):
+            server.RateLimiter(0)
+        with pytest.raises(ValueError, match="window_seconds"):
+            server.RateLimiter(1, window_seconds=0)
+
+    def test_allows_up_to_the_limit_then_blocks(self) -> None:
+        limiter = server.RateLimiter(2)
+
+        assert limiter.allow("client") == (True, 0.0)
+        assert limiter.allow("client") == (True, 0.0)
+        allowed, retry_after = limiter.allow("client")
+
+        assert not allowed
+        assert retry_after > 0
+
+    def test_buckets_are_per_key(self) -> None:
+        limiter = server.RateLimiter(1)
+
+        assert limiter.allow("a")[0]
+        assert not limiter.allow("a")[0]
+        # A different client keeps its own budget.
+        assert limiter.allow("b")[0]
+
+    def test_reset_clears_all_buckets(self) -> None:
+        limiter = server.RateLimiter(1)
+        limiter.allow("client")
+
+        limiter.reset()
+
+        assert limiter.allow("client")[0]
+
+
+class TestRateLimitConfiguration:
+    def test_unset_or_empty_disables(self, monkeypatch) -> None:
+        monkeypatch.delenv("LETHE_RATE_LIMIT", raising=False)
+        assert server.rate_limit_configuration() == 0
+        assert server.rate_limit_configuration("   ") == 0
+
+    def test_explicit_zero_disables(self) -> None:
+        assert server.rate_limit_configuration("0") == 0
+
+    def test_positive_integer_is_parsed(self) -> None:
+        assert server.rate_limit_configuration("120") == 120
+
+    def test_non_integer_is_rejected(self) -> None:
+        with pytest.raises(ValueError, match="integer"):
+            server.rate_limit_configuration("lots")
+
+    def test_negative_is_rejected(self) -> None:
+        with pytest.raises(ValueError, match=">= 0"):
+            server.rate_limit_configuration("-1")
+
+    def test_reads_the_environment(self, monkeypatch) -> None:
+        monkeypatch.setenv("LETHE_RATE_LIMIT", "42")
+        assert server.rate_limit_configuration() == 42
+
+
+class TestTlsConfiguration:
+    def test_no_files_returns_empty(self, monkeypatch) -> None:
+        monkeypatch.delenv("LETHE_SSL_CERTFILE", raising=False)
+        monkeypatch.delenv("LETHE_SSL_KEYFILE", raising=False)
+
+        assert server.tls_configuration() == {}
+
+    def test_both_files_are_returned_as_uvicorn_kwargs(self, monkeypatch) -> None:
+        monkeypatch.setenv("LETHE_SSL_CERTFILE", "cert.pem")
+        monkeypatch.setenv("LETHE_SSL_KEYFILE", "key.pem")
+
+        assert server.tls_configuration() == {
+            "ssl_certfile": "cert.pem",
+            "ssl_keyfile": "key.pem",
+        }
+
+    @pytest.mark.parametrize(
+        ("cert", "key"),
+        [("cert.pem", ""), ("", "key.pem")],
+    )
+    def test_half_configuration_is_rejected(self, monkeypatch, cert, key) -> None:
+        monkeypatch.setenv("LETHE_SSL_CERTFILE", cert)
+        monkeypatch.setenv("LETHE_SSL_KEYFILE", key)
+
+        with pytest.raises(ValueError, match="must be set together"):
+            server.tls_configuration()
+
+
+def test_rate_limit_middleware_returns_429(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=False))
+    monkeypatch.setattr(server, "rate_limiter", server.RateLimiter(1))
+    client = TestClient(server.app)
+
+    first = client.get("/definitely-not-a-route")
+    second = client.get("/definitely-not-a-route")
+
+    assert first.status_code == 404
+    assert second.status_code == 429
+    assert second.headers["Retry-After"].isdigit()
+    assert second.json()["detail"] == "Rate limit exceeded"
+
+
+def test_rate_limit_middleware_exempts_health(monkeypatch) -> None:
+    state = _fake_state(enable_auth=False)
+    state.store = MagicMock(health_check=MagicMock(return_value=True))
+    monkeypatch.setattr(server, "app_state", state)
+    monkeypatch.setattr(server, "rate_limiter", server.RateLimiter(1))
+    client = TestClient(server.app)
+
+    for _ in range(3):
+        assert client.get("/health").status_code == 200
+
+
+def test_rate_limit_middleware_is_disabled_by_default(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=False))
+    monkeypatch.setattr(server, "rate_limiter", None)
+    client = TestClient(server.app)
+
+    for _ in range(3):
+        assert client.get("/definitely-not-a-route").status_code == 404
+
+
+def test_websocket_credentials_accept_header_or_query() -> None:
+    service = MagicMock()
+    service.validate_session.side_effect = lambda token: object() if token == "session" else None
+    service.validate_api_key.side_effect = lambda key: object() if key == "key" else None
+
+    assert websocket_credentials_valid(service, {"authorization": "Bearer session"}, {})
+    assert websocket_credentials_valid(service, {"x-api-key": "key"}, {})
+    assert websocket_credentials_valid(service, {}, {"token": "session"})
+    assert websocket_credentials_valid(service, {}, {"access_token": "session"})
+    assert websocket_credentials_valid(service, {}, {"api_key": "key"})
+
+
+def test_websocket_credentials_reject_missing_or_invalid() -> None:
+    service = MagicMock()
+    service.validate_session.return_value = None
+    service.validate_api_key.return_value = None
+
+    assert not websocket_credentials_valid(service, {}, {})
+    assert not websocket_credentials_valid(service, {}, {"token": "bad"})
+    assert not websocket_credentials_valid(service, {}, {"api_key": "bad"})
+
+
+def test_websocket_rejects_missing_credentials_when_auth_is_enabled(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=True))
+    client = TestClient(server.app)
+
+    with pytest.raises(WebSocketDisconnect) as exc_info:
+        with client.websocket_connect("/ws"):
+            pass
+
+    assert exc_info.value.code == 1008
+
+
+def test_websocket_accepts_query_token_when_auth_is_enabled(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=True))
+    client = TestClient(server.app)
+
+    with client.websocket_connect("/ws?token=good") as websocket:
+        websocket.send_json({"hello": "world"})
+        message = websocket.receive_json()
+
+    assert message["type"] == "echo"
+    assert message["data"] == {"hello": "world"}
+
+
+def test_websocket_rejects_invalid_query_token(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=True))
+    client = TestClient(server.app)
+
+    with pytest.raises(WebSocketDisconnect) as exc_info:
+        with client.websocket_connect("/ws?token=bad"):
+            pass
+
+    assert exc_info.value.code == 1008
+
+
+def test_websocket_is_pass_through_when_auth_is_disabled(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=False))
+    client = TestClient(server.app)
+
+    with client.websocket_connect("/ws") as websocket:
+        websocket.send_json({"ping": 1})
+        message = websocket.receive_json()
+
+    assert message["type"] == "echo"
+    assert message["data"] == {"ping": 1}
+
+
+def _fake_chat_state() -> SimpleNamespace:
+    """Minimal AppState for the /chat validation tests."""
+    llm = MagicMock()
+    llm.chat = AsyncMock(
+        return_value={
+            "response": "ok",
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "total_tokens": 2,
+            "model": "fake",
+            "context_used": False,
+            "topic_id": None,
+        }
+    )
+    return SimpleNamespace(
+        runtime=SimpleNamespace(config=SimpleNamespace(enable_auth=False)),
+        auth_service=MagicMock(),
+        llm_manager=llm,
+    )
+
+
+def test_chat_rejects_whitespace_only_message(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_chat_state())
+    client = TestClient(server.app)
+
+    response = client.post("/chat", json={"message": "   \n\t "})
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Empty message not allowed"
+
+
+def test_chat_rejects_oversized_message(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_chat_state())
+    client = TestClient(server.app)
+
+    response = client.post(
+        "/chat", json={"message": "a" * (server.MAX_CHAT_MESSAGE_LENGTH + 1)}
+    )
+
+    assert response.status_code == 400
+    assert "Message too long" in response.json()["detail"]
+
+
+def test_chat_passes_angle_brackets_through_unchanged(monkeypatch) -> None:
+    """The removed regex "sanitizer" corrupted legitimate code snippets.
+
+    A JSON API must not rewrite user text with an HTML-tag regex; escaping is
+    the consumer's responsibility. This pins that the message reaches the LLM
+    exactly as sent.
+    """
+    state = _fake_chat_state()
+    monkeypatch.setattr(server, "app_state", state)
+    client = TestClient(server.app)
+
+    snippet = "if a < b > c: print(a)"
+    response = client.post("/chat", json={"message": snippet})
+
+    assert response.status_code == 200
+    assert state.llm_manager.chat.await_args.kwargs["user_message"] == snippet
+
+
+def test_cli_execute_validates_command_size(monkeypatch) -> None:
+    monkeypatch.setattr(server, "app_state", _fake_chat_state())
+    client = TestClient(server.app)
+
+    assert client.post("/cli/execute", json={"command": "  "}).status_code == 400
+    assert (
+        client.post(
+            "/cli/execute",
+            json={"command": "x" * (server.MAX_CLI_COMMAND_LENGTH + 1)},
+        ).status_code
+        == 400
+    )
