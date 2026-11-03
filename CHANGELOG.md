@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Owner-scoped project/topic storage (isolation groundwork).** `projects` and
+  `topics` now carry a nullable `owner_id`, and their uniqueness is scoped to the
+  owner: `(COALESCE(owner_id, 0), name)` and `(COALESCE(owner_id, 0), path)`.
+  Two users can therefore each have a `default` project or a `Work` topic, while
+  unowned (NULL) rows keep the old single namespace for local/CLI use. Existing
+  SQLite databases are migrated in place by rebuilding both tables, preserving
+  ids, dependent memories/conversations, views, indexes and triggers, then
+  running `PRAGMA foreign_key_check`; PostgreSQL gets the equivalent
+  `ALTER TABLE` + constraint swap. **The API does not propagate the authenticated
+  user yet, so this is storage groundwork, not enforced isolation.**
 - **Deterministic temporal anchor injection (measured, rejected — off by default).**
   `artificial_memory.temporal.anchor_injection` resolves relative time expressions
   ("yesterday", "two weeks ago", "last Friday") against the session date carried in
@@ -105,8 +115,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
   handshake accepts a session/API key from headers or query parameters and closes
-  with 1008 otherwise. TLS and rate limiting are now opt-in; per-user isolation
-  remains queued.
+  with 1008 otherwise. TLS and rate limiting are now opt-in; API-level per-user
+  isolation remains queued.
 - **`/chat` and `/chat/stream` now reject empty/whitespace-only and oversized
   messages with a 400**, using the exported `MAX_CHAT_MESSAGE_LENGTH`;
   `/cli/execute` enforces `MAX_CLI_COMMAND_LENGTH`. The earlier draft also stripped

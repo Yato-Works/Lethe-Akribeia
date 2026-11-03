@@ -8,7 +8,8 @@ PRAGMA synchronous = NORMAL;
 -- Projects table (top-level topics)
 CREATE TABLE projects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL UNIQUE,
+    owner_id INTEGER,  -- NULL = unowned (legacy/local/CLI)
+    name TEXT NOT NULL,
     display_name TEXT,
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -16,21 +17,29 @@ CREATE TABLE projects (
     is_active BOOLEAN DEFAULT 1
 );
 
+-- Project names are unique per owner, not globally. COALESCE maps the
+-- unowned (NULL) scope to a single namespace; users start at id 1.
+CREATE UNIQUE INDEX idx_projects_owner_name ON projects(COALESCE(owner_id, 0), name);
+CREATE INDEX idx_projects_name ON projects(name);
+
 -- Topics table (hierarchical topics within projects)
 CREATE TABLE topics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
     parent_id INTEGER REFERENCES topics(id) ON DELETE SET NULL,
+    owner_id INTEGER,  -- NULL = unowned (legacy/local/CLI)
     name TEXT NOT NULL,
-    path TEXT NOT NULL UNIQUE,  -- e.g., "Projects/Artificial-Memory/Architecture"
+    path TEXT NOT NULL,  -- e.g., "Projects/Artificial-Memory/Architecture"
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE UNIQUE INDEX idx_topics_owner_path ON topics(COALESCE(owner_id, 0), path);
 CREATE INDEX idx_topics_project ON topics(project_id);
 CREATE INDEX idx_topics_path ON topics(path);
 CREATE INDEX idx_topics_parent ON topics(parent_id);
+CREATE INDEX idx_topics_owner ON topics(owner_id);
 
 -- Conversations table (each conversation session)
 CREATE TABLE conversations (

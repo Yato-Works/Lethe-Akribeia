@@ -329,9 +329,11 @@ These are current, measured, and mostly queued for the next milestones.
   `?token=` / `?api_key=` for browsers, which cannot set WebSocket headers).
   Optional hardening exists: `LETHE_RATE_LIMIT=<requests/minute>` enables an
   in-process sliding-window limiter (per worker, not distributed), and
-  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS. There is still
-  no per-user isolation, and TLS/rate limiting are not exercised against a real
-  deployment in CI.
+  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS. Projects and
+  topics now carry an `owner_id` with owner-scoped uniqueness, but API routes do
+  not pass the authenticated user through yet, so enforced per-user isolation is
+  still missing. TLS/rate limiting are not exercised against a real deployment in
+  CI.
 - **Benchmark scripts need local models** (Ollama, a reader model, optionally
   embeddings). CI runs unit tests only; it does not reproduce the tables.
 

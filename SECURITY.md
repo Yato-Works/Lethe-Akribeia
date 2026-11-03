@@ -38,8 +38,9 @@ within **7 days**.
   with multiple workers or replicas each process keeps its own budget, so use a
   shared gateway limiter for a real deployment. `/health` and CORS preflight are
   exempt.
-- **Isolation**: authentication is not per-user data isolation. Stores are not
-  partitioned by owner; do not run mutually untrusted tenants in one instance.
+- **Isolation**: projects/topics now carry an `owner_id` with per-owner
+  uniqueness, but no API route enforces it yet. Authentication is not per-user
+  data isolation; do not run mutually untrusted tenants in one instance.
 - **Data at rest**: memory stores (SQLite / PostgreSQL) are not encrypted by
   the runtime. Use disk-level encryption for sensitive deployments.
 - **Federation**: memory exchange between nodes is experimental; do not rely

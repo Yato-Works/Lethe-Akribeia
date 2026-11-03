@@ -111,8 +111,37 @@ class PostgresMemoryStore:
             if not tables_exist:
                 self._apply_schema()
 
+            self._migrate_schema()
+
             # Register pgvector adapter
             register_vector(conn)
+
+    def _migrate_schema(self) -> None:
+        """Forward migrations for owner-scoped projects/topics.
+
+        The old schema declared ``projects.name`` and ``topics.path`` as
+        globally UNIQUE. Those constraints are replaced by per-owner unique
+        indexes; NULL (legacy/unowned) shares one namespace via COALESCE.
+        """
+        with self._transaction() as conn:
+            conn.execute("ALTER TABLE projects ADD COLUMN IF NOT EXISTS owner_id BIGINT")
+            conn.execute("ALTER TABLE topics ADD COLUMN IF NOT EXISTS owner_id BIGINT")
+            conn.execute("ALTER TABLE projects DROP CONSTRAINT IF EXISTS projects_name_key")
+            conn.execute("ALTER TABLE topics DROP CONSTRAINT IF EXISTS topics_path_key")
+            conn.execute(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_owner_name "
+                "ON projects (COALESCE(owner_id, 0), name)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_projects_name ON projects (name)"
+            )
+            conn.execute(
+                "CREATE UNIQUE INDEX IF NOT EXISTS idx_topics_owner_path "
+                "ON topics (COALESCE(owner_id, 0), path)"
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_topics_owner ON topics (owner_id)"
+            )
 
     def _apply_schema(self) -> None:
         """Apply the PostgreSQL schema."""
@@ -143,6 +172,7 @@ class PostgresMemoryStore:
     def _row_to_project(self, row: dict) -> Project:
         return Project(
             id=row["id"],
+            owner_id=row.get("owner_id"),
             name=row["name"],
             display_name=row["display_name"],
             description=row["description"],
@@ -156,6 +186,7 @@ class PostgresMemoryStore:
             id=row["id"],
             project_id=row["project_id"],
             parent_id=row["parent_id"],
+            owner_id=row.get("owner_id"),
             name=row["name"],
             path=row["path"],
             description=row["description"],
@@ -307,10 +338,11 @@ class PostgresMemoryStore:
     def create_project(self, project: Project) -> Project:
         with self._transaction() as conn:
             cursor = conn.execute(
-                """INSERT INTO projects (name, display_name, description, created_at, updated_at, is_active)
-                   VALUES (%(name)s, %(display_name)s, %(description)s, %(created_at)s, %(updated_at)s, %(is_active)s)
+                """INSERT INTO projects (owner_id, name, display_name, description, created_at, updated_at, is_active)
+                   VALUES (%(owner_id)s, %(name)s, %(display_name)s, %(description)s, %(created_at)s, %(updated_at)s, %(is_active)s)
                    RETURNING id""",
                 {
+                    "owner_id": project.owner_id,
                     "name": project.name,
                     "display_name": project.display_name,
                     "description": project.description,
@@ -322,20 +354,37 @@ class PostgresMemoryStore:
             project.id = cursor.fetchone()["id"]
         return project
 
-    def get_project(self, project_id: int) -> Project | None:
-        row = self._execute("SELECT * FROM projects WHERE id = %s", (project_id,)).fetchone()
+    def get_project(self, project_id: int, owner_id: int | None = None) -> Project | None:
+        query = "SELECT * FROM projects WHERE id = %s"
+        params: list[Any] = [project_id]
+        if owner_id is not None:
+            query += " AND owner_id = %s"
+            params.append(owner_id)
+        row = self._execute(query, tuple(params)).fetchone()
         return self._row_to_project(row) if row else None
 
-    def get_project_by_name(self, name: str) -> Project | None:
-        row = self._execute("SELECT * FROM projects WHERE name = %s", (name,)).fetchone()
+    def get_project_by_name(self, name: str, owner_id: int | None = None) -> Project | None:
+        # ``owner_id=None`` means "any owner"; unowned rows win ties so that
+        # local/CLI callers keep the pre-isolation behaviour on mixed databases.
+        query = "SELECT * FROM projects WHERE name = %s"
+        params: list[Any] = [name]
+        if owner_id is not None:
+            query += " AND owner_id = %s"
+            params.append(owner_id)
+        query += " ORDER BY (owner_id IS NOT NULL), id LIMIT 1"
+        row = self._execute(query, tuple(params)).fetchone()
         return self._row_to_project(row) if row else None
 
-    def list_projects(self, active_only: bool = True) -> list[Project]:
-        query = "SELECT * FROM projects"
+    def list_projects(self, active_only: bool = True, owner_id: int | None = None) -> list[Project]:
+        query = "SELECT * FROM projects WHERE 1=1"
+        params: list[Any] = []
         if active_only:
-            query += " WHERE is_active = TRUE"
+            query += " AND is_active = TRUE"
+        if owner_id is not None:
+            query += " AND owner_id = %s"
+            params.append(owner_id)
         query += " ORDER BY name"
-        rows = self._execute(query).fetchall()
+        rows = self._execute(query, tuple(params)).fetchall()
         return [self._row_to_project(r) for r in rows]
 
     def update_project(self, project: Project) -> Project:
@@ -352,12 +401,13 @@ class PostgresMemoryStore:
     def create_topic(self, topic: Topic) -> Topic:
         with self._transaction() as conn:
             cursor = conn.execute(
-                """INSERT INTO topics (project_id, parent_id, name, path, description, created_at, updated_at)
-                   VALUES (%(project_id)s, %(parent_id)s, %(name)s, %(path)s, %(description)s, %(created_at)s, %(updated_at)s)
+                """INSERT INTO topics (project_id, parent_id, owner_id, name, path, description, created_at, updated_at)
+                   VALUES (%(project_id)s, %(parent_id)s, %(owner_id)s, %(name)s, %(path)s, %(description)s, %(created_at)s, %(updated_at)s)
                    RETURNING id""",
                 {
                     "project_id": topic.project_id,
                     "parent_id": topic.parent_id,
+                    "owner_id": topic.owner_id,
                     "name": topic.name,
                     "path": topic.path,
                     "description": topic.description,
@@ -368,23 +418,44 @@ class PostgresMemoryStore:
             topic.id = cursor.fetchone()["id"]
         return topic
 
-    def get_topic(self, topic_id: int) -> Topic | None:
-        row = self._execute("SELECT * FROM topics WHERE id = %s", (topic_id,)).fetchone()
+    def get_topic(self, topic_id: int, owner_id: int | None = None) -> Topic | None:
+        query = "SELECT * FROM topics WHERE id = %s"
+        params: list[Any] = [topic_id]
+        if owner_id is not None:
+            query += " AND owner_id = %s"
+            params.append(owner_id)
+        row = self._execute(query, tuple(params)).fetchone()
         return self._row_to_topic(row) if row else None
 
-    def get_topic_by_path(self, path: str) -> Topic | None:
-        row = self._execute("SELECT * FROM topics WHERE path = %s", (path,)).fetchone()
+    def get_topic_by_path(self, path: str, owner_id: int | None = None) -> Topic | None:
+        # ``owner_id=None`` means "any owner"; unowned rows win ties so that
+        # local/CLI callers keep the pre-isolation behaviour on mixed databases.
+        query = "SELECT * FROM topics WHERE path = %s"
+        params: list[Any] = [path]
+        if owner_id is not None:
+            query += " AND owner_id = %s"
+            params.append(owner_id)
+        query += " ORDER BY (owner_id IS NOT NULL), id LIMIT 1"
+        row = self._execute(query, tuple(params)).fetchone()
         return self._row_to_topic(row) if row else None
 
-    def list_topics(self, project_id: int | None = None, parent_id: int | None = None) -> list[Topic]:
+    def list_topics(
+        self,
+        project_id: int | None = None,
+        parent_id: int | None = None,
+        owner_id: int | None = None,
+    ) -> list[Topic]:
         query = "SELECT * FROM topics WHERE 1=1"
-        params = []
+        params: list[Any] = []
         if project_id is not None:
             query += " AND project_id = %s"
             params.append(project_id)
         if parent_id is not None:
             query += " AND parent_id = %s"
             params.append(parent_id)
+        if owner_id is not None:
+            query += " AND owner_id = %s"
+            params.append(owner_id)
         query += " ORDER BY path"
         rows = self._execute(query, tuple(params)).fetchall()
         return [self._row_to_topic(r) for r in rows]

@@ -66,9 +66,12 @@ class SQLiteMemoryStore:
     def _migrate_schema(self) -> None:
         """Lightweight forward migrations for existing databases.
 
+        - Adds owner-scoped projects/topics (per-user isolation)
         - Creates belief_states / evolution_events tables if missing (P0-4, P0-5)
         - Adds policy_version / algorithm_version to memory_versions (P0-7)
         """
+        self._migrate_owner_isolation()
+
         with self._transaction() as conn:
             # New tables (safe if they already exist)
             conn.executescript("""
@@ -122,6 +125,169 @@ class SQLiteMemoryStore:
                     "ALTER TABLE memory_versions ADD COLUMN algorithm_version TEXT DEFAULT 'rule-compressor-v1'"
                 )
 
+    @staticmethod
+    def _has_unique_constraint(
+        conn: sqlite3.Connection, table: str, column: str
+    ) -> bool:
+        """True if ``table`` has an inline single-column UNIQUE constraint.
+
+        SQLite cannot drop an inline ``UNIQUE`` constraint, so this detection
+        is what triggers the table rebuild. Only constraint-backed indexes
+        (``origin == 'u'``) count; user-created indexes are left alone.
+        """
+        for index in conn.execute(f"PRAGMA index_list({table})").fetchall():
+            if not index["unique"] or index["origin"] != "u":
+                continue
+            columns = [
+                info["name"]
+                for info in conn.execute(f"PRAGMA index_info({index['name']})")
+            ]
+            if columns == [column]:
+                return True
+        return False
+
+    def _migrate_owner_isolation(self) -> None:
+        """Rebuild projects/topics with ``owner_id`` and scoped uniqueness.
+
+        ``projects.name`` and ``topics.path`` used to be globally unique. The
+        tables are copied into new definitions and renamed back, preserving
+        ids and all dependent rows; foreign keys are disabled only for the
+        swap and verified before the migration commits.
+        """
+        conn = self._conn
+        if conn is None:
+            raise RuntimeError("SQLite store is not initialized")
+        project_columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(projects)")
+        }
+        topic_columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(topics)")
+        }
+        needs_rebuild = (
+            "owner_id" not in project_columns
+            or "owner_id" not in topic_columns
+            or self._has_unique_constraint(conn, "projects", "name")
+            or self._has_unique_constraint(conn, "topics", "path")
+        )
+        if not needs_rebuild:
+            return
+
+        project_owner = "owner_id" if "owner_id" in project_columns else "NULL"
+        topic_owner = "owner_id" if "owner_id" in topic_columns else "NULL"
+
+        def quote(identifier: str) -> str:
+            return '"' + identifier.replace('"', '""') + '"'
+
+        # Views are validated whenever a table they reference is dropped or
+        # renamed, so they must be removed for the swap and restored after.
+        drop_views = "\n".join(
+            f"DROP VIEW IF EXISTS {quote(row['name'])};"
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='view'"
+            ).fetchall()
+        )
+        restore_views = "\n".join(
+            f"{row['sql']};"
+            for row in conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type='view' AND sql IS NOT NULL"
+            ).fetchall()
+        )
+        # Explicit indexes/triggers are dropped with the tables; replay them
+        # before (re)creating the standard indexes so nothing is lost.
+        restore_indexes = "\n".join(
+            f"{row['sql']};"
+            for row in conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type='index' AND sql IS NOT NULL "
+                "AND tbl_name IN ('projects', 'topics')"
+            ).fetchall()
+        )
+        restore_triggers = "\n".join(
+            f"{row['sql']};"
+            for row in conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type='trigger' AND sql IS NOT NULL "
+                "AND tbl_name IN ('projects', 'topics')"
+            ).fetchall()
+        )
+
+        conn.execute("PRAGMA foreign_keys = OFF")
+        try:
+            conn.executescript(
+                f"""
+                BEGIN;
+
+                {drop_views}
+
+                DROP TABLE IF EXISTS projects_owner_migration;
+                CREATE TABLE projects_owner_migration (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    owner_id INTEGER,
+                    name TEXT NOT NULL,
+                    display_name TEXT,
+                    description TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    is_active BOOLEAN DEFAULT 1
+                );
+                INSERT INTO projects_owner_migration
+                    (id, owner_id, name, display_name, description,
+                     created_at, updated_at, is_active)
+                SELECT id, {project_owner}, name, display_name, description,
+                       created_at, updated_at, is_active
+                FROM projects;
+
+                DROP TABLE IF EXISTS topics_owner_migration;
+                CREATE TABLE topics_owner_migration (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+                    parent_id INTEGER REFERENCES topics(id) ON DELETE SET NULL,
+                    owner_id INTEGER,
+                    name TEXT NOT NULL,
+                    path TEXT NOT NULL,
+                    description TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+                INSERT INTO topics_owner_migration
+                    (id, project_id, parent_id, owner_id, name, path,
+                     description, created_at, updated_at)
+                SELECT id, project_id, parent_id, {topic_owner}, name, path,
+                       description, created_at, updated_at
+                FROM topics;
+
+                DROP TABLE topics;
+                DROP TABLE projects;
+                ALTER TABLE projects_owner_migration RENAME TO projects;
+                ALTER TABLE topics_owner_migration RENAME TO topics;
+
+                {restore_indexes}
+                {restore_triggers}
+
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_owner_name
+                    ON projects(COALESCE(owner_id, 0), name);
+                CREATE INDEX IF NOT EXISTS idx_projects_name ON projects(name);
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_topics_owner_path
+                    ON topics(COALESCE(owner_id, 0), path);
+                CREATE INDEX IF NOT EXISTS idx_topics_project ON topics(project_id);
+                CREATE INDEX IF NOT EXISTS idx_topics_path ON topics(path);
+                CREATE INDEX IF NOT EXISTS idx_topics_parent ON topics(parent_id);
+                CREATE INDEX IF NOT EXISTS idx_topics_owner ON topics(owner_id);
+
+                {restore_views}
+                """
+            )
+            violations = conn.execute("PRAGMA foreign_key_check").fetchall()
+            if violations:
+                raise RuntimeError(
+                    "owner isolation migration introduced foreign key "
+                    f"violations: {[tuple(row) for row in violations[:5]]}"
+                )
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.execute("PRAGMA foreign_keys = ON")
+
     def _apply_schema(self) -> None:
         schema_path = Path(__file__).parent.parent.parent.parent / "scripts" / "schema.sql"
         if schema_path.exists():
@@ -142,6 +308,7 @@ class SQLiteMemoryStore:
     def _row_to_project(self, row: sqlite3.Row) -> Project:
         return Project(
             id=row["id"],
+            owner_id=row["owner_id"],
             name=row["name"],
             display_name=row["display_name"],
             description=row["description"],
@@ -155,6 +322,7 @@ class SQLiteMemoryStore:
             id=row["id"],
             project_id=row["project_id"],
             parent_id=row["parent_id"],
+            owner_id=row["owner_id"],
             name=row["name"],
             path=row["path"],
             description=row["description"],
@@ -317,29 +485,46 @@ class SQLiteMemoryStore:
     def create_project(self, project: Project) -> Project:
         with self._transaction() as conn:
             cursor = conn.execute(
-                """INSERT INTO projects (name, display_name, description, created_at, updated_at, is_active)
-                   VALUES (?, ?, ?, ?, ?, ?)""",
-                (project.name, project.display_name, project.description,
+                """INSERT INTO projects (owner_id, name, display_name, description, created_at, updated_at, is_active)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (project.owner_id, project.name, project.display_name, project.description,
                  project.created_at.isoformat(), project.updated_at.isoformat(),
                  int(project.is_active))
             )
             project.id = cursor.lastrowid
         return project
 
-    def get_project(self, project_id: int) -> Project | None:
-        row = self._conn.execute("SELECT * FROM projects WHERE id = ?", (project_id,)).fetchone()
+    def get_project(self, project_id: int, owner_id: int | None = None) -> Project | None:
+        query = "SELECT * FROM projects WHERE id = ?"
+        params: list[Any] = [project_id]
+        if owner_id is not None:
+            query += " AND owner_id = ?"
+            params.append(owner_id)
+        row = self._conn.execute(query, params).fetchone()
         return self._row_to_project(row) if row else None
 
-    def get_project_by_name(self, name: str) -> Project | None:
-        row = self._conn.execute("SELECT * FROM projects WHERE name = ?", (name,)).fetchone()
+    def get_project_by_name(self, name: str, owner_id: int | None = None) -> Project | None:
+        # ``owner_id=None`` means "any owner"; unowned rows win ties so that
+        # local/CLI callers keep the pre-isolation behaviour on mixed databases.
+        query = "SELECT * FROM projects WHERE name = ?"
+        params: list[Any] = [name]
+        if owner_id is not None:
+            query += " AND owner_id = ?"
+            params.append(owner_id)
+        query += " ORDER BY (owner_id IS NOT NULL), id LIMIT 1"
+        row = self._conn.execute(query, params).fetchone()
         return self._row_to_project(row) if row else None
 
-    def list_projects(self, active_only: bool = True) -> list[Project]:
-        query = "SELECT * FROM projects"
+    def list_projects(self, active_only: bool = True, owner_id: int | None = None) -> list[Project]:
+        query = "SELECT * FROM projects WHERE 1=1"
+        params: list[Any] = []
         if active_only:
-            query += " WHERE is_active = 1"
+            query += " AND is_active = 1"
+        if owner_id is not None:
+            query += " AND owner_id = ?"
+            params.append(owner_id)
         query += " ORDER BY name"
-        rows = self._conn.execute(query).fetchall()
+        rows = self._conn.execute(query, params).fetchall()
         return [self._row_to_project(r) for r in rows]
 
     def update_project(self, project: Project) -> Project:
@@ -357,31 +542,52 @@ class SQLiteMemoryStore:
     def create_topic(self, topic: Topic) -> Topic:
         with self._transaction() as conn:
             cursor = conn.execute(
-                """INSERT INTO topics (project_id, parent_id, name, path, description, created_at, updated_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (topic.project_id, topic.parent_id, topic.name, topic.path,
+                """INSERT INTO topics (project_id, parent_id, owner_id, name, path, description, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                (topic.project_id, topic.parent_id, topic.owner_id, topic.name, topic.path,
                  topic.description, topic.created_at.isoformat(), topic.updated_at.isoformat())
             )
             topic.id = cursor.lastrowid
         return topic
 
-    def get_topic(self, topic_id: int) -> Topic | None:
-        row = self._conn.execute("SELECT * FROM topics WHERE id = ?", (topic_id,)).fetchone()
+    def get_topic(self, topic_id: int, owner_id: int | None = None) -> Topic | None:
+        query = "SELECT * FROM topics WHERE id = ?"
+        params: list[Any] = [topic_id]
+        if owner_id is not None:
+            query += " AND owner_id = ?"
+            params.append(owner_id)
+        row = self._conn.execute(query, params).fetchone()
         return self._row_to_topic(row) if row else None
 
-    def get_topic_by_path(self, path: str) -> Topic | None:
-        row = self._conn.execute("SELECT * FROM topics WHERE path = ?", (path,)).fetchone()
+    def get_topic_by_path(self, path: str, owner_id: int | None = None) -> Topic | None:
+        # ``owner_id=None`` means "any owner"; unowned rows win ties so that
+        # local/CLI callers keep the pre-isolation behaviour on mixed databases.
+        query = "SELECT * FROM topics WHERE path = ?"
+        params: list[Any] = [path]
+        if owner_id is not None:
+            query += " AND owner_id = ?"
+            params.append(owner_id)
+        query += " ORDER BY (owner_id IS NOT NULL), id LIMIT 1"
+        row = self._conn.execute(query, params).fetchone()
         return self._row_to_topic(row) if row else None
 
-    def list_topics(self, project_id: int | None = None, parent_id: int | None = None) -> list[Topic]:
+    def list_topics(
+        self,
+        project_id: int | None = None,
+        parent_id: int | None = None,
+        owner_id: int | None = None,
+    ) -> list[Topic]:
         query = "SELECT * FROM topics WHERE 1=1"
-        params = []
+        params: list[Any] = []
         if project_id is not None:
             query += " AND project_id = ?"
             params.append(project_id)
         if parent_id is not None:
             query += " AND parent_id = ?"
             params.append(parent_id)
+        if owner_id is not None:
+            query += " AND owner_id = ?"
+            params.append(owner_id)
         query += " ORDER BY path"
         rows = self._conn.execute(query, params).fetchall()
         return [self._row_to_topic(r) for r in rows]

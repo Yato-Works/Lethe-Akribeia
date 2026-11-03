@@ -9,7 +9,8 @@ CREATE EXTENSION IF NOT EXISTS btree_gin;
 -- Projects table (top-level topics)
 CREATE TABLE projects (
     id BIGSERIAL PRIMARY KEY,
-    name TEXT NOT NULL UNIQUE,
+    owner_id BIGINT,  -- NULL = unowned (legacy/local/CLI)
+    name TEXT NOT NULL,
     display_name TEXT,
     description TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -17,21 +18,29 @@ CREATE TABLE projects (
     is_active BOOLEAN DEFAULT TRUE
 );
 
+-- Project names are unique per owner, not globally. COALESCE maps the
+-- unowned (NULL) scope to a single namespace; users start at id 1.
+CREATE UNIQUE INDEX idx_projects_owner_name ON projects(COALESCE(owner_id, 0), name);
+CREATE INDEX idx_projects_name ON projects(name);
+
 -- Topics table (hierarchical topics within projects)
 CREATE TABLE topics (
     id BIGSERIAL PRIMARY KEY,
     project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
     parent_id BIGINT REFERENCES topics(id) ON DELETE SET NULL,
+    owner_id BIGINT,  -- NULL = unowned (legacy/local/CLI)
     name TEXT NOT NULL,
-    path TEXT NOT NULL UNIQUE,
+    path TEXT NOT NULL,
     description TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+CREATE UNIQUE INDEX idx_topics_owner_path ON topics(COALESCE(owner_id, 0), path);
 CREATE INDEX idx_topics_project ON topics(project_id);
 CREATE INDEX idx_topics_path ON topics(path);
 CREATE INDEX idx_topics_parent ON topics(parent_id);
+CREATE INDEX idx_topics_owner ON topics(owner_id);
 
 -- Conversations table (each conversation session)
 CREATE TABLE conversations (

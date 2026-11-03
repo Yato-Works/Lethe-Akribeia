@@ -95,6 +95,9 @@ class Project(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int | None = None
+    # NULL means "unowned" (legacy/local/CLI scope). Authenticated users get
+    # their own namespace, so the same project name can exist for two owners.
+    owner_id: int | None = None
     name: str
     display_name: str | None = None
     description: str | None = None
@@ -109,6 +112,9 @@ class Topic(BaseModel):
     id: int | None = None
     project_id: int
     parent_id: int | None = None
+    # NULL means "unowned" (legacy/local/CLI scope). Uniqueness of ``path`` is
+    # scoped to the owner, not global.
+    owner_id: int | None = None
     name: str
     path: str
     description: str | None = None
