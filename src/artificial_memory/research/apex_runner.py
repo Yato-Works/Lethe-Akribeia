@@ -72,10 +72,14 @@ class ApexRunner:
             print(f"Processing chat {chat_id}...")
 
             topic_path = f"BEAM/{scale}/{chat_id}"
-            self.runtime.conversation_manager.start_conversation(topic_path)
+            conversation = self.runtime.conversation_manager.start_conversation(topic_path)
+            if conversation.id is None:
+                raise RuntimeError("conversation was not persisted")
+            conversation_id = conversation.id
 
             chat_json_path = chat_dir / 'chat.json'
             if not chat_json_path.exists():
+                self.runtime.conversation_manager.end_conversation(conversation_id)
                 continue
 
             with open(chat_json_path, encoding='utf-8') as f:
@@ -88,11 +92,15 @@ class ApexRunner:
                             role = "user" if msg.get('role', '').lower() == 'user' else "assistant"
                             content = msg.get('content', '')
                             if role == "user":
-                                self.runtime.conversation_manager.log_user(content)
+                                self.runtime.conversation_manager.log_user(
+                                    content, conversation_id=conversation_id
+                                )
                             else:
-                                self.runtime.conversation_manager.log_assistant(content)
+                                self.runtime.conversation_manager.log_assistant(
+                                    content, conversation_id=conversation_id
+                                )
 
-            self.runtime.conversation_manager.end_conversation()
+            self.runtime.conversation_manager.end_conversation(conversation_id)
 
             # Answer probing questions
             pq_path = chat_dir / 'probing_questions' / 'probing_questions.json'

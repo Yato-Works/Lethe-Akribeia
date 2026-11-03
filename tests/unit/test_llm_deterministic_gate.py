@@ -32,14 +32,14 @@ class FakeStore:
     def __init__(self):
         self.token_usages: list[TokenUsage] = []
 
-    def get_project_by_name(self, name):
+    def get_project_by_name(self, name, owner_id=None):
         return {"id": 1}
 
     def create_project(self, project):
         project.id = 1
         return project
 
-    def get_topic_by_path(self, path):
+    def get_topic_by_path(self, path, owner_id=None):
         return FakeTopic() if path in ("Work",) else None
 
     def create_topic(self, topic):

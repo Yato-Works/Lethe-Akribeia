@@ -33,6 +33,7 @@ except ImportError:
     create_pgvector_search_engine = None  # type: ignore
     _HAS_PGVECTOR = False
 from artificial_memory.core.models import (
+    Conversation,
     ConversationStatus,
     MemoryStatus,
     MemoryType,
@@ -98,6 +99,7 @@ class ArtificialMemoryCLI:
         self.conversation_writer = ConversationFileWriter(self.store, memory_files_path / "conversations")
 
         self._current_topic: str | None = None
+        self._current_conversation: Conversation | None = None
         self._load_active_conversation()
 
     def _load_active_conversation(self):
@@ -105,14 +107,19 @@ class ArtificialMemoryCLI:
         # Find the most recent active conversation
         conversations = self.store.list_conversations(status=ConversationStatus.ACTIVE)
         if conversations:
-            self.conversation_manager.logger.load_conversation(conversations[0])
+            self._current_conversation = conversations[0]
 
     def _save_active_conversation(self):
-        """Save active conversation state."""
-        if self.conversation_manager.current_conversation:
-            conv = self.conversation_manager.current_conversation
-            conv.message_count = self.conversation_manager.logger._message_sequence
-            self.store.update_conversation(conv)
+        """Refresh the in-memory conversation from the store.
+
+        Message counts and token counts are persisted eagerly by
+        ``ConversationLogger``; writing the cached object back here could
+        regress them with stale values.
+        """
+        if self._current_conversation:
+            fresh = self.store.get_conversation(self._current_conversation.id)
+            if fresh is not None:
+                self._current_conversation = fresh
 
     def resolve_topic(self, topic_path: str | None = None) -> Topic | None:
         """Topic for a query: explicit path, active conversation, else most recent.
@@ -124,7 +131,7 @@ class ArtificialMemoryCLI:
         """
         if topic_path:
             return self.store.get_topic_by_path(topic_path)
-        current = self.conversation_manager.current_conversation
+        current = self._current_conversation
         if current:
             return self.store.get_topic(current.topic_id)
         topics = self.store.list_topics()
@@ -171,6 +178,7 @@ def cli(ctx, db, memory_dir, postgres, lexical_recall):
 def start(app: ArtificialMemoryCLI, topic_path: str, project: str, title: str | None):
     """Start a new conversation."""
     conversation = app.conversation_manager.start_conversation(topic_path, project, title)
+    app._current_conversation = conversation
     app._current_topic = topic_path
     console.print(f"[green]Started conversation:[/green] {conversation.id}")
     console.print(f"Topic: {topic_path} (Project: {project})")
@@ -216,6 +224,7 @@ def resume(app: ArtificialMemoryCLI, topic_path: str, project: str, title: str |
             )
 
     conversation = app.conversation_manager.start_conversation(topic_path, project, title)
+    app._current_conversation = conversation
     app._current_topic = topic_path
     console.print(f"[green]Resumed topic in conversation:[/green] {conversation.id}")
     console.print(f"Topic: {topic_path} (Project: {project})")
@@ -226,20 +235,23 @@ def resume(app: ArtificialMemoryCLI, topic_path: str, project: str, title: str |
 @click.pass_obj
 def user(app: ArtificialMemoryCLI, message: str):
     """Log a user message."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation. Use 'start' first.[/red]")
         return
 
-    msg = app.conversation_manager.log_user(message)
+    conversation = app._current_conversation
+    msg = app.conversation_manager.log_user(
+        message, conversation_id=conversation.id
+    )
     console.print(f"[blue]User:[/blue] {message[:100]}...")
 
     # Process with memory compiler
     current_memories = app.store.get_memories(
-        topic_id=app.conversation_manager.current_conversation.topic_id,
+        topic_id=conversation.topic_id,
         is_current=True,
         status=MemoryStatus.ACTIVE
     )
-    new_memories = app.memory_compiler.process_message(msg, app.conversation_manager.current_conversation, current_memories)
+    new_memories = app.memory_compiler.process_message(msg, conversation, current_memories)
     if new_memories:
         console.print(f"[dim]Created {len(new_memories)} new memories[/dim]")
 
@@ -249,20 +261,23 @@ def user(app: ArtificialMemoryCLI, message: str):
 @click.pass_obj
 def assistant(app: ArtificialMemoryCLI, message: str):
     """Log an assistant message."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation. Use 'start' first.[/red]")
         return
 
-    msg = app.conversation_manager.log_assistant(message)
+    conversation = app._current_conversation
+    msg = app.conversation_manager.log_assistant(
+        message, conversation_id=conversation.id
+    )
     console.print(f"[green]Assistant:[/green] {message[:100]}...")
 
     # Process with memory compiler
     current_memories = app.store.get_memories(
-        topic_id=app.conversation_manager.current_conversation.topic_id,
+        topic_id=conversation.topic_id,
         is_current=True,
         status=MemoryStatus.ACTIVE
     )
-    new_memories = app.memory_compiler.process_message(msg, app.conversation_manager.current_conversation, current_memories)
+    new_memories = app.memory_compiler.process_message(msg, conversation, current_memories)
     if new_memories:
         console.print(f"[dim]Created {len(new_memories)} new memories[/dim]")
 
@@ -271,11 +286,13 @@ def assistant(app: ArtificialMemoryCLI, message: str):
 @click.pass_obj
 def end(app: ArtificialMemoryCLI):
     """End current conversation and compile memories."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
 
-    conversation = app.conversation_manager.end_conversation()
+    active = app._current_conversation
+    conversation = app.conversation_manager.end_conversation(active.id)
+    app._current_conversation = None
     console.print(f"[green]Ended conversation:[/green] {conversation.id}")
 
     # Compile full conversation
@@ -333,11 +350,11 @@ def update_hierarchy(app: ArtificialMemoryCLI, topic: str | None):
 @click.pass_obj
 def memory(app: ArtificialMemoryCLI):
     """Show current memory state (/memory command)."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
 
-    topic_id = app.conversation_manager.current_conversation.topic_id
+    topic_id = app._current_conversation.topic_id
     memories = app.store.get_memories(topic_id=topic_id, is_current=True, status=MemoryStatus.ACTIVE)
 
     table = Table(title="Current Memories")
@@ -364,11 +381,11 @@ def memory(app: ArtificialMemoryCLI):
 @click.pass_obj
 def context(app: ArtificialMemoryCLI):
     """Show current context being sent to LLM (/context command)."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
 
-    topic_id = app.conversation_manager.current_conversation.topic_id
+    topic_id = app._current_conversation.topic_id
     current_memories = app.store.get_memories(
         topic_id=topic_id,
         is_current=True,
@@ -596,11 +613,11 @@ def trace(app: ArtificialMemoryCLI, memory_id: int, full: bool):
 @click.pass_obj
 def dump_ir(app: ArtificialMemoryCLI, compile: bool, compress: bool, decompile: bool):
     """Dump Context IR (/dump_ir command)."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
 
-    conv = app.conversation_manager.current_conversation
+    conv = app._current_conversation
 
     if compile or not app.store.get_context_ir(conv.id):
         # Compile conversation to IR
@@ -684,11 +701,11 @@ def dump_ir(app: ArtificialMemoryCLI, compile: bool, compress: bool, decompile: 
 @click.pass_obj
 def stats(app: ArtificialMemoryCLI):
     """Show system statistics."""
-    if not app.conversation_manager.current_conversation:
+    if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
 
-    topic_id = app.conversation_manager.current_conversation.topic_id
+    topic_id = app._current_conversation.topic_id
 
     # Memory stats
     all_memories = app.store.get_memories(topic_id=topic_id, limit=1000)

@@ -111,16 +111,18 @@ def test_conversation_logging(conversation_manager):
     assert conv.status == ConversationStatus.ACTIVE
 
     # Log messages
-    msg1 = conversation_manager.log_user("Hello, how are you?")
+    msg1 = conversation_manager.log_user("Hello, how are you?", conversation_id=conv.id)
     assert msg1.role == MessageRole.USER
     assert msg1.sequence_num == 1
 
-    msg2 = conversation_manager.log_assistant("I'm doing well, thank you!")
+    msg2 = conversation_manager.log_assistant(
+        "I'm doing well, thank you!", conversation_id=conv.id
+    )
     assert msg2.role == MessageRole.ASSISTANT
     assert msg2.sequence_num == 2
 
     # End conversation
-    ended = conversation_manager.end_conversation()
+    ended = conversation_manager.end_conversation(conv.id)
     assert ended.status == ConversationStatus.COMPLETED
     assert ended.message_count == 2
 

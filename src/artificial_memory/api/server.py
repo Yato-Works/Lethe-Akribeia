@@ -491,11 +491,17 @@ async def add_message(conversation_id: int, req: MessageRequest, state: AppState
     role = role_map[req.role]
 
     if role == MessageRole.USER:
-        msg = state.conversation_manager.log_user(req.content, req.metadata)
+        msg = state.conversation_manager.log_user(
+            req.content, req.metadata, conversation_id=conversation_id
+        )
     elif role == MessageRole.ASSISTANT:
-        msg = state.conversation_manager.log_assistant(req.content, req.metadata)
+        msg = state.conversation_manager.log_assistant(
+            req.content, req.metadata, conversation_id=conversation_id
+        )
     else:
-        msg = state.conversation_manager.log_system(req.content, req.metadata)
+        msg = state.conversation_manager.log_system(
+            req.content, req.metadata, conversation_id=conversation_id
+        )
 
     # Incremental memory compilation
     current_memories = state.store.get_memories(
@@ -522,7 +528,7 @@ async def end_conversation(conversation_id: int, state: AppState = Depends(get_a
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
 
-    ended = state.conversation_manager.end_conversation()
+    ended = state.conversation_manager.end_conversation(conversation_id)
 
     # Compile memories
     new_memories = state.memory_compiler.compile_conversation(ended)

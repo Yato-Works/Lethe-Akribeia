@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Owner-aware conversations and id-based message logging.** `ConversationManager`
+  now takes an optional `owner_id` for `get_or_create_topic` /
+  `start_conversation`, so an authenticated caller can create a project and topic
+  hierarchy inside its own namespace instead of the unowned one. `ConversationLogger`
+  no longer keeps a single global `_current_conversation`: every message, end and
+  history operation takes an explicit `conversation_id`, and message sequence
+  numbers come from the store. `/conversations/{id}/messages` and
+  `/conversations/{id}/end` now act on the id in the path instead of whichever
+  conversation was started last; this also fixes the missing `log_system` wrapper
+  that made `role="system"` raise `AttributeError`. API-level owner propagation is
+  still pending, so isolation is not enforced end to end yet.
 - **Owner-scoped project/topic storage (isolation groundwork).** `projects` and
   `topics` now carry a nullable `owner_id`, and their uniqueness is scoped to the
   owner: `(COALESCE(owner_id, 0), name)` and `(COALESCE(owner_id, 0), path)`.
@@ -113,6 +124,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Japanese README now says v0.3.3 (it still said v0.3.2).
 
 ### Security
+- **Conversation routes no longer share a global "current conversation".**
+  `/conversations/{conversation_id}/messages` used to append to whichever
+  conversation had been started most recently, so interleaved requests could
+  write into another user's conversation and `/end` closed the wrong one. Both
+  routes now use the id from the path. Full per-user authorization is still
+  handled in the next layer.
 - **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
   handshake accepts a session/API key from headers or query parameters and closes
   with 1008 otherwise. TLS and rate limiting are now opt-in; API-level per-user
