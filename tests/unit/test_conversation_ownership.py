@@ -11,11 +11,20 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from starlette.requests import Request
 
 import artificial_memory.api.server as server
+from artificial_memory.auth.models import Principal, UserRole
 from artificial_memory.core.models import ConversationStatus, MessageRole
 from artificial_memory.storage.conversation_logger import ConversationManager
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
+
+
+def _request_with_owner(user_id: int | None) -> Request:
+    request = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
+    if user_id is not None:
+        request.state.principal = Principal(user_id=user_id, role=UserRole.USER)
+    return request
 
 
 @pytest.fixture()
@@ -127,6 +136,7 @@ async def test_api_message_route_uses_path_conversation(tmp_path: Path) -> None:
         await server.add_message(
             second.id,
             server.MessageRequest(role="user", content="for-second"),
+            _request_with_owner(2),
             state,
         )
 

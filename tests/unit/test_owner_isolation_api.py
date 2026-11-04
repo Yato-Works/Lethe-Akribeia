@@ -18,7 +18,7 @@ from starlette.requests import Request
 import artificial_memory.api.server as server
 from artificial_memory.auth.models import Principal, UserRole
 from artificial_memory.auth.service import AuthService
-from artificial_memory.core.models import Project, Topic
+from artificial_memory.core.models import Memory, MemoryType, Project, Topic
 from artificial_memory.storage.conversation_logger import ConversationManager
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
 
@@ -41,6 +41,12 @@ def _request_with_owner(user_id: int | None) -> Request:
     request = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
     if user_id is not None:
         request.state.principal = Principal(user_id=user_id, role=UserRole.USER)
+    return request
+
+
+def _request_with_role(user_id: int, role: UserRole) -> Request:
+    request = Request({"type": "http", "method": "GET", "path": "/", "headers": []})
+    request.state.principal = Principal(user_id=user_id, role=role)
     return request
 
 
@@ -381,3 +387,315 @@ def test_middleware_propagates_owner_into_route(
         store.close()
 
 
+
+
+# ---------------------------------------------------------------------------
+# Slice 4: direct-id routes and global maintenance endpoints
+# ---------------------------------------------------------------------------
+
+def _memory_for(store: SQLiteMemoryStore, topic_id: int, content: str) -> Memory:
+    return store.create_memory(
+        Memory(topic_id=topic_id, memory_type=MemoryType.EPISODE, content=content)
+    )
+
+
+def test_resource_owner_rules() -> None:
+    anonymous = _request_with_owner(None)
+    user = _request_with_owner(1)
+    admin = _request_with_role(1, UserRole.ADMIN)
+
+    # Local/CLI (no principal) keeps legacy access, including unowned rows.
+    assert server.resource_owner_allowed(anonymous, 2)
+    assert server.resource_owner_allowed(anonymous, None)
+    # Authenticated users only see their own rows; unowned is not readable.
+    assert server.resource_owner_allowed(user, 1)
+    assert not server.resource_owner_allowed(user, 2)
+    assert not server.resource_owner_allowed(user, None)
+    # Maintenance helpers treat "no principal" as the single-user local mode.
+    assert server.request_is_admin(anonymous)
+    assert server.request_is_admin(admin)
+    assert not server.request_is_admin(user)
+
+
+async def test_add_message_rejects_another_owners_conversation(
+    tmp_path: Path,
+) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        manager = ConversationManager(store)
+        conversation = manager.start_conversation("Work", owner_id=1)
+        state = SimpleNamespace(
+            store=store,
+            conversation_manager=manager,
+            memory_compiler=SimpleNamespace(process_message=lambda *args: []),
+        )
+        req = server.MessageRequest(role="user", content="intrusion")
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.add_message(
+                conversation.id, req, _request_with_owner(2), state
+            )
+        assert exc_info.value.status_code == 404
+        assert store.get_messages(conversation.id) == []
+
+        result = await server.add_message(
+            conversation.id, req, _request_with_owner(1), state
+        )
+        assert result["message_id"] is not None
+    finally:
+        store.close()
+
+
+async def test_end_conversation_rejects_another_owner(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        conversation = ConversationManager(store).start_conversation(
+            "Work", owner_id=1
+        )
+        state = SimpleNamespace(store=store)
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.end_conversation(
+                conversation.id, _request_with_owner(2), state
+            )
+        assert exc_info.value.status_code == 404
+    finally:
+        store.close()
+
+
+async def test_memory_detail_and_expand_are_owner_scoped(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        conversation = ConversationManager(store).start_conversation(
+            "Work", owner_id=1
+        )
+        memory = _memory_for(store, conversation.topic_id, "secret")
+        state = SimpleNamespace(
+            store=store,
+            recall_engine=SimpleNamespace(
+                expand_resolution=lambda mem, res: SimpleNamespace(content="secret")
+            ),
+        )
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.get_memory_detail(
+                memory.id, _request_with_owner(2), state
+            )
+        assert exc_info.value.status_code == 404
+
+        detail = await server.get_memory_detail(
+            memory.id, _request_with_owner(1), state
+        )
+        assert detail["content"] == "secret"
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.expand_memory(
+                memory.id,
+                server.ExpandRequest(target_resolution=1),
+                _request_with_owner(2),
+                state,
+            )
+        assert exc_info.value.status_code == 404
+    finally:
+        store.close()
+
+
+async def test_association_and_confidence_id_routes_are_owner_scoped(
+    tmp_path: Path,
+) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        manager = ConversationManager(store)
+        owner_conv = manager.start_conversation("Work", owner_id=1)
+        other_conv = manager.start_conversation("Work", owner_id=2)
+        owned = _memory_for(store, owner_conv.topic_id, "owned")
+        other = _memory_for(store, other_conv.topic_id, "other")
+
+        state = SimpleNamespace(
+            store=store,
+            confidence_engine=SimpleNamespace(
+                compute_memory_confidence=lambda memory: 0.9
+            ),
+            association_engine=SimpleNamespace(
+                find_association_path=lambda *args: []
+            ),
+        )
+
+        for route in (
+            server.get_associations,
+            server.memory_confidence,
+        ):
+            with pytest.raises(HTTPException) as exc_info:
+                await route(other.id, request=_request_with_owner(1), state=state)
+            assert exc_info.value.status_code == 404
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.find_assoc_path(
+                owned.id, other.id, _request_with_owner(1), 3, state
+            )
+        assert exc_info.value.status_code == 404
+
+        associations = await server.get_associations(
+            owned.id, _request_with_owner(1), 0.3, 2, state
+        )
+        assert associations["memory_id"] == owned.id
+    finally:
+        store.close()
+
+
+async def test_style_reconstruct_is_owner_scoped(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        conversation = ConversationManager(store).start_conversation(
+            "Work", owner_id=1
+        )
+        memory = _memory_for(store, conversation.topic_id, "secret")
+        state = SimpleNamespace(store=store)
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.reconstruct_style(
+                server.StyleReconstructRequest(memory_id=memory.id),
+                _request_with_owner(2),
+                state,
+            )
+        assert exc_info.value.status_code == 404
+    finally:
+        store.close()
+
+
+async def test_global_endpoints_require_admin() -> None:
+    state = SimpleNamespace(
+        metrics_collector=SimpleNamespace(
+            get_summary=lambda: {}, get_compression_stats=lambda: {},
+            get_recall_stats=lambda: {}, get_context_stats=lambda: {},
+            export_all=lambda: {},
+        ),
+        consolidation_engine=SimpleNamespace(run_consolidation_cycle=lambda: {}),
+        consolidation_scheduler=SimpleNamespace(force_run=lambda: {}),
+        vector_search_engine=SimpleNamespace(
+            get_stats=lambda: {}, _rebuild_index=lambda: None
+        ),
+    )
+    user = _request_with_owner(2)
+    admin = _request_with_role(1, UserRole.ADMIN)
+    anonymous = _request_with_owner(None)
+
+    for route in (
+        server.get_metrics,
+        server.export_metrics,
+        server.consolidation_status,
+        server.vector_stats,
+        server.vector_rebuild,
+    ):
+        with pytest.raises(HTTPException) as exc_info:
+            await route(user, state)
+        assert exc_info.value.status_code == 403
+
+    assert await server.get_metrics(admin, state) is not None
+    assert await server.export_metrics(anonymous, state) == {}
+
+
+async def test_topicless_consolidation_requires_admin(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        ConversationManager(store).start_conversation("Work", owner_id=1)
+        state = SimpleNamespace(
+            store=store,
+            consolidation_engine=SimpleNamespace(
+                consolidate_topic=lambda topic_id: {"topic_id": topic_id}
+            ),
+            consolidation_scheduler=SimpleNamespace(
+                force_run=lambda: {"global": True}
+            ),
+        )
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.consolidate(
+                server.ConsolidationRequest(),
+                _request_with_owner(1),
+                state,
+            )
+        assert exc_info.value.status_code == 403
+
+        scoped = await server.consolidate(
+            server.ConsolidationRequest(topic_path="Work"),
+            _request_with_owner(1),
+            state,
+        )
+        assert scoped["topic_id"] is not None
+
+        assert await server.consolidate(
+            server.ConsolidationRequest(),
+            _request_with_role(1, UserRole.ADMIN),
+            state,
+        ) == {"global": True}
+    finally:
+        store.close()
+
+async def test_aggregate_retrieval_requires_topic_when_authenticated(
+    tmp_path: Path,
+) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        state = SimpleNamespace(store=store)
+        user = _request_with_owner(1)
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.recall(
+                server.RecallRequest(query="anything"), user, state
+            )
+        assert exc_info.value.status_code == 400
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.build_context(
+                server.ContextRequest(query="anything"), user, state
+            )
+        assert exc_info.value.status_code == 400
+
+        with pytest.raises(HTTPException) as exc_info:
+            await server.compute_confidence(
+                server.ConfidenceRequest(query="anything"), user, state
+            )
+        assert exc_info.value.status_code == 400
+    finally:
+        store.close()
+
+
+async def test_vector_search_filters_other_owners(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        manager = ConversationManager(store)
+        owned_topic = manager.start_conversation("Work", owner_id=1).topic_id
+        other_topic = manager.start_conversation("Work", owner_id=2).topic_id
+        owned = _memory_for(store, owned_topic, "owned")
+        other = _memory_for(store, other_topic, "other")
+
+        hits = [
+            SimpleNamespace(memory_id=owned.id, score=0.9, distance=0.1, metadata={}),
+            SimpleNamespace(memory_id=other.id, score=0.8, distance=0.2, metadata={}),
+        ]
+        state = SimpleNamespace(
+            store=store,
+            vector_search_engine=SimpleNamespace(
+                search=lambda *args, **kwargs: list(hits),
+                hybrid_search=lambda *args, **kwargs: list(hits),
+            ),
+        )
+
+        result = await server.vector_search(
+            server.VectorSearchRequest(query="q"), _request_with_owner(1), state
+        )
+        assert [r["memory_id"] for r in result["results"]] == [owned.id]
+
+        hybrid = await server.hybrid_search(
+            server.HybridSearchRequest(query="q"), _request_with_owner(1), state
+        )
+        assert [r["memory_id"] for r in hybrid["results"]] == [owned.id]
+
+        # Local/CLI keeps the unscoped view.
+        anonymous = await server.vector_search(
+            server.VectorSearchRequest(query="q"), _request_with_owner(None), state
+        )
+        assert [r["memory_id"] for r in anonymous["results"]] == [owned.id, other.id]
+    finally:
+        store.close()

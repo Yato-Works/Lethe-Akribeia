@@ -18,8 +18,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/vector/search`, `/vector/hybrid`) and `/chat`, `/chat/stream`, so an
   authenticated user's projects and topics live in their own namespace. With
   auth disabled the owner stays `None`, preserving the local/CLI unowned
-  namespace. Direct-id routes (messages, memory/association ids) are still not
-  ownership-checked; that is the next slice, so isolation is not complete yet.
+  namespace.
+- **Direct-id routes are owner-checked.** `/conversations/{id}/messages`,
+  `/conversations/{id}/end`, `/memory/{id}`, `/memory/{id}/expand`,
+  `/associations/{id}`, `/associations/path/{a}/{b}`, `/confidence/memory/{id}`
+  and `/style/reconstruct` now resolve the resource's owner through its topic and
+  return 404 when it belongs to another user. Association listings and paths
+  also drop hops that point at another owner's memories. A resource whose owner
+  is `NULL` is not readable while auth is enabled; local/CLI (no principal)
+  keeps the legacy unscoped behaviour.
+- **Global maintenance endpoints are admin-only.** `/metrics`, `/metrics/export`,
+  `/consolidation/status`, `/vector/stats`, `/vector/rebuild` and topic-less
+  `/consolidate` now return 403 for authenticated non-admins, because they read
+  or mutate data across every owner. With auth disabled they remain available
+  for the single-user workflow.
+- **Unscoped retrieval is refused instead of leaking.** While auth is enabled,
+  `/recall`, `/recall/human`, `/recall/explain`, `/context` and `/confidence`
+  require `topic_path` (400 otherwise), and `/vector/search` +
+  `/vector/hybrid` filter hits whose memory belongs to another owner. A
+  topic-less query previously ranked every user's memories.
 - **First-admin adoption of pre-isolation data.** On startup (and again when the
   first admin registers) owner-less projects/topics are assigned to the
   lowest-id active admin, idempotently. Rows whose name/path would collide with
@@ -35,8 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   numbers come from the store. `/conversations/{id}/messages` and
   `/conversations/{id}/end` now act on the id in the path instead of whichever
   conversation was started last; this also fixes the missing `log_system` wrapper
-  that made `role="system"` raise `AttributeError`. Owner propagation to these
-  id-based routes is still pending.
+  that made `role="system"` raise `AttributeError`. These id-based routes are now
+  owner-checked as described above.
 - **Owner-scoped project/topic storage (isolation groundwork).** `projects` and
   `topics` now carry a nullable `owner_id`, and their uniqueness is scoped to the
   owner: `(COALESCE(owner_id, 0), name)` and `(COALESCE(owner_id, 0), path)`.
@@ -154,11 +171,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   write into another user's conversation and `/end` closed the wrong one. Both
   routes now use the id from the path. Full per-user authorization is still
   handled in the next layer.
+- **Direct-id reads and writes are owner-checked.** Conversation messages/end,
+  memory detail/expand, association and confidence-by-id, association paths and
+  style reconstruction return 404 when the resolved owner is not the caller.
+  Global metrics/consolidation/vector-index endpoints require an admin, and
+  topic-less recall/context/confidence is refused for authenticated callers
+  instead of scanning every owner's memories.
 - **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
   handshake accepts a session/API key from headers or query parameters and closes
   with 1008 otherwise, then stores the resolved principal on the socket state.
-  TLS and rate limiting are now opt-in; direct-id routes still lack ownership
-  checks.
+  TLS and rate limiting are now opt-in.
 - **`/chat` and `/chat/stream` now reject empty/whitespace-only and oversized
   messages with a 400**, using the exported `MAX_CHAT_MESSAGE_LENGTH`;
   `/cli/execute` enforces `MAX_CLI_COMMAND_LENGTH`. The earlier draft also stripped

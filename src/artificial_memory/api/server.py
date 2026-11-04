@@ -356,6 +356,94 @@ def request_owner_id(request: Request) -> int | None:
     return None if principal is None else principal.user_id
 
 
+def request_is_admin(request: Request) -> bool:
+    """Whether the request carries an admin principal.
+
+    With auth disabled there is no principal; local/CLI keeps access to the
+    global maintenance endpoints so the single-user workflow still works.
+    """
+    principal = request_principal(request)
+    return principal is None or principal.role == UserRole.ADMIN
+
+
+def require_admin(request: Request) -> None:
+    """Reject authenticated non-admins from global maintenance endpoints."""
+    if not request_is_admin(request):
+        raise HTTPException(status_code=403, detail="Admin role required")
+
+
+def resource_owner_allowed(request: Request, owner_id: int | None) -> bool:
+    """Whether this request may touch a resource owned by ``owner_id``.
+
+    Unauthenticated/local callers (``request_owner_id`` is ``None``) keep the
+    legacy unowned behaviour. Authenticated callers only see their own rows;
+    owner-less rows are not readable while auth is on, which also covers rows
+    the startup claim intentionally left unowned due to a name/path conflict.
+    """
+    caller = request_owner_id(request)
+    if caller is None:
+        return True
+    return owner_id == caller
+
+
+def require_resource_owner(request: Request, owner_id: int | None) -> None:
+    """Raise 404 unless the request may touch the resource.
+
+    404 rather than 403 so a caller cannot probe for the existence of another
+    user's conversations or memories by id.
+    """
+    if not resource_owner_allowed(request, owner_id):
+        raise HTTPException(status_code=404, detail="Not found")
+
+
+def require_topic_scope(request: Request, topic_path: str | None) -> None:
+    """Require an explicit topic for aggregate retrieval while auth is on.
+
+    ``/recall``, ``/context`` and ``/confidence`` without a topic would scan
+    every owner's memories. Instead of returning cross-tenant content (or
+    silently truncating it), authenticated callers must scope the request.
+    Local/CLI (no principal) keeps the unscoped behaviour.
+    """
+    if request_owner_id(request) is not None and not topic_path:
+        raise HTTPException(
+            status_code=400,
+            detail="topic_path is required when authentication is enabled",
+        )
+
+
+def topic_owner_id(state: AppState, topic_id: int | None) -> int | None:
+    """Owner of a topic, or ``None`` when the topic does not exist."""
+    if topic_id is None:
+        return None
+    topic = state.store.get_topic(topic_id)
+    return None if topic is None else topic.owner_id
+
+
+def memory_owner_id(state: AppState, memory: Any) -> int | None:
+    """Owner of a memory, resolved through its topic."""
+    return topic_owner_id(state, getattr(memory, "topic_id", None))
+
+
+def filter_visible_memory_results(
+    state: AppState, request: Request, results: list[Any]
+) -> list[Any]:
+    """Drop search hits that point at another owner's memory.
+
+    Vector search is backed by one global index, so a topic-less query can rank
+    every owner's memories. Filtering before serialisation keeps the response
+    owner-scoped without rebuilding the index per user.
+    """
+    visible = []
+    for result in results:
+        memory = state.store.get_memory(result.memory_id)
+        if memory is not None and resource_owner_allowed(
+            request, memory_owner_id(state, memory)
+        ):
+            visible.append(result)
+    return visible
+
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global app_state
@@ -591,10 +679,11 @@ async def start_conversation(
 
 
 @app.post("/conversations/{conversation_id}/messages")
-async def add_message(conversation_id: int, req: MessageRequest, state: AppState = Depends(get_app_state)):
+async def add_message(conversation_id: int, req: MessageRequest, request: Request, state: AppState = Depends(get_app_state)):
     conv = state.store.get_conversation(conversation_id)
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
+    require_resource_owner(request, topic_owner_id(state, conv.topic_id))
 
     role_map = {"user": MessageRole.USER, "assistant": MessageRole.ASSISTANT, "system": MessageRole.SYSTEM}
     role = role_map[req.role]
@@ -632,10 +721,11 @@ async def add_message(conversation_id: int, req: MessageRequest, state: AppState
 
 
 @app.post("/conversations/{conversation_id}/end")
-async def end_conversation(conversation_id: int, state: AppState = Depends(get_app_state)):
+async def end_conversation(conversation_id: int, request: Request, state: AppState = Depends(get_app_state)):
     conv = state.store.get_conversation(conversation_id)
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
+    require_resource_owner(request, topic_owner_id(state, conv.topic_id))
 
     ended = state.conversation_manager.end_conversation(conversation_id)
 
@@ -695,10 +785,11 @@ async def get_memory(
 
 
 @app.get("/memory/{memory_id}")
-async def get_memory_detail(memory_id: int, state: AppState = Depends(get_app_state)):
+async def get_memory_detail(memory_id: int, request: Request, state: AppState = Depends(get_app_state)):
     memory = state.store.get_memory(memory_id)
     if not memory:
         raise HTTPException(status_code=404, detail="Memory not found")
+    require_resource_owner(request, memory_owner_id(state, memory))
 
     versions = state.store.get_memory_versions(memory_id)
 
@@ -719,10 +810,11 @@ async def get_memory_detail(memory_id: int, state: AppState = Depends(get_app_st
 
 
 @app.post("/memory/{memory_id}/expand")
-async def expand_memory(memory_id: int, req: ExpandRequest, state: AppState = Depends(get_app_state)):
+async def expand_memory(memory_id: int, req: ExpandRequest, request: Request, state: AppState = Depends(get_app_state)):
     memory = state.store.get_memory(memory_id)
     if not memory:
         raise HTTPException(status_code=404, detail="Memory not found")
+    require_resource_owner(request, memory_owner_id(state, memory))
 
     target_res = ResolutionLevel(req.target_resolution)
     expanded = state.recall_engine.expand_resolution(memory, target_res)
@@ -744,6 +836,7 @@ async def recall(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
+    require_topic_scope(request, req.topic_path)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
@@ -781,6 +874,7 @@ async def human_recall(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
+    require_topic_scope(request, req.topic_path)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
@@ -801,6 +895,7 @@ async def recall_explain(
     topic_path: str | None = None,
     state: AppState = Depends(get_app_state),
 ):
+    require_topic_scope(request, topic_path)
     topic_id = None
     if topic_path:
         topic = state.store.get_topic_by_path(
@@ -821,6 +916,7 @@ async def build_context(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
+    require_topic_scope(request, req.topic_path)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
@@ -860,13 +956,16 @@ async def consolidate(
             raise HTTPException(status_code=404, detail="Topic not found")
         stats = state.consolidation_engine.consolidate_topic(topic.id)
     else:
+        # Topic-less consolidation runs across every owner's data.
+        require_admin(request)
         stats = state.consolidation_scheduler.force_run()
 
     return stats
 
 
 @app.get("/consolidation/status")
-async def consolidation_status(state: AppState = Depends(get_app_state)):
+async def consolidation_status(request: Request, state: AppState = Depends(get_app_state)):
+    require_admin(request)
     stats = state.consolidation_engine.run_consolidation_cycle()
     return stats
 
@@ -889,13 +988,21 @@ async def analyze_associations(
 
 
 @app.get("/associations/{memory_id}")
-async def get_associations(memory_id: int, min_strength: float = 0.3, depth: int = 2, state: AppState = Depends(get_app_state)):
+async def get_associations(memory_id: int, request: Request, min_strength: float = 0.3, depth: int = 2, state: AppState = Depends(get_app_state)):
     memory = state.store.get_memory(memory_id)
     if not memory:
         raise HTTPException(status_code=404, detail="Memory not found")
+    require_resource_owner(request, memory_owner_id(state, memory))
+
+    def visible(mem: Any) -> bool:
+        return resource_owner_allowed(request, memory_owner_id(state, mem))
 
     # Direct associations
-    related = state.store.get_related_memories(memory_id, min_strength)
+    related = [
+        (mem, assoc)
+        for mem, assoc in state.store.get_related_memories(memory_id, min_strength)
+        if visible(mem)
+    ]
 
     result = {
         "memory_id": memory_id,
@@ -921,7 +1028,7 @@ async def get_associations(memory_id: int, min_strength: float = 0.3, depth: int
             for mem_id, _ in current_level:
                 related = state.store.get_related_memories(mem_id, min_strength)
                 for mem, assoc in related:
-                    if mem.id not in visited:
+                    if mem.id not in visited and visible(mem):
                         visited.add(mem.id)
                         next_level.append((mem.id, assoc.strength))
                         all_paths.append({
@@ -941,10 +1048,24 @@ async def get_associations(memory_id: int, min_strength: float = 0.3, depth: int
 
 
 @app.get("/associations/path/{source_id}/{target_id}")
-async def find_assoc_path(source_id: int, target_id: int, max_depth: int = 3, state: AppState = Depends(get_app_state)):
+async def find_assoc_path(source_id: int, target_id: int, request: Request, max_depth: int = 3, state: AppState = Depends(get_app_state)):
+    source = state.store.get_memory(source_id)
+    target = state.store.get_memory(target_id)
+    if not source or not target:
+        raise HTTPException(status_code=404, detail="Memory not found")
+    require_resource_owner(request, memory_owner_id(state, source))
+    require_resource_owner(request, memory_owner_id(state, target))
+
     path = state.association_engine.find_association_path(source_id, target_id, max_depth)
 
     if path:
+        # Every hop may pass through a memory owned by someone else.
+        for hop in path:
+            for hop_id in (hop.source_memory_id, hop.target_memory_id):
+                hop_memory = state.store.get_memory(hop_id)
+                if hop_memory is None:
+                    raise HTTPException(status_code=404, detail="Memory not found")
+                require_resource_owner(request, memory_owner_id(state, hop_memory))
         return {
             "found": True,
             "length": len(path),
@@ -969,6 +1090,7 @@ async def compute_confidence(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
+    require_topic_scope(request, req.topic_path)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
@@ -1003,10 +1125,11 @@ async def compute_confidence(
 
 
 @app.get("/confidence/memory/{memory_id}")
-async def memory_confidence(memory_id: int, state: AppState = Depends(get_app_state)):
+async def memory_confidence(memory_id: int, request: Request, state: AppState = Depends(get_app_state)):
     memory = state.store.get_memory(memory_id)
     if not memory:
         raise HTTPException(status_code=404, detail="Memory not found")
+    require_resource_owner(request, memory_owner_id(state, memory))
 
     conf = state.confidence_engine.compute_memory_confidence(memory)
 
@@ -1145,10 +1268,11 @@ async def style_profile(
 
 
 @app.post("/style/reconstruct")
-async def reconstruct_style(req: StyleReconstructRequest, state: AppState = Depends(get_app_state)):
+async def reconstruct_style(req: StyleReconstructRequest, request: Request, state: AppState = Depends(get_app_state)):
     memory = state.store.get_memory(req.memory_id)
     if not memory:
         raise HTTPException(status_code=404, detail="Memory not found")
+    require_resource_owner(request, memory_owner_id(state, memory))
 
     profile = state.style_engine.build_topic_profile(memory.topic_id)
 
@@ -1179,7 +1303,9 @@ async def reconstruct_style(req: StyleReconstructRequest, state: AppState = Depe
 
 # Metrics endpoints
 @app.get("/metrics")
-async def get_metrics(state: AppState = Depends(get_app_state)):
+async def get_metrics(request: Request, state: AppState = Depends(get_app_state)):
+    # Metrics are aggregated across all owners.
+    require_admin(request)
     return {
         "summary": state.metrics_collector.get_summary(),
         "compression": state.metrics_collector.get_compression_stats(),
@@ -1189,7 +1315,8 @@ async def get_metrics(state: AppState = Depends(get_app_state)):
 
 
 @app.get("/metrics/export")
-async def export_metrics(state: AppState = Depends(get_app_state)):
+async def export_metrics(request: Request, state: AppState = Depends(get_app_state)):
+    require_admin(request)
     return state.metrics_collector.export_all()
 
 
@@ -1259,6 +1386,7 @@ async def vector_search(
         topic_id = topic.id
 
     results = state.vector_search_engine.search(req.query, topic_id=topic_id, k=req.k, threshold=req.threshold)
+    results = filter_visible_memory_results(state, request, results)
 
     return {
         "query": req.query,
@@ -1294,6 +1422,7 @@ async def hybrid_search(
         req.query, topic_id=topic_id, k=req.k,
         vector_weight=req.vector_weight, keyword_weight=req.keyword_weight
     )
+    results = filter_visible_memory_results(state, request, results)
 
     return {
         "query": req.query,
@@ -1310,15 +1439,17 @@ async def hybrid_search(
 
 
 @app.get("/vector/stats")
-async def vector_stats(state: AppState = Depends(get_app_state)):
-    """Get vector index statistics."""
+async def vector_stats(request: Request, state: AppState = Depends(get_app_state)):
+    """Get vector index statistics (global index, admin only)."""
+    require_admin(request)
     stats = state.vector_search_engine.get_stats()
     return stats
 
 
 @app.post("/vector/rebuild")
-async def vector_rebuild(state: AppState = Depends(get_app_state)):
-    """Rebuild vector index from all memories."""
+async def vector_rebuild(request: Request, state: AppState = Depends(get_app_state)):
+    """Rebuild vector index from all memories (global index, admin only)."""
+    require_admin(request)
     state.vector_search_engine._rebuild_index()
     stats = state.vector_search_engine.get_stats()
     return {"message": "Index rebuilt", "stats": stats}
