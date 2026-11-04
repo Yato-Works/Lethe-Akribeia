@@ -98,6 +98,7 @@ def cross_user(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         yield SimpleNamespace(
             client=client,
             store=store,
+            auth=auth,
             alice=alice,
             bob=bob,
             alice_session=alice_session,
@@ -217,6 +218,46 @@ def test_global_endpoints_reject_non_admins(cross_user) -> None:
         ).status_code
         == 403
     )
+
+
+def test_chat_rejects_another_users_conversation(cross_user) -> None:
+    response = cross_user.client.post(
+        "/chat",
+        json={"message": "hello", "conversation_id": cross_user.bob_conv.id},
+        headers=_headers(cross_user.alice_session),
+    )
+
+    assert response.status_code == 404
+
+
+def test_api_key_revocation_is_owner_scoped(cross_user) -> None:
+    bob_key, _ = cross_user.auth.create_api_key(cross_user.bob.id, "bob-key")
+
+    response = cross_user.client.delete(
+        f"/auth/api-keys/{bob_key.id}",
+        headers=_headers(cross_user.alice_session),
+    )
+
+    assert response.status_code == 404
+    still_active = cross_user.auth.get_api_key(bob_key.id)
+    assert still_active is not None
+    assert still_active.is_active is True
+
+
+def test_auth_routes_read_the_authorization_header(cross_user) -> None:
+    alice = _headers(cross_user.alice_session)
+
+    me = cross_user.client.get("/auth/me", headers=alice)
+    query_only = cross_user.client.get(
+        "/auth/me", params={"authorization": alice["Authorization"]}
+    )
+    keys = cross_user.client.get("/auth/api-keys", headers=alice)
+
+    assert me.status_code == 200
+    assert me.json()["username"] == "alice"
+    # Tokens in URLs leak into logs; only the header is accepted now.
+    assert query_only.status_code == 401
+    assert keys.status_code == 200
 
 
 def test_anonymous_requests_are_rejected_when_auth_is_enabled(

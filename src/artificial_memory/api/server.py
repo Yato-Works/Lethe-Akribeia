@@ -14,6 +14,7 @@ import uvicorn
 from fastapi import (
     Depends,
     FastAPI,
+    Header,
     HTTPException,
     Request,
     WebSocket,
@@ -409,6 +410,18 @@ def require_topic_scope(request: Request, topic_path: str | None) -> None:
             status_code=400,
             detail="topic_path is required when authentication is enabled",
         )
+
+
+def require_conversation_access(
+    state: AppState, request: Request, conversation_id: int | None
+) -> None:
+    """Reject a chat request that names another owner's conversation."""
+    if conversation_id is None:
+        return
+    conversation = state.store.get_conversation(conversation_id)
+    if conversation is None:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    require_resource_owner(request, topic_owner_id(state, conversation.topic_id))
 
 
 def topic_owner_id(state: AppState, topic_id: int | None) -> int | None:
@@ -1540,7 +1553,7 @@ async def login(req: UserLogin, state: AppState = Depends(get_app_state)):
 
 
 @app.get("/auth/me", response_model=UserResponse)
-async def get_current_user(authorization: str = None, state: AppState = Depends(get_app_state)):
+async def get_current_user(authorization: str | None = Header(default=None), state: AppState = Depends(get_app_state)):
     """Get current user info."""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid token")
@@ -1558,7 +1571,7 @@ async def get_current_user(authorization: str = None, state: AppState = Depends(
 
 
 @app.post("/auth/api-keys", response_model=APIKeyCreateResponse)
-async def create_api_key(req: APIKeyCreate, authorization: str = None, state: AppState = Depends(get_app_state)):
+async def create_api_key(req: APIKeyCreate, authorization: str | None = Header(default=None), state: AppState = Depends(get_app_state)):
     """Create an API key."""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid token")
@@ -1586,7 +1599,7 @@ async def create_api_key(req: APIKeyCreate, authorization: str = None, state: Ap
 
 
 @app.get("/auth/api-keys")
-async def list_api_keys(authorization: str = None, state: AppState = Depends(get_app_state)):
+async def list_api_keys(authorization: str | None = Header(default=None), state: AppState = Depends(get_app_state)):
     """List user's API keys."""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid token")
@@ -1605,7 +1618,7 @@ async def list_api_keys(authorization: str = None, state: AppState = Depends(get
 
 
 @app.delete("/auth/api-keys/{key_id}")
-async def revoke_api_key(key_id: int, authorization: str = None, state: AppState = Depends(get_app_state)):
+async def revoke_api_key(key_id: int, authorization: str | None = Header(default=None), state: AppState = Depends(get_app_state)):
     """Revoke an API key."""
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Missing or invalid token")
@@ -1614,6 +1627,11 @@ async def revoke_api_key(key_id: int, authorization: str = None, state: AppState
     session = state.auth_service.validate_session(token)
     if not session:
         raise HTTPException(status_code=401, detail="Invalid or expired token")
+
+    # A key id belongs to exactly one user; do not let another session revoke it.
+    api_key = state.auth_service.get_api_key(key_id)
+    if api_key is None or api_key.user_id != session.user_id:
+        raise HTTPException(status_code=404, detail="API key not found")
 
     success = state.auth_service.revoke_api_key(key_id)
     return {"success": success}
@@ -1684,6 +1702,8 @@ async def chat(
     # belongs to the consumer. A regex tag-stripper corrupts legitimate code
     # snippets (for example "if a < b > c") and is not an XSS control.
 
+    require_conversation_access(state, request, req.conversation_id)
+
     result = await state.llm_manager.chat(
         user_message=req.message,
         topic_path=req.topic_path,
@@ -1711,6 +1731,7 @@ async def chat_stream(
 ):
     """Stream chat response."""
     _validate_chat_request(req)
+    require_conversation_access(state, request, req.conversation_id)
 
     # For streaming, we use Server-Sent Events
     from fastapi.responses import StreamingResponse

@@ -136,6 +136,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reproduction path; both arms remain off.
 
 ### Fixed
+- **`/auth/me` and `/auth/api-keys` now read the `Authorization` header.** Those
+  routes declared a plain `authorization: str = None` parameter, which FastAPI
+  binds as a *query* parameter, so a normal `Authorization: Bearer …` request was
+  rejected while a token in the URL worked. They now use `Header(default=None)`;
+  tokens in query strings are no longer accepted. API-key revocation is also
+  owner-scoped, so a session can no longer disable another user's key by id.
 - **Three unit tests no longer leave a temp directory behind on every run.**
   `test_failure_ceiling.py` (`fc-*`), `test_gold_context.py` (`goldctx-*`) and
   `test_oracle_fn_audit.py` (`ofn-*`) called `tempfile.mkdtemp` outside a
