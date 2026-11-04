@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import secrets
+from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 
@@ -12,6 +13,19 @@ class UserRole(StrEnum):
     ADMIN = "admin"
     USER = "user"
     VIEWER = "viewer"
+
+
+@dataclass(frozen=True)
+class Principal:
+    """The authenticated identity behind one request.
+
+    ``user_id`` is the owner namespace used to scope projects and topics.
+    ``role`` is carried so callers can distinguish admins without re-reading
+    the user row.
+    """
+
+    user_id: int
+    role: UserRole = UserRole.USER
 
 
 class User(BaseModel):

@@ -22,6 +22,7 @@ from artificial_memory.core.models import (
     ConversationStatus,
     Decision,
     IRType,
+    LegacyOwnerClaim,
     Memory,
     MemoryStatus,
     MemoryType,
@@ -396,6 +397,53 @@ class PostgresMemoryStore:
                 (project.display_name, project.description, project.updated_at, project.is_active, project.id)
             )
         return project
+
+    def claim_unowned_projects_and_topics(self, owner_id: int) -> LegacyOwnerClaim:
+        """Adopt owner-less projects/topics for ``owner_id``.
+
+        Colliding rows (same owner name/path) stay unowned. See the SQLite
+        implementation for the rationale.
+        """
+        with self._transaction() as conn:
+            before_projects = conn.execute(
+                "SELECT COUNT(*) AS count FROM projects WHERE owner_id IS NULL"
+            ).fetchone()["count"]
+            before_topics = conn.execute(
+                "SELECT COUNT(*) AS count FROM topics WHERE owner_id IS NULL"
+            ).fetchone()["count"]
+
+            conn.execute(
+                """UPDATE projects SET owner_id = %s
+                   WHERE owner_id IS NULL
+                     AND NOT EXISTS (
+                         SELECT 1 FROM projects AS owned
+                         WHERE owned.owner_id = %s AND owned.name = projects.name
+                     )""",
+                (owner_id, owner_id),
+            )
+            conn.execute(
+                """UPDATE topics SET owner_id = %s
+                   WHERE owner_id IS NULL
+                     AND NOT EXISTS (
+                         SELECT 1 FROM topics AS owned
+                         WHERE owned.owner_id = %s AND owned.path = topics.path
+                     )""",
+                (owner_id, owner_id),
+            )
+
+            after_projects = conn.execute(
+                "SELECT COUNT(*) AS count FROM projects WHERE owner_id IS NULL"
+            ).fetchone()["count"]
+            after_topics = conn.execute(
+                "SELECT COUNT(*) AS count FROM topics WHERE owner_id IS NULL"
+            ).fetchone()["count"]
+
+        return LegacyOwnerClaim(
+            projects_claimed=before_projects - after_projects,
+            topics_claimed=before_topics - after_topics,
+            projects_skipped=after_projects,
+            topics_skipped=after_topics,
+        )
 
     # Topic operations
     def create_topic(self, topic: Topic) -> Topic:

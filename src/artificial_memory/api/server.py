@@ -24,8 +24,9 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from artificial_memory import __version__ as _PACKAGE_VERSION
-from artificial_memory.auth.models import UserRole
+from artificial_memory.auth.models import Principal, UserRole
 from artificial_memory.core.models import (
+    LegacyOwnerClaim,
     MemoryStatus,
     MessageRole,
     RecallLevel,
@@ -161,28 +162,70 @@ def credentials_valid(
     checked a credential, so setting ``ENABLE_AUTH=1`` protected nothing. This
     is the check the middleware now applies when the flag is on.
     """
-    if api_key and auth_service.validate_api_key(api_key) is not None:
-        return True
+    return resolve_principal(auth_service, authorization, api_key) is not None
+
+
+def _principal_for_user(auth_service: Any, user_id: int) -> Principal | None:
+    """Resolve ``user_id`` to an active principal, or ``None``."""
+    user = auth_service.get_user(user_id)
+    if user is None or not getattr(user, "is_active", True):
+        return None
+
+    role = getattr(user, "role", UserRole.USER)
+    if not isinstance(role, UserRole):
+        try:
+            role = UserRole(role)
+        except (TypeError, ValueError):
+            role = UserRole.USER
+
+    resolved_id = getattr(user, "id", None)
+    return Principal(user_id=resolved_id if resolved_id is not None else user_id, role=role)
+
+
+def resolve_principal(
+    auth_service: Any,
+    authorization: str | None,
+    api_key: str | None,
+) -> Principal | None:
+    """Return the authenticated principal for a credential pair.
+
+    Sessions and API keys are accepted in either the ``X-API-Key`` header or
+    the bearer slot (matching the previous ``/auth/me`` behaviour). An
+    inactive or deleted user is treated as unauthenticated even if its session
+    row still exists.
+    """
+    if api_key:
+        key = auth_service.validate_api_key(api_key)
+        if key is not None:
+            principal = _principal_for_user(auth_service, key.user_id)
+            if principal is not None:
+                return principal
 
     if authorization and authorization.lower().startswith("bearer "):
         token = authorization[7:].strip()
         if not token:
-            return False
-        if auth_service.validate_session(token) is not None:
-            return True
+            return None
+
+        session = auth_service.validate_session(token)
+        if session is not None:
+            principal = _principal_for_user(auth_service, session.user_id)
+            if principal is not None:
+                return principal
+
         # API keys are also accepted as bearer tokens, as before in /auth/me.
-        if auth_service.validate_api_key(token) is not None:
-            return True
+        key = auth_service.validate_api_key(token)
+        if key is not None:
+            return _principal_for_user(auth_service, key.user_id)
 
-    return False
+    return None
 
 
-def websocket_credentials_valid(
+def websocket_principal(
     auth_service: Any,
     headers: Any,
     query_params: Any,
-) -> bool:
-    """Validate a WebSocket handshake credential.
+) -> Principal | None:
+    """Resolve a WebSocket handshake credential to a principal.
 
     Browsers cannot set custom headers on ``WebSocket`` connections, so the
     handshake also accepts ``?token=<session>`` / ``?access_token=<session>``
@@ -199,7 +242,16 @@ def websocket_credentials_valid(
     if not api_key:
         api_key = query_params.get("api_key")
 
-    return credentials_valid(auth_service, authorization, api_key)
+    return resolve_principal(auth_service, authorization, api_key)
+
+
+def websocket_credentials_valid(
+    auth_service: Any,
+    headers: Any,
+    query_params: Any,
+) -> bool:
+    """True when the WebSocket handshake carries a valid credential."""
+    return websocket_principal(auth_service, headers, query_params) is not None
 
 
 class AppState:
@@ -249,11 +301,59 @@ class AppState:
         self.metrics_collector = self.runtime.metrics_collector
         self.active_websockets: set[WebSocket] = set()
 
+        # Adopt pre-isolation (owner-less) data for the first admin. Auth
+        # tables exist by now because AuthService creates them in its
+        # constructor. With auth disabled nothing is claimed, preserving the
+        # local/CLI unowned namespace.
+        self.legacy_claim = self.claim_legacy_data()
+
+    def claim_legacy_data(self) -> LegacyOwnerClaim | None:
+        """Assign owner-less projects/topics to the first admin.
+
+        Returns ``None`` when auth is disabled or no admin account exists yet,
+        so a fresh install can call this again after the first admin registers.
+        """
+        if not self.runtime.config.enable_auth:
+            return None
+        if self.auth_service is None:
+            return None
+
+        admin = self.auth_service.first_admin()
+        if admin is None or admin.id is None:
+            return None
+
+        claim = self.store.claim_unowned_projects_and_topics(admin.id)
+        if claim.projects_skipped or claim.topics_skipped:
+            logger.warning(
+                "Left %d project(s) and %d topic(s) unowned: admin %s already "
+                "has rows with the same name/path.",
+                claim.projects_skipped,
+                claim.topics_skipped,
+                admin.id,
+            )
+        return claim
+
     def close(self) -> None:
         self.runtime.close()
 
 
 app_state: AppState | None = None
+
+
+def request_principal(request: Request) -> Principal | None:
+    """The principal attached by the auth middleware, if any."""
+    return getattr(request.state, "principal", None)
+
+
+def request_owner_id(request: Request) -> int | None:
+    """Owner namespace for this request.
+
+    ``None`` means the legacy unowned namespace, which is what local/CLI use
+    when auth is disabled. When auth is enabled every protected route has a
+    principal, so the owner is the authenticated user id.
+    """
+    principal = request_principal(request)
+    return None if principal is None else principal.user_id
 
 
 @asynccontextmanager
@@ -305,11 +405,13 @@ async def enforce_auth(request: Request, call_next):
     ):
         return await call_next(request)
 
-    if credentials_valid(
+    principal = resolve_principal(
         state.auth_service,
         request.headers.get("authorization"),
         request.headers.get("x-api-key"),
-    ):
+    )
+    if principal is not None:
+        request.state.principal = principal
         return await call_next(request)
 
     return JSONResponse(
@@ -475,8 +577,15 @@ async def health_check(state: AppState = Depends(get_app_state)):
 
 # Conversation endpoints
 @app.post("/conversations/start")
-async def start_conversation(req: ConversationStart, state: AppState = Depends(get_app_state)):
-    conv = state.conversation_manager.start_conversation(req.topic_path, req.project, req.title)
+async def start_conversation(
+    req: ConversationStart,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
+    owner_id = request_owner_id(request)
+    conv = state.conversation_manager.start_conversation(
+        req.topic_path, req.project, req.title, owner_id=owner_id
+    )
     await ws_manager.broadcast({"type": "conversation_started", "conversation_id": conv.id})
     return {"conversation_id": conv.id, "topic": req.topic_path, "project": req.project}
 
@@ -558,8 +667,12 @@ async def end_conversation(conversation_id: int, state: AppState = Depends(get_a
 
 # Memory endpoints
 @app.get("/memory")
-async def get_memory(topic_path: str, state: AppState = Depends(get_app_state)):
-    topic = state.store.get_topic_by_path(topic_path)
+async def get_memory(
+    topic_path: str,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
+    topic = state.store.get_topic_by_path(topic_path, owner_id=request_owner_id(request))
     if not topic:
         raise HTTPException(status_code=404, detail="Topic not found")
 
@@ -626,10 +739,16 @@ async def expand_memory(memory_id: int, req: ExpandRequest, state: AppState = De
 
 # Recall endpoints
 @app.post("/recall")
-async def recall(req: RecallRequest, state: AppState = Depends(get_app_state)):
+async def recall(
+    req: RecallRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     topic_id = None
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -657,10 +776,16 @@ async def recall(req: RecallRequest, state: AppState = Depends(get_app_state)):
 
 
 @app.post("/recall/human")
-async def human_recall(req: HumanRecallRequest, state: AppState = Depends(get_app_state)):
+async def human_recall(
+    req: HumanRecallRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     topic_id = None
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -670,10 +795,17 @@ async def human_recall(req: HumanRecallRequest, state: AppState = Depends(get_ap
 
 
 @app.get("/recall/explain")
-async def recall_explain(query: str, topic_path: str | None = None, state: AppState = Depends(get_app_state)):
+async def recall_explain(
+    request: Request,
+    query: str,
+    topic_path: str | None = None,
+    state: AppState = Depends(get_app_state),
+):
     topic_id = None
     if topic_path:
-        topic = state.store.get_topic_by_path(topic_path)
+        topic = state.store.get_topic_by_path(
+            topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -684,10 +816,16 @@ async def recall_explain(query: str, topic_path: str | None = None, state: AppSt
 
 # Context endpoints
 @app.post("/context")
-async def build_context(req: ContextRequest, state: AppState = Depends(get_app_state)):
+async def build_context(
+    req: ContextRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     topic_id = None
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -709,9 +847,15 @@ async def build_context(req: ContextRequest, state: AppState = Depends(get_app_s
 
 # Consolidation endpoints
 @app.post("/consolidate")
-async def consolidate(req: ConsolidationRequest, state: AppState = Depends(get_app_state)):
+async def consolidate(
+    req: ConsolidationRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         stats = state.consolidation_engine.consolidate_topic(topic.id)
@@ -729,8 +873,14 @@ async def consolidation_status(state: AppState = Depends(get_app_state)):
 
 # Association endpoints
 @app.post("/associations/analyze")
-async def analyze_associations(req: AssociationRequest, state: AppState = Depends(get_app_state)):
-    topic = state.store.get_topic_by_path(req.topic_path)
+async def analyze_associations(
+    req: AssociationRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
+    topic = state.store.get_topic_by_path(
+        req.topic_path, owner_id=request_owner_id(request)
+    )
     if not topic:
         raise HTTPException(status_code=404, detail="Topic not found")
 
@@ -814,10 +964,16 @@ async def find_assoc_path(source_id: int, target_id: int, max_depth: int = 3, st
 
 # Confidence endpoints
 @app.post("/confidence")
-async def compute_confidence(req: ConfidenceRequest, state: AppState = Depends(get_app_state)):
+async def compute_confidence(
+    req: ConfidenceRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     topic_id = None
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -873,9 +1029,15 @@ async def memory_confidence(memory_id: int, state: AppState = Depends(get_app_st
 
 # Temporal endpoints
 @app.post("/temporal/state")
-async def temporal_state(req: TemporalStateRequest, state: AppState = Depends(get_app_state)):
+async def temporal_state(
+    req: TemporalStateRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     from datetime import datetime
-    topic = state.store.get_topic_by_path(req.topic_path)
+    topic = state.store.get_topic_by_path(
+        req.topic_path, owner_id=request_owner_id(request)
+    )
     if not topic:
         raise HTTPException(status_code=404, detail="Topic not found")
 
@@ -900,9 +1062,15 @@ async def temporal_state(req: TemporalStateRequest, state: AppState = Depends(ge
 
 
 @app.post("/temporal/changes")
-async def temporal_changes(req: TemporalChangesRequest, state: AppState = Depends(get_app_state)):
+async def temporal_changes(
+    req: TemporalChangesRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     from datetime import datetime
-    topic = state.store.get_topic_by_path(req.topic_path)
+    topic = state.store.get_topic_by_path(
+        req.topic_path, owner_id=request_owner_id(request)
+    )
     if not topic:
         raise HTTPException(status_code=404, detail="Topic not found")
 
@@ -925,9 +1093,15 @@ async def temporal_changes(req: TemporalChangesRequest, state: AppState = Depend
 
 
 @app.post("/temporal/timeline")
-async def temporal_timeline(req: TemporalChangesRequest, state: AppState = Depends(get_app_state)):
+async def temporal_timeline(
+    req: TemporalChangesRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     from datetime import datetime
-    topic = state.store.get_topic_by_path(req.topic_path)
+    topic = state.store.get_topic_by_path(
+        req.topic_path, owner_id=request_owner_id(request)
+    )
     if not topic:
         raise HTTPException(status_code=404, detail="Topic not found")
 
@@ -944,14 +1118,20 @@ async def temporal_timeline(req: TemporalChangesRequest, state: AppState = Depen
 
 # Style endpoints
 @app.post("/style/profile")
-async def style_profile(req: StyleProfileRequest, state: AppState = Depends(get_app_state)):
+async def style_profile(
+    req: StyleProfileRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topics = [topic]
     else:
-        topics = state.store.list_topics()
+        topics = state.store.list_topics(owner_id=request_owner_id(request))
 
     profiles = []
     for topic in topics:
@@ -1016,15 +1196,21 @@ async def export_metrics(state: AppState = Depends(get_app_state)):
 # WebSocket endpoint
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket, state: AppState = Depends(get_app_state)):
-    if state.runtime.config.enable_auth and not websocket_credentials_valid(
-        state.auth_service,
-        websocket.headers,
-        websocket.query_params,
-    ):
-        # 1008 = policy violation. Reject before accept so the handshake fails
-        # instead of opening an unauthenticated channel.
-        await websocket.close(code=1008)
-        return
+    principal: Principal | None = None
+    if state.runtime.config.enable_auth:
+        principal = websocket_principal(
+            state.auth_service,
+            websocket.headers,
+            websocket.query_params,
+        )
+        if principal is None:
+            # 1008 = policy violation. Reject before accept so the handshake
+            # fails instead of opening an unauthenticated channel.
+            await websocket.close(code=1008)
+            return
+
+    # Mirror the HTTP middleware so socket handlers can scope by owner.
+    websocket.state.principal = principal
 
     await ws_manager.connect(websocket)
     try:
@@ -1057,11 +1243,17 @@ class HybridSearchRequest(BaseModel):
 
 
 @app.post("/vector/search")
-async def vector_search(req: VectorSearchRequest, state: AppState = Depends(get_app_state)):
+async def vector_search(
+    req: VectorSearchRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     """Search memories using vector similarity."""
     topic_id = None
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -1083,11 +1275,17 @@ async def vector_search(req: VectorSearchRequest, state: AppState = Depends(get_
 
 
 @app.post("/vector/hybrid")
-async def hybrid_search(req: HybridSearchRequest, state: AppState = Depends(get_app_state)):
+async def hybrid_search(
+    req: HybridSearchRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     """Hybrid vector + keyword search."""
     topic_id = None
     if req.topic_path:
-        topic = state.store.get_topic_by_path(req.topic_path)
+        topic = state.store.get_topic_by_path(
+            req.topic_path, owner_id=request_owner_id(request)
+        )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
@@ -1131,6 +1329,8 @@ class UserRegister(BaseModel):
     username: str
     email: str
     password: str
+    # Kept for backwards compatibility, but self-service role selection is
+    # ignored: the first account bootstraps as admin, later accounts are users.
     role: str = "user"
 
 
@@ -1169,13 +1369,31 @@ class APIKeyCreateResponse(BaseModel):
 
 @app.post("/auth/register", response_model=UserResponse)
 async def register(req: UserRegister, state: AppState = Depends(get_app_state)):
-    """Register a new user."""
-    if state.auth_service.get_user_by_username(req.username):
+    """Register a new user.
+
+    Self-service role selection is deliberately not honoured. Allowing any
+    caller to register as ``admin`` would let them inherit owner-less legacy
+    data through the first-admin claim. Instead the first account bootstraps as
+    admin and every later registration is a regular user.
+    """
+    auth_service = state.auth_service
+    if auth_service is None:
+        raise HTTPException(status_code=503, detail="Authentication is not configured")
+    if auth_service.get_user_by_username(req.username):
         raise HTTPException(status_code=400, detail="Username already exists")
-    if state.auth_service.get_user_by_email(req.email):
+    if auth_service.get_user_by_email(req.email):
         raise HTTPException(status_code=400, detail="Email already exists")
 
-    user = state.auth_service.create_user(req.username, req.email, req.password, UserRole(req.role))
+    role = (
+        UserRole.USER
+        if auth_service.first_admin() is not None
+        else UserRole.ADMIN
+    )
+    user = auth_service.create_user(req.username, req.email, req.password, role)
+    if role == UserRole.ADMIN:
+        # Fresh installations have no admin at startup, so the legacy-data
+        # claim is retried as soon as the first admin exists.
+        state.claim_legacy_data()
     return UserResponse(id=user.id, username=user.username, email=user.email, role=user.role.value, is_active=user.is_active)
 
 
@@ -1323,7 +1541,11 @@ class ChatResponse(BaseModel):
 
 
 @app.post("/chat", response_model=ChatResponse)
-async def chat(req: ChatRequest, state: AppState = Depends(get_app_state)):
+async def chat(
+    req: ChatRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     """Chat with LLM using Context Runtime."""
     _validate_chat_request(req)
 
@@ -1340,6 +1562,7 @@ async def chat(req: ChatRequest, state: AppState = Depends(get_app_state)):
         max_tokens=req.max_tokens,
         stream=req.stream,
         use_context=req.use_context,
+        owner_id=request_owner_id(request),
     )
 
     if req.stream:
@@ -1350,7 +1573,11 @@ async def chat(req: ChatRequest, state: AppState = Depends(get_app_state)):
 
 
 @app.post("/chat/stream")
-async def chat_stream(req: ChatRequest, state: AppState = Depends(get_app_state)):
+async def chat_stream(
+    req: ChatRequest,
+    request: Request,
+    state: AppState = Depends(get_app_state),
+):
     """Stream chat response."""
     _validate_chat_request(req)
 
@@ -1366,6 +1593,7 @@ async def chat_stream(req: ChatRequest, state: AppState = Depends(get_app_state)
             temperature=req.temperature,
             max_tokens=req.max_tokens,
             use_context=req.use_context,
+            owner_id=request_owner_id(request),
         ):
             yield f"data: {chunk}\n\n"
         yield "data: [DONE]\n\n"

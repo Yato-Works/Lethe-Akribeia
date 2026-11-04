@@ -23,6 +23,22 @@ from artificial_memory.api.server import (
     is_public_path,
     websocket_credentials_valid,
 )
+from artificial_memory.auth.models import UserRole
+
+
+def _credential_service() -> MagicMock:
+    """A fake auth service that resolves to user 7."""
+    service = MagicMock()
+    service.validate_session.side_effect = (
+        lambda token: SimpleNamespace(user_id=7) if token == "session" else None
+    )
+    service.validate_api_key.side_effect = (
+        lambda key: SimpleNamespace(user_id=7) if key == "key" else None
+    )
+    service.get_user.return_value = SimpleNamespace(
+        id=7, role=UserRole.USER, is_active=True
+    )
+    return service
 
 
 def test_default_cors_is_loopback_only() -> None:
@@ -64,9 +80,7 @@ def test_public_paths_are_exempt_from_auth() -> None:
 
 
 def test_credentials_accept_session_and_api_key() -> None:
-    service = MagicMock()
-    service.validate_session.side_effect = lambda token: object() if token == "session" else None
-    service.validate_api_key.side_effect = lambda key: object() if key == "key" else None
+    service = _credential_service()
 
     assert credentials_valid(service, "Bearer session", None)
     assert credentials_valid(service, None, "key")
@@ -75,7 +89,7 @@ def test_credentials_accept_session_and_api_key() -> None:
 
 
 def test_credentials_reject_missing_or_invalid_values() -> None:
-    service = MagicMock()
+    service = _credential_service()
     service.validate_session.return_value = None
     service.validate_api_key.return_value = None
 
@@ -86,13 +100,19 @@ def test_credentials_reject_missing_or_invalid_values() -> None:
     assert not credentials_valid(service, None, "wrong")
 
 
+def test_inactive_user_is_not_authenticated() -> None:
+    service = _credential_service()
+    service.get_user.return_value = SimpleNamespace(
+        id=7, role=UserRole.USER, is_active=False
+    )
+
+    assert not credentials_valid(service, "Bearer session", None)
+
+
 def _fake_state(enable_auth: bool) -> SimpleNamespace:
-    service = MagicMock()
-    service.validate_session.side_effect = lambda token: object() if token == "good" else None
-    service.validate_api_key.side_effect = lambda key: object() if key == "key" else None
     return SimpleNamespace(
         runtime=SimpleNamespace(config=SimpleNamespace(enable_auth=enable_auth)),
-        auth_service=service,
+        auth_service=_credential_service(),
     )
 
 
@@ -112,7 +132,7 @@ def test_middleware_accepts_a_valid_session(monkeypatch) -> None:
 
     # The route itself does not exist; a 404 proves the request got past auth.
     response = client.get(
-        "/definitely-not-a-route", headers={"Authorization": "Bearer good"}
+        "/definitely-not-a-route", headers={"Authorization": "Bearer session"}
     )
 
     assert response.status_code == 404
@@ -250,9 +270,7 @@ def test_rate_limit_middleware_is_disabled_by_default(monkeypatch) -> None:
 
 
 def test_websocket_credentials_accept_header_or_query() -> None:
-    service = MagicMock()
-    service.validate_session.side_effect = lambda token: object() if token == "session" else None
-    service.validate_api_key.side_effect = lambda key: object() if key == "key" else None
+    service = _credential_service()
 
     assert websocket_credentials_valid(service, {"authorization": "Bearer session"}, {})
     assert websocket_credentials_valid(service, {"x-api-key": "key"}, {})
@@ -262,7 +280,7 @@ def test_websocket_credentials_accept_header_or_query() -> None:
 
 
 def test_websocket_credentials_reject_missing_or_invalid() -> None:
-    service = MagicMock()
+    service = _credential_service()
     service.validate_session.return_value = None
     service.validate_api_key.return_value = None
 
@@ -286,7 +304,7 @@ def test_websocket_accepts_query_token_when_auth_is_enabled(monkeypatch) -> None
     monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=True))
     client = TestClient(server.app)
 
-    with client.websocket_connect("/ws?token=good") as websocket:
+    with client.websocket_connect("/ws?token=session") as websocket:
         websocket.send_json({"hello": "world"})
         message = websocket.receive_json()
 

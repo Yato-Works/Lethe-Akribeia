@@ -126,6 +126,20 @@ class Topic(BaseModel):
         return self.path
 
 
+class LegacyOwnerClaim(BaseModel):
+    """Outcome of assigning owner-less rows to the first admin.
+
+    ``*_skipped`` counts rows that could not be adopted because the admin
+    already has a project/topic with the same name/path. Those rows stay in the
+    unowned namespace instead of being merged destructively.
+    """
+
+    projects_claimed: int = 0
+    topics_claimed: int = 0
+    projects_skipped: int = 0
+    topics_skipped: int = 0
+
+
 class Conversation(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

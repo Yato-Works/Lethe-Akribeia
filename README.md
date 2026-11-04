@@ -330,10 +330,11 @@ These are current, measured, and mostly queued for the next milestones.
   Optional hardening exists: `LETHE_RATE_LIMIT=<requests/minute>` enables an
   in-process sliding-window limiter (per worker, not distributed), and
   `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS. Projects and
-  topics now carry an `owner_id` with owner-scoped uniqueness, but API routes do
-  not pass the authenticated user through yet, so enforced per-user isolation is
-  still missing. TLS/rate limiting are not exercised against a real deployment in
-  CI.
+  topics carry an `owner_id` with owner-scoped uniqueness, and the middleware now
+  passes the authenticated user through to topic-path routes, but direct-id routes
+  (conversations, memories, associations) are still unscoped, so complete per-user
+  isolation is not enforced yet. TLS/rate limiting are not exercised against a real
+  deployment in CI.
 - **Benchmark scripts need local models** (Ollama, a reader model, optionally
   embeddings). CI runs unit tests only; it does not reproduce the tables.
 
@@ -476,8 +477,9 @@ Still queued:
 1. Merge the research and product packages; shrink the 95-method facade. (Measured
    note: all 10 `compiler/stages` classes are wired into the default pipeline; no
    dead stage module was found.)
-2. **Per-user isolation.** Rate limiting, auth, and TLS are per-process; stores do
-   not partition rows by owner.
+2. **Per-user isolation.** Rate limiting, auth, and TLS are per-process. Topic-path
+   routes are owner-scoped now, but direct-id routes (conversations, memories,
+   associations) still lack ownership checks, so isolation is incomplete.
 3. **Live deployment verification.** The Kubernetes manifests have not been applied
    to a real cluster, and TLS/rate limiting have not been load-tested.
 

@@ -12,6 +12,7 @@ from artificial_memory.core.models import (
     Conversation,
     ConversationStatus,
     Decision,
+    LegacyOwnerClaim,
     Memory,
     MemoryStatus,
     MemoryType,
@@ -46,6 +47,9 @@ class MemoryStore(Protocol):
 
     @abstractmethod
     def update_project(self, project: Project) -> Project: ...
+
+    @abstractmethod
+    def claim_unowned_projects_and_topics(self, owner_id: int) -> LegacyOwnerClaim: ...
 
     # Topic operations
     @abstractmethod

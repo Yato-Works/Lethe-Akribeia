@@ -21,6 +21,7 @@ from artificial_memory.core.models import (
     Decision,
     EvolutionEventRecord,
     IRType,
+    LegacyOwnerClaim,
     Memory,
     MemoryStatus,
     MemoryType,
@@ -537,6 +538,54 @@ class SQLiteMemoryStore:
                  int(project.is_active), project.id)
             )
         return project
+
+    def claim_unowned_projects_and_topics(self, owner_id: int) -> LegacyOwnerClaim:
+        """Adopt owner-less projects/topics for ``owner_id``.
+
+        Rows that would collide with an existing owned project name or topic
+        path are left unowned rather than merged or renamed. The operation is
+        idempotent, so it is safe to retry on every startup.
+        """
+        with self._transaction() as conn:
+            before_projects = conn.execute(
+                "SELECT COUNT(*) FROM projects WHERE owner_id IS NULL"
+            ).fetchone()[0]
+            before_topics = conn.execute(
+                "SELECT COUNT(*) FROM topics WHERE owner_id IS NULL"
+            ).fetchone()[0]
+
+            conn.execute(
+                """UPDATE projects SET owner_id = ?
+                   WHERE owner_id IS NULL
+                     AND NOT EXISTS (
+                         SELECT 1 FROM projects AS owned
+                         WHERE owned.owner_id = ? AND owned.name = projects.name
+                     )""",
+                (owner_id, owner_id),
+            )
+            conn.execute(
+                """UPDATE topics SET owner_id = ?
+                   WHERE owner_id IS NULL
+                     AND NOT EXISTS (
+                         SELECT 1 FROM topics AS owned
+                         WHERE owned.owner_id = ? AND owned.path = topics.path
+                     )""",
+                (owner_id, owner_id),
+            )
+
+            after_projects = conn.execute(
+                "SELECT COUNT(*) FROM projects WHERE owner_id IS NULL"
+            ).fetchone()[0]
+            after_topics = conn.execute(
+                "SELECT COUNT(*) FROM topics WHERE owner_id IS NULL"
+            ).fetchone()[0]
+
+        return LegacyOwnerClaim(
+            projects_claimed=before_projects - after_projects,
+            topics_claimed=before_topics - after_topics,
+            projects_skipped=after_projects,
+            topics_skipped=after_topics,
+        )
 
     # Topic operations
     def create_topic(self, topic: Topic) -> Topic:

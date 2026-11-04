@@ -121,6 +121,20 @@ class AuthService:
             return None
         return self._row_to_user(row)
 
+    def first_admin(self) -> User | None:
+        """Return the lowest-id active admin, or ``None``.
+
+        Used to decide which account adopts pre-isolation (unowned) data. The
+        auth queries in this service are SQLite-only today.
+        """
+        row = self.store._conn.execute(  # type: ignore[attr-defined]  # SQLite-only, see docstring
+            "SELECT * FROM users WHERE role = ? AND is_active = 1 ORDER BY id LIMIT 1",
+            (UserRole.ADMIN.value,),
+        ).fetchone()
+        if not row:
+            return None
+        return self._row_to_user(row)
+
     def get_user_by_username(self, username: str) -> User | None:
         """Get user by username."""
         row = self.store._conn.execute(

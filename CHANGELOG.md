@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Authenticated principals and owner propagation.** The HTTP middleware and
+  `/ws` handshake now resolve a `Principal` (user id + role) from a session or
+  API key, set it on the request/socket state, and reject inactive or deleted
+  users even when their session row still exists. `request_owner_id()` feeds that
+  id into `/conversations/start`, every topic-path lookup (`/memory`, `/recall`,
+  `/recall/human`, `/recall/explain`, `/context`, `/consolidate`,
+  `/associations/analyze`, `/confidence`, `/temporal/*`, `/style/profile`,
+  `/vector/search`, `/vector/hybrid`) and `/chat`, `/chat/stream`, so an
+  authenticated user's projects and topics live in their own namespace. With
+  auth disabled the owner stays `None`, preserving the local/CLI unowned
+  namespace. Direct-id routes (messages, memory/association ids) are still not
+  ownership-checked; that is the next slice, so isolation is not complete yet.
+- **First-admin adoption of pre-isolation data.** On startup (and again when the
+  first admin registers) owner-less projects/topics are assigned to the
+  lowest-id active admin, idempotently. Rows whose name/path would collide with
+  the admin's existing data are left unowned and reported in a startup warning
+  instead of being merged destructively. This only runs when auth is enabled;
+  Postgres auth remains SQLite-only as documented.
 - **Owner-aware conversations and id-based message logging.** `ConversationManager`
   now takes an optional `owner_id` for `get_or_create_topic` /
   `start_conversation`, so an authenticated caller can create a project and topic
@@ -17,8 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   numbers come from the store. `/conversations/{id}/messages` and
   `/conversations/{id}/end` now act on the id in the path instead of whichever
   conversation was started last; this also fixes the missing `log_system` wrapper
-  that made `role="system"` raise `AttributeError`. API-level owner propagation is
-  still pending, so isolation is not enforced end to end yet.
+  that made `role="system"` raise `AttributeError`. Owner propagation to these
+  id-based routes is still pending.
 - **Owner-scoped project/topic storage (isolation groundwork).** `projects` and
   `topics` now carry a nullable `owner_id`, and their uniqueness is scoped to the
   owner: `(COALESCE(owner_id, 0), name)` and `(COALESCE(owner_id, 0), path)`.
@@ -27,8 +45,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   SQLite databases are migrated in place by rebuilding both tables, preserving
   ids, dependent memories/conversations, views, indexes and triggers, then
   running `PRAGMA foreign_key_check`; PostgreSQL gets the equivalent
-  `ALTER TABLE` + constraint swap. **The API does not propagate the authenticated
-  user yet, so this is storage groundwork, not enforced isolation.**
+  `ALTER TABLE` + constraint swap. Authenticated topic paths are now scoped, but
+  direct-id routes are still unscoped, so this is not complete isolation.
 - **Deterministic temporal anchor injection (measured, rejected — off by default).**
   `artificial_memory.temporal.anchor_injection` resolves relative time expressions
   ("yesterday", "two weeks ago", "last Friday") against the session date carried in
@@ -124,6 +142,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Japanese README now says v0.3.3 (it still said v0.3.2).
 
 ### Security
+- **Self-service admin registration is no longer honoured.** `/auth/register`
+  previously accepted `role="admin"` from any caller. With first-admin adoption
+  of legacy data that would let whoever registers first take over owner-less
+  projects/topics, so the first account now bootstraps as admin and every later
+  registration is a regular user. Multi-admin provisioning needs an
+  admin-authenticated endpoint, which does not exist yet.
 - **Conversation routes no longer share a global "current conversation".**
   `/conversations/{conversation_id}/messages` used to append to whichever
   conversation had been started most recently, so interleaved requests could
@@ -132,8 +156,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   handled in the next layer.
 - **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
   handshake accepts a session/API key from headers or query parameters and closes
-  with 1008 otherwise. TLS and rate limiting are now opt-in; API-level per-user
-  isolation remains queued.
+  with 1008 otherwise, then stores the resolved principal on the socket state.
+  TLS and rate limiting are now opt-in; direct-id routes still lack ownership
+  checks.
 - **`/chat` and `/chat/stream` now reject empty/whitespace-only and oversized
   messages with a 400**, using the exported `MAX_CHAT_MESSAGE_LENGTH`;
   `/cli/execute` enforces `MAX_CLI_COMMAND_LENGTH`. The earlier draft also stripped

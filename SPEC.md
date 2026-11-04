@@ -193,9 +193,12 @@ optionally embeddings). CI runs unit tests only and does **not** reproduce the t
 
 - Authentication is **disabled by default** (`enable_auth=False`) for local development.
 - API binds `127.0.0.1` by default and CORS defaults to localhost origins.
-- **Per-user isolation is not enforced yet.** `projects` and `topics` carry an
-  `owner_id` with owner-scoped uniqueness, but API routes do not propagate the
-  authenticated user, so the service is still single-tenant at the HTTP boundary.
+- **Per-user isolation is partial.** `projects` and `topics` carry an `owner_id`
+  with owner-scoped uniqueness, and authenticated requests are now scoped to the
+  caller on topic-path routes (`/memory`, `/recall`, `/context`, `/chat`, …).
+  Routes that address conversations, memories or associations by numeric id are
+  **not** ownership-checked yet, so the service is not safe for mutually
+  untrusted tenants.
 - Optional in-process rate limiting: `LETHE_RATE_LIMIT=<requests/minute>` (0 or unset
   disables). It is per worker, not distributed; behind N uvicorn workers each worker
   has its own budget.

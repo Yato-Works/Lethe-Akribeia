@@ -278,8 +278,13 @@ class LLMManager:
         stream: bool = False,
         use_context: bool = True,
         recall_level: int = 2,
+        owner_id: int | None = None,
     ) -> dict[str, Any]:
-        """Send a message and get a response with full context."""
+        """Send a message and get a response with full context.
+
+        ``owner_id`` scopes topic resolution to the authenticated user's
+        namespace; ``None`` keeps the legacy unowned/local namespace.
+        """
         provider = self.get_provider(provider_name)
 
         # Get context if enabled
@@ -292,7 +297,7 @@ class LLMManager:
                 # Resolve topic
                 from artificial_memory.storage.conversation_logger import ConversationManager
                 conv_manager = ConversationManager(self.store)
-                topic = conv_manager.get_or_create_topic(topic_path)
+                topic = conv_manager.get_or_create_topic(topic_path, owner_id=owner_id)
                 topic_id = topic.id
 
             if conversation_id:
@@ -446,6 +451,7 @@ class LLMManager:
         temperature: float = 0.7,
         max_tokens: int = 4000,
         use_context: bool = True,
+        owner_id: int | None = None,
     ) -> AsyncGenerator[str, None]:
         """Stream chat response."""
         provider = self.get_provider(provider_name)
@@ -459,7 +465,7 @@ class LLMManager:
             if topic_path:
                 from artificial_memory.storage.conversation_logger import ConversationManager
                 conv_manager = ConversationManager(self.store)
-                topic = conv_manager.get_or_create_topic(topic_path)
+                topic = conv_manager.get_or_create_topic(topic_path, owner_id=owner_id)
                 topic_id = topic.id
 
             if conversation_id:
