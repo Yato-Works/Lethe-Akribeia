@@ -75,6 +75,8 @@ class PostgresConfig:
 class PostgresMemoryStore:
     """PostgreSQL/pgvector implementation of MemoryStore."""
 
+    dialect = "postgres"
+
     def __init__(self, config: PostgresConfig | str, pool: ConnectionPool | None = None):
         if isinstance(config, str):
             self.config = PostgresConfig.from_url(config)

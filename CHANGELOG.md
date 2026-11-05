@@ -32,6 +32,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/consolidate` now return 403 for authenticated non-admins, because they read
   or mutate data across every owner. With auth disabled they remain available
   for the single-user workflow.
+- **Auth tables work on PostgreSQL.** `AuthService` now emits dialect-specific
+  DDL (`BIGSERIAL` vs `AUTOINCREMENT`), translates `?` placeholders to `%s`,
+  uses `RETURNING id` for generated keys, and accepts either `datetime` objects
+  (psycopg) or ISO strings (sqlite3) when reading rows. Existing SQLite
+  databases are unchanged. The PostgreSQL path is covered by scripted-SQL unit
+  tests; it has not been run against a live server in CI.
 - **Owner-scoped cross-topic retrieval.** `MemoryStore.get_memories` now takes
   an optional `owner_id`, and recall, human recall, recall explanation, context
   building and confidence push that filter into SQL instead of scanning every
@@ -49,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lowest-id active admin, idempotently. Rows whose name/path would collide with
   the admin's existing data are left unowned and reported in a startup warning
   instead of being merged destructively. This only runs when auth is enabled;
-  Postgres auth remains SQLite-only as documented.
+  auth tables are created by `AuthService` on both SQLite and PostgreSQL.
 - **Owner-aware conversations and id-based message logging.** `ConversationManager`
   now takes an optional `owner_id` for `get_or_create_topic` /
   `start_conversation`, so an authenticated caller can create a project and topic
@@ -70,8 +76,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ids, dependent memories/conversations, views, indexes and triggers, then
   running `PRAGMA foreign_key_check`; PostgreSQL gets the equivalent
   `ALTER TABLE` + constraint swap. Authenticated topic paths and direct-id
-  routes are both owner-scoped, but auth itself remains SQLite-only, so this is
-  not complete isolation on PostgreSQL.
+  routes are both owner-scoped on either store; the PostgreSQL auth path is
+  dialect-aware but not verified against a live server, so treat it as
+  pre-production.
 - **Deterministic temporal anchor injection (measured, rejected — off by default).**
   `artificial_memory.temporal.anchor_injection` resolves relative time expressions
   ("yesterday", "two weeks ago", "last Friday") against the session date carried in

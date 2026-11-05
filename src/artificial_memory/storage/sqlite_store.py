@@ -40,6 +40,8 @@ from artificial_memory.core.models import (
 class SQLiteMemoryStore:
     """SQLite implementation of MemoryStore."""
 
+    dialect = "sqlite"
+
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)

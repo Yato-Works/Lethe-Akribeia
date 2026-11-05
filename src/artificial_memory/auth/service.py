@@ -35,13 +35,96 @@ class AuthService:
         self.jwt_secret = jwt_secret
         self._init_auth_tables()
 
+    @property
+    def _postgres(self) -> bool:
+        """Whether the backing store speaks PostgreSQL.
+
+        The store classes expose a ``dialect`` attribute. Anything else is
+        treated as SQLite so older test doubles keep working.
+        """
+        return getattr(self.store, "dialect", "sqlite") == "postgres"
+
+    def _sql(self, query: str) -> str:
+        """Translate SQLite ``?`` placeholders for PostgreSQL."""
+        return query.replace("?", "%s") if self._postgres else query
+
+    def _fetchone(self, query: str, params: tuple = ()):
+        if self._postgres:
+            with self.store._transaction() as conn:  # type: ignore[attr-defined]
+                return conn.execute(self._sql(query), params).fetchone()
+        return self.store._conn.execute(query, params).fetchone()  # type: ignore[attr-defined]
+
+    def _fetchall(self, query: str, params: tuple = ()):
+        if self._postgres:
+            with self.store._transaction() as conn:  # type: ignore[attr-defined]
+                return conn.execute(self._sql(query), params).fetchall()
+        return self.store._conn.execute(query, params).fetchall()  # type: ignore[attr-defined]
+
+    def _insert(self, conn, query: str, params: tuple) -> int:
+        """Insert a row and return its generated id on either dialect."""
+        if self._postgres:
+            row = conn.execute(self._sql(query) + " RETURNING id", params).fetchone()
+            return int(row["id"])
+        return int(conn.execute(query, params).lastrowid)
+
+    @staticmethod
+    def _as_datetime(value) -> datetime | None:
+        if value is None or isinstance(value, datetime):
+            return value
+        return datetime.fromisoformat(str(value))
+
     def _init_auth_tables(self):
-        """Initialize auth tables in SQLite."""
-        # This would normally be done via migrations
-        # For now, we'll create tables if they don't exist
-        with self.store._transaction() as conn:
-            conn.executescript("""
-                CREATE TABLE IF NOT EXISTS users (
+        """Create the auth tables if they do not exist.
+
+        The DDL is written once per dialect because SQLite's
+        ``INTEGER PRIMARY KEY AUTOINCREMENT`` and PostgreSQL's ``BIGSERIAL``
+        are not interchangeable.
+        """
+        if self._postgres:
+            statements = [
+                """CREATE TABLE IF NOT EXISTS users (
+                    id BIGSERIAL PRIMARY KEY,
+                    username TEXT NOT NULL UNIQUE,
+                    email TEXT NOT NULL UNIQUE,
+                    hashed_password TEXT NOT NULL,
+                    salt TEXT NOT NULL,
+                    role TEXT NOT NULL DEFAULT 'user',
+                    is_active BOOLEAN DEFAULT TRUE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    last_login TIMESTAMP
+                )""",
+                """CREATE TABLE IF NOT EXISTS api_keys (
+                    id BIGSERIAL PRIMARY KEY,
+                    user_id BIGINT NOT NULL REFERENCES users(id),
+                    name TEXT NOT NULL,
+                    key_hash TEXT NOT NULL,
+                    key_prefix TEXT NOT NULL,
+                    scopes TEXT DEFAULT '[]',
+                    is_active BOOLEAN DEFAULT TRUE,
+                    expires_at TIMESTAMP,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    last_used TIMESTAMP
+                )""",
+                """CREATE TABLE IF NOT EXISTS sessions (
+                    id TEXT PRIMARY KEY,
+                    user_id BIGINT NOT NULL REFERENCES users(id),
+                    token TEXT NOT NULL,
+                    expires_at TIMESTAMP NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    ip_address TEXT,
+                    user_agent TEXT
+                )""",
+                "CREATE INDEX IF NOT EXISTS idx_users_username ON users(username)",
+                "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
+                "CREATE INDEX IF NOT EXISTS idx_api_keys_user ON api_keys(user_id)",
+                "CREATE INDEX IF NOT EXISTS idx_api_keys_prefix ON api_keys(key_prefix)",
+                "CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token)",
+                "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)",
+            ]
+        else:
+            statements = [
+                """CREATE TABLE IF NOT EXISTS users (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     username TEXT NOT NULL UNIQUE,
                     email TEXT NOT NULL UNIQUE,
@@ -52,9 +135,8 @@ class AuthService:
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     last_login TIMESTAMP
-                );
-
-                CREATE TABLE IF NOT EXISTS api_keys (
+                )""",
+                """CREATE TABLE IF NOT EXISTS api_keys (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     user_id INTEGER NOT NULL REFERENCES users(id),
                     name TEXT NOT NULL,
@@ -65,9 +147,8 @@ class AuthService:
                     expires_at TIMESTAMP,
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     last_used TIMESTAMP
-                );
-
-                CREATE TABLE IF NOT EXISTS sessions (
+                )""",
+                """CREATE TABLE IF NOT EXISTS sessions (
                     id TEXT PRIMARY KEY,
                     user_id INTEGER NOT NULL REFERENCES users(id),
                     token TEXT NOT NULL,
@@ -75,15 +156,18 @@ class AuthService:
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                     ip_address TEXT,
                     user_agent TEXT
-                );
+                )""",
+                "CREATE INDEX IF NOT EXISTS idx_users_username ON users(username)",
+                "CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)",
+                "CREATE INDEX IF NOT EXISTS idx_api_keys_user ON api_keys(user_id)",
+                "CREATE INDEX IF NOT EXISTS idx_api_keys_prefix ON api_keys(key_prefix)",
+                "CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token)",
+                "CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)",
+            ]
 
-                CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
-                CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
-                CREATE INDEX IF NOT EXISTS idx_api_keys_user ON api_keys(user_id);
-                CREATE INDEX IF NOT EXISTS idx_api_keys_prefix ON api_keys(key_prefix);
-                CREATE INDEX IF NOT EXISTS idx_sessions_token ON sessions(token);
-                CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
-            """)
+        with self.store._transaction() as conn:  # type: ignore[attr-defined]
+            for statement in statements:
+                conn.execute(statement)
 
     # User management
     def create_user(
@@ -97,12 +181,12 @@ class AuthService:
         hashed, salt = hash_password(password)
 
         with self.store._transaction() as conn:
-            cursor = conn.execute(
+            user_id = self._insert(
+                conn,
                 """INSERT INTO users (username, email, hashed_password, salt, role)
                    VALUES (?, ?, ?, ?, ?)""",
-                (username, email, hashed, salt, role.value)
+                (username, email, hashed, salt, role.value),
             )
-            user_id = cursor.lastrowid
 
         return User(
             id=user_id,
@@ -114,9 +198,7 @@ class AuthService:
 
     def get_user(self, user_id: int) -> User | None:
         """Get user by ID."""
-        row = self.store._conn.execute(
-            "SELECT * FROM users WHERE id = ?", (user_id,)
-        ).fetchone()
+        row = self._fetchone("SELECT * FROM users WHERE id = ?", (user_id,))
         if not row:
             return None
         return self._row_to_user(row)
@@ -124,31 +206,26 @@ class AuthService:
     def first_admin(self) -> User | None:
         """Return the lowest-id active admin, or ``None``.
 
-        Used to decide which account adopts pre-isolation (unowned) data. The
-        auth queries in this service are SQLite-only today.
+        Used to decide which account adopts pre-isolation (unowned) data.
         """
-        row = self.store._conn.execute(  # type: ignore[attr-defined]  # SQLite-only, see docstring
-            "SELECT * FROM users WHERE role = ? AND is_active = 1 ORDER BY id LIMIT 1",
+        row = self._fetchone(
+            "SELECT * FROM users WHERE role = ? AND is_active = TRUE ORDER BY id LIMIT 1",
             (UserRole.ADMIN.value,),
-        ).fetchone()
+        )
         if not row:
             return None
         return self._row_to_user(row)
 
     def get_user_by_username(self, username: str) -> User | None:
         """Get user by username."""
-        row = self.store._conn.execute(
-            "SELECT * FROM users WHERE username = ?", (username,)
-        ).fetchone()
+        row = self._fetchone("SELECT * FROM users WHERE username = ?", (username,))
         if not row:
             return None
         return self._row_to_user(row)
 
     def get_user_by_email(self, email: str) -> User | None:
         """Get user by email."""
-        row = self.store._conn.execute(
-            "SELECT * FROM users WHERE email = ?", (email,)
-        ).fetchone()
+        row = self._fetchone("SELECT * FROM users WHERE email = ?", (email,))
         if not row:
             return None
         return self._row_to_user(row)
@@ -161,9 +238,9 @@ class AuthService:
             hashed_password=row["hashed_password"],
             role=UserRole(row["role"]),
             is_active=bool(row["is_active"]),
-            created_at=datetime.fromisoformat(row["created_at"]),
-            updated_at=datetime.fromisoformat(row["updated_at"]),
-            last_login=datetime.fromisoformat(row["last_login"]) if row["last_login"] else None,
+            created_at=self._as_datetime(row["created_at"]) or datetime.now(),
+            updated_at=self._as_datetime(row["updated_at"]) or datetime.now(),
+            last_login=self._as_datetime(row["last_login"]),
         )
 
     def authenticate(self, username: str, password: str) -> User | None:
@@ -173,18 +250,19 @@ class AuthService:
             return None
 
         # Get salt
-        row = self.store._conn.execute(
-            "SELECT salt FROM users WHERE id = ?", (user.id,)
-        ).fetchone()
+        row = self._fetchone("SELECT salt FROM users WHERE id = ?", (user.id,))
         if not row:
             return None
 
         if verify_password(password, user.hashed_password, row["salt"]):
             # Update last login
-            self.store._conn.execute(
-                "UPDATE users SET last_login = ? WHERE id = ?",
-                (datetime.now().isoformat(), user.id)
-            )
+            now = datetime.now()
+            with self.store._transaction() as conn:
+                conn.execute(
+                    self._sql("UPDATE users SET last_login = ? WHERE id = ?"),
+                    (now.isoformat(), user.id),
+                )
+            user.last_login = now
             return user
         return None
 
@@ -193,17 +271,19 @@ class AuthService:
         user.updated_at = datetime.now()
         with self.store._transaction() as conn:
             conn.execute(
-                """UPDATE users SET username = ?, email = ?, role = ?,
-                   is_active = ?, updated_at = ? WHERE id = ?""",
+                self._sql(
+                    """UPDATE users SET username = ?, email = ?, role = ?,
+                       is_active = ?, updated_at = ? WHERE id = ?"""
+                ),
                 (user.username, user.email, user.role.value,
-                 int(user.is_active), user.updated_at.isoformat(), user.id)
+                 bool(user.is_active), user.updated_at.isoformat(), user.id)
             )
         return user
 
     def delete_user(self, user_id: int) -> bool:
         """Delete a user."""
         with self.store._transaction() as conn:
-            cursor = conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
+            cursor = conn.execute(self._sql("DELETE FROM users WHERE id = ?"), (user_id,))
             return cursor.rowcount > 0
 
     # API Key management
@@ -220,13 +300,13 @@ class AuthService:
         expires_at = datetime.now() + timedelta(days=expires_days)
 
         with self.store._transaction() as conn:
-            cursor = conn.execute(
+            key_id = self._insert(
+                conn,
                 """INSERT INTO api_keys (user_id, name, key_hash, key_prefix, scopes, expires_at)
                    VALUES (?, ?, ?, ?, ?, ?)""",
                 (user_id, name, key_hash, key_prefix,
-                 json.dumps(scopes or []), expires_at.isoformat())
+                 json.dumps(scopes or []), expires_at.isoformat()),
             )
-            key_id = cursor.lastrowid
 
         api_key = APIKey(
             id=key_id,
@@ -241,49 +321,46 @@ class AuthService:
 
     def get_api_key(self, key_id: int) -> APIKey | None:
         """Get API key by ID."""
-        row = self.store._conn.execute(
-            "SELECT * FROM api_keys WHERE id = ?", (key_id,)
-        ).fetchone()
+        row = self._fetchone("SELECT * FROM api_keys WHERE id = ?", (key_id,))
         if not row:
             return None
         return self._row_to_api_key(row)
 
     def get_api_key_by_hash(self, key_hash: str) -> APIKey | None:
         """Get API key by hash."""
-        row = self.store._conn.execute(
-            "SELECT * FROM api_keys WHERE key_hash = ?", (key_hash,)
-        ).fetchone()
+        row = self._fetchone("SELECT * FROM api_keys WHERE key_hash = ?", (key_hash,))
         if not row:
             return None
         return self._row_to_api_key(row)
 
     def _row_to_api_key(self, row) -> APIKey:
-        import json
+        scopes = row["scopes"]
+        if isinstance(scopes, str):
+            scopes = json.loads(scopes)
         return APIKey(
             id=row["id"],
             user_id=row["user_id"],
             name=row["name"],
             key_hash=row["key_hash"],
             key_prefix=row["key_prefix"],
-            scopes=json.loads(row["scopes"]),
+            scopes=scopes or [],
             is_active=bool(row["is_active"]),
-            expires_at=datetime.fromisoformat(row["expires_at"]) if row["expires_at"] else None,
-            created_at=datetime.fromisoformat(row["created_at"]),
-            last_used=datetime.fromisoformat(row["last_used"]) if row["last_used"] else None,
+            expires_at=self._as_datetime(row["expires_at"]),
+            created_at=self._as_datetime(row["created_at"]) or datetime.now(),
+            last_used=self._as_datetime(row["last_used"]),
         )
 
     def list_user_api_keys(self, user_id: int) -> list[APIKey]:
         """List all API keys for a user."""
-        rows = self.store._conn.execute(
-            "SELECT * FROM api_keys WHERE user_id = ?", (user_id,)
-        ).fetchall()
+        rows = self._fetchall("SELECT * FROM api_keys WHERE user_id = ?", (user_id,))
         return [self._row_to_api_key(row) for row in rows]
 
     def revoke_api_key(self, key_id: int) -> bool:
         """Revoke an API key."""
         with self.store._transaction() as conn:
             cursor = conn.execute(
-                "UPDATE api_keys SET is_active = 0 WHERE id = ?", (key_id,)
+                self._sql("UPDATE api_keys SET is_active = ? WHERE id = ?"),
+                (False, key_id),
             )
             return cursor.rowcount > 0
 
@@ -299,10 +376,13 @@ class AuthService:
             return None
 
         # Update last used
-        self.store._conn.execute(
-            "UPDATE api_keys SET last_used = ? WHERE id = ?",
-            (datetime.now().isoformat(), api_key.id)
-        )
+        now = datetime.now()
+        with self.store._transaction() as conn:
+            conn.execute(
+                self._sql("UPDATE api_keys SET last_used = ? WHERE id = ?"),
+                (now.isoformat(), api_key.id),
+            )
+        api_key.last_used = now
 
         return api_key
 
@@ -323,8 +403,10 @@ class AuthService:
 
         with self.store._transaction() as conn:
             conn.execute(
-                """INSERT INTO sessions (id, user_id, token, expires_at, ip_address, user_agent)
-                   VALUES (?, ?, ?, ?, ?, ?)""",
+                self._sql(
+                    """INSERT INTO sessions (id, user_id, token, expires_at, ip_address, user_agent)
+                       VALUES (?, ?, ?, ?, ?, ?)"""
+                ),
                 (session.id, user_id, session.token, session.expires_at.isoformat(),
                  session.ip_address, session.user_agent)
             )
@@ -333,20 +415,21 @@ class AuthService:
 
     def get_session(self, token: str) -> Session | None:
         """Get session by token."""
-        row = self.store._conn.execute(
-            "SELECT * FROM sessions WHERE token = ?", (token,)
-        ).fetchone()
+        row = self._fetchone("SELECT * FROM sessions WHERE token = ?", (token,))
         if not row:
             return None
         return self._row_to_session(row)
 
     def _row_to_session(self, row) -> Session:
+        expires_at = self._as_datetime(row["expires_at"])
+        if expires_at is None:
+            raise ValueError("session row is missing expires_at")
         return Session(
             id=row["id"],
             user_id=row["user_id"],
             token=row["token"],
-            expires_at=datetime.fromisoformat(row["expires_at"]),
-            created_at=datetime.fromisoformat(row["created_at"]),
+            expires_at=expires_at,
+            created_at=self._as_datetime(row["created_at"]) or datetime.now(),
             ip_address=row["ip_address"],
             user_agent=row["user_agent"],
         )
@@ -361,13 +444,15 @@ class AuthService:
     def revoke_session(self, token: str) -> bool:
         """Revoke a session."""
         with self.store._transaction() as conn:
-            cursor = conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
+            cursor = conn.execute(self._sql("DELETE FROM sessions WHERE token = ?"), (token,))
             return cursor.rowcount > 0
 
     def revoke_user_sessions(self, user_id: int) -> int:
         """Revoke all sessions for a user."""
         with self.store._transaction() as conn:
-            cursor = conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
+            cursor = conn.execute(
+                self._sql("DELETE FROM sessions WHERE user_id = ?"), (user_id,)
+            )
             return cursor.rowcount
 
 
