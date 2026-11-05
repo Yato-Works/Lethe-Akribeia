@@ -42,9 +42,9 @@ within **7 days**.
   and authenticated requests are scoped to the caller on topic-path routes,
   direct-id routes (conversations, memories, associations, confidence) and
   vector search results. Global metrics/consolidation/vector-index endpoints
-  require an admin, and topic-less recall/context/confidence is rejected while
-  auth is on. Isolation depends on auth being enabled, and auth is SQLite-only:
-  do not run mutually untrusted tenants on PostgreSQL.
+  require an admin, and topic-less recall/context/confidence is scoped to the
+  caller's topics while auth is on. Isolation depends on auth being enabled, and
+  auth is SQLite-only: do not run mutually untrusted tenants on PostgreSQL.
 - **Data at rest**: memory stores (SQLite / PostgreSQL) are not encrypted by
   the runtime. Use disk-level encryption for sensitive deployments.
 - **Federation**: memory exchange between nodes is experimental; do not rely

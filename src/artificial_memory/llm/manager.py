@@ -310,10 +310,15 @@ class LLMManager:
                 current_memories = self.store.get_memories(
                     topic_id=topic_id,
                     is_current=True,
-                    status="active"
+                    status="active",
+                    owner_id=owner_id,
                 )
                 context = self.context_builder.build_context(
-                    user_message, topic_id, max_tokens=4000, current_memories=current_memories
+                    user_message,
+                    topic_id,
+                    max_tokens=4000,
+                    current_memories=current_memories,
+                    owner_id=owner_id,
                 )
 
         # Deterministic co-processor pre-pass: commit the answer directly from
@@ -475,10 +480,17 @@ class LLMManager:
 
             if topic_id:
                 current_memories = self.store.get_memories(
-                    topic_id=topic_id, is_current=True, status="active"
+                    topic_id=topic_id,
+                    is_current=True,
+                    status="active",
+                    owner_id=owner_id,
                 )
                 context = self.context_builder.build_context(
-                    user_message, topic_id, max_tokens=4000, current_memories=current_memories
+                    user_message,
+                    topic_id,
+                    max_tokens=4000,
+                    current_memories=current_memories,
+                    owner_id=owner_id,
                 )
 
         messages = []

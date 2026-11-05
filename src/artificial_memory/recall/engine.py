@@ -71,12 +71,17 @@ class BasicRecallEngine:
         topic_id: int | None = None,
         level: RecallLevel = RecallLevel.CURRENT_ONLY,
         max_tokens: int = 4000,
+        owner_id: int | None = None,
     ) -> tuple[list[Memory], int]:
-        """Recall memories based on query and level."""
+        """Recall memories based on query and level.
+
+        ``owner_id`` restricts the candidate pool to that user's topics, so a
+        topic-less recall cannot rank another owner's memories.
+        """
         start_time = time.time()
 
         # Get candidate memories based on level
-        candidates = self._get_candidates(query, topic_id, level)
+        candidates = self._get_candidates(query, topic_id, level, owner_id)
 
         # Lexical channel: the level-based pool is query-independent and capped,
         # so on a large topic the answer may never be a candidate at all.  Pull
@@ -87,6 +92,7 @@ class BasicRecallEngine:
                 topic_id=topic_id,
                 status=MemoryStatus.ACTIVE,
                 limit=self.lexical_candidate_limit,
+                owner_id=owner_id,
             ):
                 if memory.id not in seen:
                     seen.add(memory.id)
@@ -121,7 +127,8 @@ class BasicRecallEngine:
         self,
         query: str,
         topic_id: int | None,
-        level: RecallLevel
+        level: RecallLevel,
+        owner_id: int | None = None,
     ) -> list[Memory]:
         """Get candidate memories based on recall level."""
         candidates = []
@@ -132,7 +139,8 @@ class BasicRecallEngine:
                 topic_id=topic_id,
                 is_current=True,
                 status=MemoryStatus.ACTIVE,
-                limit=50
+                limit=50,
+                owner_id=owner_id,
             )
             candidates.extend(memories)
 
@@ -143,7 +151,8 @@ class BasicRecallEngine:
                     topic_id=topic_id,
                     resolution=res,
                     status=MemoryStatus.ACTIVE,
-                    limit=30
+                    limit=30,
+                    owner_id=owner_id,
                 )
                 candidates.extend(memories)
 
@@ -153,7 +162,8 @@ class BasicRecallEngine:
                 topic_id=topic_id,
                 resolution=ResolutionLevel.EPISODE,
                 status=MemoryStatus.ACTIVE,
-                limit=40
+                limit=40,
+                owner_id=owner_id,
             )
             candidates.extend(memories)
             # Also include semantic for context
@@ -161,7 +171,8 @@ class BasicRecallEngine:
                 topic_id=topic_id,
                 resolution=ResolutionLevel.SEMANTIC,
                 status=MemoryStatus.ACTIVE,
-                limit=20
+                limit=20,
+                owner_id=owner_id,
             )
             candidates.extend(semantic)
 
@@ -171,7 +182,8 @@ class BasicRecallEngine:
                 topic_id=topic_id,
                 resolution=ResolutionLevel.LIGHT,
                 status=MemoryStatus.ACTIVE,
-                limit=30
+                limit=30,
+                owner_id=owner_id,
             )
             candidates.extend(memories)
             # Include episode and semantic
@@ -180,7 +192,8 @@ class BasicRecallEngine:
                     topic_id=topic_id,
                     resolution=res,
                     status=MemoryStatus.ACTIVE,
-                    limit=15
+                    limit=15,
+                    owner_id=owner_id,
                 )
                 candidates.extend(memories)
 
@@ -192,7 +205,8 @@ class BasicRecallEngine:
                     topic_id=topic_id,
                     resolution=res,
                     status=MemoryStatus.ACTIVE,
-                    limit=20
+                    limit=20,
+                    owner_id=owner_id,
                 )
                 candidates.extend(memories)
 

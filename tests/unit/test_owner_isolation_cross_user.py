@@ -15,7 +15,8 @@ import pytest
 import artificial_memory.api.server as server
 from artificial_memory.auth.models import UserRole
 from artificial_memory.auth.service import AuthService
-from artificial_memory.core.models import Memory, MemoryType
+from artificial_memory.core.models import Memory, MemoryType, ResolutionLevel
+from artificial_memory.recall.engine import BasicRecallEngine
 from artificial_memory.storage.conversation_logger import ConversationManager
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
 
@@ -41,6 +42,7 @@ def cross_user(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         Memory(
             topic_id=alice_conv.topic_id,
             memory_type=MemoryType.EPISODE,
+            resolution=ResolutionLevel.EPISODE,
             content="alice secret",
         )
     )
@@ -48,6 +50,7 @@ def cross_user(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         Memory(
             topic_id=bob_conv.topic_id,
             memory_type=MemoryType.EPISODE,
+            resolution=ResolutionLevel.EPISODE,
             content="bob secret",
         )
     )
@@ -58,6 +61,7 @@ def cross_user(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         store=store,
         conversation_manager=manager,
         memory_compiler=SimpleNamespace(process_message=lambda *args: []),
+        recall_engine=BasicRecallEngine(store),
         association_engine=SimpleNamespace(
             find_association_path=lambda *args: [],
             analyze_and_create_associations=lambda topic_id: [],
@@ -169,22 +173,15 @@ def test_conversation_routes_reject_another_user(cross_user) -> None:
     assert cross_user.store.get_messages(bob_conv.id) == []
 
 
-def test_aggregate_retrieval_requires_a_topic(cross_user) -> None:
-    alice = _headers(cross_user.alice_session)
-
-    recall = cross_user.client.post(
-        "/recall", json={"query": "secret"}, headers=alice
-    )
-    context = cross_user.client.post(
-        "/context", json={"query": "secret"}, headers=alice
-    )
-    confidence = cross_user.client.post(
-        "/confidence", json={"query": "secret"}, headers=alice
+def test_aggregate_retrieval_is_owner_scoped_without_a_topic(cross_user) -> None:
+    response = cross_user.client.post(
+        "/recall",
+        json={"query": "secret"},
+        headers=_headers(cross_user.alice_session),
     )
 
-    assert recall.status_code == 400
-    assert context.status_code == 400
-    assert confidence.status_code == 400
+    assert response.status_code == 200
+    assert [m["content"] for m in response.json()["memories"]] == ["alice secret"]
 
 
 def test_vector_search_filters_other_users_hits(cross_user) -> None:

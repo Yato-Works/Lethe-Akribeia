@@ -199,9 +199,9 @@ optionally embeddings). CI runs unit tests only and does **not** reproduce the t
   (`/conversations/{id}`, `/memory/{id}`, `/associations/...`, `/confidence/...`,
   `/style/reconstruct`) and vector search results. Global metrics, consolidation
   and vector-index endpoints require an admin, and topic-less
-  recall/context/confidence is rejected while auth is on. Authentication itself
-  is SQLite-only, so PostgreSQL deployments cannot enable isolation yet; do not
-  run mutually untrusted tenants on Postgres.
+  recall/context/confidence is scoped to the caller's topics while auth is on.
+  Authentication itself is SQLite-only, so PostgreSQL deployments cannot enable
+  isolation yet; do not run mutually untrusted tenants on Postgres.
 - Optional in-process rate limiting: `LETHE_RATE_LIMIT=<requests/minute>` (0 or unset
   disables). It is per worker, not distributed; behind N uvicorn workers each worker
   has its own budget.

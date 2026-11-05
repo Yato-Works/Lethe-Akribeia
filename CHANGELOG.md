@@ -32,11 +32,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/consolidate` now return 403 for authenticated non-admins, because they read
   or mutate data across every owner. With auth disabled they remain available
   for the single-user workflow.
-- **Unscoped retrieval is refused instead of leaking.** While auth is enabled,
-  `/recall`, `/recall/human`, `/recall/explain`, `/context` and `/confidence`
-  require `topic_path` (400 otherwise), and `/vector/search` +
-  `/vector/hybrid` filter hits whose memory belongs to another owner. A
-  topic-less query previously ranked every user's memories.
+- **Owner-scoped cross-topic retrieval.** `MemoryStore.get_memories` now takes
+  an optional `owner_id`, and recall, human recall, recall explanation, context
+  building and confidence push that filter into SQL instead of scanning every
+  topic. While auth is enabled, a topic-less `/recall`, `/recall/human`,
+  `/recall/explain`, `/context` or `/confidence` request now ranks only the
+  caller's topics (unowned rows stay in the local/CLI namespace and remain
+  invisible to authenticated callers) rather than returning 400.
+  `/vector/search` and `/vector/hybrid` still drop hits whose memory belongs to
+  another owner. `LLMManager.chat` / `chat_stream` pass the owner into the
+  current-memory lookup and context builder, and `ConversationManager` creates
+  projects/topics only in the exact owner namespace, so an unowned caller cannot
+  reuse an owned row just because it has the same name/path.
 - **First-admin adoption of pre-isolation data.** On startup (and again when the
   first admin registers) owner-less projects/topics are assigned to the
   lowest-id active admin, idempotently. Rows whose name/path would collide with
@@ -62,8 +69,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   SQLite databases are migrated in place by rebuilding both tables, preserving
   ids, dependent memories/conversations, views, indexes and triggers, then
   running `PRAGMA foreign_key_check`; PostgreSQL gets the equivalent
-  `ALTER TABLE` + constraint swap. Authenticated topic paths are now scoped, but
-  direct-id routes are still unscoped, so this is not complete isolation.
+  `ALTER TABLE` + constraint swap. Authenticated topic paths and direct-id
+  routes are both owner-scoped, but auth itself remains SQLite-only, so this is
+  not complete isolation on PostgreSQL.
 - **Deterministic temporal anchor injection (measured, rejected — off by default).**
   `artificial_memory.temporal.anchor_injection` resolves relative time expressions
   ("yesterday", "two weeks ago", "last Friday") against the session date carried in
@@ -175,13 +183,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/conversations/{conversation_id}/messages` used to append to whichever
   conversation had been started most recently, so interleaved requests could
   write into another user's conversation and `/end` closed the wrong one. Both
-  routes now use the id from the path. Full per-user authorization is still
-  handled in the next layer.
+  routes now use the id from the path, with per-user authorization layered on
+  top.
 - **Direct-id reads and writes are owner-checked.** Conversation messages/end,
   memory detail/expand, association and confidence-by-id, association paths and
   style reconstruction return 404 when the resolved owner is not the caller.
   Global metrics/consolidation/vector-index endpoints require an admin, and
-  topic-less recall/context/confidence is refused for authenticated callers
+  topic-less retrieval is owner-scoped (see the cross-topic entry above)
   instead of scanning every owner's memories.
 - **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
   handshake accepts a session/API key from headers or query parameters and closes

@@ -632,31 +632,41 @@ async def test_topicless_consolidation_requires_admin(tmp_path: Path) -> None:
     finally:
         store.close()
 
-async def test_aggregate_retrieval_requires_topic_when_authenticated(
+async def test_aggregate_retrieval_passes_owner_without_topic(
     tmp_path: Path,
 ) -> None:
     store = SQLiteMemoryStore(tmp_path / "memory.db")
     try:
-        state = SimpleNamespace(store=store)
+        captured: dict[str, tuple] = {}
+
+        def fake_recall(query, topic_id, level, max_tokens=4000, owner_id=None):
+            captured["recall"] = (topic_id, owner_id)
+            return [], 0
+
+        state = SimpleNamespace(
+            store=store,
+            recall_engine=SimpleNamespace(recall=fake_recall),
+            context_builder=SimpleNamespace(
+                build_context=lambda *args, **kwargs: captured.setdefault(
+                    "context", kwargs.get("owner_id")
+                ) or "",
+                get_context_stats=lambda: {},
+            ),
+        )
         user = _request_with_owner(1)
 
-        with pytest.raises(HTTPException) as exc_info:
-            await server.recall(
-                server.RecallRequest(query="anything"), user, state
-            )
-        assert exc_info.value.status_code == 400
+        await server.recall(server.RecallRequest(query="anything"), user, state)
+        assert captured["recall"] == (None, 1)
 
-        with pytest.raises(HTTPException) as exc_info:
-            await server.build_context(
-                server.ContextRequest(query="anything"), user, state
-            )
-        assert exc_info.value.status_code == 400
+        await server.build_context(
+            server.ContextRequest(query="anything"), user, state
+        )
+        assert captured["context"] == 1
 
-        with pytest.raises(HTTPException) as exc_info:
-            await server.compute_confidence(
-                server.ConfidenceRequest(query="anything"), user, state
-            )
-        assert exc_info.value.status_code == 400
+        await server.compute_confidence(
+            server.ConfidenceRequest(query="anything"), user, state
+        )
+        assert captured["recall"] == (None, 1)
     finally:
         store.close()
 

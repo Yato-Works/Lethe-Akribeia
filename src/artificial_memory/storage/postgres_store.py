@@ -663,12 +663,18 @@ class PostgresMemoryStore:
         is_current: bool | None = None,
         limit: int = 100,
         offset: int = 0,
+        owner_id: int | None = None,
     ) -> list[Memory]:
         query = "SELECT * FROM memories WHERE 1=1"
         params = []
         if topic_id is not None:
             query += " AND topic_id = %s"
             params.append(topic_id)
+        if owner_id is not None:
+            # Scope to topics owned by this user; unowned topics stay in the
+            # local/CLI namespace and are invisible to authenticated callers.
+            query += " AND topic_id IN (SELECT id FROM topics WHERE owner_id = %s)"
+            params.append(owner_id)
         if memory_type is not None:
             query += " AND memory_type = %s"
             params.append(memory_type.value)

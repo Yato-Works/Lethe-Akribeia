@@ -138,6 +138,12 @@ class ConversationManager:
 
     def _ensure_project(self, project_name: str, owner_id: int | None) -> Project:
         project = self.store.get_project_by_name(project_name, owner_id=owner_id)
+        # ``get_project_by_name(owner_id=None)`` means "any owner, unowned
+        # first". For creation we need the exact namespace: an unowned caller
+        # must not adopt another user's project just because no unowned row
+        # exists yet.
+        if project is not None and project.owner_id != owner_id:
+            project = None
         if not project:
             project = Project(
                 name=project_name,
@@ -146,6 +152,12 @@ class ConversationManager:
             )
             project = self.store.create_project(project)
         return project
+
+    def _get_topic(self, path: str, owner_id: int | None) -> Topic | None:
+        topic = self.store.get_topic_by_path(path, owner_id=owner_id)
+        if topic is not None and topic.owner_id != owner_id:
+            return None
+        return topic
 
     def get_or_create_topic(
         self,
@@ -160,7 +172,7 @@ class ConversationManager:
         """
         project = self._ensure_project(project_name, owner_id)
 
-        topic = self.store.get_topic_by_path(path, owner_id=owner_id)
+        topic = self._get_topic(path, owner_id)
         if topic:
             return topic
 
@@ -171,7 +183,7 @@ class ConversationManager:
 
         for part in parts:
             current_path = f"{current_path}/{part}" if current_path else part
-            topic = self.store.get_topic_by_path(current_path, owner_id=owner_id)
+            topic = self._get_topic(current_path, owner_id)
             if not topic:
                 topic = Topic(
                     project_id=project.id,

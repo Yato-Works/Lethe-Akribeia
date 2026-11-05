@@ -24,7 +24,7 @@ class _RecallEngine:
     def __init__(self, by_level):
         self.by_level = by_level
 
-    def recall(self, query, topic_id, level, max_tokens=4000):
+    def recall(self, query, topic_id, level, max_tokens=4000, owner_id=None):
         return self.by_level.get(level, []), 0
 
 

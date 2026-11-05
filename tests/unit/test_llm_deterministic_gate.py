@@ -22,8 +22,15 @@ COUNT_QUESTION = "How many dogs does Caroline have?"
 COUNT_ANSWER = "two, 2"
 
 
+class FakeProject:
+    def __init__(self, owner_id=None):
+        self.id = 1
+        self.owner_id = owner_id
+
+
 class FakeTopic:
     id = 42
+    owner_id = None
 
 
 class FakeStore:
@@ -31,9 +38,10 @@ class FakeStore:
 
     def __init__(self):
         self.token_usages: list[TokenUsage] = []
+        self.memory_owner_ids: list[int | None] = []
 
     def get_project_by_name(self, name, owner_id=None):
-        return {"id": 1}
+        return FakeProject(owner_id)
 
     def create_project(self, project):
         project.id = 1
@@ -47,6 +55,7 @@ class FakeStore:
         return topic
 
     def get_memories(self, **kwargs):
+        self.memory_owner_ids.append(kwargs.get("owner_id"))
         return []
 
     def log_token_usage(self, usage):
@@ -55,7 +64,11 @@ class FakeStore:
 
 
 class FakeContextBuilder:
-    def build_context(self, query, topic_id, max_tokens=4000, current_memories=None):
+    def __init__(self):
+        self.owner_ids: list[int | None] = []
+
+    def build_context(self, query, topic_id, max_tokens=4000, current_memories=None, owner_id=None):
+        self.owner_ids.append(owner_id)
         return CONTEXT
 
     def build_system_prompt(self, topic):
@@ -128,6 +141,15 @@ def test_chat_deterministic_disabled_routes_to_llm():
     result = asyncio.run(manager.chat(COUNT_QUESTION, topic_path="Work"))
     assert result["response"] == "LLM-FALLBACK"
     assert provider.calls == 1
+
+
+def test_chat_passes_owner_to_current_memories_and_context():
+    manager, _ = make_manager(enable_deterministic=False)
+
+    asyncio.run(manager.chat("hello there", topic_path="Work", owner_id=7))
+
+    assert manager.store.memory_owner_ids == [7]
+    assert manager.context_builder.owner_ids == [7]
 
 
 def test_chat_stream_commits_deterministic_answer():

@@ -333,10 +333,10 @@ These are current, measured, and mostly queued for the next milestones.
   topics carry an `owner_id` with owner-scoped uniqueness, and authenticated
   requests are scoped on both topic-path and direct-id routes (conversations,
   memories, associations, confidence). Global metrics/consolidation/vector-index
-  endpoints require an admin, and topic-less recall/context/confidence is refused
-  while auth is on. Remaining caveat: auth tables are SQLite-only, so Postgres
-  deployments cannot use per-user isolation yet; TLS/rate limiting are not
-  exercised against a real deployment in CI.
+  endpoints require an admin, and topic-less recall/context/confidence ranks
+  only the caller's topics while auth is on. Remaining caveat: auth tables are
+  SQLite-only, so Postgres deployments cannot use per-user isolation yet;
+  TLS/rate limiting are not exercised against a real deployment in CI.
 - **Benchmark scripts need local models** (Ollama, a reader model, optionally
   embeddings). CI runs unit tests only; it does not reproduce the tables.
 

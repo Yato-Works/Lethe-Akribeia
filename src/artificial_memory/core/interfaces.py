@@ -115,6 +115,7 @@ class MemoryStore(Protocol):
         is_current: bool | None = None,
         limit: int = 100,
         offset: int = 0,
+        owner_id: int | None = None,
     ) -> list[Memory]: ...
 
     @abstractmethod
@@ -241,6 +242,7 @@ class RecallEngine(Protocol):
         topic_id: int | None = None,
         level: RecallLevel = RecallLevel.CURRENT_ONLY,
         max_tokens: int = 4000,
+        owner_id: int | None = None,
     ) -> tuple[list[Memory], int]:  # (memories, total_tokens)
         ...
 
@@ -276,6 +278,7 @@ class ContextBuilder(Protocol):
         topic_id: int | None = None,
         max_tokens: int = 8000,
         current_memories: list[Memory] | None = None,
+        owner_id: int | None = None,
     ) -> str: ...
 
     @abstractmethod

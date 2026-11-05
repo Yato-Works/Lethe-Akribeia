@@ -292,6 +292,7 @@ class EnhancedContextBuilder:
         topic_id: int | None,
         max_tokens: int,
         current_memories: list[Memory] | None,
+        owner_id: int | None = None,
     ) -> tuple[list[ContextPart], BudgetManager, ContextStats]:
         """Internal method to build context parts and return raw data."""
         budget = BudgetManager(max_tokens, self.budget_ratios)
@@ -394,7 +395,10 @@ class EnhancedContextBuilder:
         ]
 
         for level, base_priority, default_tier in recall_configs:
-            memories, _ = self.recall_engine.recall(query, topic_id, level, max_tokens=max_tokens // 2)
+            memories, _ = self.recall_engine.recall(
+                query, topic_id, level, max_tokens=max_tokens // 2,
+                owner_id=owner_id,
+            )
             for mem in memories:
                 # Current-state memories are owned by step 1 (including the
                 # fill-ablation case, where they must not reappear via recall).
@@ -542,9 +546,12 @@ class EnhancedContextBuilder:
         topic_id: int | None = None,
         max_tokens: int = 8000,
         current_memories: list[Memory] | None = None,
+        owner_id: int | None = None,
     ) -> str:
         """Build optimized context for LLM (backward compatible - returns string)."""
-        parts, budget, stats = self._build_context_parts(query, topic_id, max_tokens, current_memories)
+        parts, budget, stats = self._build_context_parts(
+            query, topic_id, max_tokens, current_memories, owner_id
+        )
         selected, _, _ = self._select_within_budget(parts, max_tokens)
         return "\n\n---\n\n".join(selected)
 
@@ -554,9 +561,12 @@ class EnhancedContextBuilder:
         topic_id: int | None = None,
         max_tokens: int = 8000,
         current_memories: list[Memory] | None = None,
+        owner_id: int | None = None,
     ) -> ContextIR:
         """Build optimized context and return ContextIR with full provenance."""
-        parts, budget, stats = self._build_context_parts(query, topic_id, max_tokens, current_memories)
+        parts, budget, stats = self._build_context_parts(
+            query, topic_id, max_tokens, current_memories, owner_id
+        )
         selected, final_stats, total_tokens = self._select_within_budget(parts, max_tokens)
 
         # Build provenance

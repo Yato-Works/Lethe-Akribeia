@@ -397,21 +397,6 @@ def require_resource_owner(request: Request, owner_id: int | None) -> None:
         raise HTTPException(status_code=404, detail="Not found")
 
 
-def require_topic_scope(request: Request, topic_path: str | None) -> None:
-    """Require an explicit topic for aggregate retrieval while auth is on.
-
-    ``/recall``, ``/context`` and ``/confidence`` without a topic would scan
-    every owner's memories. Instead of returning cross-tenant content (or
-    silently truncating it), authenticated callers must scope the request.
-    Local/CLI (no principal) keeps the unscoped behaviour.
-    """
-    if request_owner_id(request) is not None and not topic_path:
-        raise HTTPException(
-            status_code=400,
-            detail="topic_path is required when authentication is enabled",
-        )
-
-
 def require_conversation_access(
     state: AppState, request: Request, conversation_id: int | None
 ) -> None:
@@ -849,18 +834,20 @@ async def recall(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
-    require_topic_scope(request, req.topic_path)
+    owner_id = request_owner_id(request)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
-            req.topic_path, owner_id=request_owner_id(request)
+            req.topic_path, owner_id=owner_id
         )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
 
     recall_level = RecallLevel(req.level)
-    memories, tokens = state.recall_engine.recall(req.query, topic_id, recall_level, req.max_tokens)
+    memories, tokens = state.recall_engine.recall(
+        req.query, topic_id, recall_level, req.max_tokens, owner_id=owner_id
+    )
 
     return {
         "query": req.query,
@@ -887,17 +874,19 @@ async def human_recall(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
-    require_topic_scope(request, req.topic_path)
+    owner_id = request_owner_id(request)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
-            req.topic_path, owner_id=request_owner_id(request)
+            req.topic_path, owner_id=owner_id
         )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
 
-    response = state.human_recall_engine.simulate_human_recall(req.query, topic_id, req.max_tokens)
+    response = state.human_recall_engine.simulate_human_recall(
+        req.query, topic_id, req.max_tokens, owner_id=owner_id
+    )
     return {"query": req.query, "response": response}
 
 
@@ -908,17 +897,19 @@ async def recall_explain(
     topic_path: str | None = None,
     state: AppState = Depends(get_app_state),
 ):
-    require_topic_scope(request, topic_path)
+    owner_id = request_owner_id(request)
     topic_id = None
     if topic_path:
         topic = state.store.get_topic_by_path(
-            topic_path, owner_id=request_owner_id(request)
+            topic_path, owner_id=owner_id
         )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
 
-    explanation = state.human_recall_engine.get_recall_explanation(query, topic_id)
+    explanation = state.human_recall_engine.get_recall_explanation(
+        query, topic_id, owner_id=owner_id
+    )
     return explanation
 
 
@@ -929,11 +920,11 @@ async def build_context(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
-    require_topic_scope(request, req.topic_path)
+    owner_id = request_owner_id(request)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
-            req.topic_path, owner_id=request_owner_id(request)
+            req.topic_path, owner_id=owner_id
         )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
@@ -942,10 +933,13 @@ async def build_context(
     current_memories = state.store.get_memories(
         topic_id=topic_id,
         is_current=True,
-        status=MemoryStatus.ACTIVE
+        status=MemoryStatus.ACTIVE,
+        owner_id=owner_id,
     ) if topic_id else None
 
-    context = state.context_builder.build_context(req.query, topic_id, req.max_tokens, current_memories)
+    context = state.context_builder.build_context(
+        req.query, topic_id, req.max_tokens, current_memories, owner_id=owner_id
+    )
     stats = state.context_builder.get_context_stats()
 
     return {
@@ -1103,18 +1097,20 @@ async def compute_confidence(
     request: Request,
     state: AppState = Depends(get_app_state),
 ):
-    require_topic_scope(request, req.topic_path)
+    owner_id = request_owner_id(request)
     topic_id = None
     if req.topic_path:
         topic = state.store.get_topic_by_path(
-            req.topic_path, owner_id=request_owner_id(request)
+            req.topic_path, owner_id=owner_id
         )
         if not topic:
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
 
     recall_level = RecallLevel(req.level)
-    memories, _ = state.recall_engine.recall(req.query, topic_id, recall_level, max_tokens=4000)
+    memories, _ = state.recall_engine.recall(
+        req.query, topic_id, recall_level, max_tokens=4000, owner_id=owner_id
+    )
 
     if not memories:
         return {"query": req.query, "confidence": 0.0, "level": "vague", "message": "No memories found"}

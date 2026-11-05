@@ -120,13 +120,16 @@ class HumanRecallEngine:
         return ResolutionLevel(target_value)
 
     def recall(self, query: str, topic_id: int | None = None,
-               max_tokens: int = 4000, query_time: datetime | None = None) -> HumanRecallResult:
+               max_tokens: int = 4000, query_time: datetime | None = None,
+               owner_id: int | None = None) -> HumanRecallResult:
         """Perform human-like recall with adaptive resolution."""
         query_time = query_time or datetime.now()
 
         # Get candidate memories using base recall (level 2 - episode)
         # We'll then adapt resolution per memory
-        candidates, _ = self.base_recall.recall(query, topic_id, RecallLevel.EPISODE, max_tokens * 2)
+        candidates, _ = self.base_recall.recall(
+            query, topic_id, RecallLevel.EPISODE, max_tokens * 2, owner_id=owner_id
+        )
 
         if not candidates:
             return HumanRecallResult(
@@ -209,9 +212,10 @@ class HumanRecallEngine:
         )
 
     def simulate_human_recall(self, query: str, topic_id: int | None = None,
-                              max_tokens: int = 4000) -> str:
+                              max_tokens: int = 4000,
+                              owner_id: int | None = None) -> str:
         """Generate human-like recall response."""
-        result = self.recall(query, topic_id, max_tokens)
+        result = self.recall(query, topic_id, max_tokens, owner_id=owner_id)
 
         if not result.memories:
             return f"そのことについては、はっきりとは覚えていません。{result.reasoning}"
@@ -246,9 +250,10 @@ class HumanRecallEngine:
 
         return response
 
-    def get_recall_explanation(self, query: str, topic_id: int | None = None) -> dict:
+    def get_recall_explanation(self, query: str, topic_id: int | None = None,
+                               owner_id: int | None = None) -> dict:
         """Get detailed explanation of how recall worked."""
-        result = self.recall(query, topic_id)
+        result = self.recall(query, topic_id, owner_id=owner_id)
 
         return {
             "query": query,
