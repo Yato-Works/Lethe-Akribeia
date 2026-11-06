@@ -507,8 +507,11 @@ Status here is about **delivery evidence**, not code presence.
 
 ### Known work still queued
 1. Merge `artificial_memory` and `artificial_memory_gen`; shrink the 95-method facade.
-2. Per-user isolation across the stores. Auth, TLS, and rate limiting are
-   process-level; rows are not partitioned by owner.
+2. Per-user isolation across the stores. Projects/topics carry `owner_id`, the
+   API scopes topic-path and direct-id routes to the caller, and the auth tables
+   plus owner migration work on SQLite and PostgreSQL. An opt-in live test was run
+   against PostgreSQL 18.6, but CI provisions no database; auth, TLS, and rate
+   limiting remain process-level.
 3. Live deployment verification: apply the Kubernetes manifests to a real cluster and
    load-test TLS/rate limiting (neither is exercised in CI).
 4. Lower the mypy baseline toward zero and raise coverage beyond 53%; both are

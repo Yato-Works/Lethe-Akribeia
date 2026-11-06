@@ -37,7 +37,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   uses `RETURNING id` for generated keys, and accepts either `datetime` objects
   (psycopg) or ISO strings (sqlite3) when reading rows. Existing SQLite
   databases are unchanged. The PostgreSQL path is covered by scripted-SQL unit
-  tests; it has not been run against a live server in CI.
+  tests plus an opt-in live suite
+  (`tests/unit/test_postgres_live.py`, enabled with `LETHE_POSTGRES_TEST_DSN`);
+  default CI still provisions no PostgreSQL server.
+- **Opt-in live PostgreSQL checks for owner isolation.** `test_postgres_live.py`
+  creates a throwaway schema, then runs the real `AuthService` (DDL,
+  `RETURNING id`, boolean/timestamp round-trips, sessions, API keys) and the
+  owner-scoped `projects`/`topics` migration, composite uniqueness, and legacy
+  claim/conflict paths. Verified locally against PostgreSQL 18.6. The suite is
+  skipped unless `LETHE_POSTGRES_TEST_DSN` is set and psycopg/pgvector are
+  installed.
 - **Owner-scoped cross-topic retrieval.** `MemoryStore.get_memories` now takes
   an optional `owner_id`, and recall, human recall, recall explanation, context
   building and confidence push that filter into SQL instead of scanning every

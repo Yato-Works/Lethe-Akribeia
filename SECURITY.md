@@ -44,10 +44,12 @@ within **7 days**.
   vector search results. Global metrics/consolidation/vector-index endpoints
   require an admin, and topic-less recall/context/confidence is scoped to the
   caller's topics while auth is on. Isolation depends on auth being enabled;
-  auth tables work on both SQLite and PostgreSQL, but the PostgreSQL path is
-  covered only by scripted-SQL unit tests, not a live server. Do not treat a
-  pre-production PostgreSQL deployment as verified for mutually untrusted
-  tenants.
+  auth tables and the owner-scoped projects/topics migration work on both SQLite
+  and PostgreSQL. Scripted-SQL unit tests cover both dialects, and an opt-in live
+  suite (`LETHE_POSTGRES_TEST_DSN`) was exercised against PostgreSQL 18.6; CI
+  still provisions no database, so do not treat a pre-production PostgreSQL
+  deployment as verified for mutually untrusted tenants without running that
+  suite against it.
 - **Data at rest**: memory stores (SQLite / PostgreSQL) are not encrypted by
   the runtime. Use disk-level encryption for sensitive deployments.
 - **Federation**: memory exchange between nodes is experimental; do not rely

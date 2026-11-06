@@ -334,10 +334,11 @@ These are current, measured, and mostly queued for the next milestones.
   requests are scoped on both topic-path and direct-id routes (conversations,
   memories, associations, confidence). Global metrics/consolidation/vector-index
   endpoints require an admin, and topic-less recall/context/confidence ranks
-  only the caller's topics while auth is on. Auth tables are dialect-aware on
-  SQLite and PostgreSQL, but the PostgreSQL path is covered only by scripted-SQL
-  unit tests (no live server in CI); TLS/rate limiting are not exercised against
-  a real deployment in CI.
+  only the caller's topics while auth is on. Auth tables and owner-scoped
+  projects/topics are dialect-aware on SQLite and PostgreSQL; scripted-SQL unit
+  tests cover both, and an opt-in live suite (`LETHE_POSTGRES_TEST_DSN`) was run
+  against PostgreSQL 18.6. Default CI still starts no database, and TLS/rate
+  limiting are not exercised against a real deployment in CI.
 - **Benchmark scripts need local models** (Ollama, a reader model, optionally
   embeddings). CI runs unit tests only; it does not reproduce the tables.
 
@@ -481,9 +482,9 @@ Still queued:
    note: all 10 `compiler/stages` classes are wired into the default pipeline; no
    dead stage module was found.)
 2. **Per-user isolation.** Rate limiting, auth, and TLS are per-process. Topic-path
-   and direct-id routes are owner-scoped, and the auth tables are dialect-aware on
-   SQLite and PostgreSQL, but the PostgreSQL path has not been exercised against
-   a live server.
+   and direct-id routes are owner-scoped, and the auth tables plus owner migration
+   are dialect-aware on SQLite and PostgreSQL. An opt-in live test was run against
+   PostgreSQL 18.6, but CI still starts no PostgreSQL server.
 3. **Live deployment verification.** The Kubernetes manifests have not been applied
    to a real cluster, and TLS/rate limiting have not been load-tested.
 
