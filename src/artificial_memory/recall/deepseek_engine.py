@@ -94,7 +94,7 @@ class DeepSeekRecallEngine(BasicRecallEngine):
             }
         return cls._LEVEL_BUCKETS[level]
 
-    def _get_candidates(self, query, topic_id, level) -> list[Memory]:
+    def _get_candidates(self, query, topic_id, level, owner_id=None) -> list[Memory]:
         """Level-based candidate fetch, optionally narrowed by the gate.
 
         With ``candidate_window=None`` this is *exactly* the frozen path.
@@ -104,9 +104,12 @@ class DeepSeekRecallEngine(BasicRecallEngine):
         recovers every active memory, while the frozen ratio-scaling (e.g.
         450 * 20/60 = 150 per bucket) would still hide older evidence in a
         100%-semantic store (Phase 8.5 funnel-audit finding).
+
+        ``owner_id`` is forwarded to both the frozen and windowed paths so a
+        topic-less recall cannot pull another user's memories into the gate.
         """
         if self.candidate_window is None:
-            candidates = super()._get_candidates(query, topic_id, level)
+            candidates = super()._get_candidates(query, topic_id, level, owner_id)
         else:
             candidates: list[Memory] = []
             for resolution, is_current, _frozen_limit in self._buckets_for_level(level):
@@ -116,6 +119,7 @@ class DeepSeekRecallEngine(BasicRecallEngine):
                     is_current=is_current,
                     status=MemoryStatus.ACTIVE,
                     limit=self.candidate_window,
+                    owner_id=owner_id,
                 ))
             # Deduplicate by memory ID (frozen-path parity).
             seen: set[int] = set()
@@ -135,6 +139,7 @@ class DeepSeekRecallEngine(BasicRecallEngine):
         topic_id: int | None = None,
         level: RecallLevel = RecallLevel.CURRENT_ONLY,
         max_tokens: int = 4000,
+        owner_id: int | None = None,
     ) -> tuple[list[Memory], int]:
         """Recall with FULL/REINDEX/REUSE tiering (CSA2 analogue).
 
@@ -174,12 +179,19 @@ class DeepSeekRecallEngine(BasicRecallEngine):
             # Standard engine path WITH side effects (touch + log), executed
             # exactly once per FULL miss.  The returned ids seed the plan.
             memories, tokens = super(DeepSeekRecallEngine, self).recall(
-                q, topic_id, level, max_tokens
+                q, topic_id, level, max_tokens, owner_id=owner_id
             )
             fresh_result["result"] = (memories, tokens)
             return [m.id for m in memories], []
 
-        plan, mode = self.plan_cache.lookup_or_plan(query, _run_fresh)
+        # The plan cache is process-global. Include the retrieval scope so two
+        # users (or two topics) asking the same question cannot replay each
+        # other's candidate ids.
+        plan, mode = self.plan_cache.lookup_or_plan(
+            query,
+            _run_fresh,
+            scope=(owner_id, topic_id, level.value),
+        )
 
         if mode == FULL:
             # The closure already ran the standard path; replay its result.

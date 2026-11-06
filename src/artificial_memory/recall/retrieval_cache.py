@@ -104,33 +104,40 @@ class RetrievalPlanCache:
 
     # -- query family signature -------------------------------------------
     @staticmethod
-    def _signature(query: str) -> str:
+    def _signature(query: str, scope: object | None = None) -> str:
         """Deterministic query-family signature.
 
         Lowercase, strip punctuation from every token ("codename?" and
         "codename" share a family) and collapse whitespace.  Word order is
         kept: "why did X fail" vs "how did X fail" must NOT share a family.
+
+        ``scope`` (owner/topic/level for the engine) prefixes the signature so
+        a process-global cache cannot replay one caller's candidates for
+        another. ``None`` keeps the bare query signature for direct callers.
         """
         words = []
         for raw in query.lower().split():
             token = "".join(c for c in raw if c.isalnum())
             if token:
                 words.append(token)
-        return " ".join(words)
+        base = " ".join(words)
+        return base if scope is None else f"{scope!r}|{base}"
 
     # -- public API ---------------------------------------------------------
     def lookup_or_plan(
         self,
         query: str,
         run_fresh: FreshRetrieval,
+        scope: object | None = None,
     ) -> tuple[RetrievalPlan, str]:
         """Return ``(plan, mode)`` for ``query``, running ``run_fresh`` on FULL.
 
         ``run_fresh`` is the expensive retrieval closure; it is only invoked
         for ``FULL`` mode.  On REINDEX/REUSE the cached candidate ids are
-        replayed -- no store access, no embedding call.
+        replayed -- no store access, no embedding call. ``scope`` partitions
+        the cache by owner/topic/level when the caller is not global.
         """
-        sig = self._signature(query)
+        sig = self._signature(query, scope)
         now = time.perf_counter()
         with self._lock:
             plan = self._families.get(sig)

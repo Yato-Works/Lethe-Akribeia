@@ -151,6 +151,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reproduction path; both arms remain off.
 
 ### Fixed
+- **Legacy databases without `projects`/`topics` migrate again.** The SQLite
+  owner-isolation rebuild now checks for both tables before replaying views and
+  indexes, so running `_migrate_schema` on an old memory-only database no longer
+  raises `no such table: projects`.
+- **`tests/test_postgres_config.py` no longer needs the optional PostgreSQL
+  extra.** `PostgresConfig` moved to `storage/postgres_config.py`, which imports
+  only the standard library; `postgres_store` re-exports it for compatibility.
+  The full test suite now collects without psycopg/pgvector installed.
 - **`/auth/me` and `/auth/api-keys` now read the `Authorization` header.** Those
   routes declared a plain `authorization: str = None` parameter, which FastAPI
   binds as a *query* parameter, so a normal `Authorization: Bearer …` request was
@@ -180,6 +188,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Japanese README now says v0.3.3 (it still said v0.3.2).
 
 ### Security
+- **DeepSeek retrieval plans are scoped by owner, topic and recall level.** The
+  process-global plan cache was keyed only by normalized query text, so two
+  users asking the same question (with no topic path) could replay each other's
+  candidate ids. `lookup_or_plan` now takes a scope and the engine passes
+  `(owner_id, topic_id, level)`; direct cache users keep the unscoped default.
 - **Self-service admin registration is no longer honoured.** `/auth/register`
   previously accepted `role="admin"` from any caller. With first-admin adoption
   of legacy data that would let whoever registers first take over owner-less

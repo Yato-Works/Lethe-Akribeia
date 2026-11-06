@@ -2,11 +2,9 @@ from __future__ import annotations
 
 import json
 from contextlib import contextmanager
-from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlparse
 
 from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
@@ -36,40 +34,7 @@ from artificial_memory.core.models import (
     TokenUsage,
     Topic,
 )
-
-
-@dataclass
-class PostgresConfig:
-    host: str = "localhost"
-    port: int = 5432
-    database: str = "artificial_memory"
-    user: str = "postgres"
-    password: str = "postgres"
-    min_connections: int = 2
-    max_connections: int = 10
-
-    @property
-    def dsn(self) -> str:
-        return f"postgresql://{self.user}:{self.password}@{self.host}:{self.port}/{self.database}"
-
-    @classmethod
-    def from_url(
-        cls,
-        url: str,
-        min_connections: int = 2,
-        max_connections: int = 10,
-    ) -> PostgresConfig:
-        """Parse database URL into PostgresConfig."""
-        parsed = urlparse(url)
-        return cls(
-            host=parsed.hostname or "localhost",
-            port=parsed.port or 5432,
-            database=parsed.path.lstrip("/") or "artificial_memory",
-            user=unquote(parsed.username) if parsed.username else "postgres",
-            password=unquote(parsed.password) if parsed.password else "postgres",
-            min_connections=min_connections,
-            max_connections=max_connections,
-        )
+from artificial_memory.storage.postgres_config import PostgresConfig
 
 
 class PostgresMemoryStore:

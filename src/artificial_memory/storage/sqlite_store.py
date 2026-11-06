@@ -160,6 +160,16 @@ class SQLiteMemoryStore:
         conn = self._conn
         if conn is None:
             raise RuntimeError("SQLite store is not initialized")
+        table_names = {
+            row["name"]
+            for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        }
+        # ``_migrate_schema`` is also called directly on old databases that may
+        # predate projects/topics entirely (e.g. a memory_versions-only file).
+        if "projects" not in table_names or "topics" not in table_names:
+            return
         project_columns = {
             row["name"] for row in conn.execute("PRAGMA table_info(projects)")
         }

@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from artificial_memory.core.models import Memory, MemoryType, ResolutionLevel
+from artificial_memory.recall.deepseek_engine import DeepSeekRecallEngine
 from artificial_memory.recall.engine import BasicRecallEngine
 from artificial_memory.recall.human_recall import HumanRecallEngine
 from artificial_memory.storage.conversation_logger import ConversationManager
@@ -106,3 +107,14 @@ def test_unowned_namespace_is_still_available_without_owner(owned_memories) -> N
     memories, _ = engine.recall("secret", topic_id=None, owner_id=None)
 
     assert {m.id for m in memories} == {alice.id, bob.id, unowned.id}
+
+
+def test_deepseek_plan_cache_does_not_cross_owners(owned_memories) -> None:
+    store, alice, bob, _, _, _ = owned_memories
+    engine = DeepSeekRecallEngine(store)
+
+    alice_memories, _ = engine.recall("secret", owner_id=1)
+    bob_memories, _ = engine.recall("secret", owner_id=2)
+
+    assert [m.id for m in alice_memories] == [alice.id]
+    assert [m.id for m in bob_memories] == [bob.id]

@@ -1,6 +1,6 @@
 """Unit tests for PostgresConfig URL parsing and configuration."""
 
-from artificial_memory.storage.postgres_store import PostgresConfig
+from artificial_memory.storage.postgres_config import PostgresConfig
 
 
 def test_postgres_config_from_url_full():
