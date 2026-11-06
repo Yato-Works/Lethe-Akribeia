@@ -633,8 +633,23 @@ class ConnectionManager:
     def disconnect(self, websocket: WebSocket):
         self.active_connections.discard(websocket)
 
-    async def broadcast(self, message: dict):
+    @staticmethod
+    def _connection_owner(websocket: WebSocket) -> int | None:
+        principal = getattr(websocket.state, "principal", None)
+        return getattr(principal, "user_id", None)
+
+    async def broadcast(self, message: dict, owner_id: int | None = None):
+        """Send ``message`` only to connections in the same owner namespace.
+
+        With auth disabled every connection has ``principal=None``, so unowned
+        events still reach all local clients (preserving CLI/local behaviour).
+        With auth enabled, an event from one account is not delivered to any
+        other account, and unowned events are not leaked to authenticated
+        users.
+        """
         for connection in self.active_connections.copy():
+            if self._connection_owner(connection) != owner_id:
+                continue
             try:
                 await connection.send_json(message)
             except Exception:
@@ -672,7 +687,10 @@ async def start_conversation(
     conv = state.conversation_manager.start_conversation(
         req.topic_path, req.project, req.title, owner_id=owner_id
     )
-    await ws_manager.broadcast({"type": "conversation_started", "conversation_id": conv.id})
+    await ws_manager.broadcast(
+        {"type": "conversation_started", "conversation_id": conv.id},
+        owner_id=owner_id,
+    )
     return {"conversation_id": conv.id, "topic": req.topic_path, "project": req.project}
 
 
@@ -681,7 +699,8 @@ async def add_message(conversation_id: int, req: MessageRequest, request: Reques
     conv = state.store.get_conversation(conversation_id)
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
-    require_resource_owner(request, topic_owner_id(state, conv.topic_id))
+    owner_id = topic_owner_id(state, conv.topic_id)
+    require_resource_owner(request, owner_id)
 
     role_map = {"user": MessageRole.USER, "assistant": MessageRole.ASSISTANT, "system": MessageRole.SYSTEM}
     role = role_map[req.role]
@@ -713,7 +732,7 @@ async def add_message(conversation_id: int, req: MessageRequest, request: Reques
         "message_id": msg.id,
         "role": req.role,
         "new_memories": len(new_memories)
-    })
+    }, owner_id=owner_id)
 
     return {"message_id": msg.id, "new_memories_created": len(new_memories)}
 
@@ -723,7 +742,8 @@ async def end_conversation(conversation_id: int, request: Request, state: AppSta
     conv = state.store.get_conversation(conversation_id)
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
-    require_resource_owner(request, topic_owner_id(state, conv.topic_id))
+    owner_id = topic_owner_id(state, conv.topic_id)
+    require_resource_owner(request, owner_id)
 
     ended = state.conversation_manager.end_conversation(conversation_id)
 
@@ -749,7 +769,7 @@ async def end_conversation(conversation_id: int, request: Request, state: AppSta
         "conversation_id": conversation_id,
         "memories_compiled": len(new_memories),
         "consolidation": consolidation_stats
-    })
+    }, owner_id=owner_id)
 
     return {
         "conversation_id": conversation_id,

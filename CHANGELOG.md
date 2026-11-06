@@ -216,6 +216,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Global metrics/consolidation/vector-index endpoints require an admin, and
   topic-less retrieval is owner-scoped (see the cross-topic entry above)
   instead of scanning every owner's memories.
+- **WebSocket broadcasts are owner-scoped.** Conversation started/message/end
+  events used to be sent to every connected socket, so one account could
+  observe another's conversation ids and activity. `ConnectionManager.broadcast`
+  now accepts an owner and delivers only to sockets in that namespace; with auth
+  disabled (all sockets unowned) local clients still receive every event.
 - **`/ws` no longer opens an unauthenticated channel when auth is enabled.** The
   handshake accepts a session/API key from headers or query parameters and closes
   with 1008 otherwise, then stores the resolved principal on the socket state.

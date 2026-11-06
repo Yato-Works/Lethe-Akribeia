@@ -106,6 +106,35 @@ def test_request_owner_id_is_none_without_principal() -> None:
     assert server.request_owner_id(_request_with_owner(42)) == 42
 
 
+class _FakeWebSocket:
+    def __init__(self, user_id: int | None) -> None:
+        principal = (
+            None
+            if user_id is None
+            else Principal(user_id=user_id, role=UserRole.USER)
+        )
+        self.state = SimpleNamespace(principal=principal)
+        self.sent: list[dict] = []
+
+    async def send_json(self, message: dict) -> None:
+        self.sent.append(message)
+
+
+async def test_websocket_broadcast_is_owner_scoped() -> None:
+    manager = server.ConnectionManager()
+    alice = _FakeWebSocket(1)
+    bob = _FakeWebSocket(2)
+    local = _FakeWebSocket(None)
+    manager.active_connections.update({alice, bob, local})
+
+    await manager.broadcast({"type": "for-alice"}, owner_id=1)
+    await manager.broadcast({"type": "for-local"}, owner_id=None)
+
+    assert alice.sent == [{"type": "for-alice"}]
+    assert bob.sent == []
+    assert local.sent == [{"type": "for-local"}]
+
+
 def test_first_admin_is_lowest_id_active_admin(auth: AuthService) -> None:
     auth.create_user("regular", "regular@example.com", "pw")
     first = auth.create_user("admin1", "admin1@example.com", "pw", UserRole.ADMIN)
