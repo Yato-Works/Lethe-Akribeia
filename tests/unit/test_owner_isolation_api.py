@@ -463,6 +463,48 @@ async def test_end_conversation_rejects_another_owner(tmp_path: Path) -> None:
         store.close()
 
 
+async def test_end_conversation_consolidates_only_its_topic(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        manager = ConversationManager(store)
+        conversation = manager.start_conversation("Work", owner_id=1)
+        calls: dict[str, object] = {}
+
+        def consolidate_topic(topic_id: int) -> dict[str, int]:
+            calls["consolidate_topic"] = topic_id
+            return {"topic_id": topic_id}
+
+        def force_run() -> dict[str, int]:
+            calls["force_run"] = True
+            return {"global": True}
+
+        state = SimpleNamespace(
+            store=store,
+            conversation_manager=manager,
+            memory_compiler=SimpleNamespace(
+                compile_conversation=lambda ended: []
+            ),
+            memory_writer=SimpleNamespace(write_all=lambda topic: None),
+            conversation_writer=SimpleNamespace(
+                write_conversation=lambda conversation_id: None
+            ),
+            consolidation_engine=SimpleNamespace(
+                consolidate_topic=consolidate_topic
+            ),
+            consolidation_scheduler=SimpleNamespace(force_run=force_run),
+        )
+
+        result = await server.end_conversation(
+            conversation.id, _request_with_owner(1), state
+        )
+
+        assert calls["consolidate_topic"] == conversation.topic_id
+        assert "force_run" not in calls
+        assert result["consolidation"] == {"topic_id": conversation.topic_id}
+    finally:
+        store.close()
+
+
 async def test_memory_detail_and_expand_are_owner_scoped(tmp_path: Path) -> None:
     store = SQLiteMemoryStore(tmp_path / "memory.db")
     try:

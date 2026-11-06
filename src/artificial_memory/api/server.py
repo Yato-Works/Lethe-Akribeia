@@ -736,8 +736,13 @@ async def end_conversation(conversation_id: int, request: Request, state: AppSta
         state.memory_writer.write_all(topic)
         state.conversation_writer.write_conversation(ended.id)
 
-    # Run consolidation
-    consolidation_stats = state.consolidation_scheduler.force_run()
+    # Run consolidation for this conversation's topic only. A regular user
+    # ending their own conversation must not trigger a store-wide cycle over
+    # every owner's memories; the global path stays on the admin-only
+    # `/consolidate` endpoint.
+    consolidation_stats = state.consolidation_engine.consolidate_topic(
+        ended.topic_id
+    )
 
     await ws_manager.broadcast({
         "type": "conversation_ended",

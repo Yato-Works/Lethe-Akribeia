@@ -205,6 +205,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   write into another user's conversation and `/end` closed the wrong one. Both
   routes now use the id from the path, with per-user authorization layered on
   top.
+- **Ending a conversation consolidates only that conversation's topic.** `/end`
+  used to call `consolidation_scheduler.force_run()`, which runs a store-wide
+  consolidation cycle over every owner's memories. It now calls
+  `consolidation_engine.consolidate_topic(conversation.topic_id)`; the global
+  cycle remains available through the admin-only `/consolidate` endpoint.
 - **Direct-id reads and writes are owner-checked.** Conversation messages/end,
   memory detail/expand, association and confidence-by-id, association paths and
   style reconstruction return 404 when the resolved owner is not the caller.
