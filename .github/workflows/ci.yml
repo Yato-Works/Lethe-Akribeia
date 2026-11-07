@@ -21,6 +21,21 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
+    services:
+      postgres:
+        # pgvector image so the vector extension is available to the live
+        # PostgreSQL tests; they currently exercise auth and owner isolation.
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +48,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev,web,llm,vector,mcp,benchmarks]"
+          pip install -e ".[dev,web,llm,vector,mcp,benchmarks,postgres]"
 
       - name: Lint with ruff (blocking)
         run: ruff check src/ tests/
@@ -48,6 +63,8 @@ jobs:
       - name: Run unit tests with coverage
         env:
           PYTHONPATH: src
+          # Enables tests/unit/test_postgres_live.py against the service above.
+          LETHE_POSTGRES_TEST_DSN: postgresql://postgres:postgres@localhost:5432/postgres
         # fail_under lives in pyproject.toml ([tool.coverage.report]); it is a
         # floor at the measured total, not a target.
         run: |

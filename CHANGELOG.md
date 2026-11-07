@@ -38,8 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (psycopg) or ISO strings (sqlite3) when reading rows. Existing SQLite
   databases are unchanged. The PostgreSQL path is covered by scripted-SQL unit
   tests plus an opt-in live suite
-  (`tests/unit/test_postgres_live.py`, enabled with `LETHE_POSTGRES_TEST_DSN`);
-  default CI still provisions no PostgreSQL server.
+  (`tests/unit/test_postgres_live.py`, enabled with `LETHE_POSTGRES_TEST_DSN`).
+  The Linux CI job now runs that suite against a `pgvector/pgvector:pg16`
+  service; the Windows job and local runs skip it unless the DSN is set.
 - **Local TLS handshake test.** `tests/unit/test_tls_handshake.py` generates a
   self-signed certificate, feeds it through the same `tls_configuration()` used by
   the server entry point, starts uvicorn, and completes an HTTPS request. This
@@ -49,9 +50,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   creates a throwaway schema, then runs the real `AuthService` (DDL,
   `RETURNING id`, boolean/timestamp round-trips, sessions, API keys) and the
   owner-scoped `projects`/`topics` migration, composite uniqueness, and legacy
-  claim/conflict paths. Verified locally against PostgreSQL 18.6. The suite is
-  skipped unless `LETHE_POSTGRES_TEST_DSN` is set and psycopg/pgvector are
-  installed.
+  claim/conflict paths. Verified locally against PostgreSQL 18.6 and wired into
+  the Linux CI job. The suite is skipped unless `LETHE_POSTGRES_TEST_DSN` is set
+  and psycopg/pgvector are installed.
 - **Owner-scoped cross-topic retrieval.** `MemoryStore.get_memories` now takes
   an optional `owner_id`, and recall, human recall, recall explanation, context
   building and confidence push that filter into SQL instead of scanning every

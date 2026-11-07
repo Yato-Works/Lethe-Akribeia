@@ -47,11 +47,12 @@ within **7 days**.
   written under `owner-<id>/` for owned topics, so two users with the same topic
   path do not share files. Isolation depends on auth being enabled;
   auth tables and the owner-scoped projects/topics migration work on both SQLite
-  and PostgreSQL. Scripted-SQL unit tests cover both dialects, and an opt-in live
-  suite (`LETHE_POSTGRES_TEST_DSN`) was exercised against PostgreSQL 18.6; CI
-  still provisions no database, so do not treat a pre-production PostgreSQL
-  deployment as verified for mutually untrusted tenants without running that
-  suite against it.
+  and PostgreSQL. Scripted-SQL unit tests cover both dialects, and a live suite
+  (`LETHE_POSTGRES_TEST_DSN`) was exercised against PostgreSQL 18.6 and runs in
+  the Linux CI job against PostgreSQL 16 + pgvector. That still does not cover
+  your PostgreSQL version, extensions, proxy, or backup/restore path, so run the
+  suite against a pre-production deployment before treating it as verified for
+  mutually untrusted tenants.
 - **Data at rest**: memory stores (SQLite / PostgreSQL) are not encrypted by
   the runtime. Use disk-level encryption for sensitive deployments.
 - **Federation**: memory exchange between nodes is experimental; do not rely

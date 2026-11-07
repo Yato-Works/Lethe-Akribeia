@@ -509,9 +509,9 @@ Status here is about **delivery evidence**, not code presence.
 1. Merge `artificial_memory` and `artificial_memory_gen`; shrink the 95-method facade.
 2. Per-user isolation across the stores. Projects/topics carry `owner_id`, the
    API scopes topic-path and direct-id routes to the caller, and the auth tables
-   plus owner migration work on SQLite and PostgreSQL. An opt-in live test was run
-   against PostgreSQL 18.6, but CI provisions no database; auth, TLS, and rate
-   limiting remain process-level.
+   plus owner migration work on SQLite and PostgreSQL. A live test was run against
+   PostgreSQL 18.6 and runs in the Linux CI job against PostgreSQL 16 + pgvector.
+   Auth, TLS, and rate limiting remain process-level.
 3. Live deployment verification: apply the Kubernetes manifests to a real cluster and
    load-test TLS/rate limiting. Static tests cover the CRD version layout, handler
    naming, and Helm value references, and a local test completes a TLS handshake,

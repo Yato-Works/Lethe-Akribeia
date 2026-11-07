@@ -326,10 +326,10 @@ lethe timeline
   限定で、認証有効時のトピック未指定の recall/context/confidence は呼び出し元の
   トピックだけにスコープされます。認証テーブルと所有者スコープの
   `projects` / `topics` 移行は SQLite / PostgreSQL の両方言に対応し、スクリプト化
-  した SQL のユニットテストに加えて、任意実行のライブテスト
-  （`LETHE_POSTGRES_TEST_DSN`）を PostgreSQL 18.6 に対して実施済みです。ただし
-  既定の CI はデータベースを起動せず、TLS とレート制限も実配備に対して CI で
-  検証していません。
+  した SQL のユニットテストに加えて、ライブテスト（`LETHE_POSTGRES_TEST_DSN`）を
+  PostgreSQL 18.6 で実施し、Linux CI ジョブでは PostgreSQL 16 + pgvector の
+  サービスに対して実行します。TLS とレート制限は実配備に対して CI で検証して
+  いません。
 - **ベンチマークスクリプトはローカルモデルを必要とします**（Ollama、Reader モデル、
   必要に応じて埋め込み）。CI はユニットテストのみで、上の表は再現しません。
 
@@ -465,9 +465,9 @@ python scripts/benchmarks/three_layer_report.py
    死んだ stage モジュールは見つかりませんでした。）
 2. **ユーザー分離。** `projects` / `topics` は `owner_id` を持ち、一意性も所有者単位に
    なりました。トピックパス系と ID 直指定の両ルートが所有者スコープになり、認証
-   テーブルと所有者移行も SQLite / PostgreSQL の両方言に対応しました。任意実行の
-   ライブテストは PostgreSQL 18.6 で実施済みですが、CI は PostgreSQL を起動しません。
-   認証・レート制限・TLS もプロセス単位です。
+   テーブルと所有者移行も SQLite / PostgreSQL の両方言に対応しました。ライブテストは
+   PostgreSQL 18.6 で実施済みで、Linux CI ジョブでも実行されます。認証・レート制限・
+   TLS はプロセス単位です。
 3. **実配備の検証。** CRD のレイアウト・ハンドラ名・Helm 値参照は静的テストで、
    TLS ハンドシェイクはローカルテストで検証していますが、マニフェストは実クラスタに
    適用されておらず、TLS とレート制限も負荷試験されていません。
