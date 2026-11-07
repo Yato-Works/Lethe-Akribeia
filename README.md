@@ -486,8 +486,9 @@ Still queued:
    are dialect-aware on SQLite and PostgreSQL. An opt-in live test was run against
    PostgreSQL 18.6, but CI still starts no PostgreSQL server.
 3. **Live deployment verification.** Static tests validate the CRD layout,
-   handler naming, and Helm value references, but the manifests have not been
-   applied to a real cluster, and TLS/rate limiting have not been load-tested.
+   handler naming, and Helm value references, and a local test completes a TLS
+   handshake, but the manifests have not been applied to a real cluster and TLS
+   and rate limiting have not been load-tested.
 
 No accuracy promise is attached to any of these. Each will be accepted or rejected
 on the paired measurement described in V4_PROGRAM, not on a demo.

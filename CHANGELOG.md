@@ -40,6 +40,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tests plus an opt-in live suite
   (`tests/unit/test_postgres_live.py`, enabled with `LETHE_POSTGRES_TEST_DSN`);
   default CI still provisions no PostgreSQL server.
+- **Local TLS handshake test.** `tests/unit/test_tls_handshake.py` generates a
+  self-signed certificate, feeds it through the same `tls_configuration()` used by
+  the server entry point, starts uvicorn, and completes an HTTPS request. This
+  proves the configured certificate is actually served. It is not a load test and
+  does not cover proxy termination, certificate rotation, or expiry handling.
 - **Opt-in live PostgreSQL checks for owner isolation.** `test_postgres_live.py`
   creates a throwaway schema, then runs the real `AuthService` (DDL,
   `RETURNING id`, boolean/timestamp round-trips, sessions, API keys) and the
