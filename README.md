@@ -11,8 +11,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#status-and-roadmap)
-[![Unit tests: 859 passing](https://img.shields.io/badge/unit%20tests-859%20passing-brightgreen.svg)](#reproduction)
-[![Coverage: 53%](https://img.shields.io/badge/coverage-53%25-yellow.svg)](#reproduction)
+[![Unit tests: 946 passing](https://img.shields.io/badge/unit%20tests-946%20passing-brightgreen.svg)](#reproduction)
+[![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#reproduction)
 
 > *“Forgetting is not deletion. It is loss of resolution.”*
 
@@ -99,7 +99,7 @@ the numbers above.
 | `src/artificial_memory/` | The product runtime: SQLite/Postgres store, resolution tiers, MSC context compiler, deterministic co-processors, CLI (`lethe`), MCP server, FastAPI service. | Works; default configuration is conservative (see limitations) |
 | `src/artificial_memory_gen/` | The research compiler (R6/R7/V4): query analyzer, closure engine, operators, P2 arena players. | Research code; **not merged** with the product package |
 | `scripts/benchmarks/` | Scorers, arena, registry verifier, reproduction entry points. | Required a local Ollama + reader model for most runs |
-| `tests/unit/` | The CI gate. | 859 pass, 2 skipped (optional `[vector]` extra / faiss absent), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
+| `tests/unit/` | The CI gate. | 946 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
 
 There is no training code and no model weights in this repository. All ingestion is
 deterministic; models are used at answer time and, in some research paths, for
@@ -307,10 +307,11 @@ These are current, measured, and mostly queued for the next milestones.
 - **Cue detection does not model negation.** "Nothing has been chosen yet" still
   registers as a decision cue, in Japanese and English alike. The markers are
   deterministic word matches, not a parser.
-- **Test coverage is 53%.** Many research modules (`artificial_memory_gen`,
-  `compiler/eval`) are exercised only by benchmark scripts, not by CI. The measured
-  53.34% is enforced as a floor in `pyproject.toml`; it is a floor, not a target.
-- **Type checking is not clean.** `mypy` reports 1,087 findings, dominated by
+- **Test coverage is 56%.** Many research modules (`artificial_memory_gen`,
+  `compiler/eval`) are exercised only by benchmark scripts, not by CI. Measured
+  55.76%; the CI floor stays at 53% in `pyproject.toml`, and it is a floor, not a
+  target.
+- **Type checking is not clean.** `mypy` reports 1,073 findings (baseline 1,079), dominated by
   untyped third-party decorators and missing stubs. A committed baseline and
   `scripts/check_mypy_ratchet.py` make **regressions blocking** while the existing
   debt stays visible; the baseline is lowered whenever the count drops. Ruff is
@@ -415,16 +416,16 @@ untested, not refuted.
 ## Reproduction
 
 ```bash
-# 1. Unit tests (859 pass, 2 skipped, 2 xfail, 2 xpass)
+# 1. Unit tests (946 pass, 4 skipped, 2 xfail, 2 xpass)
 pytest tests/unit/
 
-# 2. Coverage (measured 53.34% on 2026-11-02; CI floor 53%)
+# 2. Coverage (measured 55.76% on 2026-11-07; CI floor 53%)
 pytest tests/unit/ --cov=artificial_memory --cov=artificial_memory_gen
 
 # 3. Lint
 ruff check src/ tests/
 
-# 3b. mypy regression ratchet (committed baseline: 1,087 findings)
+# 3b. mypy regression ratchet (committed baseline: 1,079 findings; currently 1,073)
 python scripts/check_mypy_ratchet.py
 
 # 4. Verify the 21 canonical v0.3.0 metrics and their artifacts

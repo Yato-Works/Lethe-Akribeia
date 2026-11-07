@@ -180,7 +180,7 @@ testpaths = ["tests"]
 source = ["artificial_memory", "artificial_memory_gen"]
 
 [tool.coverage.report]
-# Measured 53.34% on 2026-11-02. This is a floor, not a target: new code is
+# Measured 55.76% on 2026-11-07. This is a floor, not a target: new code is
 # expected to bring its own tests, and the floor is raised when the measured
 # total rises. Coverage is reported over both packages, including research
 # modules exercised only by benchmark scripts.

@@ -334,7 +334,7 @@ measured.
 | CLI | Click + Rich |
 | Testing | pytest, pytest-asyncio, pytest-cov |
 | Linting | Ruff (clean and blocking) |
-| Type checking | mypy (strict config; **not clean**: 1,087 findings, ratcheted) |
+| Type checking | mypy (strict config; **not clean**: 1,073 findings, baseline 1,079) |
 
 ### Commands
 
@@ -343,7 +343,7 @@ measured.
 pip install -e ".[dev]"
 pytest tests/unit/ -q
 ruff check src/ tests/
-python scripts/check_mypy_ratchet.py   # fail above 1,087 baseline + tolerance
+python scripts/check_mypy_ratchet.py   # fail above 1,079 baseline + tolerance
 
 # Optional interfaces
 pip install -e ".[web,mcp,llm]"
@@ -440,17 +440,17 @@ src/
 
 ## 📊 Current Status (measured)
 
-Source: `pytest tests/unit/` on 2026-11-02, and README's measured-status section.
+Source: `pytest tests/unit/` on 2026-11-07, and README's measured-status section.
 
 | Measure | Value |
 |:---|:---|
 | Version | 0.3.3 |
-| Unit tests (pytest summary) | 859 passed, 2 skipped, 2 xfailed, 2 xpassed |
-| Skipped reason | optional `[vector]` / faiss absent |
+| Unit tests (pytest summary) | 946 passed, 4 skipped, 2 xfailed, 2 xpassed |
+| Skipped reason | optional `[vector]` / faiss absent, live PostgreSQL without a DSN |
 | xfail / xpass | 2 documented non-capabilities / 2 rejected experiments that already pass |
-| Coverage | 53% (53.34% measured 2026-11-02; CI floor 53%) |
+| Coverage | 56% (55.76% measured 2026-11-07; CI floor 53%) |
 | Ruff | Clean and blocking |
-| mypy | Not clean: 1,087 findings; ratcheted so it cannot grow |
+| mypy | Not clean: 1,073 findings; baseline 1,079, ratcheted so it cannot grow |
 | Registry verifier | 21/21 PASS |
 | Official LoCoMo F1 | 54.94% (two non-default settings) |
 | Arena | 53.0% vs 51.0% Simple RAG (n=200, single run) |
@@ -500,7 +500,7 @@ Status here is about **delivery evidence**, not code presence.
 ### Phase 9 — Deterministic cognitive memory & autonomous committer (v0.3.0) — Implemented, measured
 - Zero-LLM ingestion; session fuser and multi-channel slicing (experimental);
   deterministic co-processors; linguistic precision normalizer.
-- Test count is **measured at 859 passing**, not "720+ at 100%".
+- Test count is **measured at 946 passing**, not "720+ at 100%".
 - The autonomous committer was A/B'd and made **opt-in** because it cost points on
   LoCoMo; the reader scored +10.31pt higher on the same 312 claims.
 
