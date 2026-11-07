@@ -7,6 +7,8 @@ lets any page read a locally running instance. These tests pin the replacement.
 
 from __future__ import annotations
 
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
@@ -180,6 +182,21 @@ class TestRateLimiter:
         limiter.reset()
 
         assert limiter.allow("client")[0]
+
+    def test_does_not_over_admit_under_concurrent_calls(self) -> None:
+        limiter = server.RateLimiter(5)
+        workers = 32
+        barrier = threading.Barrier(workers)
+
+        def hit(_: int) -> bool:
+            # Release every caller at once to maximise contention.
+            barrier.wait()
+            return limiter.allow("client")[0]
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(hit, range(workers)))
+
+        assert sum(results) == 5
 
 
 class TestRateLimitConfiguration:
