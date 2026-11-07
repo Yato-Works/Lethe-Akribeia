@@ -132,6 +132,25 @@ spec:
                 avgProcessingTimeMs:
                   type: integer
                   description: Average job processing time in milliseconds
+      additionalPrinterColumns:
+        - name: Type
+          type: string
+          jsonPath: .spec.workerType
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+        - name: Ready
+          type: integer
+          jsonPath: .status.readyReplicas
+        - name: Desired
+          type: integer
+          jsonPath: .status.desiredReplicas
+        - name: Processed
+          type: integer
+          jsonPath: .status.processedJobs
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
   scope: Namespaced
   names:
     plural: memoryworkers
@@ -139,22 +158,3 @@ spec:
     kind: MemoryWorker
     shortNames:
       - mw
-  additionalPrinterColumns:
-    - name: Type
-      type: string
-      jsonPath: .spec.workerType
-    - name: Phase
-      type: string
-      jsonPath: .status.phase
-    - name: Ready
-      type: integer
-      jsonPath: .status.readyReplicas
-    - name: Desired
-      type: integer
-      jsonPath: .status.desiredReplicas
-    - name: Processed
-      type: integer
-      jsonPath: .status.processedJobs
-    - name: Age
-      type: date
-      jsonPath: .metadata.creationTimestamp

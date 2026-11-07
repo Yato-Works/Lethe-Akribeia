@@ -167,6 +167,25 @@ spec:
                   type: integer
                 searchLatencyP99Ms:
                   type: integer
+      additionalPrinterColumns:
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+        - name: Vectors
+          type: integer
+          jsonPath: .status.totalVectors
+        - name: Size
+          type: string
+          jsonPath: .status.indexSize
+        - name: Sync Lag
+          type: integer
+          jsonPath: .status.syncLagSeconds
+        - name: Index Type
+          type: string
+          jsonPath: .spec.indexType
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
   scope: Namespaced
   names:
     plural: vectorindexes
@@ -174,22 +193,3 @@ spec:
     kind: VectorIndex
     shortNames:
       - vi
-  additionalPrinterColumns:
-    - name: Phase
-      type: string
-      jsonPath: .status.phase
-    - name: Vectors
-      type: integer
-      jsonPath: .status.totalVectors
-    - name: Size
-      type: string
-      jsonPath: .status.indexSize
-    - name: Sync Lag
-      type: integer
-      jsonPath: .status.syncLagSeconds
-    - name: Index Type
-      type: string
-      jsonPath: .spec.indexType
-    - name: Age
-      type: date
-      jsonPath: .metadata.creationTimestamp

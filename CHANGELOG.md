@@ -167,6 +167,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reproduction path; both arms remain off.
 
 ### Fixed
+- **CRD additional printer columns moved under the version.** In
+  `apiextensions.k8s.io/v1` `additionalPrinterColumns` is a field of
+  `spec.versions[]`, not `spec`. All five CRDs declared it at the spec level,
+  which the API server rejects, so the manifests could not have been applied as
+  written. A new static test (`tests/unit/test_k8s_manifests.py`) pins the
+  version layout, group/plural/kind naming, handler constants, Helm value
+  references, and the cluster template's apiVersion/kind. This is static
+  validation only; no cluster was available to prove installation.
 - **Legacy databases without `projects`/`topics` migrate again.** The SQLite
   owner-isolation rebuild now checks for both tables before replaying views and
   indexes, so running `_migrate_schema` on an old memory-only database no longer

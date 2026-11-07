@@ -202,6 +202,19 @@ spec:
                 lastUpdateTime:
                   type: string
                   format: date-time
+      additionalPrinterColumns:
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+        - name: Replicas
+          type: integer
+          jsonPath: .status.replicas
+        - name: Recall Workers
+          type: integer
+          jsonPath: .status.recallWorkersReady
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
   scope: Namespaced
   names:
     plural: artificialmemoryclusters
@@ -210,16 +223,3 @@ spec:
     shortNames:
       - amc
       - amcluster
-  additionalPrinterColumns:
-    - name: Phase
-      type: string
-      jsonPath: .status.phase
-    - name: Replicas
-      type: integer
-      jsonPath: .status.replicas
-    - name: Recall Workers
-      type: integer
-      jsonPath: .status.recallWorkersReady
-    - name: Age
-      type: date
-      jsonPath: .metadata.creationTimestamp

@@ -485,8 +485,9 @@ Still queued:
    and direct-id routes are owner-scoped, and the auth tables plus owner migration
    are dialect-aware on SQLite and PostgreSQL. An opt-in live test was run against
    PostgreSQL 18.6, but CI still starts no PostgreSQL server.
-3. **Live deployment verification.** The Kubernetes manifests have not been applied
-   to a real cluster, and TLS/rate limiting have not been load-tested.
+3. **Live deployment verification.** Static tests validate the CRD layout,
+   handler naming, and Helm value references, but the manifests have not been
+   applied to a real cluster, and TLS/rate limiting have not been load-tested.
 
 No accuracy promise is attached to any of these. Each will be accepted or rejected
 on the paired measurement described in V4_PROGRAM, not on a demo.

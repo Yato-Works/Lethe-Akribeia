@@ -137,6 +137,19 @@ spec:
                 size:
                   type: string
                   description: Database size
+      additionalPrinterColumns:
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+        - name: Backend
+          type: string
+          jsonPath: .spec.backend
+        - name: Host
+          type: string
+          jsonPath: .status.connectionInfo.host
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
   scope: Namespaced
   names:
     plural: memorystores
@@ -144,16 +157,3 @@ spec:
     kind: MemoryStore
     shortNames:
       - ms
-  additionalPrinterColumns:
-    - name: Phase
-      type: string
-      jsonPath: .status.phase
-    - name: Backend
-      type: string
-      jsonPath: .spec.backend
-    - name: Host
-      type: string
-      jsonPath: .status.connectionInfo.host
-    - name: Age
-      type: date
-      jsonPath: .metadata.creationTimestamp

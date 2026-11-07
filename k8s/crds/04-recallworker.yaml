@@ -133,6 +133,28 @@ spec:
                   type: number
                 serviceEndpoint:
                   type: string
+      additionalPrinterColumns:
+        - name: Phase
+          type: string
+          jsonPath: .status.phase
+        - name: Ready
+          type: integer
+          jsonPath: .status.readyReplicas
+        - name: Desired
+          type: integer
+          jsonPath: .status.desiredReplicas
+        - name: Queries
+          type: integer
+          jsonPath: .status.totalQueries
+        - name: Avg Latency
+          type: integer
+          jsonPath: .status.avgLatencyMs
+        - name: Endpoint
+          type: string
+          jsonPath: .status.serviceEndpoint
+        - name: Age
+          type: date
+          jsonPath: .metadata.creationTimestamp
   scope: Namespaced
   names:
     plural: recallworkers
@@ -140,25 +162,3 @@ spec:
     kind: RecallWorker
     shortNames:
       - rw
-  additionalPrinterColumns:
-    - name: Phase
-      type: string
-      jsonPath: .status.phase
-    - name: Ready
-      type: integer
-      jsonPath: .status.readyReplicas
-    - name: Desired
-      type: integer
-      jsonPath: .status.desiredReplicas
-    - name: Queries
-      type: integer
-      jsonPath: .status.totalQueries
-    - name: Avg Latency
-      type: integer
-      jsonPath: .status.avgLatencyMs
-    - name: Endpoint
-      type: string
-      jsonPath: .status.serviceEndpoint
-    - name: Age
-      type: date
-      jsonPath: .metadata.creationTimestamp

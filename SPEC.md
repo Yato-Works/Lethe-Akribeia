@@ -513,7 +513,8 @@ Status here is about **delivery evidence**, not code presence.
    against PostgreSQL 18.6, but CI provisions no database; auth, TLS, and rate
    limiting remain process-level.
 3. Live deployment verification: apply the Kubernetes manifests to a real cluster and
-   load-test TLS/rate limiting (neither is exercised in CI).
+   load-test TLS/rate limiting (neither is exercised in CI). Static tests cover the
+   CRD version layout, handler naming, and Helm value references only.
 4. Lower the mypy baseline toward zero and raise coverage beyond 53%; both are
    currently ratcheted rather than clean.
 5. Verify the Kubernetes scaffolding against a live cluster, or remove the claim.
