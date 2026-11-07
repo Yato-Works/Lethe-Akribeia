@@ -43,7 +43,9 @@ within **7 days**.
   direct-id routes (conversations, memories, associations, confidence) and
   vector search results. Global metrics/consolidation/vector-index endpoints
   require an admin, and topic-less recall/context/confidence is scoped to the
-  caller's topics while auth is on. Isolation depends on auth being enabled;
+  caller's topics while auth is on. On-disk memory and conversation files are
+  written under `owner-<id>/` for owned topics, so two users with the same topic
+  path do not share files. Isolation depends on auth being enabled;
   auth tables and the owner-scoped projects/topics migration work on both SQLite
   and PostgreSQL. Scripted-SQL unit tests cover both dialects, and an opt-in live
   suite (`LETHE_POSTGRES_TEST_DSN`) was exercised against PostgreSQL 18.6; CI

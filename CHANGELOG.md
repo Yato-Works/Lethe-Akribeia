@@ -88,6 +88,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   routes are both owner-scoped on either store; the PostgreSQL auth path is
   dialect-aware but not verified against a live server, so treat it as
   pre-production.
+- **On-disk memory and conversation files are owner-scoped.** `MemoryFileWriter`
+  used only the topic path as the directory name, so two users with a `Work`
+  topic wrote into the same folder. Owned topics now write under
+  `owner-<id>/<topic-path>/`; unowned (legacy/local/CLI) topics keep the original
+  flat layout. Conversation files likewise go under `owner-<id>/` and include the
+  conversation id in the filename, so two conversations started in the same
+  minute cannot overwrite each other.
 - **Deterministic temporal anchor injection (measured, rejected — off by default).**
   `artificial_memory.temporal.anchor_injection` resolves relative time expressions
   ("yesterday", "two weeks ago", "last Friday") against the session date carried in

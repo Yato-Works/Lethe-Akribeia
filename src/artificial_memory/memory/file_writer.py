@@ -18,10 +18,17 @@ class MemoryFileWriter:
         self.base_path.mkdir(parents=True, exist_ok=True)
 
     def _get_topic_dir(self, topic: Topic) -> Path:
-        """Get directory for a topic."""
-        # Convert path like "Projects/Artificial-Memory" to directory
+        """Get directory for a topic.
+
+        Owned topics live under ``owner-<id>/`` so two users with the same
+        project/topic path cannot read or overwrite each other's memory files.
+        Unowned (legacy/local/CLI) topics keep the original flat layout.
+        """
         safe_path = topic.path.replace("/", "_").replace(" ", "-")
-        topic_dir = self.base_path / safe_path
+        if topic.owner_id is None:
+            topic_dir = self.base_path / safe_path
+        else:
+            topic_dir = self.base_path / f"owner-{topic.owner_id}" / safe_path
         topic_dir.mkdir(parents=True, exist_ok=True)
         return topic_dir
 
@@ -230,13 +237,24 @@ class ConversationFileWriter:
 
         topic = self.store.get_topic(conversation.topic_id)
         topic_name = topic.name if topic else "unknown"
+        owner_id = topic.owner_id if topic else None
 
         date_str = conversation.started_at.strftime("%Y-%m-%d")
         time_str = conversation.started_at.strftime("%H-%M")
         safe_topic = topic_name.replace(" ", "-").replace("/", "-")
 
-        filename = f"{date_str}_{time_str}_{safe_topic}.md"
-        file_path = self.base_path / filename
+        # Conversation ids are global, but the topic name is not unique across
+        # owners. Put owned files in an owner directory and keep the id in the
+        # filename so two conversations started in the same minute cannot
+        # overwrite each other.
+        if owner_id is None:
+            owner_dir = self.base_path
+        else:
+            owner_dir = self.base_path / f"owner-{owner_id}"
+        owner_dir.mkdir(parents=True, exist_ok=True)
+
+        filename = f"{date_str}_{time_str}_{safe_topic}_{conversation_id}.md"
+        file_path = owner_dir / filename
 
         messages = self.store.get_messages(conversation_id)
 
