@@ -41,7 +41,9 @@ within **7 days**.
 - **Isolation**: projects/topics carry an `owner_id` with per-owner uniqueness,
   and authenticated requests are scoped to the caller on topic-path routes,
   direct-id routes (conversations, memories, associations, confidence) and
-  vector search results. Global metrics/consolidation/vector-index endpoints
+  vector retrieval (the owner filter runs before `LIMIT`; the FAISS/pgvector
+  index itself is still global, not one index per user).
+  Global metrics/consolidation/vector-index endpoints
   require an admin, and topic-less recall/context/confidence is scoped to the
   caller's topics while auth is on. On-disk memory and conversation files are
   written under `owner-<id>/` for owned topics, so two users with the same topic

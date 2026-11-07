@@ -334,7 +334,9 @@ These are current, measured, and mostly queued for the next milestones.
   requests are scoped on both topic-path and direct-id routes (conversations,
   memories, associations, confidence). Global metrics/consolidation/vector-index
   endpoints require an admin, and topic-less recall/context/confidence ranks
-  only the caller's topics while auth is on. Auth tables and owner-scoped
+  only the caller's topics while auth is on. Vector retrieval filters by owner
+  before `LIMIT`, though the FAISS/pgvector index itself is still global rather
+  than one index per user. Auth tables and owner-scoped
   projects/topics are dialect-aware on SQLite and PostgreSQL; scripted-SQL unit
   tests cover both, and a live suite (`LETHE_POSTGRES_TEST_DSN`) was run against
   PostgreSQL 18.6 and is wired into the Linux CI job with a PostgreSQL 16 +

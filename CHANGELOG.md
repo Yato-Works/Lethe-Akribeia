@@ -60,8 +60,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/recall/explain`, `/context` or `/confidence` request now ranks only the
   caller's topics (unowned rows stay in the local/CLI namespace and remain
   invisible to authenticated callers) rather than returning 400.
-  `/vector/search` and `/vector/hybrid` still drop hits whose memory belongs to
-  another owner. `LLMManager.chat` / `chat_stream` pass the owner into the
+  `/vector/search` and `/vector/hybrid` now pass the owner into the vector
+  engine, which filters before applying `LIMIT`: the PostgreSQL query adds an
+  `m.topic_id IN (SELECT id FROM topics WHERE owner_id = ...)` predicate, and
+  the FAISS engine resolves the caller's memory ids and scans the whole index
+  before filtering. The API still drops foreign hits as a second check. The
+  FAISS/pgvector index itself remains global and unsharded; owner scoping is a
+  retrieval filter, not a separate index per user. `LLMManager.chat` /
+  `chat_stream` pass the owner into the
   current-memory lookup and context builder, and `ConversationManager` creates
   projects/topics only in the exact owner namespace, so an unowned caller cannot
   reuse an owned row just because it has the same name/path.

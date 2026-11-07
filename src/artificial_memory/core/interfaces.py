@@ -343,6 +343,7 @@ class VectorSearchEngine(Protocol):
         memory_type: str | None = None,
         k: int = 10,
         threshold: float = 0.0,
+        owner_id: int | None = None,
     ) -> list[Any]: ...
 
     @abstractmethod
@@ -353,6 +354,7 @@ class VectorSearchEngine(Protocol):
         k: int = 10,
         vector_weight: float = 0.7,
         keyword_weight: float = 0.3,
+        owner_id: int | None = None,
     ) -> list[Any]: ...
 
     @abstractmethod

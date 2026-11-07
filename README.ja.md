@@ -324,7 +324,9 @@ lethe timeline
   ルートと ID 直指定ルート（会話・メモリ・関連・信頼度）の両方で所有者にスコープ
   されます。全体メトリクス・統合・ベクトルインデックスの各エンドポイントは admin
   限定で、認証有効時のトピック未指定の recall/context/confidence は呼び出し元の
-  トピックだけにスコープされます。認証テーブルと所有者スコープの
+  トピックだけにスコープされます。ベクトル検索は `LIMIT` の前に所有者で絞り込み
+  ますが、FAISS / pgvector のインデックス自体はユーザーごとに分かれず共有です。
+  認証テーブルと所有者スコープの
   `projects` / `topics` 移行は SQLite / PostgreSQL の両方言に対応し、スクリプト化
   した SQL のユニットテストに加えて、ライブテスト（`LETHE_POSTGRES_TEST_DSN`）を
   PostgreSQL 18.6 で実施し、Linux CI ジョブでは PostgreSQL 16 + pgvector の

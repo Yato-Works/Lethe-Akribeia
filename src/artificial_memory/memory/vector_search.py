@@ -216,15 +216,31 @@ class VectorSearchEngine:
         memory_type: str | None = None,
         k: int = 10,
         threshold: float = 0.0,
+        owner_id: int | None = None,
     ) -> list[VectorSearchResult]:
         """Search for similar memories using vector similarity."""
         if self.index.ntotal == 0:
             return []
 
+        # The FAISS index is global. Resolve the caller's memory ids once and
+        # filter inside the search loop, then widen the scan so post-filtering
+        # cannot under-fill ``k``.
+        allowed_ids: set[int] | None = None
+        if owner_id is not None:
+            allowed_ids = {
+                memory.id
+                for memory in self.store.get_memories(
+                    owner_id=owner_id, limit=100000
+                )
+                if memory.id is not None
+            }
+
         query_vector = self._encode_text(query)
 
         # Search
-        search_k = min(k * 3, self.index.ntotal)
+        search_k = (
+            self.index.ntotal if allowed_ids is not None else min(k * 3, self.index.ntotal)
+        )
         distances, indices = self.index.search(query_vector, search_k)
 
         results = []
@@ -236,6 +252,9 @@ class VectorSearchEngine:
 
             memory_id = self.id_to_memory_id.get(int(idx))
             if memory_id is None:
+                continue
+
+            if allowed_ids is not None and memory_id not in allowed_ids:
                 continue
 
             # Filter by topic if specified
@@ -269,13 +288,18 @@ class VectorSearchEngine:
         k: int = 10,
         vector_weight: float = 0.7,
         keyword_weight: float = 0.3,
+        owner_id: int | None = None,
     ) -> list[VectorSearchResult]:
         """Hybrid search combining vector and keyword search."""
         # Vector search
-        vector_results = self.search(query, topic_id=topic_id, k=k*2)
+        vector_results = self.search(
+            query, topic_id=topic_id, k=k*2, owner_id=owner_id
+        )
 
         # Keyword search (simple implementation)
-        keyword_results = self._keyword_search(query, topic_id=topic_id, k=k*2)
+        keyword_results = self._keyword_search(
+            query, topic_id=topic_id, k=k*2, owner_id=owner_id
+        )
 
         # Combine scores
         combined = {}
@@ -297,10 +321,18 @@ class VectorSearchEngine:
 
         return results
 
-    def _keyword_search(self, query: str, topic_id: int | None = None, k: int = 10) -> list[VectorSearchResult]:
+    def _keyword_search(
+        self,
+        query: str,
+        topic_id: int | None = None,
+        k: int = 10,
+        owner_id: int | None = None,
+    ) -> list[VectorSearchResult]:
         """Simple keyword-based search."""
         query_words = set(query.lower().split())
-        memories = self.store.get_memories(topic_id=topic_id, limit=1000)
+        memories = self.store.get_memories(
+            topic_id=topic_id, limit=1000, owner_id=owner_id
+        )
 
         results = []
         for mem in memories:

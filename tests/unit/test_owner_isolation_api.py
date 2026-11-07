@@ -755,11 +755,20 @@ async def test_vector_search_filters_other_owners(tmp_path: Path) -> None:
             SimpleNamespace(memory_id=owned.id, score=0.9, distance=0.1, metadata={}),
             SimpleNamespace(memory_id=other.id, score=0.8, distance=0.2, metadata={}),
         ]
+        calls: list[tuple[str, int | None]] = []
+
+        def record(kind: str):
+            def fake(*args, **kwargs):
+                calls.append((kind, kwargs.get("owner_id")))
+                return list(hits)
+
+            return fake
+
         state = SimpleNamespace(
             store=store,
             vector_search_engine=SimpleNamespace(
-                search=lambda *args, **kwargs: list(hits),
-                hybrid_search=lambda *args, **kwargs: list(hits),
+                search=record("search"),
+                hybrid_search=record("hybrid"),
             ),
         )
 
@@ -773,10 +782,15 @@ async def test_vector_search_filters_other_owners(tmp_path: Path) -> None:
         )
         assert [r["memory_id"] for r in hybrid["results"]] == [owned.id]
 
+        # The engines receive the owner so they can filter before LIMIT instead
+        # of returning another owner's hits that the API then drops.
+        assert calls == [("search", 1), ("hybrid", 1)]
+
         # Local/CLI keeps the unscoped view.
         anonymous = await server.vector_search(
             server.VectorSearchRequest(query="q"), _request_with_owner(None), state
         )
         assert [r["memory_id"] for r in anonymous["results"]] == [owned.id, other.id]
+        assert calls[-1] == ("search", None)
     finally:
         store.close()

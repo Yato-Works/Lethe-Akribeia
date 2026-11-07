@@ -84,13 +84,31 @@ def cross_user(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         vector_search_engine=SimpleNamespace(
             get_stats=lambda: {},
             _rebuild_index=lambda: None,
-            search=lambda query, topic_id=None, k=10, threshold=0.0: [
-                SimpleNamespace(
-                    memory_id=alice_memory.id, score=0.9, distance=0.1, metadata={}
-                ),
-                SimpleNamespace(
-                    memory_id=bob_memory.id, score=0.8, distance=0.2, metadata={}
-                ),
+            # Simulate an engine that filters before returning: owner_id=None
+            # means the unowned/local view and sees both rows.
+            search=lambda query, topic_id=None, k=10, threshold=0.0, owner_id=None: [
+                hit
+                for owner, hit in (
+                    (
+                        alice.id,
+                        SimpleNamespace(
+                            memory_id=alice_memory.id,
+                            score=0.9,
+                            distance=0.1,
+                            metadata={},
+                        ),
+                    ),
+                    (
+                        bob.id,
+                        SimpleNamespace(
+                            memory_id=bob_memory.id,
+                            score=0.8,
+                            distance=0.2,
+                            metadata={},
+                        ),
+                    ),
+                )
+                if owner_id is None or owner_id == owner
             ],
             hybrid_search=lambda *args, **kwargs: [],
         ),

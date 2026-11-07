@@ -946,6 +946,7 @@ class PostgresMemoryStore:
         memory_type: str | None = None,
         k: int = 10,
         threshold: float = 0.0,
+        owner_id: int | None = None,
     ) -> list[tuple[Memory, float]]:
         """Search memories by vector similarity using pgvector."""
         query = """
@@ -962,6 +963,16 @@ class PostgresMemoryStore:
         if memory_type is not None:
             query += " AND m.memory_type = %s"
             params.append(memory_type)
+
+        if owner_id is not None:
+            # Ownership lives on the topic, so filter before applying LIMIT.
+            # Post-filtering in the API under-filled ``k`` with another owner's
+            # hits; this keeps the nearest-k set inside the caller's namespace.
+            query += (
+                " AND m.topic_id IN "
+                "(SELECT id FROM topics WHERE owner_id = %s)"
+            )
+            params.append(owner_id)
 
         query += " ORDER BY similarity DESC LIMIT %s"
         params.append(k)

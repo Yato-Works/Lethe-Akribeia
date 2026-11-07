@@ -197,13 +197,16 @@ optionally embeddings). CI runs unit tests only and does **not** reproduce the t
   `topics` carry an `owner_id` with owner-scoped uniqueness, and authenticated
   requests are scoped to the caller on topic-path routes, direct-id routes
   (`/conversations/{id}`, `/memory/{id}`, `/associations/...`, `/confidence/...`,
-  `/style/reconstruct`) and vector search results. Global metrics, consolidation
-  and vector-index endpoints require an admin, and topic-less
-  recall/context/confidence is scoped to the caller's topics while auth is on.
+  `/style/reconstruct`) and vector retrieval, which filters by owner before
+  `LIMIT` (the FAISS/pgvector index is still global, not per user). Global
+  metrics, consolidation and vector-index endpoints require an admin, and
+  topic-less recall/context/confidence is scoped to the caller's topics while
+  auth is on.
   Authentication supports SQLite and PostgreSQL: `AuthService` selects the
-  dialect's DDL and placeholders. The PostgreSQL path is unit-tested against a
-  scripted connection but has not been verified against a live server, so treat
-  it as pre-production until that run exists.
+  dialect's DDL and placeholders. The PostgreSQL path has scripted-connection
+  unit tests and an opt-in live suite that ran against PostgreSQL 18.6 and runs
+  in the Linux CI job. Other PostgreSQL versions and extensions remain
+  unverified.
 - Optional in-process rate limiting: `LETHE_RATE_LIMIT=<requests/minute>` (0 or unset
   disables). It is per worker, not distributed; behind N uvicorn workers each worker
   has its own budget.

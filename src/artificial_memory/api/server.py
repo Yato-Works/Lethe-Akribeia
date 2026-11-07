@@ -1419,7 +1419,13 @@ async def vector_search(
             raise HTTPException(status_code=404, detail="Topic not found")
         topic_id = topic.id
 
-    results = state.vector_search_engine.search(req.query, topic_id=topic_id, k=req.k, threshold=req.threshold)
+    results = state.vector_search_engine.search(
+        req.query,
+        topic_id=topic_id,
+        k=req.k,
+        threshold=req.threshold,
+        owner_id=request_owner_id(request),
+    )
     results = filter_visible_memory_results(state, request, results)
 
     return {
@@ -1454,7 +1460,8 @@ async def hybrid_search(
 
     results = state.vector_search_engine.hybrid_search(
         req.query, topic_id=topic_id, k=req.k,
-        vector_weight=req.vector_weight, keyword_weight=req.keyword_weight
+        vector_weight=req.vector_weight, keyword_weight=req.keyword_weight,
+        owner_id=request_owner_id(request),
     )
     results = filter_visible_memory_results(state, request, results)
 

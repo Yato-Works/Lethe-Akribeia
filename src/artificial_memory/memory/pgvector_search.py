@@ -87,6 +87,7 @@ class PgVectorSearchEngine:
         memory_type: str | None = None,
         k: int = 10,
         threshold: float = 0.0,
+        owner_id: int | None = None,
     ) -> list[VectorSearchResult]:
         """Search for similar memories using pgvector similarity."""
         query_vector = self._encode_text(query).tolist()
@@ -97,6 +98,7 @@ class PgVectorSearchEngine:
             memory_type=memory_type,
             k=k,
             threshold=threshold,
+            owner_id=owner_id,
         )
 
         return [
@@ -116,13 +118,18 @@ class PgVectorSearchEngine:
         k: int = 10,
         vector_weight: float = 0.7,
         keyword_weight: float = 0.3,
+        owner_id: int | None = None,
     ) -> list[VectorSearchResult]:
         """Hybrid search combining vector and keyword search."""
         # Vector search
-        vector_results = self.search(query, topic_id=topic_id, k=k*2)
+        vector_results = self.search(
+            query, topic_id=topic_id, k=k*2, owner_id=owner_id
+        )
 
         # Keyword search
-        keyword_results = self._keyword_search(query, topic_id=topic_id, k=k*2)
+        keyword_results = self._keyword_search(
+            query, topic_id=topic_id, k=k*2, owner_id=owner_id
+        )
 
         # Combine scores
         combined = {}
@@ -144,10 +151,18 @@ class PgVectorSearchEngine:
 
         return results
 
-    def _keyword_search(self, query: str, topic_id: int | None = None, k: int = 10) -> list[VectorSearchResult]:
+    def _keyword_search(
+        self,
+        query: str,
+        topic_id: int | None = None,
+        k: int = 10,
+        owner_id: int | None = None,
+    ) -> list[VectorSearchResult]:
         """Simple keyword-based search using PostgreSQL full-text search."""
         query_words = set(query.lower().split())
-        memories = self.store.get_memories(topic_id=topic_id, limit=1000)
+        memories = self.store.get_memories(
+            topic_id=topic_id, limit=1000, owner_id=owner_id
+        )
 
         results = []
         for mem in memories:
