@@ -217,6 +217,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Japanese README now says v0.3.3 (it still said v0.3.2).
 
 ### Security
+- **Topic paths/names can no longer escape the memory directory.** The file
+  writers used `topic.path` / `topic.name` almost verbatim, so a topic named
+  `..` (or a Windows backslash path such as `..\..\x`) could write outside the
+  configured base directory. Path components are now reduced to a single
+  sanitized directory/filename component: separators and Windows-reserved
+  characters become `_`, and leading/trailing dots or spaces are stripped.
+  Unicode names are preserved.
 - **DeepSeek retrieval plans are scoped by owner, topic and recall level.** The
   process-global plan cache was keyed only by normalized query text, so two
   users asking the same question (with no topic path) could replay each other's

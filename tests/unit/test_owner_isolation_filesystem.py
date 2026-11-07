@@ -14,6 +14,7 @@ from artificial_memory.core.models import Memory, MemoryType
 from artificial_memory.memory.file_writer import (
     ConversationFileWriter,
     MemoryFileWriter,
+    _safe_component,
 )
 from artificial_memory.storage.conversation_logger import ConversationManager
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
@@ -23,6 +24,52 @@ def _add_current_memory(store: SQLiteMemoryStore, topic_id: int, content: str) -
     store.create_memory(
         Memory(topic_id=topic_id, memory_type=MemoryType.CURRENT, content=content)
     )
+
+
+def test_safe_component_neutralises_traversal_and_reserved_characters() -> None:
+    assert _safe_component("..") == "_"
+    assert _safe_component(".") == "_"
+    assert _safe_component("") == "_"
+    assert _safe_component("/etc/passwd") == "_etc_passwd"
+    assert _safe_component("..\\..\\escape") == "_.._escape"
+    assert _safe_component('a<b>c:d"e|f?g*h') == "a_b_c_d_e_f_g_h"
+    # Unicode is preserved rather than flattened to ASCII.
+    assert _safe_component("仕事/メモ") == "仕事_メモ"
+
+
+def test_topic_path_cannot_escape_the_memory_directory(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        conversation = ConversationManager(store).start_conversation(
+            "..", owner_id=1
+        )
+        topic = store.get_topic(conversation.topic_id)
+        writer = MemoryFileWriter(store, tmp_path / "topics")
+
+        files = writer.write_all(topic)
+
+        base = (tmp_path / "topics").resolve()
+        assert all(path.resolve().is_relative_to(base) for path in files)
+        assert files[0].parent == tmp_path / "topics" / "owner-1" / "_"
+    finally:
+        store.close()
+
+
+def test_topic_name_cannot_escape_the_conversation_directory(tmp_path: Path) -> None:
+    store = SQLiteMemoryStore(tmp_path / "memory.db")
+    try:
+        manager = ConversationManager(store)
+        conversation = manager.start_conversation("..\\..\\escape", owner_id=1)
+        manager.log_user("hello", conversation_id=conversation.id)
+        writer = ConversationFileWriter(store, tmp_path / "conversations")
+
+        path = writer.write_conversation(conversation.id)
+
+        base = (tmp_path / "conversations").resolve()
+        assert path.resolve().is_relative_to(base)
+        assert path.parent == tmp_path / "conversations" / "owner-1"
+    finally:
+        store.close()
 
 
 def test_memory_files_are_separated_by_owner(tmp_path: Path) -> None:

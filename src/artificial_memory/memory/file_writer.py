@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -7,6 +8,23 @@ import yaml
 
 from artificial_memory.core.interfaces import MemoryStore
 from artificial_memory.core.models import Memory, MemoryStatus, MemoryType, Topic
+
+# Characters that cannot appear in a Windows path component, plus the
+# separators themselves. Topic paths/names are user-supplied, so they must not
+# be able to introduce a new segment (``..``) or an absolute path.
+_UNSAFE_COMPONENT = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
+
+
+def _safe_component(value: str) -> str:
+    """Turn a topic path/name into a single safe directory or file component.
+
+    Unicode is preserved; only separators, Windows-reserved characters and
+    control characters are replaced. Leading/trailing dots and spaces are
+    stripped so ``.`` / ``..`` cannot escape the configured base directory.
+    """
+    cleaned = _UNSAFE_COMPONENT.sub("_", value).replace(" ", "-")
+    cleaned = cleaned.strip(" .")
+    return cleaned or "_"
 
 
 class MemoryFileWriter:
@@ -24,7 +42,7 @@ class MemoryFileWriter:
         project/topic path cannot read or overwrite each other's memory files.
         Unowned (legacy/local/CLI) topics keep the original flat layout.
         """
-        safe_path = topic.path.replace("/", "_").replace(" ", "-")
+        safe_path = _safe_component(topic.path)
         if topic.owner_id is None:
             topic_dir = self.base_path / safe_path
         else:
@@ -241,7 +259,7 @@ class ConversationFileWriter:
 
         date_str = conversation.started_at.strftime("%Y-%m-%d")
         time_str = conversation.started_at.strftime("%H-%M")
-        safe_topic = topic_name.replace(" ", "-").replace("/", "-")
+        safe_topic = _safe_component(topic_name)
 
         # Conversation ids are global, but the topic name is not unique across
         # owners. Put owned files in an owner directory and keep the id in the
