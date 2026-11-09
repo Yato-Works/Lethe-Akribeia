@@ -62,7 +62,7 @@ def _norm_prop(prop: str) -> str:
     return " ".join(tokens)
 
 
-def index_assertions(documents) -> dict[tuple[str, str], list[tuple[str, str]]]:
+def index_assertions(documents: list[tuple[str, str]]) -> dict[tuple[str, str], list[tuple[str, str]]]:
     """Index assertions over ``(content, provenance_label)`` documents.
 
     Returns ``{(entity, property): [(value, provenance), ...]}`` in
@@ -91,7 +91,7 @@ def iter_assertions(content: str) -> list[tuple[str, str]]:
 
 
 def conflict_entries(
-    documents,
+    documents: list[tuple[str, str]],
 ) -> dict[tuple[str, str], list[tuple[str, str, int]]]:
     """Conflicting keys with the document that first asserted each value.
 
@@ -126,7 +126,7 @@ def conflict_entries(
     return entries
 
 
-def detect_conflicts(documents) -> dict[tuple[str, str], list[tuple[str, str]]]:
+def detect_conflicts(documents: list[tuple[str, str]]) -> dict[tuple[str, str], list[tuple[str, str]]]:
     """Keys asserted with more than one distinct value, in document order."""
     asserts = index_assertions(documents)
     return {
@@ -136,7 +136,7 @@ def detect_conflicts(documents) -> dict[tuple[str, str], list[tuple[str, str]]]:
     }
 
 
-def note_line(entity_display: str, prop: str, entries) -> str:
+def note_line(entity_display: str, prop: str, entries: list[tuple[str, str]]) -> str:
     """The conflict-surfacing NOTE: both values, their provenance kept.
 
     ``entries`` is ``[(value, provenance_label), ...]``; the label comes
@@ -154,8 +154,9 @@ def note_line(entity_display: str, prop: str, entries) -> str:
     )
 
 
-def query_gated_keys(query: str,
-                     conflicts: dict[tuple[str, str], list]) -> list[tuple[str, str]]:
+def query_gated_keys(
+    query: str, conflicts: dict[tuple[str, str], list[tuple[str, str]]]
+) -> list[tuple[str, str]]:
     """Only the conflict keys whose entity AND property the query names.
 
     This is the measured 0/180 false-fire guard (V4 4.24 pricing).
