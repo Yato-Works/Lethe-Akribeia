@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#status-and-roadmap)
-[![Unit tests: 946 passing](https://img.shields.io/badge/unit%20tests-946%20passing-brightgreen.svg)](#reproduction)
+[![Unit tests: 966 passing](https://img.shields.io/badge/unit%20tests-966%20passing-brightgreen.svg)](#reproduction)
 [![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#reproduction)
 
 > *“Forgetting is not deletion. It is loss of resolution.”*
@@ -37,6 +37,10 @@ A memory system that treats forgetting as progressive resolution loss rather tha
 > releases were re-scored and came out lower.** The paragraphs below say which
 > numbers survive, which do not, and what the difference is. Every claim links to
 > the artifact or program document that produced it.
+
+Current measured baseline and phase progress live in
+[`docs/STATUS.md`](docs/STATUS.md); update that file instead of restating
+figures here.
 
 **1. LoCoMo, official token F1 (pinned upstream scorer, 1,986 questions).**
 The originally published pipeline measures **37.41%** (categories 1–4: **48.24%**).
