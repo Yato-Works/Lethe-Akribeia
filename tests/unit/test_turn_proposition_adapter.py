@@ -75,6 +75,28 @@ def test_propositions_preserve_dialogue_order() -> None:
     assert [turn_from_proposition(p) for p in propositions] == turns
 
 
+def test_adapter_propositions_are_accepted_by_the_ir_answer_verifier() -> None:
+    """End-to-end: a benchmark-style context feeds the IR consumer.
+
+    The verifier's subject-binding guard must see the adapter's speakers and
+    refuse content that the context attributes to Melanie when the question
+    asks about Caroline.  This is the wiring the audit said was missing.
+    """
+    from artificial_memory_gen.recall.answer_verifier import AnswerVerifier
+
+    propositions = propositions_from_turns(parse_turns(CTX))
+    result = AnswerVerifier().verify(
+        "What did Caroline paint?",
+        "a lake sunrise",
+        CTX,
+        propositions,
+        integrity_abstention_recommended=True,
+    )
+
+    assert result.hallucination_detected
+    assert result.verified_answer == "None (not mentioned in conversation)."
+
+
 def test_hand_built_proposition_falls_back_to_its_own_fields() -> None:
     proposition = UnifiedProposition(
         id="hand-built",
