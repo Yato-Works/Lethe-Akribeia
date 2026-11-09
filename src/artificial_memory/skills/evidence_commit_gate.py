@@ -73,7 +73,7 @@ _DATE_IN_TURN = re.compile(
     r"weekend|month|year)s?\s+(?:before|after|of)\s+\d", re.I)
 
 
-def content_terms(text: str) -> set[str]:
+def content_terms(text: object) -> set[str]:
     return {w for w in re.findall(r"[a-z]{3,}", str(text).lower())
             if w not in _STOP}
 
@@ -126,7 +126,7 @@ class EvidenceCommitGate:
     def check(self, question: str, answer: str, evidence_turn: str,
               evidence_turn_id: str = "", person: str | None = None,
               speaker: str = "",
-              all_turns: list | None = None) -> GateDecision:
+              all_turns: list[dict[str, object]] | None = None) -> GateDecision:
         checks: dict[str, bool] = {}
 
         # 1. An evidence turn must be cited at all.

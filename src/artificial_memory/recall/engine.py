@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import os
 import re
 import time
 from collections import Counter
@@ -103,6 +104,11 @@ class BasicRecallEngine:
 
         # Select within token budget
         selected, total_tokens = self._select_within_budget(ranked, max_tokens)
+
+        # Vector rerank (optional, opt-in)
+        vector_rerank_level = os.getenv("LETHE_VECTOR_RERANK", "0")
+        if vector_rerank_level == "1" and selected:
+            selected = self._vector_rerank(query, selected, vector_rerank_level)
 
         # Update access stats
         for memory in selected:
@@ -448,6 +454,45 @@ class BasicRecallEngine:
                 break
 
         return results
+
+
+    def _vector_rerank(
+        self, query: str, memories: list[Memory], level: str
+    ) -> list[Memory]:
+        """Reorder ``memories`` by embedding similarity (opt-in).
+
+        ``level`` is the ``LETHE_VECTOR_RERANK`` setting. Only ``"1"`` (a
+        sentence-transformer bi-encoder) is implemented; any other value and
+        a missing optional dependency leave the ranking untouched. The model
+        is loaded through the shared cache, and every memory is kept so the
+        token budget computed by the caller stays valid.
+        """
+        if level != "1" or not memories:
+            return memories
+        try:
+            import numpy as np
+
+            from artificial_memory.memory.embeddings import get_sentence_transformer
+        except ImportError:
+            return memories
+
+        model_name = os.getenv("SENTENCE_TRANSFORMER_MODEL", "all-MiniLM-L6-v2")
+        model = get_sentence_transformer(model_name)
+
+        query_embedding = np.asarray(model.encode(query), dtype=float)
+        memory_embeddings = np.asarray(
+            [model.encode(m.content) for m in memories], dtype=float
+        )
+        if memory_embeddings.ndim == 1:
+            memory_embeddings = memory_embeddings.reshape(1, -1)
+
+        dot = memory_embeddings @ query_embedding
+        norms = np.linalg.norm(memory_embeddings, axis=1) * np.linalg.norm(query_embedding)
+        similarities = np.divide(
+            dot, norms, out=np.zeros_like(dot, dtype=float), where=norms > 0
+        )
+        order = np.argsort(similarities)[::-1]
+        return [memories[int(i)] for i in order]
 
 
 def create_recall_engine(store: MemoryStore) -> RecallEngine:

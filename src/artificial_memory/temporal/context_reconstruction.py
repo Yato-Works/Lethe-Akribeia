@@ -104,7 +104,7 @@ class ContextReconstructor:
         interval_days: int = 7,
     ) -> list[ReconstructedContext]:
         """Reconstruct context evolution over a time period."""
-        contexts = []
+        contexts: list[ReconstructedContext] = []
 
         if not end:
             end = datetime.now()

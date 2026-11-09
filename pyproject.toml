@@ -184,7 +184,7 @@ source = ["artificial_memory", "artificial_memory_gen"]
 # expected to bring its own tests, and the floor is raised when the measured
 # total rises. Coverage is reported over both packages, including research
 # modules exercised only by benchmark scripts.
-fail_under = 53
+fail_under = 55
 show_missing = false
 
 [tool.pre-commit]

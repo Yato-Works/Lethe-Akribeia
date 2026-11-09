@@ -126,7 +126,7 @@ class DeepSeekRecallEngine(BasicRecallEngine):
             candidates = [m for m in candidates if m.id not in seen and not seen.add(m.id)]
 
         if self.gate is not None and candidates:
-            candidates = self.gate.filter(query, candidates)
+            candidates = self.gate.filter(query, candidates, owner_id=owner_id)
             self.gate_applications += 1
         return candidates
 
