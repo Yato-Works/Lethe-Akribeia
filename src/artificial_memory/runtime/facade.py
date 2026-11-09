@@ -832,13 +832,15 @@ class ArtificialMemoryRuntime:
         import asyncio
         return asyncio.run(self.trace(memory_id))
 
-    def _store_snapshot(self) -> list:
-        """Parameterless full-store snapshot for SessionGate corpus stats.
+    def _store_snapshot(self, owner_id: int | None = None) -> list:
+        """Owner-scoped snapshot for SessionGate corpus statistics.
 
-        Called by the gate only when its cached corpus size is stale, so the
-        cost is one full scan per store growth, not per recall.
+        Called by the gate only when its cached corpus size or owner is stale,
+        so the cost is one scan per store growth, not per recall.  Returning
+        every owner's rows would let one user's term frequencies influence
+        another user's IDF ranking.
         """
-        return self.store.get_memories(limit=100000)
+        return self.store.get_memories(owner_id=owner_id, limit=100000)
 
     def _build_context_ir(self, query: str, topic_id: int, max_tokens: int) -> ContextIR:
         """Build ContextIR from context builder."""

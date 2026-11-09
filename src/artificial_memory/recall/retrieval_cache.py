@@ -50,6 +50,9 @@ FULL = "full"
 REINDEX = "reindex"
 REUSE = "reuse"
 
+# Sentinel distinguishing "no corpus built yet" from owner_id=None.
+_UNSET = object()
+
 # Fresh-retrieval closure type: query -> (candidate_ids, scores)
 FreshRetrieval = Callable[[str], "tuple[list[int], list[float]]"]
 
@@ -225,12 +228,18 @@ class HierarchicalGate:
         self.pool_size = pool_size
         self.min_keep = min_keep
 
-    def filter(self, query: str, memories: list[Memory]) -> list[Memory]:
+    def filter(
+        self,
+        query: str,
+        memories: list[Memory],
+        owner_id: int | None = None,
+    ) -> list[Memory]:
         """Narrow ``memories`` to at most ``pool_size`` candidates.
 
         Scored by word-overlap Jaccard against the query.  Ties are broken
         by the original order (earliest wins), so the gate is deterministic
-        for a fixed input list.
+        for a fixed input list.  ``owner_id`` is ignored here; it lets callers
+        use the same signature for corpus-backed gates.
         """
         if len(memories) <= self.pool_size:
             return memories  # pool already small: gate is a no-op
@@ -342,11 +351,13 @@ class SessionGate:
     evidence retention @ K=100 while cutting the pool 4x faster than hybrid
     blending (no embedding pass at all).
 
-    Corpus statistics (IDF, avgdl) come from ``corpus_provider`` -- a
-    parameterless callable returning the full memory snapshot -- and are
-    rebuilt only when the snapshot grows, so repeated recalls do not
-    re-tokenise the store.  If no provider is given the *pool itself* is the
-    corpus (deterministic, slightly weaker IDF).
+    Corpus statistics (IDF, avgdl) come from ``corpus_provider`` -- a callable
+    taking the caller's ``owner_id`` (or ``None``) and returning that
+    namespace's memory snapshot -- and are rebuilt only when the snapshot grows
+    or the owner changes, so repeated recalls do not re-tokenise the store.  If
+    no provider is given the *pool itself* is the corpus (deterministic,
+    slightly weaker IDF).  Scoping the corpus matters: a global snapshot lets
+    one user's term frequencies influence another user's ranking through IDF.
     """
 
     def __init__(
@@ -354,7 +365,7 @@ class SessionGate:
         session_by_id: dict[int, int] | None = None,
         pool_size: int = 100,
         own_weight: float = 0.1,
-        corpus_provider: Callable[[], list[Memory]] | None = None,
+        corpus_provider: Callable[[int | None], list[Memory]] | None = None,
         session_gap_seconds: float = 300.0,
         max_sessions: int | None = None,
         score_floor: float = 0.0,
@@ -385,11 +396,12 @@ class SessionGate:
         # Top-k mean prevents Trojan Horse context pollution from single-token outliers.
         self.session_aggregation = session_aggregation
         self.aggregation_k = aggregation_k
-        # Corpus caches (rebuilt when the snapshot grows).
+        # Corpus caches (rebuilt when the snapshot grows or the owner changes).
         self._doc_tokens: dict[int, list[str]] = {}
         self._df: dict[str, int] = {}
         self._avgdl = 0.0
         self._corpus_size = -1
+        self._corpus_owner: int | None | object = _UNSET
         # Observability counters.
         self.applications = 0
         self.total_in = 0
@@ -398,11 +410,16 @@ class SessionGate:
         self.abstention_drops = 0
 
     # -- corpus statistics ---------------------------------------------------
-    def _ensure_corpus(self, memories: list[Memory]) -> None:
-        corpus = self._corpus_provider() if self._corpus_provider else memories
-        if len(corpus) == self._corpus_size:
+    def _ensure_corpus(
+        self, memories: list[Memory], owner_id: int | None = None
+    ) -> None:
+        corpus = (
+            self._corpus_provider(owner_id) if self._corpus_provider else memories
+        )
+        if len(corpus) == self._corpus_size and owner_id == self._corpus_owner:
             return  # snapshot unchanged: reuse token/IDF caches
         self._corpus_size = len(corpus)
+        self._corpus_owner = owner_id
         from collections import Counter
 
         self._doc_tokens = {m.id: _tokenize(m.content) for m in corpus}
@@ -475,13 +492,18 @@ class SessionGate:
         return score
 
     # -- gate interface (matches HierarchicalGate.filter) --------------------
-    def filter(self, query: str, memories: list[Memory]) -> list[Memory]:
+    def filter(
+        self,
+        query: str,
+        memories: list[Memory],
+        owner_id: int | None = None,
+    ) -> list[Memory]:
         """Narrow ``memories`` to at most ``pool_size``, sessions kept whole.
 
         Deterministic for a fixed input list: order-stable sort (score desc,
         earliest index wins on ties), so a recorded run replays identically.
         """
-        self._ensure_corpus(memories)
+        self._ensure_corpus(memories, owner_id)
         self.applications += 1
         self.total_in += len(memories)
         if not memories:

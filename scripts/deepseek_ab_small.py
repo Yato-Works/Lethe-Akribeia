@@ -55,8 +55,8 @@ class MeasuredGate(HierarchicalGate):
         self.total_out = 0
         self.calls = 0
 
-    def filter(self, query, memories):
-        out = super().filter(query, memories)
+    def filter(self, query, memories, owner_id=None):
+        out = super().filter(query, memories, owner_id=owner_id)
         self.calls += 1
         self.total_in += len(memories)
         self.total_out += len(out)
