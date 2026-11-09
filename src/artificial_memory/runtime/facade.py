@@ -9,6 +9,20 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from artificial_memory.core.interfaces import MemoryStore, VectorSearchEngine
+    from artificial_memory.research.ablation.framework import (
+        AblationConfig,
+        AblationExperimentResult,
+    )
+    from artificial_memory.research.benchmarks.am_benchmarks import (
+        BenchmarkCategory,
+        BenchmarkResult,
+    )
+    from artificial_memory.research.experiments.manifest import ExperimentManifest
+    from artificial_memory.research.redteam.suite import (
+        AttackConfig,
+        AttackResult,
+    )
+    from artificial_memory.runtime.research_platform import ResearchPlatform
 
 from artificial_memory.auth import AuthService
 from artificial_memory.compression.compressor import RuleBasedCompressor
@@ -112,19 +126,6 @@ from artificial_memory.observability.metrics import (
 from artificial_memory.recall.adaptive import AdaptiveRecallEngine, RecallBudget, UtilityScore
 from artificial_memory.recall.engine import BasicRecallEngine
 from artificial_memory.recall.human_recall import HumanRecallEngine
-from artificial_memory.research.ablation.framework import (
-    AblationConfig,
-    AblationExperimentResult,
-)
-from artificial_memory.research.benchmarks.am_benchmarks import (
-    BenchmarkCategory,
-    BenchmarkResult,
-)
-from artificial_memory.research.experiments.manifest import ExperimentManifest
-from artificial_memory.research.redteam.suite import (
-    AttackConfig,
-    AttackResult,
-)
 from artificial_memory.storage.conversation_logger import ConversationManager
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
 
@@ -564,31 +565,9 @@ class ArtificialMemoryRuntime:
         # Observability
         self.metrics_collector = create_metrics_collector()
 
-        # Research components (import at runtime)
-        from artificial_memory.research.ablation.framework import AblationFramework
-        from artificial_memory.research.benchmarks.am_benchmarks import AMBenchmarkSuite
-        from artificial_memory.research.experiments.runner import ExperimentRunner
-        from artificial_memory.research.redteam.suite import RedTeamSuite
-
-        self.am_benchmark_suite = AMBenchmarkSuite(
-            self.store, self.recall_engine, self.context_builder, self.compressor,
-            time_travel_engine=self.time_travel_engine,
-            belief_engine=self.belief_engine,
-            evolution_engine=self.evolution_engine,
-            contradiction_detector=self.contradiction_detector,
-            dependency_graph=self.dependency_graph,
-            adaptive_recall=self._adaptive_recall_engine,
-        )
-        self.ablation_framework = AblationFramework(
-            self.store, self.recall_engine, self.context_builder, self.compressor
-        )
-        self.redteam_suite = RedTeamSuite(
-            self.store, self.recall_engine, self.context_builder, self.compressor,
-            belief_engine=self.belief_engine,
-            evolution_engine=self.evolution_engine,
-            contradiction_detector=self.contradiction_detector,
-        )
-        self.experiment_runner = ExperimentRunner()
+        # The research platform is built on first use (see ``research`` below),
+        # so constructing the core runtime never imports the research package.
+        self._research_platform: ResearchPlatform | None = None
 
         # Auth (optional)
         self.auth_service = (
@@ -609,6 +588,20 @@ class ArtificialMemoryRuntime:
                 api_key=self.config.openai_api_key,
                 model=self.config.openai_model
             ))
+
+    @property
+    def research(self) -> ResearchPlatform:
+        """Return the lazily-built research platform.
+
+        Importing ``artificial_memory.research`` here, rather than at module
+        import or construction time, keeps benchmark code out of the production
+        memory path and lets research-less installs run the core runtime.
+        """
+        if self._research_platform is None:
+            from artificial_memory.runtime.research_platform import ResearchPlatform
+
+            self._research_platform = ResearchPlatform(self)
+        return self._research_platform
 
     # ==================== Public API ====================
 
@@ -1439,7 +1432,7 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.am_benchmark_suite.run_case(
+        return self.research.am_benchmark_suite.run_case(
             case_name, self.store, self.recall_engine,
             self.context_builder, self.compressor, topic_id or 1, seed
         )
@@ -1456,7 +1449,7 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.am_benchmark_suite.run_suite(
+        return self.research.am_benchmark_suite.run_suite(
             self.store, self.recall_engine, self.context_builder,
             self.compressor, topic_id or 1, categories, seed
         )
@@ -1473,19 +1466,19 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.am_benchmark_suite.run_by_category(
+        return self.research.am_benchmark_suite.run_by_category(
             self.store, self.recall_engine, self.context_builder,
             self.compressor, category, topic_id or 1, seed
         )
 
     async def get_benchmark_report(self, output_path: str | None = None) -> str:
         """Generate a benchmark report."""
-        return self.am_benchmark_suite.generate_report(output_path)
+        return self.research.am_benchmark_suite.generate_report(output_path)
 
     # --- Ablation Studies ---
     async def register_ablation(self, config: AblationConfig):
         """Register an ablation study."""
-        self.ablation_framework.register_ablation(config)
+        self.research.ablation_framework.register_ablation(config)
 
     async def run_ablation(
         self,
@@ -1499,22 +1492,22 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.ablation_framework.run_ablation(
+        return self.research.ablation_framework.run_ablation(
             ablation_name, self.recall_engine, test_queries, topic_id
         )
 
     async def get_ablation_results(self, ablation_name: str) -> AblationExperimentResult | None:
         """Get results of an ablation study."""
-        return self.ablation_framework.results.get(ablation_name)
+        return self.research.ablation_framework.results.get(ablation_name)
 
     async def get_ablation_report(self, output_path: str | None = None) -> str:
         """Generate an ablation study report."""
-        return self.ablation_framework.generate_report(output_path)
+        return self.research.ablation_framework.generate_report(output_path)
 
     # --- Red-Team Suite ---
     async def register_attack(self, config: AttackConfig):
         """Register a red-team attack."""
-        self.redteam_suite.register_attack(config)
+        self.research.redteam_suite.register_attack(config)
 
     async def run_attack(
         self,
@@ -1528,7 +1521,7 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.redteam_suite.run_attack(attack_name, test_queries, topic_id)
+        return self.research.redteam_suite.run_attack(attack_name, test_queries, topic_id)
 
     async def run_redteam_suite(
         self,
@@ -1542,7 +1535,7 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.redteam_suite.run_attack_suite(test_queries, topic_id, attack_names)
+        return self.research.redteam_suite.run_attack_suite(test_queries, topic_id, attack_names)
 
     async def run_full_redteam(
         self,
@@ -1555,11 +1548,11 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.redteam_suite.run_full_suite(test_queries, topic_id)
+        return self.research.redteam_suite.run_full_suite(test_queries, topic_id)
 
     async def get_redteam_report(self, output_path: str | None = None) -> str:
         """Generate and save a red-team report."""
-        return self.redteam_suite.generate_report(output_path)
+        return self.research.redteam_suite.generate_report(output_path)
 
     # --- AM-Specific Benchmarks ---
     async def run_am_benchmark(
@@ -1574,7 +1567,7 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.am_benchmark_suite.run_case(
+        return self.research.am_benchmark_suite.run_case(
             case_name, self.store, self.recall_engine,
             self.context_builder, self.compressor, topic_id or 1, seed
         )
@@ -1591,14 +1584,14 @@ class ArtificialMemoryRuntime:
             topic_obj = self.conversation_manager.get_or_create_topic(topic)
             topic_id = topic_obj.id
 
-        return self.am_benchmark_suite.run_suite(
+        return self.research.am_benchmark_suite.run_suite(
             self.store, self.recall_engine, self.context_builder,
             self.compressor, topic_id or 1, categories, seed
         )
 
     async def get_am_benchmark_report(self, output_path: str | None = None) -> str:
         """Generate an AM benchmark report."""
-        return self.am_benchmark_suite.generate_report(output_path)
+        return self.research.am_benchmark_suite.generate_report(output_path)
 
     # --- Experiment Framework ---
     async def run_experiment(
@@ -1609,23 +1602,23 @@ class ArtificialMemoryRuntime:
         extra_params: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Run an experiment with the given manifest."""
-        return self.experiment_runner.run(manifest, runner_fn, seed, extra_params)
+        return self.research.experiment_runner.run(manifest, runner_fn, seed, extra_params)
 
     async def load_experiment(self, run_id: str) -> dict[str, Any] | None:
         """Load an experiment run by ID."""
-        return self.experiment_runner.load_run(run_id)
+        return self.research.experiment_runner.load_run(run_id)
 
     async def list_experiments(self, status: str | None = None) -> list[dict[str, Any]]:
         """List experiment runs."""
-        return self.experiment_runner.list_runs(status)
+        return self.research.experiment_runner.list_runs(status)
 
     async def get_experiment(self, run_id: str) -> dict[str, Any] | None:
         """Get a specific experiment run."""
-        return self.experiment_runner.get_run(run_id)
+        return self.research.experiment_runner.get_run(run_id)
 
     async def compare_experiments(self, run_id_a: str, run_id_b: str) -> dict[str, Any]:
         """Compare two experiment runs."""
-        return self.experiment_runner.compare_runs(run_id_a, run_id_b)
+        return self.research.experiment_runner.compare_runs(run_id_a, run_id_b)
 
 
 def create_runtime(config: RuntimeConfig | None = None) -> ArtificialMemoryRuntime:
