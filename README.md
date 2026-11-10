@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#status-and-roadmap)
-[![Unit tests: 966 passing](https://img.shields.io/badge/unit%20tests-966%20passing-brightgreen.svg)](#reproduction)
+[![Unit tests: 971 passing](https://img.shields.io/badge/unit%20tests-971%20passing-brightgreen.svg)](#reproduction)
 [![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#reproduction)
 
 > *“Forgetting is not deletion. It is loss of resolution.”*
@@ -103,7 +103,7 @@ the numbers above.
 | `src/artificial_memory/` | The product runtime: SQLite/Postgres store, resolution tiers, MSC context compiler, deterministic co-processors, CLI (`lethe`), MCP server, FastAPI service. | Works; default configuration is conservative (see limitations) |
 | `src/artificial_memory_gen/` | The research compiler (R6/R7/V4): query analyzer, closure engine, operators, P2 arena players. | Research code; **not merged** with the product package |
 | `scripts/benchmarks/` | Scorers, arena, registry verifier, reproduction entry points. | Required a local Ollama + reader model for most runs |
-| `tests/unit/` | The CI gate. | 946 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
+| `tests/unit/` | The CI gate. | 971 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
 
 There is no training code and no model weights in this repository. All ingestion is
 deterministic; models are used at answer time and, in some research paths, for
@@ -251,10 +251,12 @@ Every knowledge table (person rosters, nickname maps, synonym expansions, query
 patterns, duration anchors) lives in `src/artificial_memory/ontology/` as versioned
 YAML with a `_meta.origin` field separating world knowledge (`generic`) from
 corpus-derived tuning (`benchmark_tuned`). A CI leak guard
-(`tests/unit/hygiene/`) scans runtime code for benchmark fingerprints; comments and
-docstrings are exempt, executable code is not, and the shrinking allowlist is itself
-tested. This is the mechanism that makes "no benchmark vocabulary in engine logic" a
-checked property rather than a claim.
+(`tests/unit/hygiene/`) scans runtime code in **both** `artificial_memory` and
+`artificial_memory_gen` for benchmark fingerprints; comments and docstrings are
+exempt, executable code is not, and the shrinking allowlist is itself tested. A
+second guard (`test_research_canned_answers.py`) enforces a shrinking allowlist
+for hard-coded corpus answers. Together they make "no benchmark vocabulary in
+engine logic" a checked property rather than a claim.
 
 ---
 
@@ -420,10 +422,10 @@ untested, not refuted.
 ## Reproduction
 
 ```bash
-# 1. Unit tests (946 pass, 4 skipped, 2 xfail, 2 xpass)
+# 1. Unit tests (971 pass, 4 skipped, 2 xfail, 2 xpass)
 pytest tests/unit/
 
-# 2. Coverage (measured 55.76% on 2026-11-07; CI floor 53%)
+# 2. Coverage (measured 56.06%; CI floor 55%)
 pytest tests/unit/ --cov=artificial_memory --cov=artificial_memory_gen
 
 # 3. Lint

@@ -1388,6 +1388,50 @@ byte-identity, frozen off-arm), 30 unit green.  Artifacts:
 `fill_mass_baseline.json`, `fill_ablation_pricing.json`; run
 `controlled_20261025_190445` (citable).
 
+### 4.31 Phase 2-3 (0 LLM): the reflection wall has a composition gap, and the audits were non-deterministic
+
+Two findings, both from re-running the 0-LLM audits instead of trusting the
+reader-run diagnosis.
+
+**(a) Reflection is not yet an abstraction problem on the product path.**
+`audit_reflection_evidence.py` walks the three planted observations of every
+`reflection_reinterpretation` question through `EnhancedContextBuilder`:
+
+- all three observations reached: **10/20**;
+- **oldest observation missing: 10/20** — and it is exactly the oldest one
+  in all 10 failures (2/3 reached, never 0/3 or 1/3);
+- canonical trait (`stability` / `minimal` / `measurement`) in context:
+  **6/20**, and in the observations themselves: **6/20** — i.e. the word is
+  only there because the observation text already says it.
+
+The §4.26 reader diagnosis ("evidence reached, conclusion absent") holds for
+the benchmark compile path; on the product read path the evidence is
+*incomplete* first.  A deterministic observation→trait lexicon was rejected:
+the broad gold markers (`revert`, `dependency`, `benchmark`) already occur in
+the observations 20/20, so matching them would score the scorer's vocabulary,
+not generalisation.  Abstraction cannot be tested until the oldest
+observation survives composition.
+
+**(b) The audits drifted across processes.**  `context_composition_audit.json`
+changed by 1-3 tokens in one row between runs even though every headline count
+was stable.  Root cause: recall `touch()` stamps a whole batch with
+`datetime.now()`, and coarse clocks (Windows ~1 ms) collapse the batch into one
+timestamp; measured after 20 questions on the 520-memory arena, **8 tie groups,
+largest 39 rows**.  `get_memories` ordered by `updated_at DESC` with no
+tiebreaker, so the tie group's order was unspecified.  Fix:
+`ORDER BY updated_at DESC, id DESC`.  Verified stable across 3 processes with
+all smoke numbers unchanged; regression test
+`tests/unit/test_store_ordering_determinism.py`.
+
+**(c) Reproduction is now a CI property.**  `run_research_smoke.py` runs the
+three audits and exits 1 on drift from the pinned values (conflict 20/20 on,
+0/20 off, 0/180 other; composition co-presence 20/20; reflection evidence
+10/20, oldest-missing 10/20, trait 6/20).  `.github/workflows/nightly-research.yml`
+runs it daily and uploads the three artifacts.  The leak guard now scans both
+`artificial_memory` and `artificial_memory_gen` (0 gen hits), and
+`test_research_canned_answers.py` enforces a shrinking allowlist for the
+remaining hard-coded answers.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
