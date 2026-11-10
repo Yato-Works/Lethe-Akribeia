@@ -1174,6 +1174,10 @@ class AMv020Player(ControlledPlayer, _SharedAnswerGeneration):
             # Benchmark-only knob (M15.3): fill ablation arm, off by default.
             conflict_fill_ablation=bool(
                 (self.config or {}).get("conflict_fill_ablation", False)),
+            # Benchmark-only knob (M16): relevance-first current allocation,
+            # off by default so frozen reproductions stay byte-identical.
+            relevance_first_current=bool(
+                (self.config or {}).get("relevance_first_current", False)),
         ))
 
         start = time.perf_counter()

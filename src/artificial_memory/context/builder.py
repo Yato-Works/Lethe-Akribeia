@@ -241,6 +241,7 @@ class EnhancedContextBuilder:
         budget_ratios: dict[PriorityTier, float] | None = None,
         conflict_surfacing: bool = False,
         conflict_fill_ablation: bool = False,
+        relevance_first_current: bool = False,
         semantic_dedupe: bool = False,
         semantic_threshold: float = 0.9,
         embedding_fn: EmbeddingFn | None = None,
@@ -274,6 +275,17 @@ class EnhancedContextBuilder:
         # only where the annotation fires, so non-contradiction contexts
         # are structurally untouched.
         self.conflict_fill_ablation = conflict_fill_ablation
+        # Opt-in relevance-first current allocation (Phase 4 / M16): the
+        # current-state pool arrives newest-first, so when the HIGH tier fills
+        # the oldest members lose a fixed-budget race regardless of whether the
+        # query names them.  Measured on reflection-reinterpretation: the
+        # oldest of three observations is dropped 10/20, purely as a function
+        # of its lexical position.  Ranking the pool by query relevance before
+        # allocation retains it (0-LLM: evidence 10/20 -> 20/20) with no
+        # change to contradiction co-presence (20/20) or off-category note
+        # firing (0/180).  Default off until a paired reader run confirms no
+        # answer regressions.
+        self.relevance_first_current = relevance_first_current
         self._stats = ContextStats()
 
     def _determine_tier(self, priority: float) -> PriorityTier:
@@ -295,6 +307,14 @@ class EnhancedContextBuilder:
         owner_id: int | None = None,
     ) -> tuple[list[ContextPart], BudgetManager, ContextStats]:
         """Internal method to build context parts and return raw data."""
+        # Relevance-first current allocation (opt-in): reorder the fixed pool
+        # so query-relevant current memories win the tier budget before
+        # unrelated recency fill.  Membership is unchanged; only the order
+        # differs, and only when the knob is on (off = byte-identical).
+        if self.relevance_first_current and current_memories:
+            current_memories = self.recall_engine.rank_for_query(
+                query, current_memories
+            )
         budget = BudgetManager(max_tokens, self.budget_ratios)
         parts = []
 

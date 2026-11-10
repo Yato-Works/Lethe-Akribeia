@@ -226,6 +226,16 @@ class BasicRecallEngine:
 
         return unique
 
+    def rank_for_query(self, query: str, memories: list[Memory]) -> list[Memory]:
+        """Public, side-effect-free relevance order for an existing list.
+
+        The context builder uses this when ``relevance_first_current`` is on:
+        the caller's current-state pool is already fixed, but its *order*
+        decides which members win a tier budget.  Ranking by the same scorer
+        recall uses keeps the two paths consistent.  No memory is touched.
+        """
+        return self._rank_memories(query, memories)
+
     def _rank_memories(self, query: str, memories: list[Memory]) -> list[Memory]:
         """Simple relevance ranking for MVP."""
         query_words = set(query.lower().split())

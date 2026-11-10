@@ -232,6 +232,13 @@ class RuntimeConfig:
     # only where the note fires (0/180 elsewhere), so other categories
     # are structurally untouched.  Default off: frozen semantics.
     conflict_fill_ablation: bool = False
+    # Phase 4 / M16 (V4_PROGRAM.md 4.32): allocate the current-state pool by
+    # query relevance instead of newest-first.  Fixes the reflection evidence
+    # lottery (oldest of three observations dropped 10/20) at 0 LLM with no
+    # change to contradiction co-presence (20/20) or off-category note firing
+    # (0/180).  Default off until a paired reader run confirms no answer
+    # regressions; enable with LETHE_RELEVANCE_FIRST_CURRENT=1.
+    relevance_first_current: bool = False
     # Optional embedding-based dedupe in the context builder. Off by default:
     # it needs the [vector] extra (sentence-transformers/torch), and the
     # measured default path stays lexical-only. Enable with
@@ -271,7 +278,8 @@ class RuntimeConfig:
     def from_env(cls, **overrides: object) -> RuntimeConfig:
         """Build a config from environment variables.
 
-        ``LETHE_LEXICAL_RECALL`` and ``LETHE_CONFLICT_SURFACING`` accept
+        ``LETHE_LEXICAL_RECALL``, ``LETHE_CONFLICT_SURFACING``,
+        ``LETHE_RELEVANCE_FIRST_CURRENT`` and ``LETHE_SEMANTIC_DEDUPE`` accept
         ``0/1``, ``true/false``, ``on/off``. Unset (or empty) values keep the
         dataclass defaults, so the flags stay auditable in one place.
         """
@@ -279,6 +287,7 @@ class RuntimeConfig:
         for env_name, field_name in (
             ("LETHE_LEXICAL_RECALL", "lexical_recall"),
             ("LETHE_CONFLICT_SURFACING", "conflict_surfacing"),
+            ("LETHE_RELEVANCE_FIRST_CURRENT", "relevance_first_current"),
             ("LETHE_SEMANTIC_DEDUPE", "semantic_dedupe"),
         ):
             raw = os.environ.get(env_name)
@@ -449,6 +458,7 @@ class ArtificialMemoryRuntime:
             },
             conflict_surfacing=self.config.conflict_surfacing,
             conflict_fill_ablation=self.config.conflict_fill_ablation,
+            relevance_first_current=self.config.relevance_first_current,
             semantic_dedupe=self.config.semantic_dedupe,
             semantic_threshold=self.config.semantic_dedupe_threshold,
             embedding_model=self.config.embedding_model,
