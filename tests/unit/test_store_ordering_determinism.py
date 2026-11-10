@@ -20,6 +20,7 @@ from artificial_memory.core.models import (
     MemoryType,
     Project,
     Topic,
+    monotonic_now,
 )
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
 
@@ -39,6 +40,24 @@ def _topic(store: SQLiteMemoryStore) -> int:
         Topic(project_id=project.id, name="Work", path="default/Work")
     )
     return topic.id
+
+
+def test_monotonic_now_is_strictly_increasing() -> None:
+    stamps = [monotonic_now() for _ in range(2000)]
+    assert all(b > a for a, b in zip(stamps, stamps[1:]))
+
+
+def test_touch_stamps_strictly_increase_under_a_coarse_clock() -> None:
+    memory = Memory(
+        topic_id=1,
+        memory_type=MemoryType.SEMANTIC,
+        content="fact",
+    )
+    stamps = []
+    for _ in range(500):
+        memory.touch()
+        stamps.append(memory.updated_at)
+    assert all(b > a for a, b in zip(stamps, stamps[1:]))
 
 
 def test_tied_updated_at_is_ordered_by_id_desc(store: SQLiteMemoryStore) -> None:

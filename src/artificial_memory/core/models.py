@@ -1,10 +1,35 @@
 from __future__ import annotations
 
-from datetime import datetime
+import threading
+from datetime import datetime, timedelta
 from enum import Enum, StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
+
+# Process-wide strictly-increasing clock for access/modification stamps.
+#
+# ``datetime.now()`` has coarse resolution on some platforms: a recall batch
+# that touches dozens of memories in one tick gives them all the same
+# ``updated_at``.  ``ORDER BY updated_at DESC`` then has to break the tie by
+# something unrelated to the true touch order, so the same run can order the
+# batch differently between processes (measured: the 0-LLM composition audit
+# drifted by 1-3 tokens in one row).  Bumping to the previous stamp + 1us
+# makes the *relative* order equal the touch order deterministically, while
+# leaving the absolute clock untouched when it is already increasing.
+_MONO_LOCK = threading.Lock()
+_LAST_STAMP: datetime | None = None
+
+
+def monotonic_now() -> datetime:
+    """Return a datetime strictly greater than the previous call's value."""
+    global _LAST_STAMP
+    with _MONO_LOCK:
+        now = datetime.now()
+        if _LAST_STAMP is not None and now <= _LAST_STAMP:
+            now = _LAST_STAMP + timedelta(microseconds=1)
+        _LAST_STAMP = now
+        return now
 
 
 class MemoryType(StrEnum):
@@ -189,9 +214,10 @@ class Memory(BaseModel):
     access_count: int = 0
 
     def touch(self) -> None:
-        self.last_accessed = datetime.now()
+        stamp = monotonic_now()
+        self.last_accessed = stamp
         self.access_count += 1
-        self.updated_at = datetime.now()
+        self.updated_at = stamp
 
 
 class MemoryVersion(BaseModel):

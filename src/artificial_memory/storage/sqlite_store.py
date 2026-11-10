@@ -34,6 +34,7 @@ from artificial_memory.core.models import (
     ResolutionLevel,
     TokenUsage,
     Topic,
+    monotonic_now,
 )
 
 
@@ -821,7 +822,7 @@ class SQLiteMemoryStore:
         return [self._row_to_memory(r) for r in rows]
 
     def update_memory(self, memory: Memory) -> Memory:
-        memory.updated_at = datetime.now()
+        memory.updated_at = monotonic_now()
         with self._transaction() as conn:
             conn.execute(
                 """UPDATE memories SET topic_id = ?, memory_type = ?, content = ?, resolution = ?, importance = ?,
