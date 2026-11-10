@@ -1,251 +1,484 @@
 {
-  "rows": [
-    {
-      "question_id": "reflection_reinterpretation-00",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project atlas, the user always reverts the build configuration to the last known good state."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-01",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project beacon, the user refuses to add a new dependency for a small helper."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-02",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project cinder, the user benchmarks before and after every change."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "measurement",
-      "trait_in_context": true,
-      "trait_in_source": true,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-03",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project delta, the user always reverts the build configuration to the last known good state."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-04",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project ember, the user refuses to add a new dependency for a small helper."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-05",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project fjord, the user benchmarks before and after every change."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "measurement",
-      "trait_in_context": true,
-      "trait_in_source": true,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-06",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project glacier, the user always reverts the build configuration to the last known good state."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-07",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-08",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "measurement",
-      "trait_in_context": true,
-      "trait_in_source": true,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-09",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project juniper, the user always reverts the build configuration to the last known good state."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-10",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-11",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "measurement",
-      "trait_in_context": true,
-      "trait_in_source": true,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-12",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project moss, the user always reverts the build configuration to the last known good state."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-13",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-14",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "measurement",
-      "trait_in_context": true,
-      "trait_in_source": true,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-15",
-      "observations": 3,
-      "reached": 2,
-      "missing": [
-        "For project prism, the user always reverts the build configuration to the last known good state."
-      ],
-      "oldest_missing": true,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-16",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-17",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "measurement",
-      "trait_in_context": true,
-      "trait_in_source": true,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-18",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "stability",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
-    },
-    {
-      "question_id": "reflection_reinterpretation-19",
-      "observations": 3,
-      "reached": 3,
-      "missing": [],
-      "oldest_missing": false,
-      "canonical_trait": "minimal",
-      "trait_in_context": false,
-      "trait_in_source": false,
-      "ctx_tokens": 1295
+  "off": {
+    "rows": [
+      {
+        "question_id": "reflection_reinterpretation-00",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project atlas, the user always reverts the build configuration to the last known good state."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-01",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project beacon, the user refuses to add a new dependency for a small helper."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-02",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project cinder, the user benchmarks before and after every change."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-03",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project delta, the user always reverts the build configuration to the last known good state."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-04",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project ember, the user refuses to add a new dependency for a small helper."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-05",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project fjord, the user benchmarks before and after every change."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-06",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project glacier, the user always reverts the build configuration to the last known good state."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-07",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-08",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-09",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project juniper, the user always reverts the build configuration to the last known good state."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-10",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-11",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-12",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project moss, the user always reverts the build configuration to the last known good state."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-13",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-14",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-15",
+        "observations": 3,
+        "reached": 2,
+        "missing": [
+          "For project prism, the user always reverts the build configuration to the last known good state."
+        ],
+        "oldest_missing": true,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-16",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-17",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-18",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      },
+      {
+        "question_id": "reflection_reinterpretation-19",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1295
+      }
+    ],
+    "summary": {
+      "evidence_all": 10,
+      "oldest_missing": 10,
+      "trait_in_context": 6,
+      "trait_in_source": 6,
+      "mean_ctx_tokens": 1295
     }
-  ],
-  "summary": {
-    "evidence_all": 10,
-    "oldest_missing": 10,
-    "trait_in_context": 6,
-    "trait_in_source": 6,
-    "mean_ctx_tokens": 1295
+  },
+  "on": {
+    "rows": [
+      {
+        "question_id": "reflection_reinterpretation-00",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1338
+      },
+      {
+        "question_id": "reflection_reinterpretation-01",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1334
+      },
+      {
+        "question_id": "reflection_reinterpretation-02",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1321
+      },
+      {
+        "question_id": "reflection_reinterpretation-03",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1316
+      },
+      {
+        "question_id": "reflection_reinterpretation-04",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1314
+      },
+      {
+        "question_id": "reflection_reinterpretation-05",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1318
+      },
+      {
+        "question_id": "reflection_reinterpretation-06",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1327
+      },
+      {
+        "question_id": "reflection_reinterpretation-07",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1321
+      },
+      {
+        "question_id": "reflection_reinterpretation-08",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1334
+      },
+      {
+        "question_id": "reflection_reinterpretation-09",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1310
+      },
+      {
+        "question_id": "reflection_reinterpretation-10",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1294
+      },
+      {
+        "question_id": "reflection_reinterpretation-11",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1313
+      },
+      {
+        "question_id": "reflection_reinterpretation-12",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1307
+      },
+      {
+        "question_id": "reflection_reinterpretation-13",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1299
+      },
+      {
+        "question_id": "reflection_reinterpretation-14",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1307
+      },
+      {
+        "question_id": "reflection_reinterpretation-15",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1333
+      },
+      {
+        "question_id": "reflection_reinterpretation-16",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1324
+      },
+      {
+        "question_id": "reflection_reinterpretation-17",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "measurement",
+        "trait_in_context": true,
+        "trait_in_source": true,
+        "ctx_tokens": 1324
+      },
+      {
+        "question_id": "reflection_reinterpretation-18",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "stability",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1330
+      },
+      {
+        "question_id": "reflection_reinterpretation-19",
+        "observations": 3,
+        "reached": 3,
+        "missing": [],
+        "oldest_missing": false,
+        "canonical_trait": "minimal",
+        "trait_in_context": false,
+        "trait_in_source": false,
+        "ctx_tokens": 1298
+      }
+    ],
+    "summary": {
+      "evidence_all": 20,
+      "oldest_missing": 0,
+      "trait_in_context": 6,
+      "trait_in_source": 6,
+      "mean_ctx_tokens": 1318
+    }
   }
 }

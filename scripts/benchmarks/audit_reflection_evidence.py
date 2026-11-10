@@ -4,18 +4,28 @@ V4 4.26 diagnosed the reflection wall as an abstraction step: the three
 concrete observations are reached, but the reader reports a salient concrete
 fact instead of the trait the observations jointly evidence.  That diagnosis
 was made from reader answers.  This script prices the same claim without an
-LLM:
+LLM, and prices the M16 composition fix beside it.
 
-  evidence   all three planted observations appear in the product context
-  trait      a gold trait marker appears in the context
-  source     a gold trait marker appears in the planted observations at all
+Two arms, identical data and budget:
 
-Expected end-state: evidence 20/20, trait 0/20, source 0/20.  If evidence is
-high and trait/source are zero, the wall is interpretive generalisation, not
-retrieval, and a deterministic observation->trait lexicon would be hard-coding
-the scorer's vocabulary (rejected by the program guards).
+  off  current-state pool allocated newest-first (frozen behaviour)
+  on   current-state pool allocated by query relevance
+       (``relevance_first_current`` / ``LETHE_RELEVANCE_FIRST_CURRENT``)
 
-Output: JSON artifact + stdout table.  Production code is untouched.
+Per arm it records, for every reflection question:
+
+  evidence        all three planted observations appear in the context
+  oldest_missing  the oldest observation is absent (the composition lottery)
+  trait           the canonical trait word appears (stability/minimal/measurement)
+
+Expected: off = evidence 10/20, oldest_missing 10/20; on = evidence 20/20,
+oldest_missing 0/20.  The canonical trait is only in the context when the
+observation text already contains it (6/20), so a deterministic
+observation->trait lexicon would be hard-coding the scorer's vocabulary
+(rejected by the program guards).
+
+Output: JSON artifact + stdout table.  Production behaviour is unchanged
+(the knob defaults off); this only measures it.
 """
 
 from __future__ import annotations
@@ -40,10 +50,16 @@ def _norm(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-def main() -> None:
-    dataset = build_dataset()
+def run_arm(dataset, knob: bool) -> dict:
+    """Build a fresh runtime and audit all 20 reflection questions."""
     player = AMRuntimeConflictPlayer(
-        {"lexical_recall": True, "conflict_surfacing": False}, answerer=None)
+        {
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": knob,
+        },
+        answerer=None,
+    )
     player.ingest(list(dataset.scenarios))
 
     topic = player._runtime.conversation_manager.get_or_create_topic("Arena")
@@ -91,23 +107,7 @@ def main() -> None:
     trait_context = sum(r["trait_in_context"] for r in rows)
     trait_source = sum(r["trait_in_source"] for r in rows)
     mean_tokens = int(sum(r["ctx_tokens"] for r in rows) / len(rows))
-
-    print("reflection-reinterpretation evidence audit -- 20 questions, 0 LLM")
-    print(f"all observations reached in context : {evidence_all}/20")
-    print(f"oldest observation missing          : {oldest_missing}/20")
-    print(f"canonical trait stated in context   : {trait_context}/20")
-    print(f"canonical trait in observations     : {trait_source}/20")
-    print(f"mean context tokens                 : ~{mean_tokens}")
-    if evidence_all == 20 and trait_context == 0 and trait_source == 0:
-        print("\nverdict: evidence reached, conclusion absent => abstraction step")
-    elif oldest_missing == 20 - evidence_all:
-        print("\nverdict: product composition drops the oldest observation; "
-              "abstraction cannot be tested until evidence is complete")
-    else:
-        print("\nverdict: mixed shape; inspect rows")
-
-    out = REPO / "benchmark_results" / "am_current" / "reflection_evidence_audit.json"
-    out.write_text(json.dumps({
+    return {
         "rows": rows,
         "summary": {
             "evidence_all": evidence_all,
@@ -116,7 +116,38 @@ def main() -> None:
             "trait_in_source": trait_source,
             "mean_ctx_tokens": mean_tokens,
         },
-    }, indent=2), encoding="utf-8")
+    }
+
+
+def _print_arm(name: str, result: dict) -> None:
+    s = result["summary"]
+    print(f"[{name}]")
+    print(f"  all observations reached in context : {s['evidence_all']}/20")
+    print(f"  oldest observation missing          : {s['oldest_missing']}/20")
+    print(f"  canonical trait stated in context   : {s['trait_in_context']}/20")
+    print(f"  canonical trait in observations     : {s['trait_in_source']}/20")
+    print(f"  mean context tokens                 : ~{s['mean_ctx_tokens']}")
+
+
+def main() -> None:
+    dataset = build_dataset()
+    off = run_arm(dataset, knob=False)
+    on = run_arm(dataset, knob=True)
+
+    print("reflection-reinterpretation evidence audit -- 20 questions, 0 LLM")
+    _print_arm("off (recency-first)", off)
+    _print_arm("on  (relevance-first)", on)
+
+    s_off, s_on = off["summary"], on["summary"]
+    if s_on["evidence_all"] == 20 and s_on["oldest_missing"] == 0 \
+            and s_off["evidence_all"] == 10 and s_off["oldest_missing"] == 10:
+        print("\nverdict: relevance-first retains the oldest observation "
+              "(10/20 -> 20/20); trait still only where the text states it")
+    else:
+        print("\nverdict: unexpected shape; inspect rows")
+
+    out = REPO / "benchmark_results" / "am_current" / "reflection_evidence_audit.json"
+    out.write_text(json.dumps({"off": off, "on": on}, indent=2), encoding="utf-8")
     print(f"\nwrote {out}")
 
 

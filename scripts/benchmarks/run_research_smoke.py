@@ -35,8 +35,10 @@ EXPECTED = {
     "composition_co_presence_rate": 1.0,
     "composition_final_note": 20,
     "composition_final_evidence_both": 20,
-    "reflection_evidence_all": 10,
-    "reflection_oldest_missing": 10,
+    "reflection_evidence_all_off": 10,
+    "reflection_oldest_missing_off": 10,
+    "reflection_evidence_all_on": 20,
+    "reflection_oldest_missing_on": 0,
     "reflection_trait_in_context": 6,
     "reflection_trait_in_source": 6,
 }
@@ -72,10 +74,20 @@ def main() -> int:
         "composition_final_evidence_both": (
             stages["stage_final_evidence_both"]["survived"]
         ),
-        "reflection_evidence_all": reflection["summary"]["evidence_all"],
-        "reflection_oldest_missing": reflection["summary"]["oldest_missing"],
-        "reflection_trait_in_context": reflection["summary"]["trait_in_context"],
-        "reflection_trait_in_source": reflection["summary"]["trait_in_source"],
+        "reflection_evidence_all_off": reflection["off"]["summary"]["evidence_all"],
+        "reflection_oldest_missing_off": (
+            reflection["off"]["summary"]["oldest_missing"]
+        ),
+        "reflection_evidence_all_on": reflection["on"]["summary"]["evidence_all"],
+        "reflection_oldest_missing_on": (
+            reflection["on"]["summary"]["oldest_missing"]
+        ),
+        "reflection_trait_in_context": (
+            reflection["off"]["summary"]["trait_in_context"]
+        ),
+        "reflection_trait_in_source": (
+            reflection["off"]["summary"]["trait_in_source"]
+        ),
     }
 
     print("\nresearch smoke -- measured vs expected")
