@@ -1,0 +1,337 @@
+"""M16 paired reader E2E: relevance-first current allocation (off vs on).
+
+The 0-LLM audit priced the composition fix (reflection evidence 10/20 ->
+20/20, oldest-missing 10/20 -> 0/20) with contradiction co-presence and
+off-category note firing unchanged.  What it cannot price is the reader: does
+the *same* frozen reader answer the reordered context at least as well?
+
+This runs the product read path (``AMRuntimeConflictPlayer``, the exact
+``EnhancedContextBuilder`` path ``LLMManager.chat`` takes) twice on the same
+questions with the same frozen reader:
+
+    off  newest-first current-pool allocation (frozen behaviour, "AM runtime")
+    on   query-relevance current-pool allocation  ("AM runtime relevance",
+         ``relevance_first_current`` / ``LETHE_RELEVANCE_FIRST_CURRENT``)
+
+Both arms ingest the same scenarios into independent runtimes, so the only
+difference is the allocation order.  Scoring is the frozen, LLM-free scorer
+replayed from the recorded traces.  The comparison is paired by question_id
+and reported with McNemar's exact test.
+
+Usage
+-----
+    python scripts/benchmarks/paired_relevance_first.py --limit 5
+    python scripts/benchmarks/paired_relevance_first.py --category reflection_reinterpretation
+    python scripts/benchmarks/paired_relevance_first.py            # full 200
+    python scripts/benchmarks/paired_relevance_first.py --dry-run  # wiring only
+
+`--limit N` keeps the first N questions of every category (the P2 E2E subset).
+`--category` keeps only the named categories (comma-separated).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(REPO / "scripts" / "benchmarks"))
+
+from artificial_memory.research.benchmarks.arena import (  # noqa: E402
+    ARENA_VERSION,
+    build_dataset,
+)
+from artificial_memory.research.benchmarks.runner import (  # noqa: E402
+    ArenaRunner,
+    RunConfig,
+)
+from artificial_memory.research.benchmarks.scorer import (  # noqa: E402
+    player_aggregates,
+    score_run_dir,
+)
+from am_current_player import AMRuntimeConflictPlayer  # noqa: E402
+
+OUT_ROOT = REPO / "benchmark_results" / "am_current" / "relevance_first_reader"
+
+OFF_NAME = "AM runtime"
+ON_NAME = "AM runtime relevance"
+
+
+def _select_questions(dataset, limit: int, categories: set[str]):
+    seen: dict[str, int] = {}
+    chosen = []
+    for question in dataset.questions:
+        cat = question.category.value
+        if categories and cat not in categories:
+            continue
+        if limit > 0 and seen.get(cat, 0) >= limit:
+            continue
+        chosen.append(question.question_id)
+        seen[cat] = seen.get(cat, 0) + 1
+    return chosen
+
+
+def _make_players(answerer):
+    off = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": False,
+        },
+        answerer=answerer,
+    )
+    on = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+        },
+        answerer=answerer,
+    )
+    # Fail loudly if a future naming change collapses the arms into one key.
+    assert off.name == OFF_NAME, off.name
+    assert on.name == ON_NAME, on.name
+    return [off, on]
+
+
+def _paired_rows(scores) -> list[dict]:
+    by_player: dict[str, dict[str, object]] = {OFF_NAME: {}, ON_NAME: {}}
+    for score in scores:
+        if score.player_name in by_player:
+            by_player[score.player_name][score.question_id] = score
+    rows = []
+    for qid, off in by_player[OFF_NAME].items():
+        on = by_player[ON_NAME].get(qid)
+        if on is None:
+            continue
+        rows.append(
+            {
+                "question_id": qid,
+                "category": off.category,
+                "off_correct": bool(off.correct),
+                "on_correct": bool(on.correct),
+                "off_answer": off.answer_text,
+                "on_answer": on.answer_text,
+            }
+        )
+    return rows
+
+
+def _compare(rows: list[dict]) -> dict:
+    from artificial_memory.compiler.eval.stat_test import StatisticalTester
+
+    tester = StatisticalTester(n_bootstrap=2000, seed=42)
+    a = [1.0 if r["off_correct"] else 0.0 for r in rows]
+    b = [1.0 if r["on_correct"] else 0.0 for r in rows]
+    if not rows:
+        return {"n": 0}
+    mcnemar = tester.mcnemar_test(
+        [bool(x) for x in a], [bool(x) for x in b]
+    )
+    ci_a = tester.bootstrap_ci(a, "off_accuracy")
+    ci_b = tester.bootstrap_ci(b, "on_accuracy")
+    diff = tester.bootstrap_ci_diff(b, a, "accuracy_diff")
+    return {
+        "n": len(rows),
+        "accuracy": {"off": float(ci_a.mean), "on": float(ci_b.mean)},
+        "ci": {
+            "off": [float(ci_a.ci_lower), float(ci_a.ci_upper)],
+            "on": [float(ci_b.ci_lower), float(ci_b.ci_upper)],
+            "diff": [float(diff.ci_lower), float(diff.ci_upper)],
+        },
+        "mcnemar": {
+            "off_only": int(mcnemar.b),
+            "on_only": int(mcnemar.c),
+            "p_value": float(mcnemar.p_value),
+            "significant": bool(mcnemar.significant),
+        },
+    }
+
+
+def _per_category(rows: list[dict]) -> dict[str, dict]:
+    cats: dict[str, list[dict]] = {}
+    for row in rows:
+        cats.setdefault(row["category"], []).append(row)
+    return {cat: _compare(sub) for cat, sub in sorted(cats.items())}
+
+
+def _report(meta: dict, overall: dict, per_cat: dict, flips: list[dict]) -> str:
+    lines = [f"# Relevance-first reader E2E - {meta['stamp']}", ""]
+    lines.append(
+        "> **Paired experiment.** Same frozen reader, same questions, two "
+        "product-path arms that differ only in current-pool allocation order. "
+        f"Questions: {meta['n']}. `--limit {meta['limit']}`."
+    )
+    lines.append("")
+    lines.append("| field | value |")
+    lines.append("| --- | --- |")
+    lines.append(f"| code | `{meta['revision']}` |")
+    lines.append(f"| reader | `{meta['model']}` |")
+    lines.append(f"| run | `{meta['run_id']}` |")
+    lines.append(f"| questions | {meta['n']} |")
+    lines.append(f"| repeats | {meta['repeats']} |")
+    lines.append("")
+    lines.append("## Headline")
+    lines.append("")
+    if overall.get("n"):
+        lo, hi = overall["ci"]["diff"]
+        lines.append(
+            f"- accuracy: {overall['accuracy']['off']:.1%} -> "
+            f"{overall['accuracy']['on']:.1%} "
+            f"(diff 95% CI [{lo:+.1%}, {hi:+.1%}])"
+        )
+        lines.append(
+            f"- discordant pairs: off-only={overall['mcnemar']['off_only']}, "
+            f"on-only={overall['mcnemar']['on_only']}, "
+            f"McNemar exact p={overall['mcnemar']['p_value']:.4f} "
+            f"({'significant' if overall['mcnemar']['significant'] else 'not significant'})"
+        )
+    lines.append("")
+    lines.append("## Per category")
+    lines.append("")
+    lines.append("| category | n | off | on | off-only | on-only | p |")
+    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for cat, stats in per_cat.items():
+        if not stats.get("n"):
+            continue
+        lines.append(
+            f"| {cat} | {stats['n']} | {stats['accuracy']['off']:.1%} | "
+            f"{stats['accuracy']['on']:.1%} | {stats['mcnemar']['off_only']} | "
+            f"{stats['mcnemar']['on_only']} | {stats['mcnemar']['p_value']:.4f} |"
+        )
+    lines.append("")
+    if flips:
+        lines.append("## Answer flips")
+        lines.append("")
+        lines.append("| question | category | off | on |")
+        lines.append("| --- | --- | --- | --- |")
+        for row in flips:
+            off = "OK" if row["off_correct"] else "X"
+            on = "OK" if row["on_correct"] else "X"
+            lines.append(
+                f"| {row['question_id']} | {row['category']} | {off} | {on} |"
+            )
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+    parser = argparse.ArgumentParser(description="M16 paired relevance-first reader E2E")
+    parser.add_argument("--limit", type=int, default=0,
+                        help="first N questions of every category; 0 = all 200")
+    parser.add_argument("--category", default="",
+                        help="comma-separated category filter (default: all)")
+    parser.add_argument("--repeats", type=int, default=1,
+                        help="answer repeats per question")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="no LLM: deterministic abstention answers (wiring only)")
+    parser.add_argument("--out-dir", default=str(OUT_ROOT))
+    args = parser.parse_args(argv)
+
+    categories = {c.strip() for c in args.category.split(",") if c.strip()}
+
+    dataset = build_dataset(
+        version=ARENA_VERSION, created_at=datetime.now().isoformat()
+    )
+    question_ids = _select_questions(dataset, args.limit, categories)
+    if not question_ids:
+        print("error: no questions selected")
+        return 2
+
+    answerer = None
+    if not args.dry_run:
+        from artificial_memory.research.benchmarks.players import get_shared_answerer
+
+        answerer = get_shared_answerer()
+
+    players = _make_players(answerer)
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_dir_root = Path(args.out_dir) / stamp
+
+    print(
+        f"running {len(question_ids)} questions x {len(players)} arms "
+        f"(dry-run={args.dry_run}) ...",
+        flush=True,
+    )
+    runner = ArenaRunner(
+        RunConfig(
+            arena_class="controlled",
+            players=players,
+            dataset=dataset,
+            answer_repeats=args.repeats,
+            question_ids=question_ids,
+            output_dir=str(run_dir_root),
+        )
+    )
+    result = runner.run()
+    run_dir = run_dir_root / "controlled" / result.run_id
+    scores = score_run_dir(run_dir, dataset, write=True)
+
+    rows = _paired_rows(scores)
+    overall = _compare(rows)
+    per_cat = _per_category(rows)
+    flips = [r for r in rows if r["off_correct"] != r["on_correct"]]
+
+    meta = {
+        "stamp": stamp,
+        "run_id": result.run_id,
+        "model": "qwen2.5:7b-instruct",
+        "revision": _git_revision(),
+        "n": len(rows),
+        "limit": args.limit,
+        "repeats": args.repeats,
+        "dry_run": args.dry_run,
+        "categories": sorted(categories) if categories else "all",
+    }
+    report = _report(meta, overall, per_cat, flips)
+    (run_dir / "paired_report.md").write_text(report, encoding="utf-8")
+    (run_dir / "paired_report.json").write_text(
+        json.dumps(
+            {
+                "meta": meta,
+                "overall": overall,
+                "per_category": per_cat,
+                "flips": flips,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    print("\n" + report)
+    print(f"written: {run_dir / 'paired_report.md'}")
+    print(f"written: {run_dir / 'paired_report.json'}")
+    return 0
+
+
+def _git_revision() -> str:
+    import subprocess
+
+    try:
+        rev = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=str(REPO), capture_output=True, text=True, timeout=5,
+        ).stdout.strip() or "unknown"
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=str(REPO), capture_output=True, text=True, timeout=5,
+        ).stdout.strip()
+        return rev + (" (dirty)" if dirty else "")
+    except Exception:
+        return "unknown"
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -80,6 +80,14 @@ try:
     PLAYER_FACTORIES["AM runtime"] = _runtime_base
     PLAYER_FACTORIES["AM runtime conflict"] = AMRuntimeConflictPlayer
 
+    def _runtime_relevance(config, answerer=None):
+        config = dict(config or {})
+        config["conflict_surfacing"] = False
+        config["relevance_first_current"] = True
+        return AMRuntimeConflictPlayer(config, answerer=answerer)
+
+    PLAYER_FACTORIES["AM runtime relevance"] = _runtime_relevance
+
     def _runtime_conflict_dt(config, answerer=None):
         config = dict(config or {})
         config["provenance_days"] = True
