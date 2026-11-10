@@ -49,7 +49,7 @@
     }
   },
   "co_presence_rate": 1.0,
-  "mean_ctx_tokens_est": 1283.1,
+  "mean_ctx_tokens_est": 1282.3,
   "rows": [
     {
       "stage_store_both": true,
@@ -66,13 +66,13 @@
       "stage_final_evidence_both": true,
       "stage_final_note": true,
       "final_source_lines": 2,
-      "ctx_tokens_est": 1283,
-      "parts_allocated": 56,
-      "parts_selected": 56,
+      "ctx_tokens_est": 1268,
+      "parts_allocated": 55,
+      "parts_selected": 55,
       "tier_used": {
-        "high": 1000,
+        "high": 995,
         "medium": 700,
-        "low": 298
+        "low": 300
       },
       "question_id": "contradiction_handling-00"
     },
