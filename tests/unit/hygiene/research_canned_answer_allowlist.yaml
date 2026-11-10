@@ -1,0 +1,17 @@
+# Research-only canned answers that must not survive a public release.
+#
+# The guard (test_research_canned_answers.py) scans executable lines in
+# src/artificial_memory_gen for hard-coded corpus answers.  A file may be
+# listed here only while the debt is being removed; the shrink test fails
+# once a listed file no longer contains a canned answer, so entries must be
+# deleted in the same change that fixes them.
+#
+# Goal state: empty.
+
+release_blockers:
+  compiler/certificates/temporal_certificate.py:
+    reason: >-
+      Legacy temporal certificate fallbacks hardcode LoCoMo answers
+      ("my cousin's wedding", "I signed a contract with my first client.",
+      "I got my own set of sculpting tools."). Replace them with
+      record-derived extraction before publishing the research package.

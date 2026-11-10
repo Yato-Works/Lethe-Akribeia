@@ -1,9 +1,10 @@
 """Ontology leak-boundary guard.
 
 Watched corpus fingerprints (ontology/data/leak_watch.yaml) must not appear
-in *runtime logic*. Excluded from the scan, by design:
+in *runtime logic* of either shipped package (``artificial_memory`` and
+``artificial_memory_gen``). Excluded from the scan, by design:
 
-  - research/** benchmark harness plumbing,
+  - ``artificial_memory/research/**`` benchmark harness plumbing,
   - the ontology data plane itself (ontology/data/*.yaml),
   - pure comment lines and docstrings (documentation may name behavior
     examples; executable code may not),
@@ -24,8 +25,11 @@ from pathlib import Path
 
 import yaml
 
-_SRC_ROOT = Path(__file__).resolve().parents[3] / "src" / "artificial_memory"
-_WATCH_FILE = _SRC_ROOT / "ontology" / "data" / "leak_watch.yaml"
+_SRC_ROOT = Path(__file__).resolve().parents[3] / "src"
+_RUNTIME_ROOT = _SRC_ROOT / "artificial_memory"
+_RESEARCH_ROOT = _SRC_ROOT / "artificial_memory_gen"
+_SCAN_ROOTS = (_RUNTIME_ROOT, _RESEARCH_ROOT)
+_WATCH_FILE = _RUNTIME_ROOT / "ontology" / "data" / "leak_watch.yaml"
 _ALLOWLIST_FILE = Path(__file__).resolve().parent / "ontology_leak_allowlist.yaml"
 
 # Out-of-scope subtrees: benchmark plumbing, the data plane and caches.
@@ -72,8 +76,11 @@ def _load_allowlist() -> dict[str, str]:
     return allowed
 
 
-def _is_excluded(path: Path) -> bool:
-    rel = path.relative_to(_SRC_ROOT).parts
+def _is_excluded(path: Path, root: Path) -> bool:
+    rel = path.relative_to(root).parts
+    if root == _RESEARCH_ROOT:
+        # The research package has no data plane; only caches are skipped.
+        return "__pycache__" in rel
     for excl in _EXCLUDED_PARTS:
         if rel[: len(excl)] == excl:
             return True
@@ -103,27 +110,29 @@ def _scan() -> list[Leak]:
     ]
     allowlist = _load_allowlist()
     leaks: list[Leak] = []
-    for path in sorted(_SRC_ROOT.rglob("*.py")):
-        if _is_excluded(path):
-            continue
-        rel_path = str(path.relative_to(_SRC_ROOT.parent)).replace("\\", "/")
-        if rel_path in allowlist:
-            continue
-        text = path.read_text(encoding="utf-8", errors="replace")
-        try:
-            doc_lines = _docstring_line_ranges(ast.parse(text))
-        except SyntaxError:
-            doc_lines = set()
-        for line_no, line in enumerate(text.splitlines(), 1):
-            if len(line) > 4000:
+    for root in _SCAN_ROOTS:
+        for path in sorted(root.rglob("*.py")):
+            if _is_excluded(path, root):
                 continue
-            # Comments and docstrings document behavior examples; executable
-            # logic may not embed corpus vocabulary.
-            if line.lstrip().startswith("#") or line_no in doc_lines:
+            rel_path = str(path.relative_to(_SRC_ROOT)).replace("\\", "/")
+            if rel_path in allowlist:
                 continue
-            for token, pat in patterns:
-                if pat.search(line):
-                    leaks.append(Leak(rel_path, token, line_no, line))
+            text = path.read_text(encoding="utf-8", errors="replace")
+            try:
+                doc_lines = _docstring_line_ranges(ast.parse(text))
+            except SyntaxError:
+                doc_lines = set()
+            for line_no, line in enumerate(text.splitlines(), 1):
+                if len(line) > 4000:
+                    continue
+                # Comments and docstrings document behavior examples;
+                # executable logic may not embed corpus vocabulary.
+                if line.lstrip().startswith("#") or line_no in doc_lines:
+                    continue
+                for token, pat in patterns:
+                    if pat.search(line):
+                        leaks.append(Leak(rel_path, token, line_no, line))
+                        break
     return leaks
 
 
