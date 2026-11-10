@@ -4,16 +4,16 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-11-09 (Phases 2–3 complete, version `0.3.3`).
+Last updated: 2026-11-10 (Phase 4 pre-work measured, version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1383 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **971 passed** | `pytest tests/unit -q` |
-| Coverage (CI condition) | **56.06%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
-| Coverage floor | **55%** (`pyproject.toml`) | 1.06pt margin |
+| Full test suite | **1388 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **976 passed** | `pytest tests/unit -q` |
+| Coverage (CI condition) | **56.08%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
+| Coverage floor | **55%** (`pyproject.toml`) | 1.08pt margin |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
 | mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
 | Tracked repository size | ~64 MB | dominated by `benchmark_results/` (562 files) and `scripts/` (416) |
@@ -29,7 +29,7 @@ not check. Treat that as debt, not a passing signal.
 | 1 — Boundary | **Core done** | Research platform lazily composed; `Turn → UnifiedProposition` adapter + round-trip and verifier integration tests. Full memory/temporal/governance sub-facade split remains. |
 | 2 — Parity | **Measured (0-LLM)** | M14 flag-on conflict fires 20/20 vs 0/20 off, other 9 categories 0/180; M15.1 NOTE + both evidence 20/20. Reflection product path **drops the oldest observation 10/20** — abstraction cannot be tested until evidence is complete. |
 | 3 — Measurement infra | **Done** | `run_research_smoke.py` reproduces all 0-LLM claims and exits 1 on drift; nightly workflow uploads the 3 artifacts; leak guard now scans both packages (0 gen hits); canned-answer guard + shrinking allowlist added. |
-| 4 — Research holdout | Not started | **553 questions unspent**; M9 holdout validation pending |
+| 4 — Research holdout | **Pre-work measured (0-LLM)** | M16 relevance-first current allocation fixes the reflection evidence lottery (**10/20 → 20/20**) with contradiction co-presence 20/20 and off-category note firing 0/180 unchanged; knob default-off pending a paired reader run. **553 questions still unspent**; M9 holdout validation pending. |
 | 5 — Productization/OSS | Not started | Release blockers below |
 
 ## Research state (from `design_docs/v4_world_class/V4_PROGRAM.md`)
@@ -39,6 +39,7 @@ not check. Treat that as debt, not a passing signal.
 - M14 0-LLM product path: conflict NOTE fires **20/20** flag-on vs **0/20** flag-off; all other 9 categories **0/180** (no off-path collateral).
 - M15.1 composition: NOTE + both planted values co-present **20/20**; mean context ~1282 tokens.
 - Reflection: **0/20** for every player. On the product path the **oldest of the three observations is missing 10/20** (all 10 failures miss exactly the oldest), so the abstraction step cannot be tested until evidence is complete. When the trait word is a broad cue (`revert`, `dependency`) it is already present 20/20; the canonical trait label (`stability`/`minimal`/`measurement`) is present only 6/20 and only because it appears in the observation text — no deterministic observation→trait lexicon is added (it would hard-code the scorer's vocabulary).
+- M16 (Phase 4 pre-work, 0-LLM): **`relevance_first_current`** reorders the fixed current-state pool by query relevance before tier allocation. Reflection evidence **10/20 → 20/20**, oldest-missing **10/20 → 0/20**; contradiction co-presence stays **20/20**; off-category note firing stays **0/180**; membership unchanged (reorder only). Default **off** (`LETHE_RELEVANCE_FIRST_CURRENT=1` to opt in) until a paired reader run confirms no answer regressions. Abstraction remains untested until that gate passes.
 - `forb_hit`: falsified; do not use as a success metric.
 - Learned reranker: weak negative (n=18). Cross-encoder: unmeasured.
 - The 553-question holdout must not be consumed until the evaluation protocol is frozen.
@@ -53,8 +54,19 @@ the 520-memory arena after 20 questions: **8 tie groups, largest 39 rows**.
 `get_memories` ordered by `updated_at DESC` alone, so the tie group came back
 in an unspecified order and paged reads / borderline budget allocations drifted.
 
-Fix: `ORDER BY updated_at DESC, id DESC`. Verified stable across 3 processes;
-all smoke headline numbers unchanged. Regression test:
+Fix, in two layers:
+
+1. `ORDER BY updated_at DESC, id DESC` — a deterministic tiebreak for equal
+   stamps.
+2. **`monotonic_now()`** — a process-wide strictly-increasing stamp used by
+   `Memory.touch()` and `SQLiteMemoryStore.update_memory()`.  The tiebreak
+   alone was not enough: when a batch ties, `id DESC` orders by id, but when
+   the same batch gets distinct stamps it orders by true touch order, and the
+   two can disagree (observed: 2 distinct outputs in 5 runs).  Strict
+   monotonicity makes the relative order equal the touch order every time.
+
+Verified stable across 5 composition runs and 3 reflection runs; all smoke
+headline numbers unchanged. Regression tests:
 `tests/unit/test_store_ordering_determinism.py`.
 
 ## Release blockers
