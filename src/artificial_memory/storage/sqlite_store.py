@@ -808,7 +808,14 @@ class SQLiteMemoryStore:
         if is_current is not None:
             query += " AND is_current = ?"
             params.append(int(is_current))
-        query += " ORDER BY updated_at DESC LIMIT ? OFFSET ?"
+        # ``id DESC`` is a required tiebreaker, not decoration: ``touch()``
+        # stamps every memory selected by one recall with ``datetime.now()``,
+        # and on coarse clocks (Windows ~1ms) a whole recall batch shares one
+        # timestamp.  Without a deterministic tiebreak, ``ORDER BY updated_at
+        # DESC`` returns the tie group in an unspecified order, so paged
+        # reads and recall candidate order differ between processes.  Measured
+        # on the 520-memory arena: 8 tie groups, largest 39 rows.
+        query += " ORDER BY updated_at DESC, id DESC LIMIT ? OFFSET ?"
         params.extend([limit, offset])
         rows = self._conn.execute(query, params).fetchall()
         return [self._row_to_memory(r) for r in rows]
