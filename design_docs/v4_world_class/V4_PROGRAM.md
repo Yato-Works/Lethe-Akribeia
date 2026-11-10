@@ -1471,6 +1471,70 @@ in).  Smoke pins both arms.  Tests: 3 new unit tests
 (`tests/unit/test_relevance_first_current.py`).  Artifact:
 `reflection_evidence_audit.json` now carries `off` and `on`.
 
+### 4.33 M16 paired reader E2E: a net win with a real distractor cost (do not enable by default)
+
+The 0-LLM audit can only show that the reordered context *contains* the
+evidence; it cannot show whether the frozen reader answers it better.  The
+paired E2E runs the product read path twice on the same 200 arena questions,
+with the same frozen reader (`qwen2.5:7b-instruct`, temperature 0, seed 42),
+the same 2,000-token budget and independent runtimes:
+
+| arm | current-pool allocation | name |
+|---|---|---|
+| off | newest-first (frozen behaviour) | `AM runtime` |
+| on | query relevance (`relevance_first_current`) | `AM runtime relevance` |
+
+Scoring is the frozen, LLM-free replay scorer; the comparison is paired by
+`question_id` (`scripts/benchmarks/paired_relevance_first.py`, artifact
+`benchmark_results/am_current/relevance_first_reader.json`).
+
+**Overall: 41.5% -> 51.5%** (+10.0pp, 95% bootstrap CI [+3.5, +16.0],
+McNemar exact p=0.0037; 32 on-only conversions vs 12 off-only regressions).
+That is a real, statistically significant net gain, driven by older but
+query-relevant facts reaching the reader instead of losing the newest-first
+budget race.
+
+**But one category inverts:**
+
+| category | off | on | off-only | on-only | p |
+|---|---:|---:|---:|---:|---:|
+| compression_recovery | 45% | 80% | 0 | 7 | 0.0156 |
+| indirect_recall | 0% | 30% | 0 | 6 | 0.0312 |
+| knowledge_updates | 55% | 80% | 3 | 8 | 0.2266 |
+| abstention | 65% | 85% | 1 | 5 | 0.2188 |
+| factual_recall | 90% | 100% | 0 | 2 | 0.4795 |
+| multi_session_recall | 85% | 100% | 0 | 3 | 0.2482 |
+| **distractor_resistance** | **75%** | **40%** | **8** | **1** | **0.0391** |
+| contradiction_handling | 0% | 0% | 0 | 0 | 1.0 |
+| reflection_reinterpretation | 0% | 0% | 0 | 0 | 1.0 |
+| temporal_reasoning | 0% | 0% | 0 | 0 | 1.0 |
+
+`distractor_resistance` is the category designed to punish exactly this move:
+the target and the distractor are topically near-identical and differ only in
+project attribution, so "a system that ranks by similarity alone will retrieve
+the wrong record" (arena docstring).  The measured flip is literal: the on arm
+answers the other project's tool (`hg`, `svn`, `fzf`, `lsd`) instead of the
+pinned one (`hyperfine`, `dust`, `procs`, `tokei`).  A 0-LLM probe of one case
+shows why: relevance ranking floods the top of the context with every
+`"For project X, the user pinned the file search tool to Y"` template line, so
+the target project's *other* facts compete with the answer.
+
+**Decision.**  The knob stays **default off**.  A +10pp overall move does not
+justify a significant -35pp loss on the capability the category exists to
+protect, and the loss is not a measurement artifact -- it is the known failure
+mode of similarity-only ranking.  The next experiment is a guarded variant
+that keeps project/entity attribution (or caps near-duplicate template lines)
+before promoting relevance-first; the 0-LLM and reader harnesses are in place
+to price it the same way.
+
+**Reflection handoff.**  On both arms reflection stays **0/20**, even though
+the on arm reaches all three observations **20/20**.  The on arm now answers
+with a fluent generalisation -- `"The user consistently shows a preference for
+ripgrep / bat / just"` -- but the gold is the trait (`stability`).  The wall is
+therefore *interpretive*: the reader generalises, but to a salient concrete
+fact rather than the trait the evidence jointly supports.  That is the
+deferred abstraction experiment, now isolated from the composition problem.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -1582,7 +1646,7 @@ engine rather than `AMv020Player`.
 | M15.1 | product composition audit | measure where pair evidence drops; fix the bottleneck with one change | **DELIVERED (structural): baseline reproduced; bottleneck = recency window + recall dedupe (recall parts = 0; pair appearance a run lottery); ONE change (note carries source assertion lines) lifted co-presence 15/20 -> 20/20, 0 collateral, ctx tokens not increased; minimal paired E2E unchanged (40.0 -> 42.0, same 1/5) => pair-reach proven NOT the binding constraint; reader-side explain-candidates named (provenance distinctness, noise mass, register); 2 pre-existing test failures triaged (one fixed, one recorded OPEN)** (4.28) |
 | M15.2 | provenance distinguishability | real distinct time points on the product read path | **NULL (measured complete): occurred_at passthrough + provenance_days knob priced 0-LLM (labels 20/20 distinct, firing/co-presence/tokens unchanged); 3-arm reader run conflict vs dt +0.0pt, same single conversion => distinct data-backed dates do NOT move the reader; remaining explain-candidate = unrelated recency fill mass around the note (M15.3 candidate); knobs default-off** (4.29) |
 | M15.3 | fill-mass ablation | query-unrelated recency fill measured, then removed | **INVERTED (measured complete): fill = 92% of a ~1270-token contradiction context, note at 93% position; ablation priced 0-LLM (reserved part byte-identical 20/20, 180/180 non-fired byte-identical, fired ctx 1270 -> 95 tokens); reader run 50q: conflict 42.0 (1/5) -> bare 40.0 (0/5) -- fill removal LOST the single conversion; fill presence is a necessary condition, not a burying mass； hypothesis axis measured against; next: reader register axis or bench pivot； bare knob stays OFF (do-not-enable)** (4.30) |
-| M16 | relevance-first current allocation | retain multi-session evidence without collateral | **PRICED 0-LLM (delivered opt-in, default off): reorder the fixed current pool by query relevance before tier allocation; reflection evidence 10/20 -> 20/20, oldest-missing 10/20 -> 0/20, contradiction co-presence 20/20, off-category note 0/180 unchanged; membership identical; canonical trait unchanged at 6/20 (abstraction still untested); paired reader run is the remaining gate** (4.32) |
+| M16 | relevance-first current allocation | retain multi-session evidence without collateral | **READER GATE MEASURED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20, oldest-missing 10/20 -> 0/20, contradiction co-presence 20/20, off-category note 0/180; paired reader 200q 41.5% -> 51.5% (+10pp, CI [+3.5,+16], p=0.0037) BUT distractor_resistance 75% -> 40% (-35pp, p=0.039) -- similarity-only ranking retrieves the wrong project's record; keep default off, next is a guarded/entity-anchored variant** (4.33) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the
