@@ -1,22 +1,27 @@
-"""M16 paired reader E2E: relevance-first current allocation (off vs on).
+"""M16 paired reader E2E: relevance-first allocation (off vs on vs guarded).
 
 The 0-LLM audit priced the composition fix (reflection evidence 10/20 ->
 20/20, oldest-missing 10/20 -> 0/20) with contradiction co-presence and
-off-category note firing unchanged.  What it cannot price is the reader: does
-the *same* frozen reader answer the reordered context at least as well?
+off-category note firing unchanged.  The paired reader then priced what the
+audit could not: the same frozen reader answered the reordered context better
+overall (+10.0pp) but lost distractor_resistance (-35pp), because relevance
+ranking floods the top of the context with one template shape.
 
 This runs the product read path (``AMRuntimeConflictPlayer``, the exact
-``EnhancedContextBuilder`` path ``LLMManager.chat`` takes) twice on the same
-questions with the same frozen reader:
+``EnhancedContextBuilder`` path ``LLMManager.chat`` takes) three times on the
+same questions with the same frozen reader:
 
-    off  newest-first current-pool allocation (frozen behaviour, "AM runtime")
-    on   query-relevance current-pool allocation  ("AM runtime relevance",
-         ``relevance_first_current`` / ``LETHE_RELEVANCE_FIRST_CURRENT``)
+    off      newest-first current-pool allocation (frozen, "AM runtime")
+    on       query-relevance current-pool allocation
+             ("AM runtime relevance", ``relevance_first_current``)
+    diverse  the same relevance order with an MMR guard over its head
+             ("AM runtime relevance diverse",
+             ``relevance_first_diversity`` / LETHE_RELEVANCE_FIRST_DIVERSITY)
 
-Both arms ingest the same scenarios into independent runtimes, so the only
+All arms ingest the same scenarios into independent runtimes, so the only
 difference is the allocation order.  Scoring is the frozen, LLM-free scorer
-replayed from the recorded traces.  The comparison is paired by question_id
-and reported with McNemar's exact test.
+replayed from the recorded traces.  Comparisons are paired by question_id and
+reported with McNemar's exact test.
 
 Usage
 -----
@@ -27,6 +32,7 @@ Usage
 
 `--limit N` keeps the first N questions of every category (the P2 E2E subset).
 `--category` keeps only the named categories (comma-separated).
+`--diversity` sets the MMR penalty for the guarded arm (default 1.0).
 """
 
 from __future__ import annotations
@@ -59,6 +65,7 @@ OUT_ROOT = REPO / "benchmark_results" / "am_current" / "relevance_first_reader"
 
 OFF_NAME = "AM runtime"
 ON_NAME = "AM runtime relevance"
+DIVERSE_NAME = "AM runtime relevance diverse"
 
 
 def _select_questions(dataset, limit: int, categories: set[str]):
@@ -75,7 +82,11 @@ def _select_questions(dataset, limit: int, categories: set[str]):
     return chosen
 
 
-def _make_players(answerer):
+def _make_players(
+    answerer,
+    diversity: float = 1.0,
+    arms: set[str] | None = None,
+):
     off = AMRuntimeConflictPlayer(
         {
             "context_budget": 2000,
@@ -94,14 +105,30 @@ def _make_players(answerer):
         },
         answerer=answerer,
     )
+    diverse = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+            "relevance_first_diversity": diversity,
+        },
+        answerer=answerer,
+    )
     # Fail loudly if a future naming change collapses the arms into one key.
     assert off.name == OFF_NAME, off.name
     assert on.name == ON_NAME, on.name
-    return [off, on]
+    assert diverse.name == DIVERSE_NAME, diverse.name
+    players = {"off": off, "on": on, "diverse": diverse}
+    if arms is None:
+        return list(players.values())
+    return [players[arm] for arm in ("off", "on", "diverse") if arm in arms]
 
 
 def _paired_rows(scores) -> list[dict]:
-    by_player: dict[str, dict[str, object]] = {OFF_NAME: {}, ON_NAME: {}}
+    by_player: dict[str, dict[str, object]] = {
+        OFF_NAME: {}, ON_NAME: {}, DIVERSE_NAME: {}
+    }
     for score in scores:
         if score.player_name in by_player:
             by_player[score.player_name][score.question_id] = score
@@ -110,25 +137,32 @@ def _paired_rows(scores) -> list[dict]:
         on = by_player[ON_NAME].get(qid)
         if on is None:
             continue
-        rows.append(
-            {
-                "question_id": qid,
-                "category": off.category,
-                "off_correct": bool(off.correct),
-                "on_correct": bool(on.correct),
-                "off_answer": off.answer_text,
-                "on_answer": on.answer_text,
-            }
-        )
+        row = {
+            "question_id": qid,
+            "category": off.category,
+            "off_correct": bool(off.correct),
+            "on_correct": bool(on.correct),
+            "off_answer": off.answer_text,
+            "on_answer": on.answer_text,
+        }
+        diverse = by_player[DIVERSE_NAME].get(qid)
+        if diverse is not None:
+            row["diverse_correct"] = bool(diverse.correct)
+            row["diverse_answer"] = diverse.answer_text
+        rows.append(row)
     return rows
 
 
-def _compare(rows: list[dict]) -> dict:
+def _compare(
+    rows: list[dict],
+    a_key: str = "off_correct",
+    b_key: str = "on_correct",
+) -> dict:
     from artificial_memory.compiler.eval.stat_test import StatisticalTester
 
     tester = StatisticalTester(n_bootstrap=2000, seed=42)
-    a = [1.0 if r["off_correct"] else 0.0 for r in rows]
-    b = [1.0 if r["on_correct"] else 0.0 for r in rows]
+    a = [1.0 if r[a_key] else 0.0 for r in rows]
+    b = [1.0 if r[b_key] else 0.0 for r in rows]
     if not rows:
         return {"n": 0}
     mcnemar = tester.mcnemar_test(
@@ -154,17 +188,36 @@ def _compare(rows: list[dict]) -> dict:
     }
 
 
-def _per_category(rows: list[dict]) -> dict[str, dict]:
+def _per_category(
+    rows: list[dict],
+    a_key: str = "off_correct",
+    b_key: str = "on_correct",
+) -> dict[str, dict]:
     cats: dict[str, list[dict]] = {}
     for row in rows:
         cats.setdefault(row["category"], []).append(row)
-    return {cat: _compare(sub) for cat, sub in sorted(cats.items())}
+    return {
+        cat: _compare(sub, a_key, b_key) for cat, sub in sorted(cats.items())
+    }
 
 
-def _report(meta: dict, overall: dict, per_cat: dict, flips: list[dict]) -> str:
+def _accuracy(rows: list[dict], key: str) -> float:
+    return sum(1 for row in rows if row.get(key)) / len(rows) if rows else 0.0
+
+
+def _report(
+    meta: dict,
+    overall: dict,
+    per_cat: dict,
+    flips: list[dict],
+    *,
+    all_rows: list[dict] | None = None,
+) -> str:
+    rows = all_rows or []
+    has_diverse = bool(rows) and all("diverse_correct" in r for r in rows)
     lines = [f"# Relevance-first reader E2E - {meta['stamp']}", ""]
     lines.append(
-        "> **Paired experiment.** Same frozen reader, same questions, two "
+        "> **Paired experiment.** Same frozen reader, same questions, "
         "product-path arms that differ only in current-pool allocation order. "
         f"Questions: {meta['n']}. `--limit {meta['limit']}`."
     )
@@ -176,13 +229,16 @@ def _report(meta: dict, overall: dict, per_cat: dict, flips: list[dict]) -> str:
     lines.append(f"| run | `{meta['run_id']}` |")
     lines.append(f"| questions | {meta['n']} |")
     lines.append(f"| repeats | {meta['repeats']} |")
+    if has_diverse:
+        lines.append(f"| diversity | {meta.get('diversity', 0.0)} |")
     lines.append("")
     lines.append("## Headline")
     lines.append("")
     if overall.get("n"):
         lo, hi = overall["ci"]["diff"]
         lines.append(
-            f"- accuracy: {overall['accuracy']['off']:.1%} -> "
+            f"- accuracy (relevance vs off): "
+            f"{overall['accuracy']['off']:.1%} -> "
             f"{overall['accuracy']['on']:.1%} "
             f"(diff 95% CI [{lo:+.1%}, {hi:+.1%}])"
         )
@@ -192,31 +248,79 @@ def _report(meta: dict, overall: dict, per_cat: dict, flips: list[dict]) -> str:
             f"McNemar exact p={overall['mcnemar']['p_value']:.4f} "
             f"({'significant' if overall['mcnemar']['significant'] else 'not significant'})"
         )
+    if has_diverse:
+        div = _compare(rows, "off_correct", "diverse_correct")
+        lo, hi = div["ci"]["diff"]
+        lines.append(
+            f"- accuracy (guarded vs off): "
+            f"{div['accuracy']['off']:.1%} -> "
+            f"{div['accuracy']['on']:.1%} "
+            f"(diff 95% CI [{lo:+.1%}, {hi:+.1%}])"
+        )
+        lines.append(
+            f"- discordant pairs: off-only={div['mcnemar']['off_only']}, "
+            f"diverse-only={div['mcnemar']['on_only']}, "
+            f"McNemar exact p={div['mcnemar']['p_value']:.4f} "
+            f"({'significant' if div['mcnemar']['significant'] else 'not significant'})"
+        )
     lines.append("")
     lines.append("## Per category")
     lines.append("")
-    lines.append("| category | n | off | on | off-only | on-only | p |")
-    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
-    for cat, stats in per_cat.items():
-        if not stats.get("n"):
-            continue
+    if has_diverse:
+        cats: dict[str, list[dict]] = {}
+        for row in rows:
+            cats.setdefault(row["category"], []).append(row)
         lines.append(
-            f"| {cat} | {stats['n']} | {stats['accuracy']['off']:.1%} | "
-            f"{stats['accuracy']['on']:.1%} | {stats['mcnemar']['off_only']} | "
-            f"{stats['mcnemar']['on_only']} | {stats['mcnemar']['p_value']:.4f} |"
+            "| category | n | off | on | diverse | on-only vs off | "
+            "diverse-only vs off | p (off vs diverse) |"
         )
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for cat, sub in sorted(cats.items()):
+            div = _compare(sub, "off_correct", "diverse_correct")
+            lines.append(
+                f"| {cat} | {len(sub)} | "
+                f"{_accuracy(sub, 'off_correct'):.1%} | "
+                f"{_accuracy(sub, 'on_correct'):.1%} | "
+                f"{_accuracy(sub, 'diverse_correct'):.1%} | "
+                f"{div['mcnemar']['off_only']} | "
+                f"{div['mcnemar']['on_only']} | "
+                f"{div['mcnemar']['p_value']:.4f} |"
+            )
+    else:
+        lines.append("| category | n | off | on | off-only | on-only | p |")
+        lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+        for cat, stats in per_cat.items():
+            if not stats.get("n"):
+                continue
+            lines.append(
+                f"| {cat} | {stats['n']} | {stats['accuracy']['off']:.1%} | "
+                f"{stats['accuracy']['on']:.1%} | {stats['mcnemar']['off_only']} | "
+                f"{stats['mcnemar']['on_only']} | {stats['mcnemar']['p_value']:.4f} |"
+            )
     lines.append("")
     if flips:
         lines.append("## Answer flips")
         lines.append("")
-        lines.append("| question | category | off | on |")
-        lines.append("| --- | --- | --- | --- |")
-        for row in flips:
-            off = "OK" if row["off_correct"] else "X"
-            on = "OK" if row["on_correct"] else "X"
-            lines.append(
-                f"| {row['question_id']} | {row['category']} | {off} | {on} |"
-            )
+        if has_diverse:
+            lines.append("| question | category | off | on | diverse |")
+            lines.append("| --- | --- | --- | --- | --- |")
+            for row in flips:
+                off = "OK" if row["off_correct"] else "X"
+                on = "OK" if row["on_correct"] else "X"
+                div = "OK" if row.get("diverse_correct") else "X"
+                lines.append(
+                    f"| {row['question_id']} | {row['category']} | "
+                    f"{off} | {on} | {div} |"
+                )
+        else:
+            lines.append("| question | category | off | on |")
+            lines.append("| --- | --- | --- | --- |")
+            for row in flips:
+                off = "OK" if row["off_correct"] else "X"
+                on = "OK" if row["on_correct"] else "X"
+                lines.append(
+                    f"| {row['question_id']} | {row['category']} | {off} | {on} |"
+                )
         lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -234,12 +338,24 @@ def main(argv: list[str] | None = None) -> int:
                         help="comma-separated category filter (default: all)")
     parser.add_argument("--repeats", type=int, default=1,
                         help="answer repeats per question")
+    parser.add_argument("--diversity", type=float, default=1.0,
+                        help="MMR penalty for the guarded arm (default 1.0)")
+    parser.add_argument("--arms", default="off,on,diverse",
+                        help="comma-separated arms to run (default: all three)")
     parser.add_argument("--dry-run", action="store_true",
                         help="no LLM: deterministic abstention answers (wiring only)")
     parser.add_argument("--out-dir", default=str(OUT_ROOT))
     args = parser.parse_args(argv)
 
     categories = {c.strip() for c in args.category.split(",") if c.strip()}
+    arms = {a.strip() for a in args.arms.split(",") if a.strip()}
+    unknown = arms - {"off", "on", "diverse"}
+    if unknown:
+        print(f"error: unknown arms {sorted(unknown)}")
+        return 2
+    if not {"off", "on"} <= arms:
+        print("error: the paired comparison needs at least off,on")
+        return 2
 
     dataset = build_dataset(
         version=ARENA_VERSION, created_at=datetime.now().isoformat()
@@ -255,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
 
         answerer = get_shared_answerer()
 
-    players = _make_players(answerer)
+    players = _make_players(answerer, args.diversity, arms)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_dir_root = Path(args.out_dir) / stamp
 
@@ -281,7 +397,16 @@ def main(argv: list[str] | None = None) -> int:
     rows = _paired_rows(scores)
     overall = _compare(rows)
     per_cat = _per_category(rows)
-    flips = [r for r in rows if r["off_correct"] != r["on_correct"]]
+    flips = [
+        r for r in rows
+        if r["off_correct"] != r["on_correct"]
+        or r["off_correct"] != r.get("diverse_correct", r["off_correct"])
+    ]
+    cramped = [
+        r for r in rows
+        if "diverse_correct" in r
+        and r["on_correct"] != r["diverse_correct"]
+    ]
 
     meta = {
         "stamp": stamp,
@@ -292,17 +417,27 @@ def main(argv: list[str] | None = None) -> int:
         "limit": args.limit,
         "repeats": args.repeats,
         "dry_run": args.dry_run,
+        "diversity": args.diversity,
         "categories": sorted(categories) if categories else "all",
     }
-    report = _report(meta, overall, per_cat, flips)
+    report = _report(meta, overall, per_cat, flips, all_rows=rows)
     (run_dir / "paired_report.md").write_text(report, encoding="utf-8")
     (run_dir / "paired_report.json").write_text(
         json.dumps(
             {
                 "meta": meta,
                 "overall": overall,
+                "overall_diverse": (
+                    _compare(rows, "off_correct", "diverse_correct")
+                    if rows and "diverse_correct" in rows[0] else {}
+                ),
+                "overall_on_vs_diverse": (
+                    _compare(rows, "on_correct", "diverse_correct")
+                    if rows and "diverse_correct" in rows[0] else {}
+                ),
                 "per_category": per_cat,
                 "flips": flips,
+                "on_vs_diverse_flips": cramped,
             },
             indent=2,
             ensure_ascii=False,

@@ -239,6 +239,13 @@ class RuntimeConfig:
     # (0/180).  Default off until a paired reader run confirms no answer
     # regressions; enable with LETHE_RELEVANCE_FIRST_CURRENT=1.
     relevance_first_current: bool = False
+    # Guard for the above (Phase 4 / M16 follow-up): 0.0 keeps the plain
+    # relevance order.  A positive value applies maximal marginal relevance
+    # over the ranked head (see recall.engine), breaking up near-duplicate
+    # template floods before they win the tier budget.  Membership is
+    # unchanged; only order moves.  Enable with
+    # LETHE_RELEVANCE_FIRST_DIVERSITY=0.6 (typical 0.5-1.0).
+    relevance_first_diversity: float = 0.0
     # Optional embedding-based dedupe in the context builder. Off by default:
     # it needs the [vector] extra (sentence-transformers/torch), and the
     # measured default path stays lexical-only. Enable with
@@ -280,8 +287,10 @@ class RuntimeConfig:
 
         ``LETHE_LEXICAL_RECALL``, ``LETHE_CONFLICT_SURFACING``,
         ``LETHE_RELEVANCE_FIRST_CURRENT`` and ``LETHE_SEMANTIC_DEDUPE`` accept
-        ``0/1``, ``true/false``, ``on/off``. Unset (or empty) values keep the
-        dataclass defaults, so the flags stay auditable in one place.
+        ``0/1``, ``true/false``, ``on/off``; ``LETHE_RELEVANCE_FIRST_DIVERSITY``
+        takes a float (unset/empty keeps the dataclass default). Unset (or
+        empty) values keep the dataclass defaults, so the flags stay auditable
+        in one place.
         """
         config = cls(**overrides)  # type: ignore[arg-type]
         for env_name, field_name in (
@@ -294,6 +303,9 @@ class RuntimeConfig:
             if raw is None or not raw.strip():
                 continue
             setattr(config, field_name, raw.strip().lower() not in {"0", "false", "no", "off"})
+        raw_diversity = os.environ.get("LETHE_RELEVANCE_FIRST_DIVERSITY")
+        if raw_diversity is not None and raw_diversity.strip():
+            config.relevance_first_diversity = float(raw_diversity)
         return config
 
 
@@ -459,6 +471,7 @@ class ArtificialMemoryRuntime:
             conflict_surfacing=self.config.conflict_surfacing,
             conflict_fill_ablation=self.config.conflict_fill_ablation,
             relevance_first_current=self.config.relevance_first_current,
+            relevance_first_diversity=self.config.relevance_first_diversity,
             semantic_dedupe=self.config.semantic_dedupe,
             semantic_threshold=self.config.semantic_dedupe_threshold,
             embedding_model=self.config.embedding_model,

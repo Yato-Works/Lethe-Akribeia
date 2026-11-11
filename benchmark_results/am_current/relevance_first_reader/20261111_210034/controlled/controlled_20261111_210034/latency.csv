@@ -1,0 +1,241 @@
+player,question_id,category,p50_ms,p95_ms,avg_ms
+AM runtime,knowledge_updates-00,knowledge_updates,475.6,25528.5,5622.1
+AM runtime,knowledge_updates-01,knowledge_updates,417.7,1142.1,534.9
+AM runtime,knowledge_updates-02,knowledge_updates,273.7,977.1,411.7
+AM runtime,knowledge_updates-03,knowledge_updates,266.5,1193.2,495.7
+AM runtime,knowledge_updates-04,knowledge_updates,244.0,916.7,405.3
+AM runtime,knowledge_updates-05,knowledge_updates,474.5,1176.7,611.4
+AM runtime,knowledge_updates-06,knowledge_updates,228.0,937.5,363.6
+AM runtime,knowledge_updates-07,knowledge_updates,241.4,958.7,437.1
+AM runtime,knowledge_updates-08,knowledge_updates,471.8,1187.5,572.6
+AM runtime,knowledge_updates-09,knowledge_updates,245.7,985.3,392.4
+AM runtime,knowledge_updates-10,knowledge_updates,243.9,961.8,454.2
+AM runtime,knowledge_updates-11,knowledge_updates,250.6,959.5,383.3
+AM runtime,knowledge_updates-12,knowledge_updates,238.6,960.8,381.7
+AM runtime,knowledge_updates-13,knowledge_updates,252.0,964.7,391.4
+AM runtime,knowledge_updates-14,knowledge_updates,263.8,982.0,408.0
+AM runtime,knowledge_updates-15,knowledge_updates,187.0,912.0,333.9
+AM runtime,knowledge_updates-16,knowledge_updates,222.8,956.8,373.2
+AM runtime,knowledge_updates-17,knowledge_updates,216.4,937.4,362.0
+AM runtime,knowledge_updates-18,knowledge_updates,226.8,939.8,366.9
+AM runtime,knowledge_updates-19,knowledge_updates,213.7,945.8,358.4
+AM runtime,distractor_resistance-00,distractor_resistance,195.6,908.8,354.5
+AM runtime,distractor_resistance-01,distractor_resistance,450.1,1126.2,533.7
+AM runtime,distractor_resistance-02,distractor_resistance,195.9,863.4,380.8
+AM runtime,distractor_resistance-03,distractor_resistance,212.8,877.8,388.0
+AM runtime,distractor_resistance-04,distractor_resistance,223.1,897.9,356.7
+AM runtime,distractor_resistance-05,distractor_resistance,205.8,871.4,335.1
+AM runtime,distractor_resistance-06,distractor_resistance,229.8,902.0,369.0
+AM runtime,distractor_resistance-07,distractor_resistance,170.7,844.9,371.7
+AM runtime,distractor_resistance-08,distractor_resistance,270.3,962.0,449.2
+AM runtime,distractor_resistance-09,distractor_resistance,222.3,899.3,402.3
+AM runtime,distractor_resistance-10,distractor_resistance,180.2,844.6,310.7
+AM runtime,distractor_resistance-11,distractor_resistance,193.7,873.9,335.5
+AM runtime,distractor_resistance-12,distractor_resistance,189.1,869.2,328.1
+AM runtime,distractor_resistance-13,distractor_resistance,267.7,956.5,404.4
+AM runtime,distractor_resistance-14,distractor_resistance,206.8,878.4,343.8
+AM runtime,distractor_resistance-15,distractor_resistance,190.0,860.3,323.0
+AM runtime,distractor_resistance-16,distractor_resistance,221.0,939.3,368.3
+AM runtime,distractor_resistance-17,distractor_resistance,431.6,1137.0,570.5
+AM runtime,distractor_resistance-18,distractor_resistance,221.1,938.3,371.0
+AM runtime,distractor_resistance-19,distractor_resistance,513.9,1248.0,604.5
+AM runtime,abstention-00,abstention,266.7,1010.7,422.4
+AM runtime,abstention-01,abstention,278.2,996.9,423.9
+AM runtime,abstention-02,abstention,288.2,1000.4,489.7
+AM runtime,abstention-03,abstention,527.3,1259.6,674.3
+AM runtime,abstention-04,abstention,276.4,1021.3,415.7
+AM runtime,abstention-05,abstention,219.9,939.1,424.0
+AM runtime,abstention-06,abstention,267.4,987.8,393.5
+AM runtime,abstention-07,abstention,285.4,995.4,411.1
+AM runtime,abstention-08,abstention,271.5,998.6,409.2
+AM runtime,abstention-09,abstention,284.4,994.3,420.1
+AM runtime,abstention-10,abstention,280.0,993.3,476.4
+AM runtime,abstention-11,abstention,548.5,1290.5,698.0
+AM runtime,abstention-12,abstention,271.3,1022.2,421.6
+AM runtime,abstention-13,abstention,282.1,1027.0,425.9
+AM runtime,abstention-14,abstention,280.8,1000.0,421.6
+AM runtime,abstention-15,abstention,267.1,996.2,466.0
+AM runtime,abstention-16,abstention,277.6,996.4,419.8
+AM runtime,abstention-17,abstention,271.7,997.1,472.1
+AM runtime,abstention-18,abstention,286.8,996.2,474.7
+AM runtime,abstention-19,abstention,288.3,1003.8,480.0
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,523.7,1254.4,669.4
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,491.0,1204.1,627.6
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,421.0,1151.8,582.2
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,427.8,1217.2,596.0
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,526.5,1287.1,682.4
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,500.7,1235.1,651.2
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,603.5,1345.3,738.2
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,502.3,1235.1,652.0
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,501.0,1239.8,636.2
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,757.9,1491.4,863.8
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,497.6,1212.8,642.6
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,515.6,1243.0,656.4
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,489.4,1233.9,636.8
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,783.2,1523.6,888.6
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,373.0,1101.0,546.6
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,475.6,1215.2,627.4
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,533.5,1294.0,682.5
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,313.2,1030.8,499.4
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,556.1,1279.6,701.9
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,532.8,1393.3,697.5
+AM runtime relevance,knowledge_updates-00,knowledge_updates,224.5,972.0,373.2
+AM runtime relevance,knowledge_updates-01,knowledge_updates,274.6,1025.3,424.1
+AM runtime relevance,knowledge_updates-02,knowledge_updates,250.8,983.6,396.4
+AM runtime relevance,knowledge_updates-03,knowledge_updates,273.4,1011.8,424.5
+AM runtime relevance,knowledge_updates-04,knowledge_updates,280.2,1007.9,424.2
+AM runtime relevance,knowledge_updates-05,knowledge_updates,225.9,976.6,376.0
+AM runtime relevance,knowledge_updates-06,knowledge_updates,223.8,962.0,372.1
+AM runtime relevance,knowledge_updates-07,knowledge_updates,224.6,952.4,369.2
+AM runtime relevance,knowledge_updates-08,knowledge_updates,225.9,954.3,372.2
+AM runtime relevance,knowledge_updates-09,knowledge_updates,248.6,990.0,396.3
+AM runtime relevance,knowledge_updates-10,knowledge_updates,256.5,980.1,398.5
+AM runtime relevance,knowledge_updates-11,knowledge_updates,249.7,983.8,395.3
+AM runtime relevance,knowledge_updates-12,knowledge_updates,275.7,1008.4,422.3
+AM runtime relevance,knowledge_updates-13,knowledge_updates,274.2,1025.2,423.6
+AM runtime relevance,knowledge_updates-14,knowledge_updates,274.1,1011.4,420.7
+AM runtime relevance,knowledge_updates-15,knowledge_updates,273.7,1007.3,423.6
+AM runtime relevance,knowledge_updates-16,knowledge_updates,247.9,976.8,394.5
+AM runtime relevance,knowledge_updates-17,knowledge_updates,276.0,1001.2,423.4
+AM runtime relevance,knowledge_updates-18,knowledge_updates,274.7,996.1,419.2
+AM runtime relevance,knowledge_updates-19,knowledge_updates,276.8,1002.2,421.8
+AM runtime relevance,distractor_resistance-00,distractor_resistance,206.5,919.6,346.6
+AM runtime relevance,distractor_resistance-01,distractor_resistance,181.6,901.5,323.1
+AM runtime relevance,distractor_resistance-02,distractor_resistance,203.3,922.5,348.3
+AM runtime relevance,distractor_resistance-03,distractor_resistance,205.8,923.7,348.0
+AM runtime relevance,distractor_resistance-04,distractor_resistance,230.3,976.3,376.5
+AM runtime relevance,distractor_resistance-05,distractor_resistance,196.8,968.1,351.2
+AM runtime relevance,distractor_resistance-06,distractor_resistance,173.1,905.2,320.3
+AM runtime relevance,distractor_resistance-07,distractor_resistance,206.4,929.8,348.9
+AM runtime relevance,distractor_resistance-08,distractor_resistance,201.8,926.2,345.2
+AM runtime relevance,distractor_resistance-09,distractor_resistance,487.8,1206.0,631.9
+AM runtime relevance,distractor_resistance-10,distractor_resistance,453.8,1172.1,597.1
+AM runtime relevance,distractor_resistance-11,distractor_resistance,227.9,955.6,371.4
+AM runtime relevance,distractor_resistance-12,distractor_resistance,232.5,956.8,376.9
+AM runtime relevance,distractor_resistance-13,distractor_resistance,225.6,953.0,370.5
+AM runtime relevance,distractor_resistance-14,distractor_resistance,231.0,951.9,375.6
+AM runtime relevance,distractor_resistance-15,distractor_resistance,198.2,936.0,345.8
+AM runtime relevance,distractor_resistance-16,distractor_resistance,202.8,944.1,349.9
+AM runtime relevance,distractor_resistance-17,distractor_resistance,173.9,919.8,323.3
+AM runtime relevance,distractor_resistance-18,distractor_resistance,254.3,980.9,396.9
+AM runtime relevance,distractor_resistance-19,distractor_resistance,242.2,952.3,378.7
+AM runtime relevance,abstention-00,abstention,274.8,1018.2,425.8
+AM runtime relevance,abstention-01,abstention,431.3,1202.5,586.8
+AM runtime relevance,abstention-02,abstention,508.1,1287.4,664.4
+AM runtime relevance,abstention-03,abstention,278.2,1019.2,424.8
+AM runtime relevance,abstention-04,abstention,277.8,1004.2,425.6
+AM runtime relevance,abstention-05,abstention,276.3,1001.3,421.0
+AM runtime relevance,abstention-06,abstention,281.2,1006.4,427.7
+AM runtime relevance,abstention-07,abstention,283.8,1006.7,426.4
+AM runtime relevance,abstention-08,abstention,502.3,1240.2,650.4
+AM runtime relevance,abstention-09,abstention,249.2,987.9,398.4
+AM runtime relevance,abstention-10,abstention,225.3,952.6,371.2
+AM runtime relevance,abstention-11,abstention,208.3,925.0,350.5
+AM runtime relevance,abstention-12,abstention,432.3,1156.7,576.6
+AM runtime relevance,abstention-13,abstention,279.9,1009.5,428.9
+AM runtime relevance,abstention-14,abstention,274.2,1009.1,420.5
+AM runtime relevance,abstention-15,abstention,276.5,1009.0,422.2
+AM runtime relevance,abstention-16,abstention,290.1,1007.8,428.5
+AM runtime relevance,abstention-17,abstention,273.7,1002.5,419.8
+AM runtime relevance,abstention-18,abstention,255.4,979.6,398.5
+AM runtime relevance,abstention-19,abstention,275.8,1001.0,420.0
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,535.2,1267.9,710.6
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,580.3,1252.1,771.6
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,535.8,1261.1,788.5
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,591.3,1340.6,859.7
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,530.5,1288.8,711.2
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,675.9,1384.8,923.5
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,482.6,1244.2,743.1
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,534.8,1290.8,792.5
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,551.6,1293.8,811.6
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,499.1,1220.3,745.0
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,469.4,1163.3,698.2
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,505.9,1230.8,748.6
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,475.6,1165.9,710.9
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,525.1,1265.0,774.3
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,477.0,1190.0,721.1
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,474.8,1209.3,712.8
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,575.9,1292.2,830.9
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,495.5,1201.1,728.2
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,525.2,1253.4,759.3
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,620.7,1347.1,869.5
+AM runtime relevance diverse,knowledge_updates-00,knowledge_updates,267.6,984.1,410.1
+AM runtime relevance diverse,knowledge_updates-01,knowledge_updates,291.5,988.9,429.3
+AM runtime relevance diverse,knowledge_updates-02,knowledge_updates,335.5,1045.2,479.3
+AM runtime relevance diverse,knowledge_updates-03,knowledge_updates,312.5,1006.3,450.9
+AM runtime relevance diverse,knowledge_updates-04,knowledge_updates,264.3,973.1,406.0
+AM runtime relevance diverse,knowledge_updates-05,knowledge_updates,263.1,973.6,405.3
+AM runtime relevance diverse,knowledge_updates-06,knowledge_updates,312.7,1012.3,452.2
+AM runtime relevance diverse,knowledge_updates-07,knowledge_updates,312.5,1008.4,455.6
+AM runtime relevance diverse,knowledge_updates-08,knowledge_updates,311.0,1003.2,449.5
+AM runtime relevance diverse,knowledge_updates-09,knowledge_updates,315.3,1013.8,455.9
+AM runtime relevance diverse,knowledge_updates-10,knowledge_updates,288.1,969.2,424.1
+AM runtime relevance diverse,knowledge_updates-11,knowledge_updates,863.2,1579.5,1006.7
+AM runtime relevance diverse,knowledge_updates-12,knowledge_updates,296.9,999.1,435.2
+AM runtime relevance diverse,knowledge_updates-13,knowledge_updates,551.7,1258.0,693.2
+AM runtime relevance diverse,knowledge_updates-14,knowledge_updates,289.4,982.1,430.0
+AM runtime relevance diverse,knowledge_updates-15,knowledge_updates,555.4,1249.7,691.9
+AM runtime relevance diverse,knowledge_updates-16,knowledge_updates,314.0,1004.8,451.5
+AM runtime relevance diverse,knowledge_updates-17,knowledge_updates,288.6,998.5,430.7
+AM runtime relevance diverse,knowledge_updates-18,knowledge_updates,337.9,1023.3,474.7
+AM runtime relevance diverse,knowledge_updates-19,knowledge_updates,581.1,1022.6,667.3
+AM runtime relevance diverse,distractor_resistance-00,distractor_resistance,273.6,976.0,414.5
+AM runtime relevance diverse,distractor_resistance-01,distractor_resistance,249.5,939.5,389.0
+AM runtime relevance diverse,distractor_resistance-02,distractor_resistance,250.2,951.3,388.8
+AM runtime relevance diverse,distractor_resistance-03,distractor_resistance,270.7,970.5,410.1
+AM runtime relevance diverse,distractor_resistance-04,distractor_resistance,297.3,988.0,438.0
+AM runtime relevance diverse,distractor_resistance-05,distractor_resistance,270.7,971.6,411.2
+AM runtime relevance diverse,distractor_resistance-06,distractor_resistance,272.9,965.6,413.1
+AM runtime relevance diverse,distractor_resistance-07,distractor_resistance,273.1,962.8,410.7
+AM runtime relevance diverse,distractor_resistance-08,distractor_resistance,271.8,969.4,411.3
+AM runtime relevance diverse,distractor_resistance-09,distractor_resistance,249.4,948.7,388.0
+AM runtime relevance diverse,distractor_resistance-10,distractor_resistance,270.3,958.0,407.3
+AM runtime relevance diverse,distractor_resistance-11,distractor_resistance,275.9,965.0,414.7
+AM runtime relevance diverse,distractor_resistance-12,distractor_resistance,271.5,970.1,412.8
+AM runtime relevance diverse,distractor_resistance-13,distractor_resistance,271.8,967.0,414.3
+AM runtime relevance diverse,distractor_resistance-14,distractor_resistance,270.9,966.4,410.2
+AM runtime relevance diverse,distractor_resistance-15,distractor_resistance,273.7,969.2,412.0
+AM runtime relevance diverse,distractor_resistance-16,distractor_resistance,299.8,991.8,439.0
+AM runtime relevance diverse,distractor_resistance-17,distractor_resistance,271.5,968.5,411.0
+AM runtime relevance diverse,distractor_resistance-18,distractor_resistance,298.7,997.6,439.6
+AM runtime relevance diverse,distractor_resistance-19,distractor_resistance,272.1,971.1,411.1
+AM runtime relevance diverse,abstention-00,abstention,342.6,1035.6,478.7
+AM runtime relevance diverse,abstention-01,abstention,244.3,953.4,385.1
+AM runtime relevance diverse,abstention-02,abstention,504.8,1196.1,643.0
+AM runtime relevance diverse,abstention-03,abstention,342.0,1032.4,481.5
+AM runtime relevance diverse,abstention-04,abstention,265.2,951.7,402.4
+AM runtime relevance diverse,abstention-05,abstention,338.6,1032.0,479.5
+AM runtime relevance diverse,abstention-06,abstention,267.8,949.6,404.2
+AM runtime relevance diverse,abstention-07,abstention,506.2,1196.6,643.2
+AM runtime relevance diverse,abstention-08,abstention,265.6,955.4,405.9
+AM runtime relevance diverse,abstention-09,abstention,1011.5,1700.5,1148.7
+AM runtime relevance diverse,abstention-10,abstention,269.6,969.0,410.8
+AM runtime relevance diverse,abstention-11,abstention,268.1,1272.9,467.9
+AM runtime relevance diverse,abstention-12,abstention,265.9,959.6,404.9
+AM runtime relevance diverse,abstention-13,abstention,338.9,1046.6,480.8
+AM runtime relevance diverse,abstention-14,abstention,291.5,987.5,429.8
+AM runtime relevance diverse,abstention-15,abstention,249.0,933.7,383.6
+AM runtime relevance diverse,abstention-16,abstention,337.0,1026.3,475.3
+AM runtime relevance diverse,abstention-17,abstention,269.8,969.1,410.3
+AM runtime relevance diverse,abstention-18,abstention,289.8,984.7,430.1
+AM runtime relevance diverse,abstention-19,abstention,339.7,1034.1,478.3
+AM runtime relevance diverse,reflection_reinterpretation-00,reflection_reinterpretation,589.9,1277.4,857.5
+AM runtime relevance diverse,reflection_reinterpretation-01,reflection_reinterpretation,556.9,1237.4,822.9
+AM runtime relevance diverse,reflection_reinterpretation-02,reflection_reinterpretation,549.9,1213.6,795.3
+AM runtime relevance diverse,reflection_reinterpretation-03,reflection_reinterpretation,560.0,1278.8,768.9
+AM runtime relevance diverse,reflection_reinterpretation-04,reflection_reinterpretation,563.4,1278.7,836.5
+AM runtime relevance diverse,reflection_reinterpretation-05,reflection_reinterpretation,780.6,1417.8,975.8
+AM runtime relevance diverse,reflection_reinterpretation-06,reflection_reinterpretation,568.8,1279.8,846.1
+AM runtime relevance diverse,reflection_reinterpretation-07,reflection_reinterpretation,1243.6,1935.1,1416.6
+AM runtime relevance diverse,reflection_reinterpretation-08,reflection_reinterpretation,572.0,1281.2,841.1
+AM runtime relevance diverse,reflection_reinterpretation-09,reflection_reinterpretation,628.9,1309.6,872.1
+AM runtime relevance diverse,reflection_reinterpretation-10,reflection_reinterpretation,546.1,1263.6,822.5
+AM runtime relevance diverse,reflection_reinterpretation-11,reflection_reinterpretation,569.6,1280.1,847.0
+AM runtime relevance diverse,reflection_reinterpretation-12,reflection_reinterpretation,582.5,1276.5,808.1
+AM runtime relevance diverse,reflection_reinterpretation-13,reflection_reinterpretation,544.4,1259.5,822.3
+AM runtime relevance diverse,reflection_reinterpretation-14,reflection_reinterpretation,903.3,1650.6,1061.7
+AM runtime relevance diverse,reflection_reinterpretation-15,reflection_reinterpretation,551.3,1253.6,825.2
+AM runtime relevance diverse,reflection_reinterpretation-16,reflection_reinterpretation,799.3,1496.3,975.2
+AM runtime relevance diverse,reflection_reinterpretation-17,reflection_reinterpretation,546.3,1269.2,826.6
+AM runtime relevance diverse,reflection_reinterpretation-18,reflection_reinterpretation,692.5,1379.7,943.6
+AM runtime relevance diverse,reflection_reinterpretation-19,reflection_reinterpretation,639.6,1355.8,924.6

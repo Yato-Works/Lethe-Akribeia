@@ -500,7 +500,12 @@ class AMRuntimeConflictPlayer(AMv020Player):
         # conflict-off arm; a combined flag run keeps its conflict identity.
         if self.config.get("relevance_first_current", False) \
                 and not self.config.get("conflict_surfacing", False):
-            self.name = "AM runtime relevance"
+            diversity = float(
+                self.config.get("relevance_first_diversity", 0.0) or 0.0)
+            self.name = (
+                "AM runtime relevance diverse" if diversity > 0.0
+                else "AM runtime relevance"
+            )
 
     def _ingest_scenario(self, scenario) -> None:
         """Remember BOTH speakers for the conflict player.

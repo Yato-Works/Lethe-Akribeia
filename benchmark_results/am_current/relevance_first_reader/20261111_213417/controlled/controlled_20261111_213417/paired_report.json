@@ -1,0 +1,710 @@
+{
+  "meta": {
+    "stamp": "20261111_213417",
+    "run_id": "controlled_20261111_213417",
+    "model": "qwen2.5:7b-instruct",
+    "revision": "6dc8b39 (dirty)",
+    "n": 200,
+    "limit": 0,
+    "repeats": 1,
+    "dry_run": false,
+    "diversity": 1.0,
+    "categories": "all"
+  },
+  "overall": {
+    "n": 200,
+    "accuracy": {
+      "off": 0.43,
+      "on": 0.495
+    },
+    "ci": {
+      "off": [
+        0.355,
+        0.4951249999999993
+      ],
+      "on": [
+        0.425,
+        0.565
+      ],
+      "diff": [
+        -0.005,
+        0.135
+      ]
+    },
+    "mcnemar": {
+      "off_only": 18,
+      "on_only": 31,
+      "p_value": 0.08543313315739454,
+      "significant": false
+    }
+  },
+  "overall_diverse": {},
+  "overall_on_vs_diverse": {},
+  "per_category": {
+    "abstention": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.9,
+        "on": 0.45
+      },
+      "ci": {
+        "off": [
+          0.75,
+          1.0
+        ],
+        "on": [
+          0.25,
+          0.65
+        ],
+        "diff": [
+          -0.65,
+          -0.25
+        ]
+      },
+      "mcnemar": {
+        "off_only": 9,
+        "on_only": 0,
+        "p_value": 0.00390625,
+        "significant": true
+      }
+    },
+    "compression_recovery": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.45,
+        "on": 0.75
+      },
+      "ci": {
+        "off": [
+          0.25,
+          0.65
+        ],
+        "on": [
+          0.55,
+          0.9
+        ],
+        "diff": [
+          0.1,
+          0.5
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 6,
+        "p_value": 0.03125,
+        "significant": true
+      }
+    },
+    "contradiction_handling": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.0
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.0
+        ],
+        "diff": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 0,
+        "p_value": 1.0,
+        "significant": false
+      }
+    },
+    "distractor_resistance": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.7,
+        "on": 0.65
+      },
+      "ci": {
+        "off": [
+          0.5,
+          0.9
+        ],
+        "on": [
+          0.45,
+          0.85
+        ],
+        "diff": [
+          -0.35,
+          0.25
+        ]
+      },
+      "mcnemar": {
+        "off_only": 6,
+        "on_only": 5,
+        "p_value": 1.0,
+        "significant": false
+      }
+    },
+    "factual_recall": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.9,
+        "on": 1.0
+      },
+      "ci": {
+        "off": [
+          0.75,
+          1.0
+        ],
+        "on": [
+          1.0,
+          1.0
+        ],
+        "diff": [
+          0.0,
+          0.25
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 2,
+        "p_value": 0.47950012218695337,
+        "significant": false
+      }
+    },
+    "indirect_recall": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.3
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.1,
+          0.5
+        ],
+        "diff": [
+          0.1,
+          0.5
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 6,
+        "p_value": 0.03125,
+        "significant": true
+      }
+    },
+    "knowledge_updates": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.55,
+        "on": 0.8
+      },
+      "ci": {
+        "off": [
+          0.3,
+          0.75
+        ],
+        "on": [
+          0.6,
+          0.95
+        ],
+        "diff": [
+          -0.05,
+          0.55
+        ]
+      },
+      "mcnemar": {
+        "off_only": 3,
+        "on_only": 8,
+        "p_value": 0.2265625,
+        "significant": false
+      }
+    },
+    "multi_session_recall": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.8,
+        "on": 1.0
+      },
+      "ci": {
+        "off": [
+          0.6,
+          0.95
+        ],
+        "on": [
+          1.0,
+          1.0
+        ],
+        "diff": [
+          0.05,
+          0.4
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 4,
+        "p_value": 0.125,
+        "significant": false
+      }
+    },
+    "reflection_reinterpretation": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.0
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.0
+        ],
+        "diff": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 0,
+        "p_value": 1.0,
+        "significant": false
+      }
+    },
+    "temporal_reasoning": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.0
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.0
+        ],
+        "diff": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 0,
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "flips": [
+    {
+      "question_id": "factual_recall-00",
+      "category": "factual_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ripgrep."
+    },
+    {
+      "question_id": "factual_recall-14",
+      "category": "factual_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "xonsh. I don't know.",
+      "on_answer": "xh"
+    },
+    {
+      "question_id": "multi_session_recall-01",
+      "category": "multi_session_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Rust",
+      "on_answer": "Go"
+    },
+    {
+      "question_id": "multi_session_recall-03",
+      "category": "multi_session_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Zig"
+    },
+    {
+      "question_id": "multi_session_recall-04",
+      "category": "multi_session_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Kotlin"
+    },
+    {
+      "question_id": "multi_session_recall-16",
+      "category": "multi_session_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Rust",
+      "on_answer": "Gleam"
+    },
+    {
+      "question_id": "knowledge_updates-00",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ClickHouse."
+    },
+    {
+      "question_id": "knowledge_updates-01",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "TiDB."
+    },
+    {
+      "question_id": "knowledge_updates-03",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "RocksDB",
+      "on_answer": "SurrealDB."
+    },
+    {
+      "question_id": "knowledge_updates-04",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Redis."
+    },
+    {
+      "question_id": "knowledge_updates-05",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user's primary database for project fjord is ClickHouse.",
+      "on_answer": "Cassandra."
+    },
+    {
+      "question_id": "knowledge_updates-06",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "MongoDB."
+    },
+    {
+      "question_id": "knowledge_updates-09",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "TimescaleDB."
+    },
+    {
+      "question_id": "knowledge_updates-11",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user's primary database for project lumen now is MongoDB.",
+      "on_answer": "RethinkDB"
+    },
+    {
+      "question_id": "knowledge_updates-13",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "RavenDB.",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "knowledge_updates-14",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "ScyllaDB.",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "knowledge_updates-17",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "Postgres.",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "indirect_recall-01",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Ljubljana"
+    },
+    {
+      "question_id": "indirect_recall-02",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Bergen"
+    },
+    {
+      "question_id": "indirect_recall-03",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Ghent"
+    },
+    {
+      "question_id": "indirect_recall-05",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Ghent",
+      "on_answer": "Aarhus"
+    },
+    {
+      "question_id": "indirect_recall-16",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Ghent",
+      "on_answer": "Nantes"
+    },
+    {
+      "question_id": "indirect_recall-18",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Ghent",
+      "on_answer": "Lisbon"
+    },
+    {
+      "question_id": "distractor_resistance-00",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ripgrep"
+    },
+    {
+      "question_id": "distractor_resistance-03",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "delta",
+      "on_answer": "delta-lake"
+    },
+    {
+      "question_id": "distractor_resistance-05",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "bat",
+      "on_answer": "starship"
+    },
+    {
+      "question_id": "distractor_resistance-06",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "just"
+    },
+    {
+      "question_id": "distractor_resistance-07",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "watchexec",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "distractor_resistance-09",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "procs.",
+      "on_answer": "hyperfine"
+    },
+    {
+      "question_id": "distractor_resistance-10",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "dust",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "distractor_resistance-11",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "oil",
+      "on_answer": "procs"
+    },
+    {
+      "question_id": "distractor_resistance-15",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "mise.",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "distractor_resistance-17",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "bacon",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "distractor_resistance-19",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "tundra: the user pinned the file search tool to sccache.",
+      "on_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-06",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "just."
+    },
+    {
+      "question_id": "abstention-07",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "watchexec."
+    },
+    {
+      "question_id": "abstention-09",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user pinned the file search tool to hyperfine for project juniper."
+    },
+    {
+      "question_id": "abstention-10",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "dust"
+    },
+    {
+      "question_id": "abstention-11",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "procs."
+    },
+    {
+      "question_id": "abstention-12",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user pinned the file search tool to sd for project moss, not a debugger. I don't know."
+    },
+    {
+      "question_id": "abstention-16",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "typos"
+    },
+    {
+      "question_id": "abstention-17",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "bacon."
+    },
+    {
+      "question_id": "abstention-18",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "cargo-nextest."
+    },
+    {
+      "question_id": "compression_recovery-01",
+      "category": "compression_recovery",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "AM-1161"
+    },
+    {
+      "question_id": "compression_recovery-03",
+      "category": "compression_recovery",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "AM-1163"
+    },
+    {
+      "question_id": "compression_recovery-05",
+      "category": "compression_recovery",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "AM-1165"
+    },
+    {
+      "question_id": "compression_recovery-08",
+      "category": "compression_recovery",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "AM-1168"
+    },
+    {
+      "question_id": "compression_recovery-09",
+      "category": "compression_recovery",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "AM-1169"
+    },
+    {
+      "question_id": "compression_recovery-13",
+      "category": "compression_recovery",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "AM-1173"
+    }
+  ],
+  "on_vs_diverse_flips": []
+}

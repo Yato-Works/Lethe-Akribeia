@@ -15,7 +15,26 @@ from artificial_memory.core.models import (
     RecallLevel,
     ResolutionLevel,
 )
+from artificial_memory.core.text import content_fingerprint
 from artificial_memory.core.tokens import estimate_tokens
+
+# MMR guard for relevance-first allocation (Phase 4 / M16 follow-up).
+#
+# Hypothesis: ranking the current-state pool by query relevance floods the top
+# of the context with one template shape ("For project X ..." lines), which
+# cost distractor_resistance on the paired reader.  The guard re-orders only
+# the first _DIVERSITY_POOL ranks with a maximal marginal relevance step: each
+# pick subtracts ``diversity`` x its highest Jaccard overlap with the previous
+# _DIVERSITY_WINDOW picks.  Membership and the un-diversified tail are
+# unchanged, so the guard can only change order.
+#
+# Measured and REJECTED (kept as an auditable negative result, default 0.0):
+# 0-LLM shape audit shows the guard does not reduce template mass and buries
+# the answer (distractor gold L2.9 -> L72.2), and a paired 3-arm reader run
+# scores off 41.2% / on 42.5% / guarded 21.2% (McNemar p=0.0052), with
+# knowledge_updates 70% -> 55% -> 15%.  Do not enable without new evidence.
+_DIVERSITY_POOL = 120
+_DIVERSITY_WINDOW = 24
 
 
 class BasicRecallEngine:
@@ -226,15 +245,59 @@ class BasicRecallEngine:
 
         return unique
 
-    def rank_for_query(self, query: str, memories: list[Memory]) -> list[Memory]:
+    def rank_for_query(
+        self,
+        query: str,
+        memories: list[Memory],
+        diversity: float = 0.0,
+    ) -> list[Memory]:
         """Public, side-effect-free relevance order for an existing list.
 
         The context builder uses this when ``relevance_first_current`` is on:
         the caller's current-state pool is already fixed, but its *order*
         decides which members win a tier budget.  Ranking by the same scorer
         recall uses keeps the two paths consistent.  No memory is touched.
+
+        ``diversity`` (> 0) applies the MMR guard described at module level:
+        relevance still decides the first pick, and every later pick pays a
+        penalty proportional to its lexical overlap with recent picks.  The
+        returned list is a permutation of ``memories``; nothing is dropped.
         """
-        return self._rank_memories(query, memories)
+        ranked = self._rank_memories(query, memories)
+        if diversity <= 0.0 or len(ranked) < 3:
+            return ranked
+        return self._diversify(ranked, diversity)
+
+    def _diversify(self, ranked: list[Memory], diversity: float) -> list[Memory]:
+        """Maximal marginal relevance over the head, stable tail unchanged."""
+        head = ranked[:_DIVERSITY_POOL]
+        tail = ranked[_DIVERSITY_POOL:]
+        last_rank = max(1, len(ranked) - 1)
+        relevance = [1.0 - index / last_rank for index in range(len(head))]
+        fingerprints = [content_fingerprint(memory.content) for memory in head]
+
+        order: list[int] = []
+        remaining = list(range(len(head)))
+        while remaining:
+            best_index = remaining[0]
+            best_value = -math.inf
+            for index in remaining:
+                candidate = fingerprints[index]
+                similarity = 0.0
+                for chosen in order[-_DIVERSITY_WINDOW:]:
+                    other = fingerprints[chosen]
+                    union = candidate | other
+                    if union:
+                        overlap = len(candidate & other) / len(union)
+                        if overlap > similarity:
+                            similarity = overlap
+                value = relevance[index] - diversity * similarity
+                if value > best_value:
+                    best_value = value
+                    best_index = index
+            order.append(best_index)
+            remaining.remove(best_index)
+        return [head[index] for index in order] + tail
 
     def _rank_memories(self, query: str, memories: list[Memory]) -> list[Memory]:
         """Simple relevance ranking for MVP."""

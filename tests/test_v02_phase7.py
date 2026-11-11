@@ -138,6 +138,35 @@ class TestQuestionQuality:
             offenders = [text for text in history if assertion in text.lower()]
             assert not offenders, (question.question_id, offenders)
 
+    def test_distractor_has_one_pinned_tool_per_project(self, dataset):
+        """Each project may be pinned to at most one file-search tool.
+
+        Arena-3 repair: the decoy entity comes from ``PROJECTS_UNQUERIED``.
+        With the previous ``index + 11`` shift every queried project received a
+        second, contradictory pin from another question's plot (measured
+        20/20), so the category could not be answered by ranking and any
+        relevance-order comparison was confounded.  Re-assert uniqueness
+        structurally, not by trusting the shift arithmetic.
+        """
+        marker = "pinned the file search tool to "
+        pins: dict[str, set[str]] = {}
+        for scenario in dataset.scenarios:
+            for turn in scenario.turns:
+                text = turn.content
+                lowered = text.lower()
+                if "for project " not in lowered or marker not in text:
+                    continue
+                start = lowered.index("for project ") + len("for project ")
+                project = lowered[start:].split(",", 1)[0].strip()
+                value = text.split(marker, 1)[1].rstrip(".").strip()
+                pins.setdefault(project, set()).add(value)
+
+        collisions = {project: values for project, values in pins.items()
+                      if len(values) > 1}
+        assert not collisions, collisions
+        # Both pools are exercised: one pin per queried project and its decoy.
+        assert len(pins) == len(PROJECTS) + len(PROJECTS_UNQUERIED)
+
     def test_non_abstention_questions_do_not_expect_abstention(self, dataset):
         others = [
             q

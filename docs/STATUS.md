@@ -4,21 +4,21 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-11-11 (Phase 4 reader gate measured, version `0.3.3`).
+Last updated: 2026-11-11 (Phase 4 guard rejected + arena-3 repair; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1391 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **979 passed** | `pytest tests/unit -q` |
+| Full test suite | **1400 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **987 passed, 4 skipped** | `pytest tests/unit -q` |
 | Coverage (CI condition) | **56.08%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Coverage floor | **55%** (`pyproject.toml`) | 1.08pt margin |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
 | mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
 | Tracked repository size | ~64 MB | dominated by `benchmark_results/` (562 files) and `scripts/` (416) |
 
-The 626 ruff findings outside CI come from `scripts/`, which the workflow does
+The 620 ruff findings outside CI come from `scripts/`, which the workflow does
 not check. Treat that as debt, not a passing signal.
 
 ## Phase progress
@@ -29,7 +29,7 @@ not check. Treat that as debt, not a passing signal.
 | 1 — Boundary | **Core done** | Research platform lazily composed; `Turn → UnifiedProposition` adapter + round-trip and verifier integration tests. Full memory/temporal/governance sub-facade split remains. |
 | 2 — Parity | **Measured (0-LLM)** | M14 flag-on conflict fires 20/20 vs 0/20 off, other 9 categories 0/180; M15.1 NOTE + both evidence 20/20. Reflection product path **drops the oldest observation 10/20** — abstraction cannot be tested until evidence is complete. |
 | 3 — Measurement infra | **Done** | `run_research_smoke.py` reproduces all 0-LLM claims and exits 1 on drift; nightly workflow uploads the 3 artifacts; leak guard now scans both packages (0 gen hits); canned-answer guard + shrinking allowlist added. |
-| 4 — Research holdout | **Reader gate measured** | M16 relevance-first fixes the reflection evidence lottery (**10/20 → 20/20**) and lifts the paired arena **41.5% → 51.5%** (+10pp, p=0.0037), but **distractor_resistance falls 75% → 40%** (-35pp, p=0.039). Knob stays **default off**; a guarded variant is the next experiment. **553 questions still unspent**; M9 holdout validation pending. |
+| 4 — Research holdout | **Reader gate re-measured (arena-3)** | M16 relevance-first fixes the reflection evidence lottery (**10/20 → 20/20**) and lifts arena-3 **43.0% → 49.5%** (+6.5pp, 95% CI [-0.5, +13.5], p=0.0854, ns). The arena-2 **distractor_resistance 75% → 40%** was a **dataset confound** (20/20 questions had a second contradictory pin for the same project); arena-3 repair removes it (**70% → 65%**, ns). The real cost is **abstention 90% → 45%** (-45pp, p=0.0039, 9 regressions / 0 conversions). MMR diversity guard **rejected** (21.2% vs 41.2%, p=0.0052). Knob stays **default off**; next is entity/attribute binding (M16.1). **553 questions still unspent**; M9 holdout validation pending. |
 | 5 — Productization/OSS | Not started | Release blockers below |
 
 ## Research state (from `design_docs/v4_world_class/V4_PROGRAM.md`)
@@ -39,7 +39,12 @@ not check. Treat that as debt, not a passing signal.
 - M14 0-LLM product path: conflict NOTE fires **20/20** flag-on vs **0/20** flag-off; all other 9 categories **0/180** (no off-path collateral).
 - M15.1 composition: NOTE + both planted values co-present **20/20**; mean context ~1282 tokens.
 - Reflection: **0/20** for every player. On the product path the **oldest of the three observations is missing 10/20** (all 10 failures miss exactly the oldest), so the abstraction step cannot be tested until evidence is complete. When the trait word is a broad cue (`revert`, `dependency`) it is already present 20/20; the canonical trait label (`stability`/`minimal`/`measurement`) is present only 6/20 and only because it appears in the observation text — no deterministic observation→trait lexicon is added (it would hard-code the scorer's vocabulary).
-- M16 (Phase 4, 0-LLM + paired reader E2E): **`relevance_first_current`** reorders the fixed current-state pool by query relevance before tier allocation. 0-LLM: reflection evidence **10/20 → 20/20**, oldest-missing **10/20 → 0/20**; contradiction co-presence **20/20**; off-category note firing **0/180**; membership unchanged (reorder only). Paired reader (`qwen2.5:7b-instruct`, 200 questions, same frozen reader): **41.5% → 51.5%** (+10pp, 95% CI [+3.5, +16], McNemar p=0.0037; 32 conversions vs 12 regressions). But **distractor_resistance 75% → 40%** (-35pp, p=0.039; 8 regressions vs 1 conversion) — that category is designed so similarity-only ranking retrieves the wrong project's record. Therefore the knob **stays default off** (`LETHE_RELEVANCE_FIRST_CURRENT=1` to opt in); the next experiment is a guarded variant that preserves project/entity attribution. Reflection stays **0/20** on both arms even with evidence 20/20: the reader generalises to a concrete fact (`ripgrep`/`bat`/`just`), not the trait (`stability`), so the abstraction wall is now isolated and testable.
+- M16 (Phase 4, 0-LLM + paired reader E2E): **`relevance_first_current`** reorders the fixed current-state pool by query relevance before tier allocation. 0-LLM: reflection evidence **10/20 → 20/20**, oldest-missing **10/20 → 0/20**; contradiction co-presence **20/20**; off-category note firing **0/180**; membership unchanged (reorder only).
+  - **Arena-3 re-run (current numbers).** The earlier 200-question run (41.5% → 51.5%, p=0.0037, distractor 75% → 40%) was measured on arena-2. Auditing that loss showed every one of the 20 distractor questions carried a *second, contradictory* pin for the same project (`other_project = _pick(PROJECTS, index + 11)` is a bijection over the queried projects), so the category was unanswerable by ranking. The decoy now comes from `PROJECTS_UNQUERIED`, `ARENA_VERSION` is `v0.2.0-arena-3`, and the frozen dataset/hash were regenerated (`723c1e35…207a`).
+  - **Arena-3, 200 questions, same frozen reader:** **43.0% → 49.5%** (+6.5pp, 95% CI [-0.5, +13.5], McNemar p=0.0854, ns; 31 on-only vs 18 off-only). distractor_resistance **70% → 65%** (ns) — the -35pp was mostly construction. But **abstention 90% → 45%** (-45pp, p=0.0039, 9 off-only / 0 on-only): relevance-first surfaces the queried entity's *other-attribute* facts and the unqueried decoy's *same-attribute* facts, and the reader reports a concrete tool (`just`, `watchexec`, `hyperfine`, `sd`, …) instead of abstaining. knowledge_updates 55% → 80%, compression 45% → 75%, indirect 0% → 30%, multi-session 80% → 100%, factual 90% → 100%; contradiction / reflection / temporal stay 0%.
+  - **MMR diversity guard rejected.** `relevance_first_diversity` (default **0.0**) applies maximal marginal relevance over the top 120 ranks. Paired 3-arm reader (80 questions, arena-2): off 41.2% / on 42.5% / diverse **21.2%** (p=0.0052); knowledge_updates 70/55/**15%**. 0-LLM shows why: the guard buries the distractor gold L2.9 → L72.2 instead of fixing attribution. Kept only as a documented negative-result knob.
+  - Therefore the knob **stays default off** (`LETHE_RELEVANCE_FIRST_CURRENT=1` to opt in). Next experiment: **entity/attribute binding (M16.1)** — rank/gate on the queried entity *and* attribute, with the abstention flips as the target. Reflection stays **0/20** on both arms even with evidence 20/20 (the reader generalises to a concrete fact, not the trait), so the abstraction wall remains isolated and testable.
+  - **Caveat:** absolute numbers are not comparable across dataset versions (off abstention 65% on arena-2 vs 90% on arena-3) because 40 changed facts alter the access-order path; only within-run paired deltas are evidence. A category-filtered 80-question replication (run `20261111_215024`) reproduces the abstention loss in direction and size (**70% → 35%**, p=0.0654) while distractor (75% → 65%) and knowledge_updates (70% → 55%) are both ns — knowledge_updates even flips sign vs the full run, so abstention is the one consistent cost.
 - `forb_hit`: falsified; do not use as a success metric.
 - Learned reranker: weak negative (n=18). Cross-encoder: unmeasured.
 - The 553-question holdout must not be consumed until the evaluation protocol is frozen.

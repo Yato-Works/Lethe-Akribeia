@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Experimental relevance-first diversity guard (default off).** The M16
+  relevance-first allocation (`relevance_first_current`) lifts the paired arena
+  +10.0pp overall but loses `distractor_resistance` (-35pp). A new opt-in knob,
+  `relevance_first_diversity` (`LETHE_RELEVANCE_FIRST_DIVERSITY`, float, 0.0
+  default), applies maximal marginal relevance over the ranked head before tier
+  allocation: membership and the un-diversified tail are unchanged. 0-LLM and a
+  paired 3-arm reader run reject it as a fix (knowledge_updates 55% -> 15%,
+  distractor order L2.9 -> L72.2), so the default stays 0.0 and the knob is
+  documented as a measured negative result. `core/text.py` now owns the shared
+  fingerprint used by both the dedupe pass and this guard.
 - **Authenticated principals and owner propagation.** The HTTP middleware and
   `/ws` handshake now resolve a `Principal` (user id + role) from a session or
   API key, set it on the request/socket state, and reject inactive or deleted
@@ -619,6 +629,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Tests: `tests/unit/test_gold_context.py` (4), pinning that the gold context is the evidence and nothing else, that the experiment's input is exactly the census's unresolved set, and that the four cells are the four outcomes.
 
 ### Changed
+- **Arena dataset `v0.2.0-arena-3`: distractor decoys are never queried.** The
+  distractor plot drew its "other project" with `_pick(PROJECTS, index + 11)`, a
+  bijection over the 20 queried projects, so every distractor question planted a
+  second, contradictory file-search pin for another question's target project
+  (measured 20/20). The decoy now comes from `PROJECTS_UNQUERIED`, mirroring the
+  arena-2 abstention repair, and a structural test asserts one pinned tool per
+  project. Frozen `benchmark/dataset/arena.json` + `arena.sha256` regenerated;
+  arena-2 results remain valid for their own dataset but are not directly
+  comparable on `distractor_resistance`.
 - **Scorecard §8 "Failure ceiling"** - the census is now published, not just measured: one row per bucket with both denominators (share of slice, share of failures), the reader accounting, the gold-context outcome split, and a provenance table that keeps **both** oracle revisions on the page (legacy label oracle 211 / 1,540 retrieval failures; corrected content+date oracle 134 / 1,540, unresolved 378 / 1,540). The earlier figure is not deleted - the revision is stated instead, because a published number that quietly changed is worse than one that says it moved.
 - **The published LoCoMo retrieval recall is now the corrected one: 80.6% → 81.1%** (accuracy unchanged at 65.2%). `collect_locomo1540` prefers the `.oraclefix.json` copy, which is the same run with the content-based flag; the original artefact is kept and still carries its old flag as `oracle_recall_by_id`.
 - **The published LongMemEval score is now the frozen *default* configuration: 75.80% → 81.6%** (scorecard §2: that row's grade **C → B**; retrieval recall 99.2% → 98.2%, tokens/Q 6185 → 3653). The old artefact `grand_longmemeval_report_coder7b_apex_ctx8192.json` was **not a default run**: it was produced with a `--window-cap 48` A/B override, i.e. `selection_window_cap = 48` against the frozen default of 24. Re-verified by recompiling its questions offline at cap 48, which reproduces its token counts and oracle flags exactly (16280/9074/5120… and 9/9 oracle agreement on a fresh sample), while cap 24 reproduces today's arm; the dataset has not changed since 9/19 and no code change is responsible (reverting `msc_compiler.py` + `temporal_normalizer.py` to HEAD leaves today's numbers byte-identical). **The finding is that a *half-size* context is 5.8pp better for the 7B reader: 6.2k tokens/Q of retrieved context bought 1.0pp of oracle recall and cost 5.8pp of answers.** `_find_longmemeval_report()` now prefers the default run; the override artefact is kept, not overwritten, and stays cited by the stored §7 pairing.

@@ -38,7 +38,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
-ARENA_VERSION = "v0.2.0-arena-2"
+ARENA_VERSION = "v0.2.0-arena-3"
 QUESTIONS_PER_CATEGORY = 20
 SESSION_INTERVAL_DAYS = 15
 SESSION_COUNT = 8
@@ -503,11 +503,21 @@ def _plot_distractor_resistance(index: int) -> tuple[list[_PlantedFact], dict[st
     The target and the distractor are topically almost identical, so a system
     that ranks by similarity alone will retrieve the wrong record. The correct
     answer must be attributed to the right project (plan #30).
+
+    Phase 4 repair (arena-3): the decoy entity is drawn from
+    :data:`PROJECTS_UNQUERIED`, never from :data:`PROJECTS`.  The previous
+    ``index + 11`` shift was a bijection over the 20 queried projects, so every
+    distractor question's "other project" was another question's target and
+    planted a *second, contradictory* pin for the same (project, attribute).
+    Measured: all 20 distractor questions had such a collision, which makes the
+    category unanswerable by ranking and confounds any relevance-order
+    comparison.  An unqueried decoy keeps the near-identical wording while no
+    question ever asserts a competing value for a queried project.
     """
     slot = _slot_index(ArenaCategory.DISTRACTOR_RESISTANCE, index)
     day = _day_for_slot(slot)
     project = _pick(PROJECTS, index)
-    other_project = _pick(PROJECTS, index + 11)
+    other_project = _pick(PROJECTS_UNQUERIED, index)
     tool = _pick(TOOLS, slot)
     distractor = _pick(DISTRACTOR_TOOLS, slot)
     facts = [

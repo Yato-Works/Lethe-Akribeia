@@ -1178,6 +1178,10 @@ class AMv020Player(ControlledPlayer, _SharedAnswerGeneration):
             # off by default so frozen reproductions stay byte-identical.
             relevance_first_current=bool(
                 (self.config or {}).get("relevance_first_current", False)),
+            # M16 guard: MMR diversity over the relevance-ranked head.  0.0
+            # (default) reproduces the plain relevance arm byte-for-byte.
+            relevance_first_diversity=float(
+                (self.config or {}).get("relevance_first_diversity", 0.0) or 0.0),
         ))
 
         start = time.perf_counter()

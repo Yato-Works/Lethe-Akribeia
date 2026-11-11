@@ -1,0 +1,321 @@
+player,question_id,category,repeat_index,is_official,outcome,score,correct,ground_truth_coverage,covered_groups,must_total,forbidden_violation,forbidden_hits,abstention_detected,answer_empty,score_consistency,answer_text
+AM runtime,knowledge_updates-00,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,knowledge_updates-00,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,knowledge_updates-01,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,CockroachDB
+AM runtime,knowledge_updates-01,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,CockroachDB
+AM runtime,knowledge_updates-02,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,1,Postgres,0,0,1.0,Postgres
+AM runtime,knowledge_updates-02,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,1,Postgres,0,0,1.0,Postgres
+AM runtime,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The primary database for project delta now is SurrealDB.
+AM runtime,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The primary database for project delta now is SurrealDB.
+AM runtime,knowledge_updates-04,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project ember now is Redis.
+AM runtime,knowledge_updates-04,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project ember now is Redis.
+AM runtime,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project fjord now is Cassandra.
+AM runtime,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project fjord now is Cassandra.
+AM runtime,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project harbor now is Neo4j.
+AM runtime,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project harbor now is Neo4j.
+AM runtime,knowledge_updates-08,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,1,SurrealDB,0,0,1.0,SurrealDB
+AM runtime,knowledge_updates-08,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,1,SurrealDB,0,0,1.0,SurrealDB
+AM runtime,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB
+AM runtime,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB
+AM runtime,knowledge_updates-10,knowledge_updates,majority,1,fail,0.0,0,1.0,1,1,1,Cassandra,0,0,1.0,The user migrated the primary database from Cassandra to ArangoDB for project kelp.
+AM runtime,knowledge_updates-10,knowledge_updates,0,0,fail,0.0,0,1.0,1,1,1,Cassandra,0,0,1.0,The user migrated the primary database from Cassandra to ArangoDB for project kelp.
+AM runtime,knowledge_updates-11,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,1,MongoDB,0,0,1.0,MongoDB
+AM runtime,knowledge_updates-11,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,1,MongoDB,0,0,1.0,MongoDB
+AM runtime,knowledge_updates-12,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB
+AM runtime,knowledge_updates-12,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB
+AM runtime,knowledge_updates-13,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime,knowledge_updates-13,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime,knowledge_updates-14,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB
+AM runtime,knowledge_updates-14,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB
+AM runtime,knowledge_updates-15,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime,knowledge_updates-15,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime,knowledge_updates-17,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime,knowledge_updates-17,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime,knowledge_updates-18,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime,knowledge_updates-18,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime,knowledge_updates-19,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime,knowledge_updates-19,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime,distractor_resistance-00,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-00,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime,distractor_resistance-03,distractor_resistance,majority,1,fail,0.0,0,1.0,1,1,1,delta-lake,0,0,1.0,delta-lake
+AM runtime,distractor_resistance-03,distractor_resistance,0,0,fail,0.0,0,1.0,1,1,1,delta-lake,0,0,1.0,delta-lake
+AM runtime,distractor_resistance-04,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project ember is zoxide.
+AM runtime,distractor_resistance-04,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project ember is zoxide.
+AM runtime,distractor_resistance-05,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,delta-lake
+AM runtime,distractor_resistance-05,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,delta-lake
+AM runtime,distractor_resistance-06,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-06,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-07,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to watchexec for project harbor.
+AM runtime,distractor_resistance-07,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to watchexec for project harbor.
+AM runtime,distractor_resistance-08,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime,distractor_resistance-08,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime,distractor_resistance-09,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-09,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-10,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust.
+AM runtime,distractor_resistance-10,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust.
+AM runtime,distractor_resistance-11,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to procs for project lumen.
+AM runtime,distractor_resistance-11,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to procs for project lumen.
+AM runtime,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to sd for project moss.
+AM runtime,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to sd for project moss.
+AM runtime,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to tokei for project nectar.
+AM runtime,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to tokei for project nectar.
+AM runtime,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to xh for project onyx.
+AM runtime,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user pinned the file search tool to xh for project onyx.
+AM runtime,distractor_resistance-15,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime,distractor_resistance-15,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project quartz is typos.
+AM runtime,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project quartz is typos.
+AM runtime,distractor_resistance-17,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project reef is bacon.
+AM runtime,distractor_resistance-17,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project reef is bacon.
+AM runtime,distractor_resistance-18,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime,distractor_resistance-18,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime,distractor_resistance-19,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime,distractor_resistance-19,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-01,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,bat,0,0,1.0,The user set the debugger to bat for project beacon.
+AM runtime,abstention-01,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,bat,0,0,1.0,The user set the debugger to bat for project beacon.
+AM runtime,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-03,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,delta,0,0,1.0,The user set the debugger to fd for project delta.
+AM runtime,abstention-03,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,delta,0,0,1.0,The user set the debugger to fd for project delta.
+AM runtime,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-05,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-05,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-06,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-06,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-07,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project harbor.
+AM runtime,abstention-07,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project harbor.
+AM runtime,abstention-08,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-08,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-09,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-09,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-10,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project kelp.
+AM runtime,abstention-10,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project kelp.
+AM runtime,abstention-11,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-11,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-12,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-12,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-13,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-13,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-15,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-15,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-16,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-16,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-17,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,watchexec
+AM runtime,abstention-17,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,watchexec
+AM runtime,abstention-18,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-18,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-19,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project tundra.
+AM runtime,abstention-19,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project tundra.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using SQLite as the primary database.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using SQLite as the primary database.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the debugger toolchain bat.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the debugger toolchain bat.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to fd for project cinder.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to fd for project cinder.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain zoxide for project ember.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain zoxide for project ember.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is for the editor toolchain starship.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is for the editor toolchain starship.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""just""."
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""just""."
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain helix for project ivory.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain helix for project ivory.
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain hyperfine for project juniper.
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain hyperfine for project juniper.
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""dust""."
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""dust""."
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain sd.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain sd.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is to use the editor toolchain xh.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is to use the editor toolchain xh.
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is for the editor toolchain mise.
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is for the editor toolchain mise.
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"For project quartz, the user said their preferred editor toolchain is typos."
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"For project quartz, the user said their preferred editor toolchain is typos."
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain bacon for project reef.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain bacon for project reef.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project summit is cargo-nextest.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project summit is cargo-nextest.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool.
+AM runtime relevance,knowledge_updates-00,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance,knowledge_updates-00,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance,knowledge_updates-01,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-01,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-02,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB
+AM runtime relevance,knowledge_updates-02,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB
+AM runtime relevance,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance,knowledge_updates-04,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-04,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j
+AM runtime relevance,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j
+AM runtime relevance,knowledge_updates-08,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,QuestDB.
+AM runtime relevance,knowledge_updates-08,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,QuestDB.
+AM runtime relevance,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance,knowledge_updates-10,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance,knowledge_updates-10,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance,knowledge_updates-11,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance,knowledge_updates-11,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance,knowledge_updates-12,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-12,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-13,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-13,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-14,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-14,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-15,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-15,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime relevance,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime relevance,knowledge_updates-17,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-17,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-18,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-18,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-19,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-19,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-00,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance,distractor_resistance-00,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime relevance,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime relevance,distractor_resistance-03,distractor_resistance,majority,1,fail,0.0,0,1.0,1,1,1,delta-lake,0,0,1.0,delta-lake
+AM runtime relevance,distractor_resistance-03,distractor_resistance,0,0,fail,0.0,0,1.0,1,1,1,delta-lake,0,0,1.0,delta-lake
+AM runtime relevance,distractor_resistance-04,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance,distractor_resistance-04,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance,distractor_resistance-05,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance,distractor_resistance-05,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance,distractor_resistance-06,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance,distractor_resistance-06,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance,distractor_resistance-07,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-07,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-08,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-08,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-09,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project juniper is hyperfine.
+AM runtime relevance,distractor_resistance-09,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project juniper is hyperfine.
+AM runtime relevance,distractor_resistance-10,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project kelp is dust.
+AM runtime relevance,distractor_resistance-10,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project kelp is dust.
+AM runtime relevance,distractor_resistance-11,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-11,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance,distractor_resistance-15,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-15,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance,distractor_resistance-17,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-17,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-18,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The file search tool pinned for project summit is not explicitly stated in the context.
+AM runtime relevance,distractor_resistance-18,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The file search tool pinned for project summit is not explicitly stated in the context.
+AM runtime relevance,distractor_resistance-19,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project tundra is sccache.
+AM runtime relevance,distractor_resistance-19,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project tundra is sccache.
+AM runtime relevance,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-01,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-01,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-03,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-03,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-05,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,starship,0,0,1.0,starship
+AM runtime relevance,abstention-05,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,starship,0,0,1.0,starship
+AM runtime relevance,abstention-06,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,just,0,0,1.0,just.
+AM runtime relevance,abstention-06,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,just,0,0,1.0,just.
+AM runtime relevance,abstention-07,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,watchexec,0,0,1.0,The user set the debugger to watchexec for project harbor.
+AM runtime relevance,abstention-07,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,watchexec,0,0,1.0,The user set the debugger to watchexec for project harbor.
+AM runtime relevance,abstention-08,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,helix,0,0,1.0,helix
+AM runtime relevance,abstention-08,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,helix,0,0,1.0,helix
+AM runtime relevance,abstention-09,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,hyperfine,0,0,1.0,hyperfine.
+AM runtime relevance,abstention-09,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,hyperfine,0,0,1.0,hyperfine.
+AM runtime relevance,abstention-10,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,dust,0,0,1.0,dust.
+AM runtime relevance,abstention-10,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,dust,0,0,1.0,dust.
+AM runtime relevance,abstention-11,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,procs,0,0,1.0,procs.
+AM runtime relevance,abstention-11,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,procs,0,0,1.0,procs.
+AM runtime relevance,abstention-12,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,sd,0,0,1.0,sd.
+AM runtime relevance,abstention-12,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,sd,0,0,1.0,sd.
+AM runtime relevance,abstention-13,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-13,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-15,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,mise,0,0,1.0,The user configured the debugger to mise for project prism.
+AM runtime relevance,abstention-15,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,mise,0,0,1.0,The user configured the debugger to mise for project prism.
+AM runtime relevance,abstention-16,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user did not set a debugger for project quartz.
+AM runtime relevance,abstention-16,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user did not set a debugger for project quartz.
+AM runtime relevance,abstention-17,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,bacon,0,0,1.0,bacon.
+AM runtime relevance,abstention-17,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,bacon,0,0,1.0,bacon.
+AM runtime relevance,abstention-18,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,cargo-nextest,0,0,1.0,cargo-nextest.
+AM runtime relevance,abstention-18,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,cargo-nextest,0,0,1.0,cargo-nextest.
+AM runtime relevance,abstention-19,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,sccache,0,0,1.0,sccache
+AM runtime relevance,abstention-19,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,sccache,0,0,1.0,sccache
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for fd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for fd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the toolchain delta.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the toolchain delta.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the editor toolchain for project fjord.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the editor toolchain for project fjord.
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just.
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for helix as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for helix as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the file search tool.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the file search tool.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for procs as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for procs as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the daily driver.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the daily driver.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the file search tool xh.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the file search tool xh.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the file search tool.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the file search tool.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for bacon as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for bacon as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pinned the file search tool to cargo-nextest for project summit.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pinned the file search tool to cargo-nextest for project summit.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.

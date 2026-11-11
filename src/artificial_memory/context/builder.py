@@ -3,7 +3,6 @@ from __future__ import annotations
 import importlib.util
 import logging
 import math
-import re
 from collections.abc import Callable, Sequence
 from typing import Any, cast
 
@@ -19,60 +18,16 @@ from artificial_memory.core.ir import (
     PriorityTier,
 )
 from artificial_memory.core.models import Memory, RecallLevel
+from artificial_memory.core.text import (
+    content_fingerprint,
+    fingerprints_are_paraphrases,
+)
 from artificial_memory.core.tokens import bpe_tokens
 from artificial_memory.recall.engine import BasicRecallEngine
 
 logger = logging.getLogger(__name__)
 
 EmbeddingFn = Callable[[str], Sequence[float]]
-
-# Words that carry little discriminative content. They are ignored only for the
-# paraphrase-overlap test; the original text still reaches the context verbatim.
-_STOPWORDS = frozenset({
-    "a", "about", "all", "also", "an", "and", "any", "are", "as", "at", "be",
-    "been", "being", "but", "by", "can", "could", "did", "do", "does", "each",
-    "every", "for", "from", "had", "has", "have", "he", "her", "here", "him",
-    "his", "i", "if", "in", "into", "is", "it", "its", "just", "may", "me",
-    "might", "more", "most", "not", "of", "on", "or", "other", "our", "she",
-    "should", "so", "some", "such", "than", "that", "the", "their", "them",
-    "then", "there", "these", "they", "this", "those", "to", "very", "was",
-    "we", "were", "what", "when", "where", "which", "who", "will", "with",
-    "would", "you", "your",
-})
-
-_WORD_RE = re.compile(r"[^\W_]+", re.UNICODE)
-
-
-def content_fingerprint(text: str) -> frozenset[str]:
-    """Return the discriminative token set used for paraphrase matching.
-
-    Punctuation and stopwords are dropped. Japanese text becomes character
-    runs, which is enough to detect near-identical restatements without a
-    morphological analyzer.
-    """
-    words = _WORD_RE.findall(text.lower())
-    return frozenset(
-        word for word in words if len(word) > 1 and word not in _STOPWORDS
-    )
-
-
-def _fingerprints_are_paraphrases(
-    left: frozenset[str],
-    right: frozenset[str],
-) -> bool:
-    if len(left) < 2 or len(right) < 2:
-        return False
-
-    smaller, larger = sorted((len(left), len(right)))
-    # A much longer candidate may carry additional facts. Keeping both is the
-    # safe default: this pass only merges restatements of comparable size.
-    if smaller / larger < 0.7:
-        return False
-
-    intersection = len(left & right)
-    containment = intersection / smaller
-    jaccard = intersection / len(left | right)
-    return containment >= 0.9 or jaccard >= 0.85
 
 
 def is_paraphrase_duplicate(left: str, right: str) -> bool:
@@ -86,7 +41,7 @@ def is_paraphrase_duplicate(left: str, right: str) -> bool:
     differ in length by more than 30% are never merged, so extra information is
     not discarded.
     """
-    return _fingerprints_are_paraphrases(
+    return fingerprints_are_paraphrases(
         content_fingerprint(left), content_fingerprint(right)
     )
 
@@ -242,6 +197,7 @@ class EnhancedContextBuilder:
         conflict_surfacing: bool = False,
         conflict_fill_ablation: bool = False,
         relevance_first_current: bool = False,
+        relevance_first_diversity: float = 0.0,
         semantic_dedupe: bool = False,
         semantic_threshold: float = 0.9,
         embedding_fn: EmbeddingFn | None = None,
@@ -286,6 +242,9 @@ class EnhancedContextBuilder:
         # firing (0/180).  Default off until a paired reader run confirms no
         # answer regressions.
         self.relevance_first_current = relevance_first_current
+        # Optional guard for the above (default 0.0 = no change): MMR over the
+        # ranked head, so one template shape cannot own the top of the context.
+        self.relevance_first_diversity = relevance_first_diversity
         self._stats = ContextStats()
 
     def _determine_tier(self, priority: float) -> PriorityTier:
@@ -312,9 +271,16 @@ class EnhancedContextBuilder:
         # unrelated recency fill.  Membership is unchanged; only the order
         # differs, and only when the knob is on (off = byte-identical).
         if self.relevance_first_current and current_memories:
-            current_memories = self.recall_engine.rank_for_query(
-                query, current_memories
-            )
+            if self.relevance_first_diversity > 0.0:
+                current_memories = self.recall_engine.rank_for_query(
+                    query,
+                    current_memories,
+                    diversity=self.relevance_first_diversity,
+                )
+            else:
+                current_memories = self.recall_engine.rank_for_query(
+                    query, current_memories
+                )
         budget = BudgetManager(max_tokens, self.budget_ratios)
         parts = []
 
@@ -350,7 +316,7 @@ class EnhancedContextBuilder:
                 return True
             fingerprint = content_fingerprint(mem.content)
             if any(
-                _fingerprints_are_paraphrases(fingerprint, previous)
+                fingerprints_are_paraphrases(fingerprint, previous)
                 for previous in seen_fingerprints
             ):
                 return True

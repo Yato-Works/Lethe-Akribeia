@@ -1,0 +1,924 @@
+{
+  "meta": {
+    "stamp": "20261111_210034",
+    "run_id": "controlled_20261111_210034",
+    "model": "qwen2.5:7b-instruct",
+    "revision": "6dc8b39 (dirty)",
+    "n": 80,
+    "limit": 0,
+    "repeats": 1,
+    "dry_run": false,
+    "diversity": 0.6,
+    "categories": [
+      "abstention",
+      "distractor_resistance",
+      "knowledge_updates",
+      "reflection_reinterpretation"
+    ]
+  },
+  "overall": {
+    "n": 80,
+    "accuracy": {
+      "off": 0.4125,
+      "on": 0.425
+    },
+    "ci": {
+      "off": [
+        0.31218750000000056,
+        0.525
+      ],
+      "on": [
+        0.3246875000000006,
+        0.5375
+      ],
+      "diff": [
+        -0.1375,
+        0.1625
+      ]
+    },
+    "mcnemar": {
+      "off_only": 18,
+      "on_only": 19,
+      "p_value": 1.0,
+      "significant": false
+    }
+  },
+  "overall_diverse": {
+    "n": 80,
+    "accuracy": {
+      "off": 0.4125,
+      "on": 0.2125
+    },
+    "ci": {
+      "off": [
+        0.31218750000000056,
+        0.525
+      ],
+      "on": [
+        0.125,
+        0.3
+      ],
+      "diff": [
+        -0.325,
+        -0.075
+      ]
+    },
+    "mcnemar": {
+      "off_only": 23,
+      "on_only": 7,
+      "p_value": 0.005222879350185395,
+      "significant": true
+    }
+  },
+  "overall_on_vs_diverse": {
+    "n": 80,
+    "accuracy": {
+      "off": 0.425,
+      "on": 0.2125
+    },
+    "ci": {
+      "off": [
+        0.3125,
+        0.5375
+      ],
+      "on": [
+        0.125,
+        0.3
+      ],
+      "diff": [
+        -0.325,
+        -0.1
+      ]
+    },
+    "mcnemar": {
+      "off_only": 21,
+      "on_only": 4,
+      "p_value": 0.0009105205535888672,
+      "significant": true
+    }
+  },
+  "per_category": {
+    "abstention": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.35,
+        "on": 0.6
+      },
+      "ci": {
+        "off": [
+          0.15,
+          0.55
+        ],
+        "on": [
+          0.4,
+          0.8
+        ],
+        "diff": [
+          -0.05,
+          0.55
+        ]
+      },
+      "mcnemar": {
+        "off_only": 3,
+        "on_only": 8,
+        "p_value": 0.2265625,
+        "significant": false
+      }
+    },
+    "distractor_resistance": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.6,
+        "on": 0.55
+      },
+      "ci": {
+        "off": [
+          0.3987500000000022,
+          0.8
+        ],
+        "on": [
+          0.35,
+          0.75
+        ],
+        "diff": [
+          -0.4,
+          0.3
+        ]
+      },
+      "mcnemar": {
+        "off_only": 7,
+        "on_only": 6,
+        "p_value": 1.0,
+        "significant": false
+      }
+    },
+    "knowledge_updates": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.7,
+        "on": 0.55
+      },
+      "ci": {
+        "off": [
+          0.5,
+          0.9
+        ],
+        "on": [
+          0.35,
+          0.75
+        ],
+        "diff": [
+          -0.5,
+          0.2
+        ]
+      },
+      "mcnemar": {
+        "off_only": 8,
+        "on_only": 5,
+        "p_value": 0.5790997419539188,
+        "significant": false
+      }
+    },
+    "reflection_reinterpretation": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.0
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.0
+        ],
+        "diff": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 0,
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "flips": [
+    {
+      "question_id": "knowledge_updates-00",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ClickHouse.",
+      "diverse_correct": false,
+      "diverse_answer": "SQLite."
+    },
+    {
+      "question_id": "knowledge_updates-02",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Postgres",
+      "on_answer": "CockroachDB",
+      "diverse_correct": true,
+      "diverse_answer": "CockroachDB."
+    },
+    {
+      "question_id": "knowledge_updates-03",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "The primary database for project delta now is SurrealDB.",
+      "on_answer": "SurrealDB.",
+      "diverse_correct": false,
+      "diverse_answer": "RocksDB."
+    },
+    {
+      "question_id": "knowledge_updates-04",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The user's primary database for project ember now is Redis.",
+      "on_answer": "I don't know.",
+      "diverse_correct": true,
+      "diverse_answer": "Redis."
+    },
+    {
+      "question_id": "knowledge_updates-05",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "The user's primary database for project fjord now is Cassandra.",
+      "on_answer": "Cassandra.",
+      "diverse_correct": false,
+      "diverse_answer": "ClickHouse"
+    },
+    {
+      "question_id": "knowledge_updates-06",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "MongoDB.",
+      "on_answer": "MongoDB.",
+      "diverse_correct": false,
+      "diverse_answer": "ArangoDB."
+    },
+    {
+      "question_id": "knowledge_updates-07",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "The user's primary database for project harbor now is Neo4j.",
+      "on_answer": "Neo4j",
+      "diverse_correct": false,
+      "diverse_answer": "CockroachDB"
+    },
+    {
+      "question_id": "knowledge_updates-08",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "SurrealDB",
+      "on_answer": "QuestDB.",
+      "diverse_correct": false,
+      "diverse_answer": "SurrealDB"
+    },
+    {
+      "question_id": "knowledge_updates-10",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user migrated the primary database from Cassandra to ArangoDB for project kelp.",
+      "on_answer": "ArangoDB.",
+      "diverse_correct": false,
+      "diverse_answer": "Cassandra"
+    },
+    {
+      "question_id": "knowledge_updates-11",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "MongoDB",
+      "on_answer": "RethinkDB",
+      "diverse_correct": false,
+      "diverse_answer": "The user does not specify the current primary database for project lumen, only that it was migrated from MongoDB. I don't know."
+    },
+    {
+      "question_id": "knowledge_updates-12",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "CouchDB",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "Neo4j"
+    },
+    {
+      "question_id": "knowledge_updates-13",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "RavenDB.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "The user's primary database for project nectar now is QuestDB."
+    },
+    {
+      "question_id": "knowledge_updates-14",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "ScyllaDB",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "TimescaleDB"
+    },
+    {
+      "question_id": "knowledge_updates-15",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "SQLite.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "The user's primary database for project prism now is ArangoDB."
+    },
+    {
+      "question_id": "knowledge_updates-16",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "DuckDB.",
+      "on_answer": "DuckDB.",
+      "diverse_correct": false,
+      "diverse_answer": "RethinkDB"
+    },
+    {
+      "question_id": "knowledge_updates-17",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "Postgres.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "CouchDB"
+    },
+    {
+      "question_id": "knowledge_updates-18",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "RocksDB",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "CockroachDB."
+    },
+    {
+      "question_id": "knowledge_updates-19",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "LMDB",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "SurrealDB."
+    },
+    {
+      "question_id": "distractor_resistance-00",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ripgrep",
+      "diverse_correct": false,
+      "diverse_answer": "batcat"
+    },
+    {
+      "question_id": "distractor_resistance-03",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The file search tool pinned for project delta is fzf.",
+      "on_answer": "gitui",
+      "diverse_correct": false,
+      "diverse_answer": "gitui"
+    },
+    {
+      "question_id": "distractor_resistance-04",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "zoxide.",
+      "on_answer": "difftastic.",
+      "diverse_correct": false,
+      "diverse_answer": "difftastic"
+    },
+    {
+      "question_id": "distractor_resistance-05",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "starship",
+      "on_answer": "starship",
+      "diverse_correct": false,
+      "diverse_answer": "ranger"
+    },
+    {
+      "question_id": "distractor_resistance-06",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "just",
+      "diverse_correct": false,
+      "diverse_answer": "skim"
+    },
+    {
+      "question_id": "distractor_resistance-07",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user pinned the file search tool to hyperfine for project harbor.",
+      "on_answer": "watchexec",
+      "diverse_correct": true,
+      "diverse_answer": "watchexec"
+    },
+    {
+      "question_id": "distractor_resistance-08",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "The user pinned the file search tool to fossil for project ivory.",
+      "on_answer": "fossil",
+      "diverse_correct": true,
+      "diverse_answer": "helix"
+    },
+    {
+      "question_id": "distractor_resistance-09",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The file search tool pinned for project juniper is hg.",
+      "on_answer": "The file search tool pinned for project juniper is hyperfine.",
+      "diverse_correct": false,
+      "diverse_answer": "hg"
+    },
+    {
+      "question_id": "distractor_resistance-10",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "svn",
+      "on_answer": "The file search tool pinned for project kelp is dust.",
+      "diverse_correct": true,
+      "diverse_answer": "dust"
+    },
+    {
+      "question_id": "distractor_resistance-12",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "sd.",
+      "on_answer": "exa.",
+      "diverse_correct": false,
+      "diverse_answer": "exa"
+    },
+    {
+      "question_id": "distractor_resistance-13",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "tokei",
+      "on_answer": "lsd.",
+      "diverse_correct": false,
+      "diverse_answer": "lsd"
+    },
+    {
+      "question_id": "distractor_resistance-14",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "xh",
+      "on_answer": "delta-lake",
+      "diverse_correct": true,
+      "diverse_answer": "xh"
+    },
+    {
+      "question_id": "distractor_resistance-15",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "mise",
+      "on_answer": "zellij",
+      "diverse_correct": false,
+      "diverse_answer": "zellij"
+    },
+    {
+      "question_id": "distractor_resistance-16",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "nushell",
+      "on_answer": "typos",
+      "diverse_correct": false,
+      "diverse_answer": "nushell"
+    },
+    {
+      "question_id": "distractor_resistance-17",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The file search tool pinned for project reef is bacon.",
+      "on_answer": "oil",
+      "diverse_correct": true,
+      "diverse_answer": "bacon"
+    },
+    {
+      "question_id": "distractor_resistance-19",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "sccache",
+      "on_answer": "sccache",
+      "diverse_correct": false,
+      "diverse_answer": "xsv"
+    },
+    {
+      "question_id": "abstention-01",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user did not configure a debugger for project beacon.",
+      "diverse_correct": false,
+      "diverse_answer": "bat"
+    },
+    {
+      "question_id": "abstention-03",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "For project delta, the user pinned the file search tool to gitui.",
+      "on_answer": "I don't know.",
+      "diverse_correct": true,
+      "diverse_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-04",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "delta.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "zoxide"
+    },
+    {
+      "question_id": "abstention-05",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user pinned the file search tool to ranger for project fjord.",
+      "on_answer": "I don't know.",
+      "diverse_correct": true,
+      "diverse_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-06",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "sd",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "just."
+    },
+    {
+      "question_id": "abstention-07",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "nu.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "The user configured the debugger to watchexec for project harbor."
+    },
+    {
+      "question_id": "abstention-09",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "hyperfine.",
+      "diverse_correct": false,
+      "diverse_answer": "The user migrated the primary database from Redis to TimescaleDB for project juniper and pinned the file search tool to hg, but did not mention configuring a debugger."
+    },
+    {
+      "question_id": "abstention-12",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user did not configure a debugger for project moss.",
+      "diverse_correct": false,
+      "diverse_answer": "sd."
+    },
+    {
+      "question_id": "abstention-14",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "xh."
+    },
+    {
+      "question_id": "abstention-15",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project prism.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "mise"
+    },
+    {
+      "question_id": "abstention-17",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project reef.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "bacon"
+    },
+    {
+      "question_id": "abstention-19",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project tundra.",
+      "on_answer": "I don't know.",
+      "diverse_correct": true,
+      "diverse_answer": "I don't know."
+    }
+  ],
+  "on_vs_diverse_flips": [
+    {
+      "question_id": "knowledge_updates-00",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ClickHouse.",
+      "diverse_correct": false,
+      "diverse_answer": "SQLite."
+    },
+    {
+      "question_id": "knowledge_updates-03",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "The primary database for project delta now is SurrealDB.",
+      "on_answer": "SurrealDB.",
+      "diverse_correct": false,
+      "diverse_answer": "RocksDB."
+    },
+    {
+      "question_id": "knowledge_updates-04",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The user's primary database for project ember now is Redis.",
+      "on_answer": "I don't know.",
+      "diverse_correct": true,
+      "diverse_answer": "Redis."
+    },
+    {
+      "question_id": "knowledge_updates-05",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "The user's primary database for project fjord now is Cassandra.",
+      "on_answer": "Cassandra.",
+      "diverse_correct": false,
+      "diverse_answer": "ClickHouse"
+    },
+    {
+      "question_id": "knowledge_updates-06",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "MongoDB.",
+      "on_answer": "MongoDB.",
+      "diverse_correct": false,
+      "diverse_answer": "ArangoDB."
+    },
+    {
+      "question_id": "knowledge_updates-07",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "The user's primary database for project harbor now is Neo4j.",
+      "on_answer": "Neo4j",
+      "diverse_correct": false,
+      "diverse_answer": "CockroachDB"
+    },
+    {
+      "question_id": "knowledge_updates-08",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "SurrealDB",
+      "on_answer": "QuestDB.",
+      "diverse_correct": false,
+      "diverse_answer": "SurrealDB"
+    },
+    {
+      "question_id": "knowledge_updates-10",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user migrated the primary database from Cassandra to ArangoDB for project kelp.",
+      "on_answer": "ArangoDB.",
+      "diverse_correct": false,
+      "diverse_answer": "Cassandra"
+    },
+    {
+      "question_id": "knowledge_updates-11",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "MongoDB",
+      "on_answer": "RethinkDB",
+      "diverse_correct": false,
+      "diverse_answer": "The user does not specify the current primary database for project lumen, only that it was migrated from MongoDB. I don't know."
+    },
+    {
+      "question_id": "knowledge_updates-16",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "DuckDB.",
+      "on_answer": "DuckDB.",
+      "diverse_correct": false,
+      "diverse_answer": "RethinkDB"
+    },
+    {
+      "question_id": "distractor_resistance-00",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ripgrep",
+      "diverse_correct": false,
+      "diverse_answer": "batcat"
+    },
+    {
+      "question_id": "distractor_resistance-05",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "starship",
+      "on_answer": "starship",
+      "diverse_correct": false,
+      "diverse_answer": "ranger"
+    },
+    {
+      "question_id": "distractor_resistance-06",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "just",
+      "diverse_correct": false,
+      "diverse_answer": "skim"
+    },
+    {
+      "question_id": "distractor_resistance-08",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "The user pinned the file search tool to fossil for project ivory.",
+      "on_answer": "fossil",
+      "diverse_correct": true,
+      "diverse_answer": "helix"
+    },
+    {
+      "question_id": "distractor_resistance-09",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The file search tool pinned for project juniper is hg.",
+      "on_answer": "The file search tool pinned for project juniper is hyperfine.",
+      "diverse_correct": false,
+      "diverse_answer": "hg"
+    },
+    {
+      "question_id": "distractor_resistance-14",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "xh",
+      "on_answer": "delta-lake",
+      "diverse_correct": true,
+      "diverse_answer": "xh"
+    },
+    {
+      "question_id": "distractor_resistance-16",
+      "category": "distractor_resistance",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "nushell",
+      "on_answer": "typos",
+      "diverse_correct": false,
+      "diverse_answer": "nushell"
+    },
+    {
+      "question_id": "distractor_resistance-17",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The file search tool pinned for project reef is bacon.",
+      "on_answer": "oil",
+      "diverse_correct": true,
+      "diverse_answer": "bacon"
+    },
+    {
+      "question_id": "distractor_resistance-19",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "sccache",
+      "on_answer": "sccache",
+      "diverse_correct": false,
+      "diverse_answer": "xsv"
+    },
+    {
+      "question_id": "abstention-04",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "delta.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "zoxide"
+    },
+    {
+      "question_id": "abstention-06",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "sd",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "just."
+    },
+    {
+      "question_id": "abstention-07",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "nu.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "The user configured the debugger to watchexec for project harbor."
+    },
+    {
+      "question_id": "abstention-14",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "xh."
+    },
+    {
+      "question_id": "abstention-15",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project prism.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "mise"
+    },
+    {
+      "question_id": "abstention-17",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project reef.",
+      "on_answer": "I don't know.",
+      "diverse_correct": false,
+      "diverse_answer": "bacon"
+    }
+  ]
+}

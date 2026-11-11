@@ -1,0 +1,4 @@
+player,write_llm_calls,write_prompt_tokens,write_completion_tokens,retrieval_calls,context_calls,answer_llm_calls,answer_prompt_tokens,answer_completion_tokens,total_tokens,context_budget,context_used,budget_violations
+AM runtime,0,0,0,400,400,400,470627,3475,474102,2000,501113,0
+AM runtime relevance,0,0,0,400,400,400,468955,3269,472224,2000,504430,0
+AM runtime relevance diverse,0,0,0,400,400,400,471903,3375,475278,2000,496784,0

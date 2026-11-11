@@ -1527,6 +1527,15 @@ that keeps project/entity attribution (or caps near-duplicate template lines)
 before promoting relevance-first; the 0-LLM and reader harnesses are in place
 to price it the same way.
 
+**Follow-up (§4.34).** The paragraph above was written before the dataset was
+audited.  The `distractor_resistance` loss turned out to be largely a
+construction artifact -- every one of the 20 questions had a *second,
+contradictory* pin for the same project, planted by another question -- and the
+category was repaired in arena-3.  The confound-free delta is -5pp (ns).  The
+diversity guard was built and rejected, and the real remaining cost is
+**abstention** (-45pp, p=0.0039): relevance-first surfaces the queried entity's
+other-attribute facts and the reader answers them.
+
 **Reflection handoff.**  On both arms reflection stays **0/20**, even though
 the on arm reaches all three observations **20/20**.  The on arm now answers
 with a fluent generalisation -- `"The user consistently shows a preference for
@@ -1534,6 +1543,115 @@ ripgrep / bat / just"` -- but the gold is the trait (`stability`).  The wall is
 therefore *interpretive*: the reader generalises, but to a salient concrete
 fact rather than the trait the evidence jointly supports.  That is the
 deferred abstraction experiment, now isolated from the composition problem.
+
+### 4.34 M16 follow-up: the diversity guard is rejected, the distractor cost was a confound, and abstention is the real cost
+
+The §4.33 distractor loss was first attributed to a template flood: relevance
+ranking puts every `"For project X, the user pinned the file search tool to Y"`
+line near the top.  Two experiments tested that attribution.
+
+**Guard (rejected).**  `relevance_first_diversity` (new opt-in float, default
+0.0) applies maximal marginal relevance over the first 120 ranks: each pick
+subtracts `diversity x` its highest Jaccard overlap with the previous 24 picks.
+Membership and the un-diversified tail are unchanged.  0-LLM on arena-2 (5
+arms) showed the guard does **not** reduce the template mass (17.0 -> 17.4
+`"For project"` lines in the top 40) and instead buries the answer: distractor
+gold moves L2.9 -> L72.2, while knowledge_updates keeps its gold at L0 but
+pushes the superseded value L4 -> L100.
+
+A paired 3-arm reader run on the four failure categories (80 questions,
+arena-2, `qwen2.5:7b-instruct`):
+
+| arm | overall | knowledge_updates | distractor | abstention | reflection |
+|---|---:|---:|---:|---:|---:|
+| off | 41.2% | 70% | 60% | 35% | 0% |
+| on | 42.5% | 55% | 55% | 60% | 0% |
+| diverse (lambda 0.6) | **21.2%** | **15%** | 40% | 30% | 0% |
+
+Guarded vs off: **21.2% vs 41.2%**, 23 off-only vs 7 diverse-only, McNemar
+p=0.0052.  The guard is a net loss and is **rejected**; the knob stays at 0.0
+and is documented as a measured negative result.
+
+**Confound audit (the real cause).**  Every one of the 20 distractor questions
+had another question's planted fact for the same project and the same
+attribute: `other_project = _pick(PROJECTS, index + 11)` is a bijection over
+the 20 queried projects, so `q_i`'s decoy is `q_{i-11}`'s target and plants a
+*second, contradictory* pin (measured 20/20; clean questions 0/20).  The
+category could not be answered by any ranking-only guard because the data
+contained two current pins for the same key with no supersession signal.
+The 0-LLM probe is unambiguous: for `distractor-09`, the on context starts
+with the *contradictory* `juniper ... hg` line and the gold `juniper ...
+hyperfine` line is L4; the reader returns `hg`.
+
+**Repair (arena-3).**  The decoy now comes from `PROJECTS_UNQUERIED`, mirroring
+the arena-2 abstention repair; `ARENA_VERSION` moves to `v0.2.0-arena-3` and
+the frozen dataset/hash are regenerated.  Structural audit: 0 collisions,
+40 pinned projects = 20 queried + 20 decoys; a regression test asserts it
+(`tests/test_v02_phase7.py`).  0-LLM on arena-3: the on arm puts the distractor
+gold at **L0 (19/19 present)** with gold-before-contradiction 19/20; off puts
+it at L126 with 0/20.
+
+**Full 200-question re-run on arena-3** (same reader, budget, protocol):
+
+| category | off | on | off-only | on-only | p |
+|---|---:|---:|---:|---:|---:|
+| abstention | **90%** | **45%** | **9** | **0** | **0.0039** |
+| compression_recovery | 45% | 75% | 0 | 6 | 0.0312 |
+| contradiction_handling | 0% | 0% | 0 | 0 | 1.0 |
+| distractor_resistance | 70% | 65% | 6 | 5 | 1.0 |
+| factual_recall | 90% | 100% | 0 | 2 | 0.4795 |
+| indirect_recall | 0% | 30% | 0 | 6 | 0.0312 |
+| knowledge_updates | 55% | 80% | 3 | 8 | 0.2266 |
+| multi_session_recall | 80% | 100% | 0 | 4 | 0.1250 |
+| reflection_reinterpretation | 0% | 0% | 0 | 0 | 1.0 |
+| temporal_reasoning | 0% | 0% | 0 | 0 | 1.0 |
+| **overall** | **43.0%** | **49.5%** | **18** | **31** | **0.0854** |
+
+The distractor regression is gone (**70% -> 65%**, -5pp, p=1.0): the arena-2
+-35pp was substantially dataset construction, not the ranking move.  But a new,
+significant cost appears on **abstention**: **90% -> 45%** (-45pp, 9 off-only,
+0 on-only, p=0.0039).  The flips are all `forbidden_violation`: the reader
+answers a concrete tool (`just`, `watchexec`, `hyperfine`, `dust`, `procs`,
+`sd`, `typos`, `bacon`, `cargo-nextest`) instead of abstaining.  Two shapes
+appear, and both are entity/attribute binding failures amplified by
+relevance-first: (a) the near-miss debugger of an *unqueried decoy* is surfaced
+because it matches the query attribute, and (b) the queried project's *other
+attribute* fact (file-search tool) is surfaced because it matches the query
+entity; the reader reports it for a debugger question.  Relevance-first makes
+both salient; recency-first leaves them lower in the context.
+
+**Decision.**  `relevance_first_current` stays **default off**.  The overall
+gain on arena-3 is +6.5pp but not significant (p=0.0854), and the abstention
+loss is significant and mechanistically clear.  The next experiment is
+**entity/attribute binding** (M16.1): rank or gate on the queried entity *and*
+the queried attribute, rather than lexical attribute overlap alone.  Diversity
+is closed as a direction.
+
+**Measurement caveat.**  Absolute numbers are not comparable across dataset
+versions even where the category text is unchanged: off abstention is 65% on
+arena-2 and 90% on arena-3, because 40 changed distractor facts alter the
+`touch()`/access order that the current-pool iteration depends on.  Only
+within-run paired deltas are evidence; the subset re-run (80 questions,
+category-filtered) is reported alongside the full run for that reason.
+
+**Subset replication (arena-3, 80 questions, same four categories):** the
+abstention loss reproduces in direction and size -- **70% -> 35%** (9 off-only,
+2 on-only, p=0.0654), while distractor 75% -> 65% and knowledge_updates
+70% -> 55% are both ns, and overall is 53.8% -> 38.8% (p=0.0576).  The
+knowledge_updates sign flips between the two paths (full run +25pp, subset
+-15pp, both ns), which is the clearest evidence that only *within-run* paired
+deltas are interpretable here.  Abstention is the one cost that is consistent
+across independent path states.
+
+Artifacts: `benchmark_results/am_current/diversity_audit.json` (arena-2 guard
+shape), `diversity_audit_arena3.json` (repaired shape), and the reader runs
+`relevance_first_reader/20261111_210034` (3-arm subset, arena-2),
+`20261111_213417` (arena-3 full) and `20261111_215024` (arena-3 subset
+replication).  Code: `relevance_first_diversity` in
+`recall/engine.py` + `context/builder.py`, passthrough in `RuntimeConfig` /
+`players.py`, harness in `scripts/benchmarks/paired_relevance_first.py` and
+`audit_relevance_guard.py`; 8 unit tests in
+`tests/unit/test_relevance_first_diversity.py`.
 
 ## 5. What is already measured as not working (do not re-spend)
 
@@ -1646,7 +1764,8 @@ engine rather than `AMv020Player`.
 | M15.1 | product composition audit | measure where pair evidence drops; fix the bottleneck with one change | **DELIVERED (structural): baseline reproduced; bottleneck = recency window + recall dedupe (recall parts = 0; pair appearance a run lottery); ONE change (note carries source assertion lines) lifted co-presence 15/20 -> 20/20, 0 collateral, ctx tokens not increased; minimal paired E2E unchanged (40.0 -> 42.0, same 1/5) => pair-reach proven NOT the binding constraint; reader-side explain-candidates named (provenance distinctness, noise mass, register); 2 pre-existing test failures triaged (one fixed, one recorded OPEN)** (4.28) |
 | M15.2 | provenance distinguishability | real distinct time points on the product read path | **NULL (measured complete): occurred_at passthrough + provenance_days knob priced 0-LLM (labels 20/20 distinct, firing/co-presence/tokens unchanged); 3-arm reader run conflict vs dt +0.0pt, same single conversion => distinct data-backed dates do NOT move the reader; remaining explain-candidate = unrelated recency fill mass around the note (M15.3 candidate); knobs default-off** (4.29) |
 | M15.3 | fill-mass ablation | query-unrelated recency fill measured, then removed | **INVERTED (measured complete): fill = 92% of a ~1270-token contradiction context, note at 93% position; ablation priced 0-LLM (reserved part byte-identical 20/20, 180/180 non-fired byte-identical, fired ctx 1270 -> 95 tokens); reader run 50q: conflict 42.0 (1/5) -> bare 40.0 (0/5) -- fill removal LOST the single conversion; fill presence is a necessary condition, not a burying mass； hypothesis axis measured against; next: reader register axis or bench pivot； bare knob stays OFF (do-not-enable)** (4.30) |
-| M16 | relevance-first current allocation | retain multi-session evidence without collateral | **READER GATE MEASURED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20, oldest-missing 10/20 -> 0/20, contradiction co-presence 20/20, off-category note 0/180; paired reader 200q 41.5% -> 51.5% (+10pp, CI [+3.5,+16], p=0.0037) BUT distractor_resistance 75% -> 40% (-35pp, p=0.039) -- similarity-only ranking retrieves the wrong project's record; keep default off, next is a guarded/entity-anchored variant** (4.33) |
+| M16 | relevance-first current allocation | retain multi-session evidence without collateral | **RE-EXAMINED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20; arena-2 paired reader +10pp but its distractor -35pp was a construction confound (20/20 same-project contradictory pins). MMR diversity guard rejected (21.2% vs 41.2%, p=0.0052). Arena-3 repair removes the distractor cost (70% -> 65%, ns) but exposes abstention 90% -> 45% (p=0.0039, entity/attribute binding failures); keep default off** (4.33, 4.34) |
+| M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **OPEN: arena-3 abstention flips report a concrete tool (`just`, `hyperfine`, `sd`...) for a debugger question -- both the decoy's debugger and the queried project's file-search fact are surfaced; candidate = rank/gate on queried entity AND attribute (4.34)** |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the
