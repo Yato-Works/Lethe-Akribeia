@@ -1653,6 +1653,126 @@ replication).  Code: `relevance_first_diversity` in
 `audit_relevance_guard.py`; 8 unit tests in
 `tests/unit/test_relevance_first_diversity.py`.
 
+### 4.35 M16.1 entity/attribute binding: abstention recovered, +17pp overall, still opt-in
+
+§4.34 ended with a mechanism rather than a knob: relevance-first promotes any
+memory that overlaps the query lexically, so an abstention question surfaces (a)
+the *same attribute on another entity* (an unqueried decoy's debugger) or (b)
+the *same entity on another attribute* (the queried project's file-search pin).
+Both are binding failures, not ranking failures.  M16.1 changes what may be
+promoted, not the score:
+
+* `query_focus(question)` splits the question into **entity** terms (the content
+  word after the literal anchor `project`: "for project atlas") and **attribute**
+  terms (the remaining content stems minus structural words every stored fact
+  shares -- `for`, `project`, `the`, `user`, ...).
+* A memory that names its own project subject ("For project delta, ...") must
+  match the queried entity in the **subject slot**; token presence is not
+  enough, because arena-3 has a tool literally named `delta` (this is the
+  `abstention-03` spoof).
+* Promotion is two-tier: **A = entity + attribute** (the answer fact leads),
+  **B = entity only** (same-subject context leads).  Everything about another
+  entity keeps the caller's recency order behind both tiers.  Tier B is what
+  makes an abstraction question still reach its observations and an abstention
+  question still see its "only discussed scheduling and never a debugger"
+  support line; a single strict tier measured reflection evidence at 0/20.
+* If no stored fact voices the attribute at all (an abstraction question asks
+  for a trait the corpus never states as a word), the attribute constraint is
+  dropped and binding falls back to the entity.  Membership never changes.
+
+**0-LLM shape audit (arena-3, 200 questions, `binding_audit_arena3.json`):**
+
+| signal | off | on | bound |
+|---|---:|---:|---:|
+| reflection: all observations reached | 0/20 | 20/20 | 20/20 |
+| reflection: mean oldest-observation position | -- | L114.4 | **L42.4** |
+| knowledge: gold present / mean position | 19/20, L127.8 | 20/20, L0 | 20/20, L0 |
+| distractor: gold present / before contradiction | 18/20, 0/20 | 19/20, 19/20 | **20/20, 18/20** |
+| distractor: mean contradiction position | L52.0 | L45.8 | L142.0 |
+| abstention: support line present / position | 0/20, -- | 20/20, L156.0 | **20/20, L0.0** |
+| abstention: other-attribute fact present / position | 3/20, L200 | 19/20, L164.0 | 20/20, L8.0 |
+| abstention: near-miss position | L47.8 | L111.2 | L140.0 |
+
+The shape is what the fix intended: the "never a debugger" support line is the
+first line of the context, the answer fact leads every retrieval category, and
+the contradictions that used to sit at L46-52 are pushed to L142.  The one
+deliberate trade-off is visible: tier B puts the queried entity's
+other-attribute fact at **L8** (present 20/20) instead of leaving it deep.  A
+strict tier removed that line but also cost reflection evidence, so the tier is
+kept and priced by the reader below.
+
+**Full 200-question paired reader E2E on arena-3** (`qwen2.5:7b-instruct`,
+temp 0, seed 42, 2,000-token budget, run `20261111_222256`):
+
+| category | off | on | bound | bound-only vs off | p (off vs bound) |
+|---|---:|---:|---:|---:|---:|
+| abstention | 90% | 40% | **95%** | 2 | 1.0 |
+| compression_recovery | 45% | 75% | **100%** | 11 | **0.0010** |
+| contradiction_handling | 0% | 0% | 0% | 0 | 1.0 |
+| distractor_resistance | 70% | 65% | **100%** | 6 | **0.0312** |
+| factual_recall | 90% | 100% | **100%** | 2 | 0.4795 |
+| indirect_recall | 0% | 30% | 5% | 1 | 1.0 |
+| knowledge_updates | 55% | 80% | **100%** | 9 | **0.0039** |
+| multi_session_recall | 80% | 100% | **100%** | 4 | 0.1250 |
+| reflection_reinterpretation | 0% | 0% | 0% | 0 | 1.0 |
+| temporal_reasoning | 0% | 0% | 0% | 0 | 1.0 |
+| **overall** | **43.0%** | **49.0%** | **60.0%** | **35** | **<0.0001** |
+
+* bound vs off: **43.0% -> 60.0%**, diff 95% CI [+12.0, +22.5], 1 off-only /
+  35 bound-only, McNemar p=1.1e-09.
+* bound vs on: **49.0% -> 60.0%**, diff 95% CI [+5.5, +16.0], 5 on-only /
+  27 bound-only, p=1.1e-04.
+
+Abstention is no longer a cost: **90% -> 95%** (2 conversions, 1 regression,
+ns), against **90% -> 40%** for the plain relevance arm in the same run.  Every
+category is at or above the shipped default, and the on-arm's gains
+(knowledge_updates, compression, multi-session, factual) are all retained or
+improved.  The one category where binding is worse than the *on* arm is
+`indirect_recall` (30% -> 5%, 5 questions, ns): an indirect question's gold fact
+does not name the project ("blazing fast search" -> `ripgrep`), so promoting
+entity-bound facts demotes it.  It is still +1 question against the default
+(0% -> 5%), so the shipped path is not worse; a hybrid that keeps the on-arm
+order for entity-less gold facts is the M16.2 candidate.
+
+**Decision.**  This is the first configuration in the program with a
+significant overall paired win and no category regression against the shipped
+default, so the *bound* configuration becomes the documented product-path
+candidate.  Both knobs stay **off by default** in this change: `relevance_first_binding`
+is inert without `relevance_first_current`, and flipping the default is a
+release decision (Phase 5) that this log records as pending the independent
+path-state replication below, plus the indirect_recall cost.  `relevance_first_current`
+alone keeps its measured abstention cost and stays off.
+
+**Replication at an independent path state** (arena-3, 80 questions: the four
+§4.34 failure categories, run `20261112_230841`):
+
+| category | off | on | bound | bound-only vs off | p (off vs bound) |
+|---|---:|---:|---:|---:|---:|
+| abstention | 70% | 35% | **100%** | 6 | 0.0312 |
+| distractor_resistance | 75% | 65% | **100%** | 5 | 0.0625 |
+| knowledge_updates | 70% | 55% | **95%** | 5 | 0.0625 |
+| reflection_reinterpretation | 0% | 0% | 0% | 0 | 1.0 |
+| **overall** | **53.8%** | **38.8%** | **73.8%** | **16** | **3.1e-05** |
+
+The replication is clean in the way that matters for this program: **0 off-only
+flips in 80 questions**, +20.0pp overall (95% CI [+11.2, +28.7], 16 bound-only,
+p=3.1e-05), and abstention **70% -> 100%** against the plain relevance arm's
+**70% -> 35%** in the same path state.  distractor 75% -> 100% and
+knowledge_updates 70% -> 95% also move in the same direction as the full run.
+Reflection stays 0/20 on every arm even though its evidence is 20/20 in all
+three contexts, which isolates the remaining wall as the abstraction step in the
+reader, not retrieval.
+
+Artifacts: `benchmark_results/am_current/binding_audit_arena3.json` (0-LLM
+shape, off/on/bound), `binding_coverage.json` + `binding_prototype.json`
+(design probes, regenerated by `scripts/benchmarks/audit_binding_design.py`) and
+the reader run `relevance_first_reader/20261111_222256` (full 200) plus the replication run `20261112_230841`.  Code: `query_focus` / `project_subjects` and
+`rank_for_query(..., binding=)` in `recall/engine.py`, `relevance_first_binding`
+in `context/builder.py`, `RuntimeConfig` (`LETHE_RELEVANCE_FIRST_BINDING`) and
+`players.py`; harness arm `bound` in `scripts/benchmarks/paired_relevance_first.py`,
+`am_current_player.py`, `p2_external_arena.py` and `audit_relevance_guard.py`;
+14 unit tests in `tests/unit/test_relevance_first_binding.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -1764,8 +1884,8 @@ engine rather than `AMv020Player`.
 | M15.1 | product composition audit | measure where pair evidence drops; fix the bottleneck with one change | **DELIVERED (structural): baseline reproduced; bottleneck = recency window + recall dedupe (recall parts = 0; pair appearance a run lottery); ONE change (note carries source assertion lines) lifted co-presence 15/20 -> 20/20, 0 collateral, ctx tokens not increased; minimal paired E2E unchanged (40.0 -> 42.0, same 1/5) => pair-reach proven NOT the binding constraint; reader-side explain-candidates named (provenance distinctness, noise mass, register); 2 pre-existing test failures triaged (one fixed, one recorded OPEN)** (4.28) |
 | M15.2 | provenance distinguishability | real distinct time points on the product read path | **NULL (measured complete): occurred_at passthrough + provenance_days knob priced 0-LLM (labels 20/20 distinct, firing/co-presence/tokens unchanged); 3-arm reader run conflict vs dt +0.0pt, same single conversion => distinct data-backed dates do NOT move the reader; remaining explain-candidate = unrelated recency fill mass around the note (M15.3 candidate); knobs default-off** (4.29) |
 | M15.3 | fill-mass ablation | query-unrelated recency fill measured, then removed | **INVERTED (measured complete): fill = 92% of a ~1270-token contradiction context, note at 93% position; ablation priced 0-LLM (reserved part byte-identical 20/20, 180/180 non-fired byte-identical, fired ctx 1270 -> 95 tokens); reader run 50q: conflict 42.0 (1/5) -> bare 40.0 (0/5) -- fill removal LOST the single conversion; fill presence is a necessary condition, not a burying mass； hypothesis axis measured against; next: reader register axis or bench pivot； bare knob stays OFF (do-not-enable)** (4.30) |
-| M16 | relevance-first current allocation | retain multi-session evidence without collateral | **RE-EXAMINED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20; arena-2 paired reader +10pp but its distractor -35pp was a construction confound (20/20 same-project contradictory pins). MMR diversity guard rejected (21.2% vs 41.2%, p=0.0052). Arena-3 repair removes the distractor cost (70% -> 65%, ns) but exposes abstention 90% -> 45% (p=0.0039, entity/attribute binding failures); keep default off** (4.33, 4.34) |
-| M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **OPEN: arena-3 abstention flips report a concrete tool (`just`, `hyperfine`, `sd`...) for a debugger question -- both the decoy's debugger and the queried project's file-search fact are surfaced; candidate = rank/gate on queried entity AND attribute (4.34)** |
+| M16 | relevance-first current allocation | retain multi-session evidence without collateral | **RE-EXAMINED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20; arena-2 paired reader +10pp but its distractor -35pp was a construction confound (20/20 same-project contradictory pins). MMR diversity guard rejected (21.2% vs 41.2%, p=0.0052). Arena-3 repair removes the distractor cost (70% -> 65%, ns) but exposes abstention 90% -> 45% (p=0.0039, entity/attribute binding failures); keep default off. The binding follow-up (M16.1) fixes the abstention cost and wins +17pp overall (4.35)** (4.33, 4.34, 4.35) |
+| M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **MEASURED WIN (opt-in stays OFF; default flip deferred):** two-tier binding (A entity+attribute, B entity only, subject-slot match, adaptive attribute drop) on arena-3: 0-LLM abstention support line 20/20 at **L0** and near-miss L140; paired 200-question reader **43.0% -> 60.0%** (CI [+12.0, +22.5], 35 vs 1, p=1.1e-09), abstention **90% -> 95%** (was 40% for plain relevance), distractor 70% -> 100%, knowledge_updates 55% -> 100%, compression 45% -> 100%; 80-question replication **53.8% -> 73.8%** with 0 off-only flips, abstention **70% -> 100%**; only cost is indirect vs the on arm (30% -> 5%) (4.35) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

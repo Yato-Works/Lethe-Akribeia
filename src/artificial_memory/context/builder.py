@@ -198,6 +198,7 @@ class EnhancedContextBuilder:
         conflict_fill_ablation: bool = False,
         relevance_first_current: bool = False,
         relevance_first_diversity: float = 0.0,
+        relevance_first_binding: bool = False,
         semantic_dedupe: bool = False,
         semantic_threshold: float = 0.9,
         embedding_fn: EmbeddingFn | None = None,
@@ -245,6 +246,11 @@ class EnhancedContextBuilder:
         # Optional guard for the above (default 0.0 = no change): MMR over the
         # ranked head, so one template shape cannot own the top of the context.
         self.relevance_first_diversity = relevance_first_diversity
+        # M16.1 entity/attribute binding (default off): promote the memories
+        # that carry the query's named entity (attribute matches first) and
+        # leave everything else in recency order.  Not combined with the
+        # rejected diversity guard.
+        self.relevance_first_binding = relevance_first_binding
         self._stats = ContextStats()
 
     def _determine_tier(self, priority: float) -> PriorityTier:
@@ -271,7 +277,11 @@ class EnhancedContextBuilder:
         # unrelated recency fill.  Membership is unchanged; only the order
         # differs, and only when the knob is on (off = byte-identical).
         if self.relevance_first_current and current_memories:
-            if self.relevance_first_diversity > 0.0:
+            if self.relevance_first_binding:
+                current_memories = self.recall_engine.rank_for_query(
+                    query, current_memories, binding=True
+                )
+            elif self.relevance_first_diversity > 0.0:
                 current_memories = self.recall_engine.rank_for_query(
                     query,
                     current_memories,

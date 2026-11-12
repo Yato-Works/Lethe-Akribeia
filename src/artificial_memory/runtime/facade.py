@@ -246,6 +246,12 @@ class RuntimeConfig:
     # unchanged; only order moves.  Enable with
     # LETHE_RELEVANCE_FIRST_DIVERSITY=0.6 (typical 0.5-1.0).
     relevance_first_diversity: float = 0.0
+    # M16.1 entity/attribute binding for relevance-first allocation (default
+    # off).  Promotes memories that carry the query's named entity (those that
+    # also match an attribute term first); everything else keeps recency order.
+    # Enable with LETHE_RELEVANCE_FIRST_BINDING=1; takes precedence over the
+    # rejected diversity guard.
+    relevance_first_binding: bool = False
     # Optional embedding-based dedupe in the context builder. Off by default:
     # it needs the [vector] extra (sentence-transformers/torch), and the
     # measured default path stays lexical-only. Enable with
@@ -286,17 +292,18 @@ class RuntimeConfig:
         """Build a config from environment variables.
 
         ``LETHE_LEXICAL_RECALL``, ``LETHE_CONFLICT_SURFACING``,
-        ``LETHE_RELEVANCE_FIRST_CURRENT`` and ``LETHE_SEMANTIC_DEDUPE`` accept
-        ``0/1``, ``true/false``, ``on/off``; ``LETHE_RELEVANCE_FIRST_DIVERSITY``
-        takes a float (unset/empty keeps the dataclass default). Unset (or
-        empty) values keep the dataclass defaults, so the flags stay auditable
-        in one place.
+        ``LETHE_RELEVANCE_FIRST_CURRENT``, ``LETHE_RELEVANCE_FIRST_BINDING`` and
+        ``LETHE_SEMANTIC_DEDUPE`` accept ``0/1``, ``true/false``, ``on/off``;
+        ``LETHE_RELEVANCE_FIRST_DIVERSITY`` takes a float (unset/empty keeps the
+        dataclass default). Unset (or empty) values keep the dataclass defaults,
+        so the flags stay auditable in one place.
         """
         config = cls(**overrides)  # type: ignore[arg-type]
         for env_name, field_name in (
             ("LETHE_LEXICAL_RECALL", "lexical_recall"),
             ("LETHE_CONFLICT_SURFACING", "conflict_surfacing"),
             ("LETHE_RELEVANCE_FIRST_CURRENT", "relevance_first_current"),
+            ("LETHE_RELEVANCE_FIRST_BINDING", "relevance_first_binding"),
             ("LETHE_SEMANTIC_DEDUPE", "semantic_dedupe"),
         ):
             raw = os.environ.get(env_name)
@@ -472,6 +479,7 @@ class ArtificialMemoryRuntime:
             conflict_fill_ablation=self.config.conflict_fill_ablation,
             relevance_first_current=self.config.relevance_first_current,
             relevance_first_diversity=self.config.relevance_first_diversity,
+            relevance_first_binding=self.config.relevance_first_binding,
             semantic_dedupe=self.config.semantic_dedupe,
             semantic_threshold=self.config.semantic_dedupe_threshold,
             embedding_model=self.config.embedding_model,

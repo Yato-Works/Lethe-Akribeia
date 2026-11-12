@@ -36,6 +36,90 @@ from artificial_memory.core.tokens import estimate_tokens
 _DIVERSITY_POOL = 120
 _DIVERSITY_WINDOW = 24
 
+# Entity/attribute binding for relevance-first allocation (M16.1).
+#
+# Measured failure of plain relevance-first: on abstention questions the reader
+# reports a concrete tool instead of abstaining, because the ranking promotes a
+# fact that matches only *one* slot of the query -- either the attribute on a
+# different entity ("For project <decoy>, ... set the debugger to procs") or
+# the queried entity on a different attribute ("For project <X>, ... pinned the
+# file search tool").  Promotion is what makes the wrong fact salient.
+#
+# A fact binds when it carries the query's named entity AND at least one of the
+# query's attribute terms.  Entity terms are content words that follow the
+# literal anchor ``project`` in the question ("for project X", "of project X"),
+# which is how this runtime writes project-scoped facts; a question with no such
+# anchor (e.g. "what is the user's editor?") has no entity constraint and falls
+# back to plain relevance.  Attribute terms are the remaining content stems
+# minus structural words every stored fact shares ("for", "project", "the",
+# "user", ...).  A fact that names its own project subject must match the entity
+# in that slot, so a tool that happens to share the project's name cannot spoof
+# the binding.
+#
+# Only the *order* of the fixed current pool changes.  Promotion has two tiers:
+# entity+attribute facts lead in relevance order, same-entity facts without the
+# attribute follow them, and everything about another entity keeps the caller's
+# recency order.  The second tier is measured, not decorative: a strict
+# single-tier gate put the abstention support line at L0 but dropped reflection
+# evidence to 0/20, because an abstraction question's trait is not a token any
+# stored fact carries.  For the same reason an attribute that no pool memory
+# voices is dropped from the constraint (it cannot discriminate) and binding
+# falls back to the entity alone.  Membership is untouched, so abstention
+# questions still see the same unsupportive corpus the recency-first arm sees.
+_BINDING_ANCHOR = "project"
+_BINDING_STOPWORDS = frozenset(
+    {
+        "a", "about", "after", "all", "also", "an", "and", "any", "are", "as",
+        "at", "been", "before", "being", "but", "by", "currently", "did", "do",
+        "does", "for", "from", "had", "has", "have", "her", "his", "how", "in",
+        "into", "is", "it", "its", "long", "many", "much", "not", "now", "of",
+        "on", "only", "or", "project", "projects", "some", "such", "than",
+        "that", "the", "their", "then", "there", "these", "they", "this", "to",
+        "user", "users", "was", "were", "what", "when", "where", "which", "who",
+        "whom", "whose", "why", "with",
+    }
+)
+
+
+def query_focus(query: str) -> tuple[set[str], set[str]]:
+    """Return ``(entity_terms, attribute_terms)`` for a question.
+
+    The entity is read from the project anchor ("... for project atlas?"), the
+    attribute from what remains after dropping structural words.  Both are
+    stemmed with the same tokeniser the lexical ranker uses, so the two paths
+    cannot disagree about whether a term is present.
+    """
+    words = [word.strip(",.?!;:\"'()") for word in query.lower().split()]
+    entity: set[str] = set()
+    for index, word in enumerate(words):
+        if word != _BINDING_ANCHOR:
+            continue
+        for follow in words[index + 1:]:
+            if follow in {"the", "named", "called"}:
+                continue
+            entity |= BasicRecallEngine._terms(follow)
+            break
+    content = BasicRecallEngine._terms(query)
+    return entity, content - entity - _BINDING_STOPWORDS
+
+
+def project_subjects(text: str) -> set[str]:
+    """Project names this memory is *about* ("for project <name>, ...").
+
+    Token presence alone cannot tell "For project delta, ... to delta" (the
+    tool happens to share the project's name) from a fact about delta, so a
+    memory that names its own project subject must match the queried entity in
+    the subject slot.  Memories with no project subject fall back to token
+    presence.
+    """
+    words = [word.strip(",.?!;:\"'()") for word in text.lower().split()]
+    subjects: set[str] = set()
+    for index, word in enumerate(words):
+        if word != _BINDING_ANCHOR or index + 1 >= len(words):
+            continue
+        subjects |= BasicRecallEngine._terms(words[index + 1])
+    return subjects
+
 
 class BasicRecallEngine:
     """Basic recall engine for MVP - levels 0-2."""
@@ -250,6 +334,7 @@ class BasicRecallEngine:
         query: str,
         memories: list[Memory],
         diversity: float = 0.0,
+        binding: bool = False,
     ) -> list[Memory]:
         """Public, side-effect-free relevance order for an existing list.
 
@@ -258,15 +343,79 @@ class BasicRecallEngine:
         decides which members win a tier budget.  Ranking by the same scorer
         recall uses keeps the two paths consistent.  No memory is touched.
 
+        ``binding`` applies the M16.1 entity/attribute gate described at module
+        level: memories that carry the query's named entity are promoted, with
+        those that also match an attribute term first; everything else keeps
+        recency order.  It takes precedence over ``diversity`` (the two are not
+        combined).
+
         ``diversity`` (> 0) applies the MMR guard described at module level:
         relevance still decides the first pick, and every later pick pays a
         penalty proportional to its lexical overlap with recent picks.  The
         returned list is a permutation of ``memories``; nothing is dropped.
         """
+        if binding:
+            return self._bind_order(query, memories)
         ranked = self._rank_memories(query, memories)
         if diversity <= 0.0 or len(ranked) < 3:
             return ranked
         return self._diversify(ranked, diversity)
+
+    def _bind_order(self, query: str, memories: list[Memory]) -> list[Memory]:
+        """Promote binders in two tiers; keep everything else recency-first.
+
+        Tier A (entity + attribute) leads by relevance -- that is the M16 gain.
+        Tier B (entity only) follows, so same-subject context still reaches the
+        budget for abstraction and abstention questions.  The remaining
+        memories keep the caller's original order, which is the recency arm the
+        abstention behaviour was measured on.  Nothing is dropped, so a caller
+        that ignores order is unaffected.
+        """
+        entity, attribute = query_focus(query)
+        if not entity:
+            # No named entity ("what is the user's editor?"): nothing to bind,
+            # so fall back to the plain relevance order the M16 arm uses.
+            return self._rank_memories(query, memories)
+
+        if attribute:
+            # An attribute the corpus never voices cannot discriminate: an
+            # abstraction question ("what recurring preference...?") asks for a
+            # trait no stored fact states, so requiring it would drop the
+            # evidence the reflection category exists to test.  Bind on the
+            # entity alone in that case; a live attribute (debugger, database,
+            # file search tool) stays required.
+            pool_terms: set[str] = set()
+            for memory in memories:
+                pool_terms |= self._terms(memory.content)
+            if not (attribute & pool_terms):
+                attribute = set()
+
+        def entity_ok(memory: Memory) -> bool:
+            subjects = project_subjects(memory.content)
+            if subjects:
+                # A fact that names its project subject is about that project
+                # only (a shared tool name must not spoof the entity).
+                return subjects <= entity
+            return entity <= self._terms(memory.content)
+
+        def attribute_ok(memory: Memory) -> bool:
+            return not attribute or bool(attribute & self._terms(memory.content))
+
+        ranked = self._rank_memories(query, memories)
+        # Two promotion tiers keep both measured properties:
+        #   A  entity + attribute  -> the answer fact leads (distractor, update)
+        #   B  entity only         -> same-subject context leads, so an
+        #                             abstraction question still reaches its
+        #                             observations and an abstention question
+        #                             still sees the "never a X" support line
+        # Everything about another entity stays in recency order behind them.
+        strong = [m for m in ranked if entity_ok(m) and attribute_ok(m)]
+        weak = [
+            m for m in ranked
+            if entity_ok(m) and not attribute_ok(m)
+        ]
+        rest = [m for m in memories if not entity_ok(m)]
+        return strong + weak + rest
 
     def _diversify(self, ranked: list[Memory], diversity: float) -> list[Memory]:
         """Maximal marginal relevance over the head, stable tail unchanged."""

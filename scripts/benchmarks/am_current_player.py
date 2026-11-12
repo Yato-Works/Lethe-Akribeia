@@ -502,10 +502,13 @@ class AMRuntimeConflictPlayer(AMv020Player):
                 and not self.config.get("conflict_surfacing", False):
             diversity = float(
                 self.config.get("relevance_first_diversity", 0.0) or 0.0)
-            self.name = (
-                "AM runtime relevance diverse" if diversity > 0.0
-                else "AM runtime relevance"
-            )
+            if self.config.get("relevance_first_binding", False):
+                self.name = "AM runtime relevance bound"
+            else:
+                self.name = (
+                    "AM runtime relevance diverse" if diversity > 0.0
+                    else "AM runtime relevance"
+                )
 
     def _ingest_scenario(self, scenario) -> None:
         """Remember BOTH speakers for the conflict player.

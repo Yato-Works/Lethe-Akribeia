@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Experimental entity/attribute binding for relevance-first allocation (default
+  off).** `relevance_first_binding` (`LETHE_RELEVANCE_FIRST_BINDING`) is the
+  M16.1 follow-up to the measured abstention cost of relevance-first retrieval.
+  It promotes only memories that carry the question's named entity (the word
+  after `project`, matched in the project-subject slot so a similarly named tool
+  cannot spoof it) plus, when the corpus voices it, one of the question's
+  attribute terms; same-entity facts without the attribute form a second tier,
+  and every other entity keeps recency order. Membership is unchanged.
+  Arena-3 0-LLM: the abstention support line moves to **L0** (20/20) and the
+  decoy debugger to L140; paired 200-question reader E2E: **43.0% -> 60.0%**
+  (+17.0pp, 95% CI [+12.0, +22.5], 35 vs 1, McNemar p=1.1e-09), abstention
+  **90% -> 95%** (plain relevance arm: 40%), distractor 70% -> 100%,
+  knowledge_updates 55% -> 100%, compression 45% -> 100%. Only cost vs plain
+  relevance is `indirect_recall` (30% -> 5%); still +1 vs the shipped default.
+  The knob stays opt-in: an independent path-state replication (80 questions)
+  reproduces the direction with **0 off-only flips** (**53.8% -> 73.8%**,
+  p=3.1e-05; abstention 70% -> 100%), and flipping the default is a release
+  decision gated on the `indirect_recall` cost.
 - **Experimental relevance-first diversity guard (default off).** The M16
   relevance-first allocation (`relevance_first_current`) lifts the paired arena
   +10.0pp overall but loses `distractor_resistance` (-35pp). A new opt-in knob,

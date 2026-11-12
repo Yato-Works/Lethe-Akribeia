@@ -97,6 +97,15 @@ try:
 
     PLAYER_FACTORIES["AM runtime relevance diverse"] = _runtime_relevance_diverse
 
+    def _runtime_relevance_bound(config, answerer=None):
+        config = dict(config or {})
+        config["conflict_surfacing"] = False
+        config["relevance_first_current"] = True
+        config["relevance_first_binding"] = True
+        return AMRuntimeConflictPlayer(config, answerer=answerer)
+
+    PLAYER_FACTORIES["AM runtime relevance bound"] = _runtime_relevance_bound
+
     def _runtime_conflict_dt(config, answerer=None):
         config = dict(config or {})
         config["provenance_days"] = True

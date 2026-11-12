@@ -1,0 +1,74 @@
+{
+  "scoring_spec": "v0.2.0-scoring-1",
+  "players": [
+    {
+      "player": "AM runtime",
+      "question_count": 80,
+      "pass_count": 43,
+      "partial_count": 0,
+      "fail_count": 31,
+      "false_positive_count": 6,
+      "answer_accuracy": 0.5375,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.075,
+      "forbidden_violation_rate": 0.0875,
+      "mean_ground_truth_coverage": 0.6375,
+      "mean_score": 0.5375,
+      "abstention_accuracy": 0.7,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 0.7,
+        "distractor_resistance": 0.75,
+        "knowledge_updates": 0.7,
+        "reflection_reinterpretation": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance",
+      "question_count": 80,
+      "pass_count": 31,
+      "partial_count": 0,
+      "fail_count": 36,
+      "false_positive_count": 13,
+      "answer_accuracy": 0.3875,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.1625,
+      "forbidden_violation_rate": 0.1625,
+      "mean_ground_truth_coverage": 0.5625,
+      "mean_score": 0.3875,
+      "abstention_accuracy": 0.35,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 0.35,
+        "distractor_resistance": 0.65,
+        "knowledge_updates": 0.55,
+        "reflection_reinterpretation": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance bound",
+      "question_count": 80,
+      "pass_count": 59,
+      "partial_count": 0,
+      "fail_count": 21,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.7375,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.7375,
+      "mean_score": 0.7375,
+      "abstention_accuracy": 1.0,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 1.0,
+        "distractor_resistance": 1.0,
+        "knowledge_updates": 0.95,
+        "reflection_reinterpretation": 0.0
+      }
+    }
+  ]
+}

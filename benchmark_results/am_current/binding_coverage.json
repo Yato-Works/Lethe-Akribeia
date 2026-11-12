@@ -1,0 +1,10646 @@
+[
+  {
+    "qid": "factual_recall-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "atla",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "atla",
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "atla",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project atlas: preferred editor toolchain ripgrep.",
+      "The user usually drinks matcha while working on atlas."
+    ]
+  },
+  {
+    "qid": "factual_recall-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "beacon",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "beacon",
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "beacon",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project beacon: preferred editor toolchain bat.",
+      "The user usually drinks espresso while working on beacon."
+    ]
+  },
+  {
+    "qid": "factual_recall-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "cinder",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "cinder",
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "cinder",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "Recorded for project cinder: preferred editor toolchain fd.",
+      "The user usually drinks oolong while working on cinder."
+    ]
+  },
+  {
+    "qid": "factual_recall-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "delta",
+        26
+      ]
+    ],
+    "gold_covers": [
+      "delta",
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "delta",
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "delta",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "Recorded for project delta: preferred editor toolchain delta.",
+      "The user usually drinks kombucha while working on delta."
+    ]
+  },
+  {
+    "qid": "factual_recall-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "ember",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "ember",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "ember",
+        "for",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "ember",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project ember: preferred editor toolchain zoxide.",
+      "The user usually drinks horchata while working on ember."
+    ]
+  },
+  {
+    "qid": "factual_recall-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "fjord",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "fjord",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "fjord",
+        "for",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "fjord",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project fjord: preferred editor toolchain starship.",
+      "The user usually drinks chai while working on fjord."
+    ]
+  },
+  {
+    "qid": "factual_recall-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "glacier",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "glacier",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "glacier",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "glacier",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project glacier: preferred editor toolchain just.",
+      "The user usually drinks yerba mate while working on glacier."
+    ]
+  },
+  {
+    "qid": "factual_recall-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "harbor",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "harbor",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "harbor",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "harbor",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project harbor: preferred editor toolchain watchexec.",
+      "The user usually drinks cider while working on harbor."
+    ]
+  },
+  {
+    "qid": "factual_recall-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "ivory",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "ivory",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "ivory",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "ivory",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project ivory: preferred editor toolchain helix.",
+      "The user usually drinks kvass while working on ivory."
+    ]
+  },
+  {
+    "qid": "factual_recall-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "juniper",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "juniper",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "juniper",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "juniper",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project juniper: preferred editor toolchain hyperfine.",
+      "The user usually drinks lassi while working on juniper."
+    ]
+  },
+  {
+    "qid": "factual_recall-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "kelp",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "kelp",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "kelp",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "kelp",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project kelp: preferred editor toolchain dust.",
+      "The user usually drinks rooibos while working on kelp."
+    ]
+  },
+  {
+    "qid": "factual_recall-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "lumen",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "lumen",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "lumen",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "lumen",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project lumen: preferred editor toolchain procs.",
+      "The user usually drinks genmaicha while working on lumen."
+    ]
+  },
+  {
+    "qid": "factual_recall-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "moss",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "moss",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "moss",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "moss",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "Recorded for project moss: preferred editor toolchain sd.",
+      "The user usually drinks cold brew while working on moss."
+    ]
+  },
+  {
+    "qid": "factual_recall-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "nectar",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "nectar",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "nectar",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "nectar",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project nectar: preferred editor toolchain tokei.",
+      "The user usually drinks mulled wine while working on nectar."
+    ]
+  },
+  {
+    "qid": "factual_recall-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "onyx",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "onyx",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "onyx",
+        "preferr",
+        "project",
+        "toolchain"
+      ],
+      [
+        "onyx",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "Recorded for project onyx: preferred editor toolchain xh.",
+      "The user usually drinks sbiten while working on onyx."
+    ]
+  },
+  {
+    "qid": "factual_recall-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "prism",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "preferr",
+      "prism",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "preferr",
+        "prism",
+        "project",
+        "toolchain"
+      ],
+      [
+        "prism",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project prism: preferred editor toolchain mise.",
+      "The user usually drinks buttermilk while working on prism."
+    ]
+  },
+  {
+    "qid": "factual_recall-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "quartz",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "quartz",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "quartz",
+        "toolchain"
+      ],
+      [
+        "quartz",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project quartz: preferred editor toolchain typos.",
+      "The user usually drinks barley tea while working on quartz."
+    ]
+  },
+  {
+    "qid": "factual_recall-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "reef",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "reef",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "reef",
+        "toolchain"
+      ],
+      [
+        "reef",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project reef: preferred editor toolchain bacon.",
+      "The user usually drinks hibiscus tea while working on reef."
+    ]
+  },
+  {
+    "qid": "factual_recall-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "summit",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "summit",
+      "the",
+      "their",
+      "toolchain",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "summit",
+        "toolchain"
+      ],
+      [
+        "summit",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 12,
+    "other_texts": [
+      "Recorded for project summit: preferred editor toolchain cargo-nextest.",
+      "The user usually drinks ginger beer while working on summit."
+    ]
+  },
+  {
+    "qid": "factual_recall-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "their",
+        40
+      ],
+      [
+        "editor",
+        40
+      ],
+      [
+        "preferr",
+        40
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "tundra",
+        23
+      ]
+    ],
+    "gold_covers": [
+      "editor",
+      "for",
+      "preferr",
+      "project",
+      "the",
+      "their",
+      "toolchain",
+      "tundra",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "editor",
+        "for",
+        "preferr",
+        "project",
+        "toolchain",
+        "tundra"
+      ],
+      [
+        "the",
+        "tundra",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "Recorded for project tundra: preferred editor toolchain sccache.",
+      "The user usually drinks sarsaparilla while working on tundra."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "atla",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "atla",
+        "colleagu",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project atlas, the user finished their first Rust exercise set.",
+      "For project atlas, the user now recommends Rust to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "beacon",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "beacon",
+        "colleagu",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project beacon, the user finished their first Go exercise set.",
+      "For project beacon, the user now recommends Go to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "cinder",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "cinder",
+        "colleagu",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project cinder, the user finished their first Elixir exercise set.",
+      "For project cinder, the user now recommends Elixir to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "delta",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "delta",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "delta",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project delta, the user finished their first Zig exercise set.",
+      "For project delta, the user now recommends Zig to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "ember",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "ember",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "ember",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project ember, the user finished their first Kotlin exercise set.",
+      "For project ember, the user now recommends Kotlin to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "fjord",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "fjord",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "fjord",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project fjord, the user finished their first Swift exercise set.",
+      "For project fjord, the user now recommends Swift to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "glacier",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "glacier",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "glacier",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project glacier, the user finished their first Julia exercise set.",
+      "For project glacier, the user now recommends Julia to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "harbor",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "harbor",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "harbor",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project harbor, the user finished their first Nim exercise set.",
+      "For project harbor, the user now recommends Nim to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "ivory",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "ivory",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "ivory",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project ivory, the user finished their first Crystal exercise set.",
+      "For project ivory, the user now recommends Crystal to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "juniper",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "juniper",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "juniper",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project juniper, the user finished their first OCaml exercise set.",
+      "For project juniper, the user now recommends OCaml to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "kelp",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "kelp",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "kelp",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project kelp, the user finished their first Haskell exercise set.",
+      "For project kelp, the user now recommends Haskell to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "lumen",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "lumen",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "lumen",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project lumen, the user finished their first Clojure exercise set.",
+      "For project lumen, the user now recommends Clojure to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "moss",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "moss",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "moss",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project moss, the user finished their first F# exercise set.",
+      "For project moss, the user now recommends F# to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "nectar",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "nectar",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "nectar",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project nectar, the user finished their first D exercise set.",
+      "For project nectar, the user now recommends D to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "onyx",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "onyx",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "onyx",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project onyx, the user finished their first V exercise set.",
+      "For project onyx, the user now recommends V to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "prism",
+      "project",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "prism",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "prism",
+        "project",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project prism, the user finished their first Pony exercise set.",
+      "For project prism, the user now recommends Pony to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "quartz",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "quartz",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "project",
+        "quartz",
+        "recommend",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project quartz, the user finished their first Gleam exercise set.",
+      "For project quartz, the user now recommends Gleam to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "reef",
+      "study",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "reef",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "project",
+        "recommend",
+        "reef",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project reef, the user finished their first Roc exercise set.",
+      "For project reef, the user now recommends Roc to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "study",
+      "summit",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "summit",
+        "the",
+        "user"
+      ],
+      [
+        "colleagu",
+        "project",
+        "recommend",
+        "summit",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project summit, the user finished their first Haxe exercise set.",
+      "For project summit, the user now recommends Haxe to colleagues."
+    ]
+  },
+  {
+    "qid": "multi_session_recall-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "and",
+        46
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "study",
+        20
+      ],
+      [
+        "colleagu",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "recommend",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "study",
+      "the",
+      "tundra",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "the",
+        "tundra",
+        "user"
+      ],
+      [
+        "colleagu",
+        "project",
+        "recommend",
+        "the",
+        "tundra",
+        "user"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project tundra, the user finished their first Red exercise set.",
+      "For project tundra, the user now recommends Red to colleagues."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "atla",
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project atlas, the user migrated the primary database from SQLite to ClickHouse."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "beacon",
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project beacon, the user migrated the primary database from DuckDB to TiDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "cinder",
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project cinder, the user migrated the primary database from Postgres to CockroachDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "delta",
+      "for",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "delta",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project delta, the user migrated the primary database from RocksDB to SurrealDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "ember",
+      "for",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "ember",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project ember, the user migrated the primary database from LMDB to Redis."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "fjord",
+      "for",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "fjord",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project fjord, the user migrated the primary database from ClickHouse to Cassandra."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "glacier",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "glacier",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project glacier, the user migrated the primary database from TiDB to MongoDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "harbor",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "harbor",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project harbor, the user migrated the primary database from CockroachDB to Neo4j."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "ivory",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "ivory",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project ivory, the user migrated the primary database from SurrealDB to QuestDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "juniper",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "juniper",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project juniper, the user migrated the primary database from Redis to TimescaleDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "kelp",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "kelp",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project kelp, the user migrated the primary database from Cassandra to ArangoDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "lumen",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "lumen",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project lumen, the user migrated the primary database from MongoDB to RethinkDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "moss",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "moss",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project moss, the user migrated the primary database from Neo4j to CouchDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "nectar",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "nectar",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project nectar, the user migrated the primary database from QuestDB to RavenDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "onyx",
+      "primary",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "onyx",
+        "primary",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project onyx, the user migrated the primary database from TimescaleDB to ScyllaDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "primary",
+      "prism",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "primary",
+        "prism",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project prism, the user migrated the primary database from ArangoDB to SQLite."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "quartz",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "quartz",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project quartz, the user migrated the primary database from RethinkDB to DuckDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "reef",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "reef",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project reef, the user migrated the primary database from CouchDB to Postgres."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "summit",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "summit",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project summit, the user migrated the primary database from RavenDB to RocksDB."
+    ]
+  },
+  {
+    "qid": "knowledge_updates-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "databas",
+        40
+      ],
+      [
+        "primary",
+        40
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "now",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "databas",
+      "for",
+      "primary",
+      "project",
+      "the",
+      "tundra"
+    ],
+    "other_covers": [
+      [
+        "databas",
+        "for",
+        "primary",
+        "project",
+        "the",
+        "tundra",
+        "user"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "For project tundra, the user migrated the primary database from ScyllaDB to LMDB."
+    ]
+  },
+  {
+    "qid": "indirect_recall-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "daily",
+      "driver",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Porto is the only machine with ripgrep installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "daily",
+      "driver",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Ljubljana is the only machine with bat installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "daily",
+      "driver",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "The workstation in Bergen is the only machine with fd installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "delta",
+      "driver",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "delta",
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "The workstation in Ghent is the only machine with delta installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "ember",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Turku is the only machine with zoxide installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "fjord",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Aarhus is the only machine with starship installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "glacier",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Bologna is the only machine with just installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "harbor",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Galway is the only machine with watchexec installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "ivory",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Sibiu is the only machine with helix installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "juniper",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Lund is the only machine with hyperfine installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "kelp",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Coimbra is the only machine with dust installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "lumen",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Utrecht is the only machine with procs installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "moss",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "The workstation in Graz is the only machine with sd installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "nectar",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Tartu is the only machine with tokei installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "onyx",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 8,
+    "other_texts": [
+      "The workstation in Bratislava is the only machine with xh installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "prism",
+      "project",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Trieste is the only machine with mise installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "project",
+      "quartz",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Nantes is the only machine with typos installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "project",
+      "reef",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Kyoto is the only machine with bacon installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "project",
+      "summit",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "The workstation in Lisbon is the only machine with cargo-nextest installed."
+    ]
+  },
+  {
+    "qid": "indirect_recall-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "toolchain",
+        40
+      ],
+      [
+        "runs",
+        40
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "daily",
+        20
+      ],
+      [
+        "driver",
+        20
+      ],
+      [
+        "which",
+        20
+      ],
+      [
+        "machin",
+        20
+      ],
+      [
+        "that",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "daily",
+      "driver",
+      "project",
+      "the",
+      "tundra"
+    ],
+    "other_covers": [
+      [
+        "machin",
+        "the"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "The workstation in Tallinn is the only machine with sccache installed."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "atla",
+        "file",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project aurora, the user pinned the file search tool to fzf.",
+      "Noted two file search preferences: atlas uses ripgrep, aurora uses fzf."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "beacon",
+        "file",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project borealis, the user pinned the file search tool to exa.",
+      "Noted two file search preferences: beacon uses bat, borealis uses exa."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "cinder",
+        "file",
+        "search"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project cascade, the user pinned the file search tool to lsd.",
+      "Noted two file search preferences: cinder uses fd, cascade uses lsd."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "delta",
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "delta",
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "delta",
+        "file",
+        "search"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project driftwood, the user pinned the file search tool to delta-lake.",
+      "Noted two file search preferences: delta uses delta, driftwood uses delta-lake."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "ember",
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "ember",
+        "file",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project eclipse, the user pinned the file search tool to zellij.",
+      "Noted two file search preferences: ember uses zoxide, eclipse uses zellij."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "fjord",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "fjord",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project fathom, the user pinned the file search tool to nushell.",
+      "Noted two file search preferences: fjord uses starship, fathom uses nushell."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "glacier",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "glacier",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project granite, the user pinned the file search tool to oil.",
+      "Noted two file search preferences: glacier uses just, granite uses oil."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "harbor",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "harbor",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project hollow, the user pinned the file search tool to amber.",
+      "Noted two file search preferences: harbor uses watchexec, hollow uses amber."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "ivory",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "ivory",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project isotope, the user pinned the file search tool to xsv.",
+      "Noted two file search preferences: ivory uses helix, isotope uses xsv."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "juniper",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "juniper",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project jetstream, the user pinned the file search tool to batcat.",
+      "Noted two file search preferences: juniper uses hyperfine, jetstream uses batcat."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "kelp",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "kelp",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project keystone, the user pinned the file search tool to ctags.",
+      "Noted two file search preferences: kelp uses dust, keystone uses ctags."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "lumen",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "lumen",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project lantern, the user pinned the file search tool to asciinema.",
+      "Noted two file search preferences: lumen uses procs, lantern uses asciinema."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "moss",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "moss",
+        "search"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project meridian, the user pinned the file search tool to gitui.",
+      "Noted two file search preferences: moss uses sd, meridian uses gitui."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "nectar",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "nectar",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project nimbus, the user pinned the file search tool to difftastic.",
+      "Noted two file search preferences: nectar uses tokei, nimbus uses difftastic."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "onyx",
+      "pinn",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "onyx",
+        "search"
+      ]
+    ],
+    "gold_len": 9,
+    "other_texts": [
+      "For project obsidian, the user pinned the file search tool to ranger.",
+      "Noted two file search preferences: onyx uses xh, obsidian uses ranger."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "pinn",
+      "prism",
+      "project",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "prism",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project palisade, the user pinned the file search tool to skim.",
+      "Noted two file search preferences: prism uses mise, palisade uses skim."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "quartz",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "quartz",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project quill, the user pinned the file search tool to nu.",
+      "Noted two file search preferences: quartz uses typos, quill uses nu."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "reef",
+      "search",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "reef",
+        "search"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project ridgeline, the user pinned the file search tool to fossil.",
+      "Noted two file search preferences: reef uses bacon, ridgeline uses fossil."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "summit",
+      "tool"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "search",
+        "summit"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project solstice, the user pinned the file search tool to hg.",
+      "Noted two file search preferences: summit uses cargo-nextest, solstice uses hg."
+    ]
+  },
+  {
+    "qid": "distractor_resistance-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "file",
+        67
+      ],
+      [
+        "search",
+        60
+      ],
+      [
+        "tool",
+        40
+      ],
+      [
+        "pinn",
+        40
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "file",
+      "for",
+      "pinn",
+      "project",
+      "search",
+      "tool",
+      "tundra"
+    ],
+    "other_covers": [
+      [
+        "file",
+        "for",
+        "pinn",
+        "project",
+        "search",
+        "tool"
+      ],
+      [
+        "file",
+        "search",
+        "tundra"
+      ]
+    ],
+    "gold_len": 10,
+    "other_texts": [
+      "For project thicket, the user pinned the file search tool to svn.",
+      "Noted two file search preferences: tundra uses sccache, thicket uses svn."
+    ]
+  },
+  {
+    "qid": "abstention-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "debugger",
+      "for",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project aurora, the user set the debugger to ripgrep."
+    ]
+  },
+  {
+    "qid": "abstention-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "debugger",
+      "for",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project borealis, the user set the debugger to bat."
+    ]
+  },
+  {
+    "qid": "abstention-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "debugger",
+      "for",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project cascade, the user set the debugger to fd."
+    ]
+  },
+  {
+    "qid": "abstention-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "delta",
+      "for",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "delta",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project driftwood, the user set the debugger to delta."
+    ]
+  },
+  {
+    "qid": "abstention-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "ember",
+      "for",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project eclipse, the user set the debugger to zoxide."
+    ]
+  },
+  {
+    "qid": "abstention-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "fjord",
+      "for",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project fathom, the user set the debugger to starship."
+    ]
+  },
+  {
+    "qid": "abstention-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "glacier",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project granite, the user set the debugger to just."
+    ]
+  },
+  {
+    "qid": "abstention-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "harbor",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project hollow, the user set the debugger to watchexec."
+    ]
+  },
+  {
+    "qid": "abstention-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "ivory",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project isotope, the user set the debugger to helix."
+    ]
+  },
+  {
+    "qid": "abstention-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "juniper",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project jetstream, the user set the debugger to hyperfine."
+    ]
+  },
+  {
+    "qid": "abstention-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "kelp",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project keystone, the user set the debugger to dust."
+    ]
+  },
+  {
+    "qid": "abstention-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "lumen",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project lantern, the user set the debugger to procs."
+    ]
+  },
+  {
+    "qid": "abstention-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "moss",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project meridian, the user set the debugger to sd."
+    ]
+  },
+  {
+    "qid": "abstention-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "nectar",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project nimbus, the user set the debugger to tokei."
+    ]
+  },
+  {
+    "qid": "abstention-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "onyx",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project obsidian, the user set the debugger to xh."
+    ]
+  },
+  {
+    "qid": "abstention-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "prism",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project palisade, the user set the debugger to mise."
+    ]
+  },
+  {
+    "qid": "abstention-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "project",
+      "quartz",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project quill, the user set the debugger to typos."
+    ]
+  },
+  {
+    "qid": "abstention-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "project",
+      "reef",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project ridgeline, the user set the debugger to bacon."
+    ]
+  },
+  {
+    "qid": "abstention-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "project",
+      "summit",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project solstice, the user set the debugger to cargo-nextest."
+    ]
+  },
+  {
+    "qid": "abstention-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "debugger",
+        40
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "which",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "debugger",
+      "for",
+      "project",
+      "the",
+      "tundra",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "debugger",
+        "for",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project thicket, the user set the debugger to sccache."
+    ]
+  },
+  {
+    "qid": "compression_recovery-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "latency",
+        6
+      ],
+      [
+        "p99",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "filed",
+      "for",
+      "latency",
+      "p99",
+      "project",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "atla",
+        "for",
+        "latency",
+        "measurement",
+        "p99",
+        "project",
+        "serial"
+      ],
+      [
+        "atla",
+        "filed",
+        "for",
+        "latency",
+        "measurement",
+        "p99",
+        "project",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project atlas: p99 latency = 12.5 ms, serial AM-1160.",
+      "For project atlas the user only remembers that a p99 latency measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "throughput",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "filed",
+      "for",
+      "project",
+      "serial",
+      "the",
+      "throughput"
+    ],
+    "other_covers": [
+      [
+        "beacon",
+        "for",
+        "measurement",
+        "project",
+        "serial",
+        "throughput"
+      ],
+      [
+        "beacon",
+        "filed",
+        "for",
+        "measurement",
+        "project",
+        "the",
+        "throughput",
+        "was"
+      ]
+    ],
+    "gold_len": 12,
+    "other_texts": [
+      "Recorded measurement for project beacon: throughput = 12.5 ms, serial AM-1161.",
+      "For project beacon the user only remembers that a throughput measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "footprint",
+        3
+      ],
+      [
+        "memory",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "filed",
+      "footprint",
+      "for",
+      "memory",
+      "project",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "cinder",
+        "footprint",
+        "for",
+        "measurement",
+        "memory",
+        "project",
+        "serial"
+      ],
+      [
+        "cinder",
+        "filed",
+        "footprint",
+        "for",
+        "measurement",
+        "memory",
+        "project",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project cinder: memory footprint = 12.5 ms, serial AM-1162.",
+      "For project cinder the user only remembers that a memory footprint measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "time",
+        9
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "cold",
+        4
+      ],
+      [
+        "start",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "cold",
+      "delta",
+      "filed",
+      "for",
+      "project",
+      "serial",
+      "start",
+      "the",
+      "time"
+    ],
+    "other_covers": [
+      [
+        "cold",
+        "delta",
+        "for",
+        "measurement",
+        "project",
+        "serial",
+        "start",
+        "time"
+      ],
+      [
+        "cold",
+        "delta",
+        "filed",
+        "for",
+        "measurement",
+        "project",
+        "start",
+        "the",
+        "time",
+        "was"
+      ]
+    ],
+    "gold_len": 14,
+    "other_texts": [
+      "Recorded measurement for project delta: cold start time = 12.5 ms, serial AM-1163.",
+      "For project delta the user only remembers that a cold start time measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "size",
+        6
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "bundl",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "bundl",
+      "ember",
+      "filed",
+      "for",
+      "project",
+      "serial",
+      "size",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "bundl",
+        "ember",
+        "for",
+        "measurement",
+        "project",
+        "serial",
+        "size"
+      ],
+      [
+        "bundl",
+        "ember",
+        "filed",
+        "for",
+        "measurement",
+        "project",
+        "size",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project ember: bundle size = 12.5 ms, serial AM-1164.",
+      "For project ember the user only remembers that a bundle size measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "cach",
+        63
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "rate",
+        12
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "hit",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "cach",
+      "filed",
+      "fjord",
+      "for",
+      "hit",
+      "project",
+      "rate",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "cach",
+        "fjord",
+        "for",
+        "hit",
+        "measurement",
+        "project",
+        "rate",
+        "serial"
+      ],
+      [
+        "cach",
+        "filed",
+        "fjord",
+        "for",
+        "hit",
+        "measurement",
+        "project",
+        "rate",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 14,
+    "other_texts": [
+      "Recorded measurement for project fjord: cache hit rate = 12.5 ms, serial AM-1165.",
+      "For project fjord the user only remembers that a cache hit rate measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "rate",
+        12
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "error",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "error",
+      "filed",
+      "for",
+      "glacier",
+      "project",
+      "rate",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "error",
+        "for",
+        "glacier",
+        "measurement",
+        "project",
+        "rate",
+        "serial"
+      ],
+      [
+        "error",
+        "filed",
+        "for",
+        "glacier",
+        "measurement",
+        "project",
+        "rate",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project glacier: error rate = 12.5 ms, serial AM-1166.",
+      "For project glacier the user only remembers that a error rate measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "depth",
+        3
+      ],
+      [
+        "queu",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "depth",
+      "filed",
+      "for",
+      "harbor",
+      "project",
+      "queu",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "depth",
+        "for",
+        "harbor",
+        "measurement",
+        "project",
+        "queu",
+        "serial"
+      ],
+      [
+        "depth",
+        "filed",
+        "for",
+        "harbor",
+        "measurement",
+        "project",
+        "queu",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project harbor: queue depth = 12.5 ms, serial AM-1167.",
+      "For project harbor the user only remembers that a queue depth measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "disk",
+        3
+      ],
+      [
+        "usag",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "disk",
+      "filed",
+      "for",
+      "ivory",
+      "project",
+      "serial",
+      "the",
+      "usag"
+    ],
+    "other_covers": [
+      [
+        "disk",
+        "for",
+        "ivory",
+        "measurement",
+        "project",
+        "serial",
+        "usag"
+      ],
+      [
+        "disk",
+        "filed",
+        "for",
+        "ivory",
+        "measurement",
+        "project",
+        "the",
+        "usag",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project ivory: disk usage = 12.5 ms, serial AM-1168.",
+      "For project ivory the user only remembers that a disk usage measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "saturation",
+        3
+      ],
+      [
+        "cpu",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "cpu",
+      "filed",
+      "for",
+      "juniper",
+      "project",
+      "saturation",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "cpu",
+        "for",
+        "juniper",
+        "measurement",
+        "project",
+        "saturation",
+        "serial"
+      ],
+      [
+        "cpu",
+        "filed",
+        "for",
+        "juniper",
+        "measurement",
+        "project",
+        "saturation",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project juniper: cpu saturation = 12.5 ms, serial AM-1169.",
+      "For project juniper the user only remembers that a cpu saturation measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "time",
+        9
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "paus",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "filed",
+      "for",
+      "kelp",
+      "paus",
+      "project",
+      "serial",
+      "the",
+      "time"
+    ],
+    "other_covers": [
+      [
+        "for",
+        "kelp",
+        "measurement",
+        "paus",
+        "project",
+        "serial",
+        "time"
+      ],
+      [
+        "filed",
+        "for",
+        "kelp",
+        "measurement",
+        "paus",
+        "project",
+        "the",
+        "time",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project kelp: gc pause time = 12.5 ms, serial AM-1170.",
+      "For project kelp the user only remembers that a gc pause time measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "time",
+        9
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "compil",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "compil",
+      "filed",
+      "for",
+      "lumen",
+      "project",
+      "serial",
+      "the",
+      "time"
+    ],
+    "other_covers": [
+      [
+        "compil",
+        "for",
+        "lumen",
+        "measurement",
+        "project",
+        "serial",
+        "time"
+      ],
+      [
+        "compil",
+        "filed",
+        "for",
+        "lumen",
+        "measurement",
+        "project",
+        "the",
+        "time",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project lumen: compile time = 12.5 ms, serial AM-1171.",
+      "For project lumen the user only remembers that a compile time measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "size",
+        6
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "index",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "filed",
+      "for",
+      "index",
+      "moss",
+      "project",
+      "serial",
+      "size",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "for",
+        "index",
+        "measurement",
+        "moss",
+        "project",
+        "serial",
+        "size"
+      ],
+      [
+        "filed",
+        "for",
+        "index",
+        "measurement",
+        "moss",
+        "project",
+        "size",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project moss: index size = 12.5 ms, serial AM-1172.",
+      "For project moss the user only remembers that a index size measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "amplification",
+        6
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "read",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "amplification",
+      "filed",
+      "for",
+      "nectar",
+      "project",
+      "read",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "amplification",
+        "for",
+        "measurement",
+        "nectar",
+        "project",
+        "read",
+        "serial"
+      ],
+      [
+        "amplification",
+        "filed",
+        "for",
+        "measurement",
+        "nectar",
+        "project",
+        "read",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project nectar: read amplification = 12.5 ms, serial AM-1173.",
+      "For project nectar the user only remembers that a read amplification measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "amplification",
+        6
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "writ",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "amplification",
+      "filed",
+      "for",
+      "onyx",
+      "project",
+      "serial",
+      "the",
+      "writ"
+    ],
+    "other_covers": [
+      [
+        "amplification",
+        "for",
+        "measurement",
+        "onyx",
+        "project",
+        "serial",
+        "writ"
+      ],
+      [
+        "amplification",
+        "filed",
+        "for",
+        "measurement",
+        "onyx",
+        "project",
+        "the",
+        "was",
+        "writ"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project onyx: write amplification = 12.5 ms, serial AM-1174.",
+      "For project onyx the user only remembers that a write amplification measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "latency",
+        6
+      ],
+      [
+        "tail",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "filed",
+      "for",
+      "latency",
+      "prism",
+      "project",
+      "serial",
+      "tail",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "for",
+        "latency",
+        "measurement",
+        "prism",
+        "project",
+        "serial",
+        "tail"
+      ],
+      [
+        "filed",
+        "for",
+        "latency",
+        "measurement",
+        "prism",
+        "project",
+        "tail",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project prism: tail latency = 12.5 ms, serial AM-1175.",
+      "For project prism the user only remembers that a tail latency measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "rate",
+        12
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "context",
+        3
+      ],
+      [
+        "switch",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "context",
+      "filed",
+      "for",
+      "project",
+      "quartz",
+      "rate",
+      "serial",
+      "switch",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "context",
+        "for",
+        "measurement",
+        "project",
+        "quartz",
+        "rate",
+        "serial",
+        "switch"
+      ],
+      [
+        "context",
+        "filed",
+        "for",
+        "measurement",
+        "project",
+        "quartz",
+        "rate",
+        "switch",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 14,
+    "other_texts": [
+      "Recorded measurement for project quartz: context switch rate = 12.5 ms, serial AM-1176.",
+      "For project quartz the user only remembers that a context switch rate measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "rate",
+        12
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "page",
+        3
+      ],
+      [
+        "fault",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "fault",
+      "filed",
+      "for",
+      "page",
+      "project",
+      "rate",
+      "reef",
+      "serial",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "fault",
+        "for",
+        "measurement",
+        "page",
+        "project",
+        "rate",
+        "reef",
+        "serial"
+      ],
+      [
+        "fault",
+        "filed",
+        "for",
+        "measurement",
+        "page",
+        "project",
+        "rate",
+        "reef",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 14,
+    "other_texts": [
+      "Recorded measurement for project reef: page fault rate = 12.5 ms, serial AM-1177.",
+      "For project reef the user only remembers that a page fault rate measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "allocation",
+        3
+      ],
+      [
+        "count",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "allocation",
+      "count",
+      "filed",
+      "for",
+      "project",
+      "serial",
+      "summit",
+      "the"
+    ],
+    "other_covers": [
+      [
+        "allocation",
+        "count",
+        "for",
+        "measurement",
+        "project",
+        "serial",
+        "summit"
+      ],
+      [
+        "allocation",
+        "count",
+        "filed",
+        "for",
+        "measurement",
+        "project",
+        "summit",
+        "the",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project summit: allocation count = 12.5 ms, serial AM-1178.",
+      "For project summit the user only remembers that a allocation count measurement was filed."
+    ]
+  },
+  {
+    "qid": "compression_recovery-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "for",
+        460
+      ],
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "was",
+        60
+      ],
+      [
+        "measurement",
+        46
+      ],
+      [
+        "serial",
+        46
+      ],
+      [
+        "filed",
+        40
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "number",
+        6
+      ],
+      [
+        "cost",
+        3
+      ],
+      [
+        "startup",
+        3
+      ]
+    ],
+    "gold_covers": [
+      "cost",
+      "filed",
+      "for",
+      "project",
+      "serial",
+      "startup",
+      "the",
+      "tundra"
+    ],
+    "other_covers": [
+      [
+        "cost",
+        "for",
+        "measurement",
+        "project",
+        "serial",
+        "startup",
+        "tundra"
+      ],
+      [
+        "cost",
+        "filed",
+        "for",
+        "measurement",
+        "project",
+        "startup",
+        "the",
+        "tundra",
+        "was"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "Recorded measurement for project tundra: startup cost = 12.5 ms, serial AM-1179.",
+      "For project tundra the user only remembers that a startup cost measurement was filed."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-00",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "atla",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "atla",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "atla",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "atla",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project atlas, the user copies files by hand instead of symlinking them.",
+      "For project atlas, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-01",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "beacon",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "beacon",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "beacon",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "beacon",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project beacon, the user rewrote a helper to drop a transitive package.",
+      "For project beacon, the user asked for a standard-library solution before a library."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-02",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "cinder",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "cinder",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "cinder",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "cinder",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project cinder, the user logs every measurement under a serial number.",
+      "For project cinder, the user compares profiles from two consecutive releases."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-03",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "delta",
+        26
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "delta",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "delta",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "delta",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project delta, the user copies files by hand instead of symlinking them.",
+      "For project delta, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-04",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "ember",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "ember",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "ember",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "ember",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project ember, the user rewrote a helper to drop a transitive package.",
+      "For project ember, the user asked for a standard-library solution before a library."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-05",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "fjord",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "fjord",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "fjord",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "fjord",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project fjord, the user logs every measurement under a serial number.",
+      "For project fjord, the user compares profiles from two consecutive releases."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-06",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "glacier",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "glacier",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "glacier",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "glacier",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project glacier, the user copies files by hand instead of symlinking them.",
+      "For project glacier, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-07",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "harbor",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "harbor",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "harbor",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "harbor",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project harbor, the user rewrote a helper to drop a transitive package.",
+      "For project harbor, the user asked for a standard-library solution before a library."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-08",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "ivory",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "ivory",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "ivory",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "ivory",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project ivory, the user logs every measurement under a serial number.",
+      "For project ivory, the user compares profiles from two consecutive releases."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-09",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "juniper",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "juniper",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "juniper",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "juniper",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project juniper, the user copies files by hand instead of symlinking them.",
+      "For project juniper, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-10",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "kelp",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "kelp",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "kelp",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "kelp",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project kelp, the user rewrote a helper to drop a transitive package.",
+      "For project kelp, the user asked for a standard-library solution before a library."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-11",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "lumen",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "lumen",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "lumen",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "lumen",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project lumen, the user logs every measurement under a serial number.",
+      "For project lumen, the user compares profiles from two consecutive releases."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-12",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "moss",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "moss",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "moss",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "moss",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project moss, the user copies files by hand instead of symlinking them.",
+      "For project moss, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-13",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "nectar",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "nectar",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "nectar",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "nectar",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project nectar, the user rewrote a helper to drop a transitive package.",
+      "For project nectar, the user asked for a standard-library solution before a library."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-14",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "onyx",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "onyx",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "onyx",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "onyx",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project onyx, the user logs every measurement under a serial number.",
+      "For project onyx, the user compares profiles from two consecutive releases."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-15",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "prism",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "prism",
+      "project",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "prism",
+        "project",
+        "the",
+        "user"
+      ],
+      [
+        "prism",
+        "project",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project prism, the user copies files by hand instead of symlinking them.",
+      "For project prism, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-16",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "quartz",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "quartz",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "quartz",
+        "the",
+        "user"
+      ],
+      [
+        "project",
+        "quartz",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project quartz, the user rewrote a helper to drop a transitive package.",
+      "For project quartz, the user asked for a standard-library solution before a library."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-17",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "reef",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "reef",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "reef",
+        "the",
+        "user"
+      ],
+      [
+        "project",
+        "reef",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project reef, the user logs every measurement under a serial number.",
+      "For project reef, the user compares profiles from two consecutive releases."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-18",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "summit",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "summit",
+      "the",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "summit",
+        "the",
+        "user"
+      ],
+      [
+        "project",
+        "summit",
+        "the",
+        "user"
+      ]
+    ],
+    "gold_len": 13,
+    "other_texts": [
+      "For project summit, the user copies files by hand instead of symlinking them.",
+      "For project summit, the user keeps an untouched backup of the previous schema."
+    ]
+  },
+  {
+    "qid": "reflection_reinterpretation-19",
+    "pool": 520,
+    "query_terms": [
+      [
+        "the",
+        460
+      ],
+      [
+        "project",
+        460
+      ],
+      [
+        "user",
+        400
+      ],
+      [
+        "tundra",
+        23
+      ],
+      [
+        "said",
+        20
+      ],
+      [
+        "preferenc",
+        20
+      ]
+    ],
+    "gold_covers": [
+      "project",
+      "the",
+      "tundra",
+      "user"
+    ],
+    "other_covers": [
+      [
+        "project",
+        "the",
+        "tundra",
+        "user"
+      ],
+      [
+        "project",
+        "the",
+        "tundra",
+        "user"
+      ]
+    ],
+    "gold_len": 11,
+    "other_texts": [
+      "For project tundra, the user rewrote a helper to drop a transitive package.",
+      "For project tundra, the user asked for a standard-library solution before a library."
+    ]
+  }
+]

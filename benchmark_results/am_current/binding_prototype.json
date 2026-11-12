@@ -1,0 +1,2605 @@
+[
+  {
+    "qid": "factual_recall-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "factual_recall-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "editor",
+      "preferr",
+      "say",
+      "toolchain"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 1
+  },
+  {
+    "qid": "multi_session_recall-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 498
+  },
+  {
+    "qid": "multi_session_recall-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 495
+  },
+  {
+    "qid": "multi_session_recall-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 492
+  },
+  {
+    "qid": "multi_session_recall-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 489
+  },
+  {
+    "qid": "multi_session_recall-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 486
+  },
+  {
+    "qid": "multi_session_recall-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 425
+  },
+  {
+    "qid": "multi_session_recall-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 423
+  },
+  {
+    "qid": "multi_session_recall-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 421
+  },
+  {
+    "qid": "multi_session_recall-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 419
+  },
+  {
+    "qid": "multi_session_recall-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 417
+  },
+  {
+    "qid": "multi_session_recall-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 415
+  },
+  {
+    "qid": "multi_session_recall-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 414
+  },
+  {
+    "qid": "multi_session_recall-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 413
+  },
+  {
+    "qid": "multi_session_recall-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 412
+  },
+  {
+    "qid": "multi_session_recall-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 411
+  },
+  {
+    "qid": "multi_session_recall-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 410
+  },
+  {
+    "qid": "multi_session_recall-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 409
+  },
+  {
+    "qid": "multi_session_recall-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 408
+  },
+  {
+    "qid": "multi_session_recall-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 407
+  },
+  {
+    "qid": "multi_session_recall-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "acros",
+      "begin",
+      "colleagu",
+      "conversation",
+      "later",
+      "our",
+      "practis",
+      "recommend",
+      "study",
+      "subject"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 406
+  },
+  {
+    "qid": "knowledge_updates-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "knowledge_updates-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "databas",
+      "primary"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "indirect_recall-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 216
+  },
+  {
+    "qid": "indirect_recall-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 219
+  },
+  {
+    "qid": "indirect_recall-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 228
+  },
+  {
+    "qid": "indirect_recall-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 6,
+    "gold_pos": 2,
+    "f1_pos": 0
+  },
+  {
+    "qid": "indirect_recall-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 211
+  },
+  {
+    "qid": "indirect_recall-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 229
+  },
+  {
+    "qid": "indirect_recall-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 227
+  },
+  {
+    "qid": "indirect_recall-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 224
+  },
+  {
+    "qid": "indirect_recall-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 215
+  },
+  {
+    "qid": "indirect_recall-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 218
+  },
+  {
+    "qid": "indirect_recall-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 225
+  },
+  {
+    "qid": "indirect_recall-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 210
+  },
+  {
+    "qid": "indirect_recall-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 222
+  },
+  {
+    "qid": "indirect_recall-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 213
+  },
+  {
+    "qid": "indirect_recall-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 226
+  },
+  {
+    "qid": "indirect_recall-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 212
+  },
+  {
+    "qid": "indirect_recall-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 217
+  },
+  {
+    "qid": "indirect_recall-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 221
+  },
+  {
+    "qid": "indirect_recall-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 220
+  },
+  {
+    "qid": "indirect_recall-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "city",
+      "daily",
+      "driver",
+      "locat",
+      "machin",
+      "runs",
+      "toolchain"
+    ],
+    "bound": 5,
+    "gold_pos": 1,
+    "f1_pos": 214
+  },
+  {
+    "qid": "distractor_resistance-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 3,
+    "gold_pos": 0,
+    "f1_pos": 235
+  },
+  {
+    "qid": "distractor_resistance-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 234
+  },
+  {
+    "qid": "distractor_resistance-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 233
+  },
+  {
+    "qid": "distractor_resistance-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 4,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "distractor_resistance-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 231
+  },
+  {
+    "qid": "distractor_resistance-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 170
+  },
+  {
+    "qid": "distractor_resistance-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 3,
+    "gold_pos": 0,
+    "f1_pos": 169
+  },
+  {
+    "qid": "distractor_resistance-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 168
+  },
+  {
+    "qid": "distractor_resistance-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 167
+  },
+  {
+    "qid": "distractor_resistance-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 3,
+    "gold_pos": 0,
+    "f1_pos": 166
+  },
+  {
+    "qid": "distractor_resistance-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 165
+  },
+  {
+    "qid": "distractor_resistance-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 164
+  },
+  {
+    "qid": "distractor_resistance-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 3,
+    "gold_pos": 0,
+    "f1_pos": 163
+  },
+  {
+    "qid": "distractor_resistance-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 162
+  },
+  {
+    "qid": "distractor_resistance-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 161
+  },
+  {
+    "qid": "distractor_resistance-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 3,
+    "gold_pos": 0,
+    "f1_pos": 160
+  },
+  {
+    "qid": "distractor_resistance-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 159
+  },
+  {
+    "qid": "distractor_resistance-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 158
+  },
+  {
+    "qid": "distractor_resistance-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 3,
+    "gold_pos": 0,
+    "f1_pos": 157
+  },
+  {
+    "qid": "distractor_resistance-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "file",
+      "pinn",
+      "search",
+      "tool"
+    ],
+    "bound": 2,
+    "gold_pos": 0,
+    "f1_pos": 156
+  },
+  {
+    "qid": "abstention-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 180
+  },
+  {
+    "qid": "abstention-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 179
+  },
+  {
+    "qid": "abstention-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 178
+  },
+  {
+    "qid": "abstention-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 2,
+    "gold_pos": 1,
+    "f1_pos": 0
+  },
+  {
+    "qid": "abstention-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 176
+  },
+  {
+    "qid": "abstention-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 175
+  },
+  {
+    "qid": "abstention-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 174
+  },
+  {
+    "qid": "abstention-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 173
+  },
+  {
+    "qid": "abstention-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 172
+  },
+  {
+    "qid": "abstention-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 171
+  },
+  {
+    "qid": "abstention-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 89
+  },
+  {
+    "qid": "abstention-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 88
+  },
+  {
+    "qid": "abstention-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 86
+  },
+  {
+    "qid": "abstention-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 83
+  },
+  {
+    "qid": "abstention-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 82
+  },
+  {
+    "qid": "abstention-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 80
+  },
+  {
+    "qid": "abstention-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 79
+  },
+  {
+    "qid": "abstention-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 78
+  },
+  {
+    "qid": "abstention-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 77
+  },
+  {
+    "qid": "abstention-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "configur",
+      "debugger"
+    ],
+    "bound": 1,
+    "gold_pos": 0,
+    "f1_pos": 76
+  },
+  {
+    "qid": "compression_recovery-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "filed",
+      "latency",
+      "measurement",
+      "number",
+      "p99",
+      "serial"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "throughput"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "filed",
+      "footprint",
+      "measurement",
+      "memory",
+      "number",
+      "serial"
+    ],
+    "bound": 4,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "cold",
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "start",
+      "time"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "bundl",
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "size"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "cach",
+      "filed",
+      "hit",
+      "measurement",
+      "number",
+      "rate",
+      "serial"
+    ],
+    "bound": 7,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "error",
+      "filed",
+      "measurement",
+      "number",
+      "rate",
+      "serial"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "depth",
+      "filed",
+      "measurement",
+      "number",
+      "queu",
+      "serial"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "disk",
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "usag"
+    ],
+    "bound": 4,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "cpu",
+      "filed",
+      "measurement",
+      "number",
+      "saturation",
+      "serial"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "filed",
+      "measurement",
+      "number",
+      "paus",
+      "serial",
+      "time"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "compil",
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "time"
+    ],
+    "bound": 4,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "filed",
+      "index",
+      "measurement",
+      "number",
+      "serial",
+      "size"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "amplification",
+      "filed",
+      "measurement",
+      "number",
+      "read",
+      "serial"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "amplification",
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "writ"
+    ],
+    "bound": 4,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "filed",
+      "latency",
+      "measurement",
+      "number",
+      "serial",
+      "tail"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "context",
+      "filed",
+      "measurement",
+      "number",
+      "rate",
+      "serial",
+      "switch"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "fault",
+      "filed",
+      "measurement",
+      "number",
+      "page",
+      "rate",
+      "serial"
+    ],
+    "bound": 4,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "allocation",
+      "count",
+      "filed",
+      "measurement",
+      "number",
+      "serial"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "compression_recovery-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "cost",
+      "filed",
+      "measurement",
+      "number",
+      "serial",
+      "startup"
+    ],
+    "bound": 3,
+    "gold_pos": 1,
+    "f1_pos": 2
+  },
+  {
+    "qid": "reflection_reinterpretation-00",
+    "entity": [
+      "atla"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 71,
+    "f1_pos": 41
+  },
+  {
+    "qid": "reflection_reinterpretation-01",
+    "entity": [
+      "beacon"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 70,
+    "f1_pos": 40
+  },
+  {
+    "qid": "reflection_reinterpretation-02",
+    "entity": [
+      "cinder"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 69,
+    "f1_pos": 39
+  },
+  {
+    "qid": "reflection_reinterpretation-03",
+    "entity": [
+      "delta"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 68,
+    "f1_pos": 38
+  },
+  {
+    "qid": "reflection_reinterpretation-04",
+    "entity": [
+      "ember"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 67,
+    "f1_pos": 37
+  },
+  {
+    "qid": "reflection_reinterpretation-05",
+    "entity": [
+      "fjord"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 66,
+    "f1_pos": 36
+  },
+  {
+    "qid": "reflection_reinterpretation-06",
+    "entity": [
+      "glacier"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 65,
+    "f1_pos": 35
+  },
+  {
+    "qid": "reflection_reinterpretation-07",
+    "entity": [
+      "harbor"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 64,
+    "f1_pos": 34
+  },
+  {
+    "qid": "reflection_reinterpretation-08",
+    "entity": [
+      "ivory"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 63,
+    "f1_pos": 33
+  },
+  {
+    "qid": "reflection_reinterpretation-09",
+    "entity": [
+      "juniper"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 62,
+    "f1_pos": 32
+  },
+  {
+    "qid": "reflection_reinterpretation-10",
+    "entity": [
+      "kelp"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 61,
+    "f1_pos": 31
+  },
+  {
+    "qid": "reflection_reinterpretation-11",
+    "entity": [
+      "lumen"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 60,
+    "f1_pos": 30
+  },
+  {
+    "qid": "reflection_reinterpretation-12",
+    "entity": [
+      "moss"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 59,
+    "f1_pos": 29
+  },
+  {
+    "qid": "reflection_reinterpretation-13",
+    "entity": [
+      "nectar"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 58,
+    "f1_pos": 28
+  },
+  {
+    "qid": "reflection_reinterpretation-14",
+    "entity": [
+      "onyx"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 57,
+    "f1_pos": 27
+  },
+  {
+    "qid": "reflection_reinterpretation-15",
+    "entity": [
+      "prism"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 55,
+    "f1_pos": 26
+  },
+  {
+    "qid": "reflection_reinterpretation-16",
+    "entity": [
+      "quartz"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 53,
+    "f1_pos": 25
+  },
+  {
+    "qid": "reflection_reinterpretation-17",
+    "entity": [
+      "reef"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 51,
+    "f1_pos": 24
+  },
+  {
+    "qid": "reflection_reinterpretation-18",
+    "entity": [
+      "summit"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 49,
+    "f1_pos": 23
+  },
+  {
+    "qid": "reflection_reinterpretation-19",
+    "entity": [
+      "tundra"
+    ],
+    "attribute": [
+      "consider",
+      "consistently",
+      "everyth",
+      "preferenc",
+      "recurr",
+      "said",
+      "show"
+    ],
+    "bound": 2,
+    "gold_pos": 47,
+    "f1_pos": 22
+  }
+]

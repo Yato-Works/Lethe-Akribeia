@@ -1182,6 +1182,10 @@ class AMv020Player(ControlledPlayer, _SharedAnswerGeneration):
             # (default) reproduces the plain relevance arm byte-for-byte.
             relevance_first_diversity=float(
                 (self.config or {}).get("relevance_first_diversity", 0.0) or 0.0),
+            # M16.1: promote entity binders (attribute matches first); off by
+            # default.
+            relevance_first_binding=bool(
+                (self.config or {}).get("relevance_first_binding", False)),
         ))
 
         start = time.perf_counter()
