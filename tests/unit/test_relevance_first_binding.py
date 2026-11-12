@@ -162,8 +162,12 @@ class _StubEngine:
     def recall(self, query, topic_id, level, max_tokens=4000, owner_id=None):
         return [], 0
 
-    def rank_for_query(self, query, memories, diversity=0.0, binding=False):
-        self.calls.append({"diversity": diversity, "binding": binding})
+    def rank_for_query(
+        self, query, memories, diversity=0.0, binding=False, bridge=False
+    ):
+        self.calls.append(
+            {"diversity": diversity, "binding": binding, "bridge": bridge}
+        )
         return memories
 
 
@@ -178,7 +182,7 @@ def test_builder_requests_binding_only_when_enabled() -> None:
 
     builder._build_context_parts(QUERY, 1, 8000, _pool())
 
-    assert engine.calls == [{"diversity": 0.0, "binding": True}]
+    assert engine.calls == [{"diversity": 0.0, "binding": True, "bridge": False}]
 
 
 def test_builder_default_path_does_not_request_binding() -> None:
@@ -191,7 +195,7 @@ def test_builder_default_path_does_not_request_binding() -> None:
 
     builder._build_context_parts(QUERY, 1, 8000, _pool())
 
-    assert engine.calls == [{"diversity": 0.0, "binding": False}]
+    assert engine.calls == [{"diversity": 0.0, "binding": False, "bridge": False}]
 
 
 def test_runtime_config_reads_the_binding_env(monkeypatch) -> None:

@@ -503,7 +503,11 @@ class AMRuntimeConflictPlayer(AMv020Player):
             diversity = float(
                 self.config.get("relevance_first_diversity", 0.0) or 0.0)
             if self.config.get("relevance_first_binding", False):
-                self.name = "AM runtime relevance bound"
+                self.name = (
+                    "AM runtime relevance bridge"
+                    if self.config.get("relevance_first_bridge", False)
+                    else "AM runtime relevance bound"
+                )
             else:
                 self.name = (
                     "AM runtime relevance diverse" if diversity > 0.0

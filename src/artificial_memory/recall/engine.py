@@ -80,6 +80,32 @@ _BINDING_STOPWORDS = frozenset(
     }
 )
 
+# One-hop bridge for chained questions (M17).
+#
+# An indirect question needs two facts that no single member answers: "which
+# city hosts the machine that runs project atlas's daily driver?" is answered by
+# the pair (atlas -> ripgrep) + (workstation in Porto runs ripgrep).  The second
+# fact names no project, so entity binding never promotes it; measured on the
+# product path it sits at L96-L156.  The bridge tier inserts that companion
+# fact directly behind the entity+attribute facts that share a distinctive term
+# with it.  Order only, at most two lines, membership unchanged.
+#
+# Two-character tool names (`fd`, `sd`, `xh`) are invisible to ``_terms`` (its
+# stemmer keeps tokens longer than two characters), so the bridge uses a
+# literal tokenisation instead: this is a membership test on a name, not
+# scoring, and the ranked half still uses the same scorer as recall.
+_BRIDGE_SPLIT = re.compile(r"[^a-z0-9+_.\-]+")
+_BRIDGE_LINKS = 2
+
+
+def literal_terms(text: str) -> set[str]:
+    """Lower-case tokens with punctuation removed, two characters or more."""
+    return {
+        token
+        for token in _BRIDGE_SPLIT.split(text.lower())
+        if len(token) >= 2 and token not in _BINDING_STOPWORDS
+    }
+
 
 def query_focus(query: str) -> tuple[set[str], set[str]]:
     """Return ``(entity_terms, attribute_terms)`` for a question.
@@ -335,6 +361,7 @@ class BasicRecallEngine:
         memories: list[Memory],
         diversity: float = 0.0,
         binding: bool = False,
+        bridge: bool = False,
     ) -> list[Memory]:
         """Public, side-effect-free relevance order for an existing list.
 
@@ -346,8 +373,9 @@ class BasicRecallEngine:
         ``binding`` applies the M16.1 entity/attribute gate described at module
         level: memories that carry the query's named entity are promoted, with
         those that also match an attribute term first; everything else keeps
-        recency order.  It takes precedence over ``diversity`` (the two are not
-        combined).
+        recency order.  ``bridge`` (only meaningful with ``binding``) inserts up
+        to two project-less facts that share a distinctive term with those
+        binders, which is what a chained question needs.
 
         ``diversity`` (> 0) applies the MMR guard described at module level:
         relevance still decides the first pick, and every later pick pays a
@@ -355,21 +383,26 @@ class BasicRecallEngine:
         returned list is a permutation of ``memories``; nothing is dropped.
         """
         if binding:
-            return self._bind_order(query, memories)
+            return self._bind_order(query, memories, bridge=bridge)
         ranked = self._rank_memories(query, memories)
         if diversity <= 0.0 or len(ranked) < 3:
             return ranked
         return self._diversify(ranked, diversity)
 
-    def _bind_order(self, query: str, memories: list[Memory]) -> list[Memory]:
+    def _bind_order(
+        self, query: str, memories: list[Memory], bridge: bool = False
+    ) -> list[Memory]:
         """Promote binders in two tiers; keep everything else recency-first.
 
         Tier A (entity + attribute) leads by relevance -- that is the M16 gain.
         Tier B (entity only) follows, so same-subject context still reaches the
-        budget for abstraction and abstention questions.  The remaining
-        memories keep the caller's original order, which is the recency arm the
-        abstention behaviour was measured on.  Nothing is dropped, so a caller
-        that ignores order is unaffected.
+        budget for abstraction and abstention questions.  With ``bridge``, up to
+        two project-less facts that share a distinctive term with a tier-A fact
+        sit between the tiers (M17): a chained answer needs the companion fact,
+        which the entity tier cannot promote.  The remaining memories keep the
+        caller's original order, which is the recency arm the abstention
+        behaviour was measured on.  Nothing is dropped, so a caller that ignores
+        order is unaffected.
         """
         entity, attribute = query_focus(query)
         if not entity:
@@ -415,7 +448,62 @@ class BasicRecallEngine:
             if entity_ok(m) and not attribute_ok(m)
         ]
         rest = [m for m in memories if not entity_ok(m)]
-        return strong + weak + rest
+
+        links: list[Memory] = []
+        if bridge and strong:
+            links = self._bridge_links(query, memories, strong, entity)
+            if links:
+                linked = {id(memory) for memory in links}
+                rest = [m for m in rest if id(m) not in linked]
+        # The bridge belongs with the fact it bridges from: right behind the
+        # top-ranked binder, not behind every binder.
+        return strong[:1] + links + strong[1:] + weak + rest
+
+    def _bridge_links(
+        self,
+        query: str,
+        memories: list[Memory],
+        seeds: list[Memory],
+        entity: set[str],
+    ) -> list[Memory]:
+        """Project-less companions of the tier-A facts, best first (max 2).
+
+        A chained question's second fact (``Porto ... ripgrep``) names no
+        project, so the entity tiers cannot promote it.  It is admitted only
+        when it shares a *distinctive* literal term with a tier-A fact: a term
+        the question does not ask for, that at least one other memory uses, and
+        that no more than ~5% of the pool uses.  Ranking is by summed IDF of the
+        shared terms, so a rare tool name beats a template word.
+        """
+        query_terms = literal_terms(query)
+        doc_terms = [literal_terms(memory.content) for memory in memories]
+        frequency: Counter[str] = Counter()
+        for terms in doc_terms:
+            frequency.update(terms)
+        cap = max(4, len(memories) // 20)
+        candidates = {
+            term
+            for seed in seeds
+            for term in literal_terms(seed.content) - query_terms
+            if 2 <= frequency[term] <= cap
+        }
+        if not candidates:
+            return []
+
+        scored: list[tuple[float, Memory]] = []
+        for memory, terms in zip(memories, doc_terms):
+            if project_subjects(memory.content):
+                continue
+            if entity <= terms:
+                # Already reachable through the entity tier.
+                continue
+            shared = terms & candidates
+            if not shared:
+                continue
+            weight = sum(math.log(len(memories) / frequency[term]) for term in shared)
+            scored.append((weight, memory))
+        scored.sort(key=lambda item: item[0], reverse=True)
+        return [memory for _weight, memory in scored[:_BRIDGE_LINKS]]
 
     def _diversify(self, ranked: list[Memory], diversity: float) -> list[Memory]:
         """Maximal marginal relevance over the head, stable tail unchanged."""

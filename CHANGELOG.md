@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Experimental one-hop bridge for chained questions (default off).**
+  `relevance_first_bridge` (`LETHE_RELEVANCE_FIRST_BRIDGE`, inert without
+  `relevance_first_binding`) is the M17 follow-up to the binding arm's only
+  measured cost. An indirect answer needs two facts -- "project delta's daily
+  driver is X" + "the workstation in <city> runs X" -- and the second names no
+  project, so entity binding demoted it to L96-L156. The bridge inserts up to
+  two project-less companions directly behind the top binder; admission
+  requires a shared *distinctive* literal (not in the question, df between 2
+  and `max(4, N//20)`, ranked by summed IDF), and a literal tokenisation makes
+  two-character tool names (`fd`, `sd`, `xh`) visible to that test. Order only:
+  membership and context tokens are unchanged. 0-LLM: companion promoted
+  **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean **L4.4**) with the abstention,
+  distractor, knowledge, and reflection signals bit-identical to `bound`.
+  Paired 100-question arena-3 reader E2E: `indirect_recall` **5% -> 95%**
+  (+19 / -1), overall **60.0% -> 78.0%** (95% CI [+10.0, +26.0], McNemar
+  p=4.0e-05), and the other four categories have **zero discordant pairs**.
+  The knob stays opt-in; the default-flip gate is now packaging plus the
+  unspent 553-question holdout, not indirect recall.
 - **Experimental entity/attribute binding for relevance-first allocation (default
   off).** `relevance_first_binding` (`LETHE_RELEVANCE_FIRST_BINDING`) is the
   M16.1 follow-up to the measured abstention cost of relevance-first retrieval.

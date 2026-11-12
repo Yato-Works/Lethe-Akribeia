@@ -1,0 +1,5 @@
+player,question_count,pass_count,partial_count,fail_count,false_positive_count,answer_accuracy,partial_rate,false_positive_rate,forbidden_violation_rate,mean_ground_truth_coverage,mean_score,abstention_accuracy,abstention_question_count,mean_score_consistency
+AM runtime,100,48,0,46,6,0.48,0.0,0.06,0.05,0.55,0.48,0.7,20,1.0
+AM runtime relevance,100,44,0,46,10,0.44,0.0,0.1,0.08,0.55,0.44,0.5,20,1.0
+AM runtime relevance bound,100,60,0,40,0,0.6,0.0,0.0,0.0,0.6,0.6,1.0,20,1.0
+AM runtime relevance bridge,100,78,0,22,0,0.78,0.0,0.0,0.0,0.78,0.78,1.0,20,1.0

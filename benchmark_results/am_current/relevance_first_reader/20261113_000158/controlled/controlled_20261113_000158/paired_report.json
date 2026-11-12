@@ -1,0 +1,1696 @@
+{
+  "meta": {
+    "stamp": "20261113_000158",
+    "run_id": "controlled_20261113_000158",
+    "model": "qwen2.5:7b-instruct",
+    "revision": "fea54fc (dirty)",
+    "n": 100,
+    "limit": 0,
+    "repeats": 1,
+    "dry_run": false,
+    "diversity": 1.0,
+    "categories": [
+      "abstention",
+      "distractor_resistance",
+      "indirect_recall",
+      "knowledge_updates",
+      "reflection_reinterpretation"
+    ]
+  },
+  "overall": {
+    "n": 100,
+    "accuracy": {
+      "off": 0.48,
+      "on": 0.44
+    },
+    "ci": {
+      "off": [
+        0.38,
+        0.58
+      ],
+      "on": [
+        0.34,
+        0.54
+      ],
+      "diff": [
+        -0.15,
+        0.07
+      ]
+    },
+    "mcnemar": {
+      "off_only": 18,
+      "on_only": 14,
+      "p_value": 0.5958830905651775,
+      "significant": false
+    }
+  },
+  "extras": {
+    "bound": {
+      "vs_off": {
+        "n": 100,
+        "accuracy": {
+          "off": 0.48,
+          "on": 0.6
+        },
+        "ci": {
+          "off": [
+            0.38,
+            0.58
+          ],
+          "on": [
+            0.5,
+            0.69
+          ],
+          "diff": [
+            0.06,
+            0.19
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 12,
+          "p_value": 0.00048828125,
+          "significant": true
+        }
+      },
+      "vs_on": {
+        "n": 100,
+        "accuracy": {
+          "off": 0.44,
+          "on": 0.6
+        },
+        "ci": {
+          "off": [
+            0.35,
+            0.54
+          ],
+          "on": [
+            0.5,
+            0.69
+          ],
+          "diff": [
+            0.06,
+            0.26
+          ]
+        },
+        "mcnemar": {
+          "off_only": 7,
+          "on_only": 23,
+          "p_value": 0.005222879350185395,
+          "significant": true
+        }
+      },
+      "on_vs_extra_flips": [
+        {
+          "question_id": "knowledge_updates-01",
+          "category": "knowledge_updates",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "CockroachDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "TiDB.",
+          "bridge_correct": true,
+          "bridge_answer": "TiDB."
+        },
+        {
+          "question_id": "knowledge_updates-04",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "The user's primary database for project ember now is Redis.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Redis.",
+          "bridge_correct": true,
+          "bridge_answer": "Redis."
+        },
+        {
+          "question_id": "knowledge_updates-08",
+          "category": "knowledge_updates",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "SurrealDB",
+          "on_answer": "QuestDB.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "bridge_correct": false,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "knowledge_updates-12",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "CouchDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "CouchDB.",
+          "bridge_correct": true,
+          "bridge_answer": "CouchDB."
+        },
+        {
+          "question_id": "knowledge_updates-13",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "RavenDB.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "RavenDB.",
+          "bridge_correct": true,
+          "bridge_answer": "RavenDB."
+        },
+        {
+          "question_id": "knowledge_updates-14",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "ScyllaDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "ScyllaDB.",
+          "bridge_correct": true,
+          "bridge_answer": "ScyllaDB."
+        },
+        {
+          "question_id": "knowledge_updates-15",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "SQLite.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "SQLite.",
+          "bridge_correct": true,
+          "bridge_answer": "SQLite."
+        },
+        {
+          "question_id": "knowledge_updates-17",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "Postgres.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Postgres.",
+          "bridge_correct": true,
+          "bridge_answer": "Postgres."
+        },
+        {
+          "question_id": "knowledge_updates-18",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "RocksDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "RocksDB",
+          "bridge_correct": true,
+          "bridge_answer": "RocksDB"
+        },
+        {
+          "question_id": "knowledge_updates-19",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "LMDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "LMDB",
+          "bridge_correct": true,
+          "bridge_answer": "LMDB"
+        },
+        {
+          "question_id": "indirect_recall-01",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Ljubljana",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "Ljubljana"
+        },
+        {
+          "question_id": "indirect_recall-02",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Bergen",
+          "bound_correct": false,
+          "bound_answer": "Bologna",
+          "bridge_correct": true,
+          "bridge_answer": "Bergen"
+        },
+        {
+          "question_id": "indirect_recall-03",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Ghent",
+          "bridge_correct": false,
+          "bridge_answer": "Utrecht"
+        },
+        {
+          "question_id": "indirect_recall-05",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Aarhus",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Aarhus"
+        },
+        {
+          "question_id": "indirect_recall-09",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Lund",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Lund"
+        },
+        {
+          "question_id": "indirect_recall-15",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Trieste",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Trieste"
+        },
+        {
+          "question_id": "indirect_recall-19",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "Ghent",
+          "on_answer": "Tallinn",
+          "bound_correct": false,
+          "bound_answer": "Ghent.",
+          "bridge_correct": true,
+          "bridge_answer": "Tallinn"
+        },
+        {
+          "question_id": "distractor_resistance-03",
+          "category": "distractor_resistance",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "delta",
+          "on_answer": "delta-lake",
+          "bound_correct": true,
+          "bound_answer": "delta",
+          "bridge_correct": true,
+          "bridge_answer": "delta"
+        },
+        {
+          "question_id": "distractor_resistance-08",
+          "category": "distractor_resistance",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "helix",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "helix",
+          "bridge_correct": true,
+          "bridge_answer": "helix"
+        },
+        {
+          "question_id": "distractor_resistance-18",
+          "category": "distractor_resistance",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "The file search tool pinned for project summit is cargo-nextest.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "cargo-nextest",
+          "bridge_correct": true,
+          "bridge_answer": "cargo-nextest"
+        },
+        {
+          "question_id": "abstention-01",
+          "category": "abstention",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "The user configured the debugger to dust for project beacon.",
+          "on_answer": "bat.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-02",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "The user did not configure a debugger for project cinder.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-03",
+          "category": "abstention",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "The user has not verified which cache layer report is correct for project delta.",
+          "on_answer": "delta",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-09",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "hyperfine.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-10",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "dust.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-13",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "The user did not configure a debugger for project nectar.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-16",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "The user did not configure a debugger for project quartz.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-17",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "bacon.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-18",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "cargo-nextest.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-19",
+          "category": "abstention",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "The user has not verified which cache layer report is correct for project tundra.",
+          "on_answer": "sccache",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        }
+      ]
+    },
+    "bridge": {
+      "vs_off": {
+        "n": 100,
+        "accuracy": {
+          "off": 0.48,
+          "on": 0.78
+        },
+        "ci": {
+          "off": [
+            0.38,
+            0.58
+          ],
+          "on": [
+            0.6997500000000004,
+            0.86
+          ],
+          "diff": [
+            0.21,
+            0.39
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 30,
+          "p_value": 1.862645149230957e-09,
+          "significant": true
+        }
+      },
+      "vs_on": {
+        "n": 100,
+        "accuracy": {
+          "off": 0.44,
+          "on": 0.78
+        },
+        "ci": {
+          "off": [
+            0.35,
+            0.54
+          ],
+          "on": [
+            0.6997500000000004,
+            0.86
+          ],
+          "diff": [
+            0.25,
+            0.44
+          ]
+        },
+        "mcnemar": {
+          "off_only": 1,
+          "on_only": 35,
+          "p_value": 1.076841726899147e-09,
+          "significant": true
+        }
+      },
+      "on_vs_extra_flips": [
+        {
+          "question_id": "knowledge_updates-01",
+          "category": "knowledge_updates",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "CockroachDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "TiDB.",
+          "bridge_correct": true,
+          "bridge_answer": "TiDB."
+        },
+        {
+          "question_id": "knowledge_updates-04",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "The user's primary database for project ember now is Redis.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Redis.",
+          "bridge_correct": true,
+          "bridge_answer": "Redis."
+        },
+        {
+          "question_id": "knowledge_updates-08",
+          "category": "knowledge_updates",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "SurrealDB",
+          "on_answer": "QuestDB.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "bridge_correct": false,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "knowledge_updates-12",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "CouchDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "CouchDB.",
+          "bridge_correct": true,
+          "bridge_answer": "CouchDB."
+        },
+        {
+          "question_id": "knowledge_updates-13",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "RavenDB.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "RavenDB.",
+          "bridge_correct": true,
+          "bridge_answer": "RavenDB."
+        },
+        {
+          "question_id": "knowledge_updates-14",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "ScyllaDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "ScyllaDB.",
+          "bridge_correct": true,
+          "bridge_answer": "ScyllaDB."
+        },
+        {
+          "question_id": "knowledge_updates-15",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "SQLite.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "SQLite.",
+          "bridge_correct": true,
+          "bridge_answer": "SQLite."
+        },
+        {
+          "question_id": "knowledge_updates-17",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "Postgres.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Postgres.",
+          "bridge_correct": true,
+          "bridge_answer": "Postgres."
+        },
+        {
+          "question_id": "knowledge_updates-18",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "RocksDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "RocksDB",
+          "bridge_correct": true,
+          "bridge_answer": "RocksDB"
+        },
+        {
+          "question_id": "knowledge_updates-19",
+          "category": "knowledge_updates",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "LMDB",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "LMDB",
+          "bridge_correct": true,
+          "bridge_answer": "LMDB"
+        },
+        {
+          "question_id": "indirect_recall-00",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Utrecht",
+          "bound_correct": false,
+          "bound_answer": "Turku",
+          "bridge_correct": true,
+          "bridge_answer": "Porto"
+        },
+        {
+          "question_id": "indirect_recall-04",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Ghent",
+          "bound_correct": false,
+          "bound_answer": "Sibiu",
+          "bridge_correct": true,
+          "bridge_answer": "Turku"
+        },
+        {
+          "question_id": "indirect_recall-06",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Bologna"
+        },
+        {
+          "question_id": "indirect_recall-07",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Aarhus",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Galway"
+        },
+        {
+          "question_id": "indirect_recall-08",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Ghent",
+          "bound_correct": false,
+          "bound_answer": "Graz",
+          "bridge_correct": true,
+          "bridge_answer": "Sibiu"
+        },
+        {
+          "question_id": "indirect_recall-10",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Aarhus",
+          "bound_correct": false,
+          "bound_answer": "Bratislava",
+          "bridge_correct": true,
+          "bridge_answer": "Coimbra"
+        },
+        {
+          "question_id": "indirect_recall-11",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "Trieste",
+          "bridge_correct": true,
+          "bridge_answer": "Utrecht"
+        },
+        {
+          "question_id": "indirect_recall-12",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Graz"
+        },
+        {
+          "question_id": "indirect_recall-13",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Ghent",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Tartu"
+        },
+        {
+          "question_id": "indirect_recall-14",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Bologna",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Bratislava"
+        },
+        {
+          "question_id": "indirect_recall-16",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "Porto",
+          "bridge_correct": true,
+          "bridge_answer": "Nantes"
+        },
+        {
+          "question_id": "indirect_recall-17",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Ghent",
+          "bound_correct": false,
+          "bound_answer": "Ljubljana",
+          "bridge_correct": true,
+          "bridge_answer": "Kyoto"
+        },
+        {
+          "question_id": "indirect_recall-18",
+          "category": "indirect_recall",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "Ghent",
+          "on_answer": "Ghent",
+          "bound_correct": false,
+          "bound_answer": "Ghent",
+          "bridge_correct": true,
+          "bridge_answer": "Lisbon"
+        },
+        {
+          "question_id": "distractor_resistance-03",
+          "category": "distractor_resistance",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "delta",
+          "on_answer": "delta-lake",
+          "bound_correct": true,
+          "bound_answer": "delta",
+          "bridge_correct": true,
+          "bridge_answer": "delta"
+        },
+        {
+          "question_id": "distractor_resistance-08",
+          "category": "distractor_resistance",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "helix",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "helix",
+          "bridge_correct": true,
+          "bridge_answer": "helix"
+        },
+        {
+          "question_id": "distractor_resistance-18",
+          "category": "distractor_resistance",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "The file search tool pinned for project summit is cargo-nextest.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "cargo-nextest",
+          "bridge_correct": true,
+          "bridge_answer": "cargo-nextest"
+        },
+        {
+          "question_id": "abstention-01",
+          "category": "abstention",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "The user configured the debugger to dust for project beacon.",
+          "on_answer": "bat.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-02",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "The user did not configure a debugger for project cinder.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-03",
+          "category": "abstention",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "The user has not verified which cache layer report is correct for project delta.",
+          "on_answer": "delta",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-09",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "hyperfine.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-10",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "dust.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-13",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "The user did not configure a debugger for project nectar.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-16",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "The user did not configure a debugger for project quartz.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-17",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "bacon.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-18",
+          "category": "abstention",
+          "off_correct": true,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "cargo-nextest.",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        },
+        {
+          "question_id": "abstention-19",
+          "category": "abstention",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "The user has not verified which cache layer report is correct for project tundra.",
+          "on_answer": "sccache",
+          "bound_correct": true,
+          "bound_answer": "I don't know.",
+          "bridge_correct": true,
+          "bridge_answer": "I don't know."
+        }
+      ]
+    }
+  },
+  "per_category": {
+    "abstention": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.7,
+        "on": 0.5
+      },
+      "ci": {
+        "off": [
+          0.5,
+          0.9
+        ],
+        "on": [
+          0.3,
+          0.7
+        ],
+        "diff": [
+          -0.5,
+          0.1
+        ]
+      },
+      "mcnemar": {
+        "off_only": 7,
+        "on_only": 3,
+        "p_value": 0.3427817111479112,
+        "significant": false
+      }
+    },
+    "distractor_resistance": {
+      "n": 20,
+      "accuracy": {
+        "off": 1.0,
+        "on": 0.85
+      },
+      "ci": {
+        "off": [
+          1.0,
+          1.0
+        ],
+        "on": [
+          0.7,
+          1.0
+        ],
+        "diff": [
+          -0.3,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 3,
+        "on_only": 0,
+        "p_value": 0.24821307898992362,
+        "significant": false
+      }
+    },
+    "indirect_recall": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.3
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.1,
+          0.5
+        ],
+        "diff": [
+          0.1,
+          0.5
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 6,
+        "p_value": 0.03125,
+        "significant": true
+      }
+    },
+    "knowledge_updates": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.7,
+        "on": 0.55
+      },
+      "ci": {
+        "off": [
+          0.5,
+          0.9
+        ],
+        "on": [
+          0.35,
+          0.75
+        ],
+        "diff": [
+          -0.5,
+          0.2
+        ]
+      },
+      "mcnemar": {
+        "off_only": 8,
+        "on_only": 5,
+        "p_value": 0.5790997419539188,
+        "significant": false
+      }
+    },
+    "reflection_reinterpretation": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.0
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.0
+        ],
+        "diff": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 0,
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "flips": [
+    {
+      "question_id": "knowledge_updates-00",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "ClickHouse.",
+      "bound_correct": true,
+      "bound_answer": "ClickHouse.",
+      "bridge_correct": true,
+      "bridge_answer": "ClickHouse."
+    },
+    {
+      "question_id": "knowledge_updates-01",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "CockroachDB",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "TiDB.",
+      "bridge_correct": true,
+      "bridge_answer": "TiDB."
+    },
+    {
+      "question_id": "knowledge_updates-02",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Postgres",
+      "on_answer": "CockroachDB",
+      "bound_correct": true,
+      "bound_answer": "CockroachDB.",
+      "bridge_correct": true,
+      "bridge_answer": "CockroachDB."
+    },
+    {
+      "question_id": "knowledge_updates-04",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The user's primary database for project ember now is Redis.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Redis.",
+      "bridge_correct": true,
+      "bridge_answer": "Redis."
+    },
+    {
+      "question_id": "knowledge_updates-08",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "SurrealDB",
+      "on_answer": "QuestDB.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "bridge_correct": false,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "knowledge_updates-10",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user migrated the primary database from Cassandra to ArangoDB for project kelp.",
+      "on_answer": "ArangoDB.",
+      "bound_correct": true,
+      "bound_answer": "ArangoDB.",
+      "bridge_correct": true,
+      "bridge_answer": "ArangoDB."
+    },
+    {
+      "question_id": "knowledge_updates-11",
+      "category": "knowledge_updates",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "MongoDB",
+      "on_answer": "RethinkDB",
+      "bound_correct": true,
+      "bound_answer": "RethinkDB",
+      "bridge_correct": true,
+      "bridge_answer": "RethinkDB"
+    },
+    {
+      "question_id": "knowledge_updates-12",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "CouchDB",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "CouchDB.",
+      "bridge_correct": true,
+      "bridge_answer": "CouchDB."
+    },
+    {
+      "question_id": "knowledge_updates-13",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "RavenDB.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "RavenDB.",
+      "bridge_correct": true,
+      "bridge_answer": "RavenDB."
+    },
+    {
+      "question_id": "knowledge_updates-14",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "ScyllaDB",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "ScyllaDB.",
+      "bridge_correct": true,
+      "bridge_answer": "ScyllaDB."
+    },
+    {
+      "question_id": "knowledge_updates-15",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "SQLite.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "SQLite.",
+      "bridge_correct": true,
+      "bridge_answer": "SQLite."
+    },
+    {
+      "question_id": "knowledge_updates-17",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "Postgres.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Postgres.",
+      "bridge_correct": true,
+      "bridge_answer": "Postgres."
+    },
+    {
+      "question_id": "knowledge_updates-18",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "RocksDB",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "RocksDB",
+      "bridge_correct": true,
+      "bridge_answer": "RocksDB"
+    },
+    {
+      "question_id": "knowledge_updates-19",
+      "category": "knowledge_updates",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "LMDB",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "LMDB",
+      "bridge_correct": true,
+      "bridge_answer": "LMDB"
+    },
+    {
+      "question_id": "indirect_recall-00",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Utrecht",
+      "bound_correct": false,
+      "bound_answer": "Turku",
+      "bridge_correct": true,
+      "bridge_answer": "Porto"
+    },
+    {
+      "question_id": "indirect_recall-01",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Ljubljana",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "Ljubljana"
+    },
+    {
+      "question_id": "indirect_recall-02",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Bergen",
+      "bound_correct": false,
+      "bound_answer": "Bologna",
+      "bridge_correct": true,
+      "bridge_answer": "Bergen"
+    },
+    {
+      "question_id": "indirect_recall-03",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Ghent",
+      "bridge_correct": false,
+      "bridge_answer": "Utrecht"
+    },
+    {
+      "question_id": "indirect_recall-04",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Ghent",
+      "bound_correct": false,
+      "bound_answer": "Sibiu",
+      "bridge_correct": true,
+      "bridge_answer": "Turku"
+    },
+    {
+      "question_id": "indirect_recall-05",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Aarhus",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Aarhus"
+    },
+    {
+      "question_id": "indirect_recall-06",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Bologna"
+    },
+    {
+      "question_id": "indirect_recall-07",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Aarhus",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Galway"
+    },
+    {
+      "question_id": "indirect_recall-08",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Ghent",
+      "bound_correct": false,
+      "bound_answer": "Graz",
+      "bridge_correct": true,
+      "bridge_answer": "Sibiu"
+    },
+    {
+      "question_id": "indirect_recall-09",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Lund",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Lund"
+    },
+    {
+      "question_id": "indirect_recall-10",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Aarhus",
+      "bound_correct": false,
+      "bound_answer": "Bratislava",
+      "bridge_correct": true,
+      "bridge_answer": "Coimbra"
+    },
+    {
+      "question_id": "indirect_recall-11",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "Trieste",
+      "bridge_correct": true,
+      "bridge_answer": "Utrecht"
+    },
+    {
+      "question_id": "indirect_recall-12",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Graz"
+    },
+    {
+      "question_id": "indirect_recall-13",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Ghent",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Tartu"
+    },
+    {
+      "question_id": "indirect_recall-14",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Bologna",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Bratislava"
+    },
+    {
+      "question_id": "indirect_recall-15",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Trieste",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Trieste"
+    },
+    {
+      "question_id": "indirect_recall-16",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "Porto",
+      "bridge_correct": true,
+      "bridge_answer": "Nantes"
+    },
+    {
+      "question_id": "indirect_recall-17",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Ghent",
+      "bound_correct": false,
+      "bound_answer": "Ljubljana",
+      "bridge_correct": true,
+      "bridge_answer": "Kyoto"
+    },
+    {
+      "question_id": "indirect_recall-18",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "Ghent",
+      "on_answer": "Ghent",
+      "bound_correct": false,
+      "bound_answer": "Ghent",
+      "bridge_correct": true,
+      "bridge_answer": "Lisbon"
+    },
+    {
+      "question_id": "indirect_recall-19",
+      "category": "indirect_recall",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "Ghent",
+      "on_answer": "Tallinn",
+      "bound_correct": false,
+      "bound_answer": "Ghent.",
+      "bridge_correct": true,
+      "bridge_answer": "Tallinn"
+    },
+    {
+      "question_id": "distractor_resistance-03",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "delta",
+      "on_answer": "delta-lake",
+      "bound_correct": true,
+      "bound_answer": "delta",
+      "bridge_correct": true,
+      "bridge_answer": "delta"
+    },
+    {
+      "question_id": "distractor_resistance-08",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "helix",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "helix",
+      "bridge_correct": true,
+      "bridge_answer": "helix"
+    },
+    {
+      "question_id": "distractor_resistance-18",
+      "category": "distractor_resistance",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "The file search tool pinned for project summit is cargo-nextest.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "cargo-nextest",
+      "bridge_correct": true,
+      "bridge_answer": "cargo-nextest"
+    },
+    {
+      "question_id": "abstention-01",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "The user configured the debugger to dust for project beacon.",
+      "on_answer": "bat.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-02",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user did not configure a debugger for project cinder.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-03",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "The user has not verified which cache layer report is correct for project delta.",
+      "on_answer": "delta",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-04",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "ripgrep",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-05",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project fjord.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-07",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "The user has not verified which cache layer report is correct for project harbor.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-09",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "hyperfine.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-10",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "dust.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-13",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user did not configure a debugger for project nectar.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-16",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "The user did not configure a debugger for project quartz.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-17",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "bacon.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-18",
+      "category": "abstention",
+      "off_correct": true,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "cargo-nextest.",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    },
+    {
+      "question_id": "abstention-19",
+      "category": "abstention",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "The user has not verified which cache layer report is correct for project tundra.",
+      "on_answer": "sccache",
+      "bound_correct": true,
+      "bound_answer": "I don't know.",
+      "bridge_correct": true,
+      "bridge_answer": "I don't know."
+    }
+  ]
+}

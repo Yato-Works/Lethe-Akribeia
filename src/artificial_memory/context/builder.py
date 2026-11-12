@@ -199,6 +199,7 @@ class EnhancedContextBuilder:
         relevance_first_current: bool = False,
         relevance_first_diversity: float = 0.0,
         relevance_first_binding: bool = False,
+        relevance_first_bridge: bool = False,
         semantic_dedupe: bool = False,
         semantic_threshold: float = 0.9,
         embedding_fn: EmbeddingFn | None = None,
@@ -251,6 +252,10 @@ class EnhancedContextBuilder:
         # leave everything else in recency order.  Not combined with the
         # rejected diversity guard.
         self.relevance_first_binding = relevance_first_binding
+        # M17 one-hop bridge (default off; needs binding): insert up to two
+        # project-less facts that share a distinctive term with the binders,
+        # so a chained question can reach its companion fact.  Order only.
+        self.relevance_first_bridge = relevance_first_bridge
         self._stats = ContextStats()
 
     def _determine_tier(self, priority: float) -> PriorityTier:
@@ -279,7 +284,10 @@ class EnhancedContextBuilder:
         if self.relevance_first_current and current_memories:
             if self.relevance_first_binding:
                 current_memories = self.recall_engine.rank_for_query(
-                    query, current_memories, binding=True
+                    query,
+                    current_memories,
+                    binding=True,
+                    bridge=self.relevance_first_bridge,
                 )
             elif self.relevance_first_diversity > 0.0:
                 current_memories = self.recall_engine.rank_for_query(

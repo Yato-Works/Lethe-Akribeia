@@ -1186,6 +1186,8 @@ class AMv020Player(ControlledPlayer, _SharedAnswerGeneration):
             # default.
             relevance_first_binding=bool(
                 (self.config or {}).get("relevance_first_binding", False)),
+            relevance_first_bridge=bool(
+                (self.config or {}).get("relevance_first_bridge", False)),
         ))
 
         start = time.perf_counter()

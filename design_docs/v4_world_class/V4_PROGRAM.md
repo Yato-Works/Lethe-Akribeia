@@ -1773,6 +1773,109 @@ in `context/builder.py`, `RuntimeConfig` (`LETHE_RELEVANCE_FIRST_BINDING`) and
 `am_current_player.py`, `p2_external_arena.py` and `audit_relevance_guard.py`;
 14 unit tests in `tests/unit/test_relevance_first_binding.py`.
 
+### 4.36 M17 one-hop bridge: indirect_recall 5% -> 95%, and the remaining wall is abstraction
+
+§4.35 closed with one measured cost: under binding, `indirect_recall` fell
+**30% -> 5%** against the plain relevance arm because an indirect answer's
+second fact names no project.  "In which city is the machine that runs project
+delta's daily driver located?" is answered by the pair (delta -> tool) +
+("the workstation in <city> is the only machine with <tool> installed"), and
+only the first line carries the entity, so the entity tiers demote the second.
+The 0-LLM shape audit already showed the mechanism: under `bound` the companion
+is present 20/20 but promoted only **1/20**; on the product path (fresh
+current pool per question) it is present 15/20 and sits at **L96-L156**, i.e.
+inside the budget but far behind the reader's attention.
+
+M17 changes order only. `rank_for_query(..., bridge=True)` (meaningful only
+with `binding`) inserts at most two project-less companions **directly behind
+the top binder**:
+
+* A companion is admitted only through a *distinctive* literal it shares with a
+  tier-A binder: not a word the question asks for, used by at least one other
+  memory, and used by no more than `max(4, N // 20)` of the pool (26 of 520 on
+  arena-3).  Template words (`daily`, `driver`, `workstation`, `install`, df
+  20-60) are therefore excluded, while a tool name (df 3-7) qualifies.
+* Ranking inside the companion set is summed IDF of the shared literals, so a
+  rare tool name outranks a template word.
+* Literal tokenisation (`literal_terms`, punctuation split, length >= 2) is
+  used for this membership test only.  `_terms` drops two-character tokens, so
+  the three questions whose tool is `fd`, `sd`, or `xh` would have no bridge at
+  all; scoring still uses the unchanged recall scorer.
+* Order is `strong[:1] + links + strong[1:] + weak + rest`.  Every earlier
+  measured property is preserved: tier A still leads, tier B still follows,
+  other entities keep recency order, and the returned list is a permutation of
+  the input.  Nothing is dropped.
+
+**0-LLM shape audit (arena-3, 200 questions, `bridge_audit_arena3.json`):**
+
+| signal | off | on | bound | bridge |
+|---|---:|---:|---:|---:|
+| indirect: companion present | 0/20 | 20/20 | **1/20** | **20/20** |
+| indirect: companion in top 10 | 0/20 | 1/20 | 1/20 | **19/20** |
+| indirect: mean companion position | -- | L197.4 | L4.0 | **L4.4** |
+| abstention: support line present / position | 0/20, -- | 20/20, L156.0 | 20/20, L0.0 | **20/20, L0.0** |
+| distractor: gold present / position | 18/20, L126.4 | 19/20, L0.0 | 20/20, L0.0 | **20/20, L0.0** |
+| knowledge: gold present / position | 19/20, L127.8 | 20/20, L0.0 | 20/20, L0.0 | **20/20, L0.0** |
+| reflection: all observations reached | 0/20 | 20/20 | 20/20 | **20/20** |
+| mean context tokens | 1265 | 1256 | 1251 | **1250** |
+
+The bridge recovers exactly the promoted membership binding lost (1/20 ->
+20/20) without moving any other signal: abstention, distractor, and knowledge
+positions are bit-identical to `bound`, and the context grows by zero tokens
+because the lines were already inside the budget.
+
+**Paired reader E2E, arena-3, 100 questions x 4 arms** (`qwen2.5:7b-instruct`,
+temp 0, seed 42, 2,000-token budget, run `20261113_000158`):
+
+| category | n | off | on | bound | bridge | bridge-only vs bound |
+|---|---:|---:|---:|---:|---:|---:|
+| abstention | 20 | 70% | 50% | 100% | **100%** | 0 |
+| distractor_resistance | 20 | 100% | 85% | 100% | **100%** | 0 |
+| indirect_recall | 20 | 0% | 30% | 5% | **95%** | **+19 / -1** |
+| knowledge_updates | 20 | 70% | 55% | 95% | **95%** | 0 |
+| reflection_reinterpretation | 20 | 0% | 0% | 0% | **0%** | 0 |
+| **overall** | **100** | **48.0%** | **44.0%** | **60.0%** | **78.0%** | **+18.0pp** |
+
+* bridge vs bound: **60.0% -> 78.0%**, diff 95% CI [+10.0, +26.0],
+  1 bound-only / 19 bridge-only, McNemar p=4.0e-05.
+* bridge vs off: **48.0% -> 78.0%**, diff 95% CI [+21.0, +39.0],
+  0 off-only / 30 bridge-only, McNemar p=1.9e-09.
+* The four non-indirect categories have **zero discordant pairs** against
+  `bound`: every flip in this run is an indirect question.  That is the
+  cleanest paired result in the program: one mechanism, one category, no
+  collateral movement.
+
+The single regression is `indirect_recall-03`, and it is a reader error rather
+than a retrieval error: arena-3 has a tool literally named `delta`, the same
+word as the project, and the model answered "Utrecht" (the other workstation
+line, at L4) although the correct companion ("The workstation in Ghent is the
+only machine with delta installed") was the **first line**.  The residual is
+recorded as 19/20, not repaired by widening the bridge: the companion was
+already at L0, and a second link cannot outrank the first.
+
+**Decision.**  The bridge is a documented **opt-in** knob
+(`LETHE_RELEVANCE_FIRST_BRIDGE`, default off, inert without binding).  It
+closes the `indirect_recall` cost that gated M16.2: against the on arm the
+category moves **30% -> 95%** with zero change anywhere else.  Flipping the
+default remains a Phase 5 release decision, but the gate is now packaging and
+the unspent 553-question holdout, not indirect recall.  Reflection stays
+**0/20 with evidence 20/20** on every arm, including bridge (mean observation
+position L50.2), so ordering cannot cross the abstraction step.  The next
+experiments are therefore reader synthesis (one generic composition
+instruction), the already-priced `conflict_surfacing` mechanism for
+contradiction, and a validity-window mechanism for temporal; none of them is a
+ranking change.
+
+Artifacts: `benchmark_results/am_current/bridge_audit_arena3.json` (0-LLM
+shape, off/on/bound/bridge) and the reader run
+`relevance_first_reader/20261113_000158`.  Code: `literal_terms`,
+`_bridge_links`, `_BRIDGE_LINKS` and `rank_for_query(..., bridge=)` in
+`recall/engine.py`; `relevance_first_bridge` in `context/builder.py`;
+`RuntimeConfig` (`LETHE_RELEVANCE_FIRST_BRIDGE`) and `players.py`; harness arm
+`bridge` in `scripts/benchmarks/paired_relevance_first.py`,
+`am_current_player.py`, `p2_external_arena.py` and `audit_relevance_guard.py`;
+10 unit tests in `tests/unit/test_relevance_first_bridge.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -1886,6 +1989,7 @@ engine rather than `AMv020Player`.
 | M15.3 | fill-mass ablation | query-unrelated recency fill measured, then removed | **INVERTED (measured complete): fill = 92% of a ~1270-token contradiction context, note at 93% position; ablation priced 0-LLM (reserved part byte-identical 20/20, 180/180 non-fired byte-identical, fired ctx 1270 -> 95 tokens); reader run 50q: conflict 42.0 (1/5) -> bare 40.0 (0/5) -- fill removal LOST the single conversion; fill presence is a necessary condition, not a burying mass； hypothesis axis measured against; next: reader register axis or bench pivot； bare knob stays OFF (do-not-enable)** (4.30) |
 | M16 | relevance-first current allocation | retain multi-session evidence without collateral | **RE-EXAMINED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20; arena-2 paired reader +10pp but its distractor -35pp was a construction confound (20/20 same-project contradictory pins). MMR diversity guard rejected (21.2% vs 41.2%, p=0.0052). Arena-3 repair removes the distractor cost (70% -> 65%, ns) but exposes abstention 90% -> 45% (p=0.0039, entity/attribute binding failures); keep default off. The binding follow-up (M16.1) fixes the abstention cost and wins +17pp overall (4.35)** (4.33, 4.34, 4.35) |
 | M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **MEASURED WIN (opt-in stays OFF; default flip deferred):** two-tier binding (A entity+attribute, B entity only, subject-slot match, adaptive attribute drop) on arena-3: 0-LLM abstention support line 20/20 at **L0** and near-miss L140; paired 200-question reader **43.0% -> 60.0%** (CI [+12.0, +22.5], 35 vs 1, p=1.1e-09), abstention **90% -> 95%** (was 40% for plain relevance), distractor 70% -> 100%, knowledge_updates 55% -> 100%, compression 45% -> 100%; 80-question replication **53.8% -> 73.8%** with 0 off-only flips, abstention **70% -> 100%**; only cost is indirect vs the on arm (30% -> 5%) (4.35) |
+| M17 | one-hop evidence bridge for chained questions | join the two facts an indirect answer needs without touching scoring | **MEASURED WIN (opt-in stays OFF):** project-less companion inserted directly behind the top binder via a shared distinctive literal (df cap `max(4, N//20)`, IDF ranking, literal tokenisation so `fd`/`sd`/`xh` are visible); membership and context tokens unchanged. 0-LLM: companion promoted **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean L4.4) with abstention/distractor/knowledge/reflection signals bit-identical to bound. Paired 100-question reader arena-3: indirect **5% -> 95%** (+19/-1), overall **60.0% -> 78.0%** (CI [+10.0, +26.0], p=4.0e-05), four other categories with **zero discordant pairs**. Default flip now gated on packaging + the unspent 553-question holdout, not on indirect (4.36) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the
