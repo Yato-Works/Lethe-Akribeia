@@ -1188,6 +1188,9 @@ class AMv020Player(ControlledPlayer, _SharedAnswerGeneration):
                 (self.config or {}).get("relevance_first_binding", False)),
             relevance_first_bridge=bool(
                 (self.config or {}).get("relevance_first_bridge", False)),
+            # M18: state-at-date note; off by default.
+            temporal_window=bool(
+                (self.config or {}).get("temporal_window", False)),
         ))
 
         start = time.perf_counter()

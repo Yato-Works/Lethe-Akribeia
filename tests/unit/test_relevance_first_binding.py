@@ -255,6 +255,30 @@ def test_arm_name_separates_the_bound_conflict_arm() -> None:
     assert len({combined.name, relevance_conflict.name, conflict.name}) == 3
 
 
+def test_arm_name_separates_the_temporal_and_provenance_arms() -> None:
+    """M18: the control (provenance only) and the note arm must differ."""
+    from am_current_player import AMRuntimeConflictPlayer
+
+    base = {
+        "relevance_first_current": True,
+        "relevance_first_binding": True,
+        "conflict_surfacing": False,
+    }
+    window = AMRuntimeConflictPlayer(
+        {**base, "provenance_days": True, "temporal_window": True},
+        answerer=None,
+    )
+    provenance = AMRuntimeConflictPlayer(
+        {**base, "provenance_days": True}, answerer=None,
+    )
+    bound = AMRuntimeConflictPlayer(dict(base), answerer=None)
+
+    assert window.name == "AM runtime relevance bound temporal"
+    assert provenance.name == "AM runtime relevance bound provenance"
+    assert bound.name == "AM runtime relevance bound"
+    assert len({window.name, provenance.name, bound.name}) == 3
+
+
 def test_abstention_near_miss_is_not_promoted() -> None:
     """Arena-3 regression: the decoy debugger never wins the queried entity.
 

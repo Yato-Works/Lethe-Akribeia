@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **State-at-date note for date-bearing questions (default off).**
+  `temporal_window` (`LETHE_TEMPORAL_WINDOW`) is the M18 mechanism for
+  `temporal_reasoning`, the category that stayed at 0-10% while both planted
+  assertions were already in the context with their dates. When the question
+  names an ISO date, the queried entity's dated assertions are ordered by
+  `valid_from` (when each was *reported*, which needs the `provenance_days`
+  ingest) and the one in force at that date is surfaced as a single NOTE line,
+  with the next dated report named as the change point. No temporal lexicon:
+  ordering is timestamp-only, and the note declines to fire when the stamps
+  cannot order the candidates, so it is inert on every other category. 0-LLM:
+  NOTE **20/20** on temporal, names the gold value **20/20**, **0/180**
+  elsewhere, contexts outside the category byte-identical to `bound`, tokens
+  1250 vs 1251. Paired three-repeat reader: temporal **10% -> 95%** (17 wins /
+  0 losses, McNemar p=1.5e-05; per-repeat 19/19/19 vs 3/2/3), against a
+  provenance-only control at 15%. Both knobs stay opt-in/off; the default-flip
+  gate remains packaging plus the unspent 553-question holdout.
 - **`boundc` measurement arm for conflict surfacing (harness only, no runtime
   change).** Pairs `relevance_first_binding` with `conflict_surfacing` under one
   identity (`AM runtime relevance bound conflict`) in the reader runner, the

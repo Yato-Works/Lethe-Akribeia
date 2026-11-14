@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "stamp": "20261114_234255",
+    "run_id": "controlled_20261114_234255",
+    "model": "qwen2.5:7b-instruct",
+    "revision": "b40bb63 (dirty)",
+    "n": 20,
+    "limit": 0,
+    "repeats": 3,
+    "dry_run": false,
+    "diversity": 1.0,
+    "categories": [
+      "temporal_reasoning"
+    ]
+  },
+  "overall": {
+    "n": 20,
+    "accuracy": {
+      "off": 0.0,
+      "on": 0.05
+    },
+    "ci": {
+      "off": [
+        0.0,
+        0.0
+      ],
+      "on": [
+        0.0,
+        0.15
+      ],
+      "diff": [
+        0.0,
+        0.15
+      ]
+    },
+    "mcnemar": {
+      "off_only": 0,
+      "on_only": 1,
+      "p_value": 1.0,
+      "significant": false
+    }
+  },
+  "extras": {
+    "bound": {
+      "vs_off": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.1
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.25
+          ],
+          "diff": [
+            0.0,
+            0.25
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 2,
+          "p_value": 0.47950012218695337,
+          "significant": false
+        }
+      },
+      "vs_on": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.05,
+          "on": 0.1
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.15
+          ],
+          "on": [
+            0.0,
+            0.25
+          ],
+          "diff": [
+            -0.1,
+            0.25
+          ]
+        },
+        "mcnemar": {
+          "off_only": 1,
+          "on_only": 2,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "on_vs_extra_flips": [
+        {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Tallinn"
+        },
+        {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Galway"
+        },
+        {
+          "question_id": "temporal_reasoning-16",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Tartu",
+          "bound_correct": false,
+          "bound_answer": "I don't know."
+        }
+      ]
+    }
+  },
+  "per_category": {
+    "temporal_reasoning": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.05
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.15
+        ],
+        "diff": [
+          0.0,
+          0.15
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 1,
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "flips": [
+    {
+      "question_id": "temporal_reasoning-02",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Tallinn"
+    },
+    {
+      "question_id": "temporal_reasoning-10",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Galway"
+    },
+    {
+      "question_id": "temporal_reasoning-16",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Tartu",
+      "bound_correct": false,
+      "bound_answer": "I don't know."
+    }
+  ]
+}

@@ -31,6 +31,13 @@ same questions with the same frozen reader:
              reserves one NOTE line naming both contested values and that the
              conflict is unverified ("AM runtime relevance bound conflict",
              ``conflict_surfacing`` / LETHE_CONFLICT_SURFACING)
+    boundp   bound plus data-backed timestamps (``provenance_days``), with no
+             note: the M18 control arm ("AM runtime relevance bound
+             provenance")
+    boundt   boundp plus the M18 state-at-date note: when the question names
+             an ISO date, one NOTE line states the entity's assertion in force
+             at that date ("AM runtime relevance bound temporal",
+             ``temporal_window`` / LETHE_TEMPORAL_WINDOW)
 
 All arms ingest the same scenarios into independent runtimes, so the only
 difference is the allocation order.  Scoring is the frozen, LLM-free scorer
@@ -83,6 +90,8 @@ DIVERSE_NAME = "AM runtime relevance diverse"
 BOUND_NAME = "AM runtime relevance bound"
 BRIDGE_NAME = "AM runtime relevance bridge"
 BOUNDC_NAME = "AM runtime relevance bound conflict"
+BOUNDP_NAME = "AM runtime relevance bound provenance"
+BOUNDT_NAME = "AM runtime relevance bound temporal"
 ARM_NAMES = {
     "off": OFF_NAME,
     "on": ON_NAME,
@@ -90,6 +99,8 @@ ARM_NAMES = {
     "bound": BOUND_NAME,
     "bridge": BRIDGE_NAME,
     "boundc": BOUNDC_NAME,
+    "boundp": BOUNDP_NAME,
+    "boundt": BOUNDT_NAME,
 }
 # Optional third-arm columns, in report order.
 EXTRA_ARMS = (
@@ -97,6 +108,8 @@ EXTRA_ARMS = (
     ("bound", "bound"),
     ("bridge", "bridge"),
     ("boundc", "bound+conflict"),
+    ("boundp", "bound+prov"),
+    ("boundt", "bound+window"),
 )
 
 
@@ -178,6 +191,32 @@ def _make_players(
         },
         answerer=answerer,
     )
+    # M18 temporal pricing: boundp is the provenance control (data-backed
+    # valid_from, no note) and boundt adds the state-at-date note, so the
+    # difference between them is the note alone rather than the timestamps.
+    boundp = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+            "relevance_first_binding": True,
+            "provenance_days": True,
+        },
+        answerer=answerer,
+    )
+    boundt = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+            "relevance_first_binding": True,
+            "provenance_days": True,
+            "temporal_window": True,
+        },
+        answerer=answerer,
+    )
     # Fail loudly if a future naming change collapses the arms into one key.
     assert off.name == OFF_NAME, off.name
     assert on.name == ON_NAME, on.name
@@ -185,6 +224,8 @@ def _make_players(
     assert bound.name == BOUND_NAME, bound.name
     assert bridge.name == BRIDGE_NAME, bridge.name
     assert boundc.name == BOUNDC_NAME, boundc.name
+    assert boundp.name == BOUNDP_NAME, boundp.name
+    assert boundt.name == BOUNDT_NAME, boundt.name
     players = {
         "off": off,
         "on": on,
@@ -192,12 +233,15 @@ def _make_players(
         "bound": bound,
         "bridge": bridge,
         "boundc": boundc,
+        "boundp": boundp,
+        "boundt": boundt,
     }
     if arms is None:
         return list(players.values())
     return [
         players[arm]
-        for arm in ("off", "on", "diverse", "bound", "bridge", "boundc")
+        for arm in ("off", "on", "diverse", "bound", "bridge", "boundc",
+                    "boundp", "boundt")
         if arm in arms
     ]
 
@@ -454,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--diversity", type=float, default=1.0,
                         help="MMR penalty for the guarded arm (default 1.0)")
     parser.add_argument("--arms", default="off,on,diverse",
-                        help="comma-separated arms: off,on,diverse,bound,bridge,boundc "
+                        help="comma-separated arms: off,on,diverse,bound,bridge,boundc,boundp,boundt "
                              "(default: off,on,diverse)")
     parser.add_argument("--dry-run", action="store_true",
                         help="no LLM: deterministic abstention answers (wiring only)")
@@ -463,7 +507,8 @@ def main(argv: list[str] | None = None) -> int:
 
     categories = {c.strip() for c in args.category.split(",") if c.strip()}
     arms = {a.strip() for a in args.arms.split(",") if a.strip()}
-    unknown = arms - {"off", "on", "diverse", "bound", "bridge", "boundc"}
+    unknown = arms - {"off", "on", "diverse", "bound", "bridge", "boundc",
+                      "boundp", "boundt"}
     if unknown:
         print(f"error: unknown arms {sorted(unknown)}")
         return 2

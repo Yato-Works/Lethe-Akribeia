@@ -200,6 +200,7 @@ class EnhancedContextBuilder:
         relevance_first_diversity: float = 0.0,
         relevance_first_binding: bool = False,
         relevance_first_bridge: bool = False,
+        temporal_window: bool = False,
         semantic_dedupe: bool = False,
         semantic_threshold: float = 0.9,
         embedding_fn: EmbeddingFn | None = None,
@@ -256,6 +257,12 @@ class EnhancedContextBuilder:
         # project-less facts that share a distinctive term with the binders,
         # so a chained question can reach its companion fact.  Order only.
         self.relevance_first_bridge = relevance_first_bridge
+        # M18 state-at-date note (default off): when the question names an ISO
+        # date, the entity's dated assertions are ordered by when they were
+        # reported and the one in force at that date is surfaced as a NOTE.
+        # Inert without date-bearing questions (0/180 on the other categories)
+        # and inert when provenance cannot order the candidates.
+        self.temporal_window = temporal_window
         self._stats = ContextStats()
 
     def _determine_tier(self, priority: float) -> PriorityTier:
@@ -359,6 +366,16 @@ class EnhancedContextBuilder:
         conflict_reserved = False
         if self.conflict_surfacing and current_memories:
             conflict_reserved = self._append_conflict_parts(budget, query, parts, [
+                mem for mem in current_memories
+                if mem.is_current and mem.status.value == "active"
+            ])
+
+        # 0b. State-at-date note (opt-in, M18): same reservation rule as the
+        # conflict note.  A question that names an ISO date and an entity gets
+        # one line stating the state at that date, resolved from the entity's
+        # dated assertions and their reported-at timestamps.  Inert otherwise.
+        if self.temporal_window and current_memories:
+            self._append_temporal_part(budget, query, parts, [
                 mem for mem in current_memories
                 if mem.is_current and mem.status.value == "active"
             ])
@@ -507,6 +524,54 @@ class EnhancedContextBuilder:
                 self._stats.tier_distribution.get(PriorityTier.HIGH.value, 0) + 1
             )
         return fired
+
+    def _append_temporal_part(
+        self,
+        budget: BudgetManager,
+        query: str,
+        parts: list,
+        candidates: list[Memory],
+    ) -> bool:
+        """Append the state-at-date NOTE; True if it was reserved.
+
+        The note is a single line and carries the source assertion verbatim,
+        so the reader can answer from it without comparing the asked date
+        against the assertion dates itself.  Same placement as the conflict
+        note (priority 0.9): M17.1 measured that moving a reserved note to
+        line 0 does not change conversion, so placement is not re-litigated
+        here.
+        """
+        from artificial_memory.recall.temporal_window import (
+            dated_assertions,
+            note_line,
+            query_date,
+            state_at,
+        )
+
+        when = query_date(query)
+        if when is None:
+            return False
+        resolved = state_at(dated_assertions(query, candidates), when)
+        if resolved is None:
+            return False
+        active, following = resolved
+        content = note_line(active, following, when)
+        tokens = self.token_counter.count(content)
+        if not budget.allocate(PriorityTier.HIGH, tokens):
+            return False
+        parts.append(ContextPart(
+            content=content,
+            tokens=tokens,
+            priority=0.9,
+            source="temporal:note",
+            tier=PriorityTier.HIGH,
+            memory_id=None,
+        ))
+        self._stats.parts_count += 1
+        self._stats.tier_distribution[PriorityTier.HIGH.value] = (
+            self._stats.tier_distribution.get(PriorityTier.HIGH.value, 0) + 1
+        )
+        return True
 
     def _try_lower_tiers(self, budget: BudgetManager, mem: Memory, tokens: int, priority: float):
         for tier in [PriorityTier.MEDIUM, PriorityTier.LOW]:

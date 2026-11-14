@@ -511,11 +511,16 @@ class AMRuntimeConflictPlayer(AMv020Player):
                 diversity = float(
                     self.config.get("relevance_first_diversity", 0.0) or 0.0)
                 if self.config.get("relevance_first_binding", False):
-                    self.name = (
-                        "AM runtime relevance bridge"
-                        if self.config.get("relevance_first_bridge", False)
-                        else "AM runtime relevance bound"
-                    )
+                    if self.config.get("temporal_window", False):
+                        self.name = "AM runtime relevance bound temporal"
+                    elif self.config.get("provenance_days", False):
+                        self.name = "AM runtime relevance bound provenance"
+                    else:
+                        self.name = (
+                            "AM runtime relevance bridge"
+                            if self.config.get("relevance_first_bridge", False)
+                            else "AM runtime relevance bound"
+                        )
                 else:
                     self.name = (
                         "AM runtime relevance diverse" if diversity > 0.0

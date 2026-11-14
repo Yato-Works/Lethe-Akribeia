@@ -1970,6 +1970,129 @@ comparable path state) and `20261114_232703` (C, 3 repeats).  Code: the
 `conflict_note` metric plus `boundc` config in `audit_relevance_guard.py`, and
 the arm-identity test in `tests/unit/test_relevance_first_binding.py`.
 
+### 4.38 M18 state-at-date: temporal_reasoning 10% -> 95% from timestamps, not a lexicon
+
+§4.37 left the conversion walls as the program's remaining targets.  The
+temporal one was diagnosed next, and its 0-LLM shape made the failure mode
+explicit before any reader budget was spent: under `bound` both planted
+assertions are already at **L0 and L8** of the context and both carry the
+boundary date in their own text --
+
+```
+L0: For project atlas, the user was working from Kyoto until 2026-02-03.
+L8: For project atlas, the user relocated to Turku on 2026-02-03.
+```
+
+-- while the question names the reference date ("... on 2026-01-27 ...").
+Retrieval, membership, and placement are all already correct; the reader has
+to compare two dates and pick a side of a window.
+
+**Baseline, three repeats** (20 questions x 3 arms x 3, run `20261114_234255`):
+
+| arm | temporal_reasoning |
+|---|---:|
+| off | **0/60** |
+| on | 3/60 |
+| bound | **6/60 (10%)** |
+
+The failure is abstention, not a wrong pick: 16 of the 20 questions are
+answered `I don't know.` in every repeat, and the two answers that do name a
+city are split.  So the mechanism does not need better ranking; it needs the
+window resolved.
+
+**Mechanism (M18).**  `temporal_window` (`LETHE_TEMPORAL_WINDOW`, default off)
+adds one reserved NOTE line when, and only when, the question names an ISO
+date:
+
+* the candidates are the queried entity's current memories that carry an
+  explicit ISO date of their own (in arena-3 exactly the 40 planted temporal
+  facts, so an unrelated attribute of the same project can never be promoted
+  -- the undated `SQLite` fact reported a week earlier is excluded);
+* the ordering comes from `valid_from`, i.e. when each assertion was
+  *reported*.  This is why the note needs the M15.2 `provenance_days` ingest:
+  without data-backed timestamps both assertions share one stamp and the note
+  declines to fire rather than guessing;
+* the state at T is the most recent dated assertion reported at or before T,
+  and the next dated report is named as the point of change.
+
+No temporal lexicon is involved: nothing keys on "until", "since", "from" or
+"on".  The window is reconstructed from timestamps plus the date the question
+names.  When the stamps cannot order the candidates the note is inert, which
+is what keeps it off every non-dated question.
+
+**0-LLM shape audit** (arena-3, 200 questions,
+`temporal_audit_arena3.json`):
+
+| signal | off | bound | bound+prov | bound+window |
+|---|---:|---:|---:|---:|
+| temporal: gold line present | 20/20 | 20/20 | 20/20 | **20/20** |
+| temporal: other line present | 20/20 | 20/20 | 20/20 | **20/20** |
+| temporal: NOTE fired | 0/20 | 0/20 | 0/20 | **20/20** |
+| temporal: NOTE names the gold value | -- | -- | -- | **20/20** |
+| NOTE firing outside temporal_reasoning | 0 | 0 | 0 | **0/180** |
+| NOTE mean position | -- | -- | -- | L238.0 |
+| mean context tokens | 1265 | 1251 | 1251 | **1250** |
+
+The note is the last line of the context and costs nothing: the context is one
+token *smaller* than `bound`, because the reserved line wins the same budget
+and the fill is unchanged.  `boundp` (provenance, no note) is bit-identical to
+`bound` on every non-temporal signal, so the timestamps alone do nothing.
+
+**Paired reader E2E, three repeats** (20 questions x 5 arms x 3, run
+`20261114_235055`; the report's cell is the per-question majority):
+
+| arm | temporal_reasoning | per-repeat |
+|---|---:|---|
+| off | 0% | 0 / 0 / 0 |
+| on | 5% | |
+| bound | **10%** | 3 / 2 / 3 |
+| bound+prov | 15% | |
+| **bound+window** | **95%** | 19 / 19 / 19 |
+
+* bound+window vs bound: **10% -> 95%**, **17 wins / 0 losses** (question-level
+  majority), McNemar exact p=1.5e-05.  No question regresses.
+* The provenance control moves only 10% -> 15% (3 wins vs off), so the
+  conversion is the note, not the timestamps: the reader still has to compare
+  dates when it is given only data-backed ordering.
+* Per-repeat stability is 19/19/19 against bound's 3/2/3 -- the largest
+  effect the program has measured on a category that used to be a wall
+  (M17's indirect bridge: 5% -> 95% with the same shape).
+
+**The single residual** is `temporal_reasoning-01` (gold `Aarhus`), answered
+`I don't know.` in all three repeats.  The note is correct and names Aarhus,
+but the entity binds a *project-less* factual_recall line at L4 -- "The user
+usually drinks espresso while working on beacon." -- which shares the entity
+and the question's verb.  Recorded as 19/20, a reader interaction with the
+same-entity distractor, not a resolver miss; the resolver names the gold value
+in **20/20** notes.
+
+**Collateral is structurally zero, not merely unmeasured.**  The note fires
+only on questions that name a date and changes no membership.  Hashing the
+built context per question across `bound` / `boundp` / `boundt` gives
+**0/180** differing contexts outside temporal and 20/20 inside it, so no
+reader run on the other categories can attribute anything to this mechanism.
+That is a stronger guarantee than a no-discordant-pairs run, and it is why no
+second 100-question run was spent here.
+
+**Decision.**  M18 ships as an **opt-in** pair (`temporal_window` requires
+data-backed `valid_from`, i.e. the `provenance_days` ingest), default off, like
+every other Phase 4 knob.  It is the first mechanism that converts one of the
+"conversion walls" without touching any other category.  The default-flip gate
+is unchanged: packaging (M16.2) plus the unspent 553-question holdout.
+Contradiction (4.37) and reflection remain walls -- contradiction now has a
+measured attribution (answer-side obligation) and reflection still has none.
+
+Artifacts: `benchmark_results/am_current/temporal_audit_arena3.json` (0-LLM
+shape, off/bound/boundp/boundt) and the reader runs
+`relevance_first_reader/20261114_234255` (baseline, 3 repeats) and
+`relevance_first_reader/20261114_235055` (five arms, 3 repeats).  Code:
+`recall/temporal_window.py` (`query_date`, `dated_assertions`, `state_at`,
+`note_line`), `temporal_window` in `context/builder.py`, `RuntimeConfig`
+(`LETHE_TEMPORAL_WINDOW`) and `players.py`, harness arms `boundp`/`boundt` in
+`paired_relevance_first.py`, `am_current_player.py`, `p2_external_arena.py`
+and `audit_relevance_guard.py` (new `temporal_note` metric); 17 unit tests in
+`tests/unit/test_temporal_window.py` plus the arm-identity test.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2086,6 +2209,7 @@ engine rather than `AMv020Player`.
 | M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **MEASURED WIN (opt-in stays OFF; default flip deferred):** two-tier binding (A entity+attribute, B entity only, subject-slot match, adaptive attribute drop) on arena-3: 0-LLM abstention support line 20/20 at **L0** and near-miss L140; paired 200-question reader **43.0% -> 60.0%** (CI [+12.0, +22.5], 35 vs 1, p=1.1e-09), abstention **90% -> 95%** (was 40% for plain relevance), distractor 70% -> 100%, knowledge_updates 55% -> 100%, compression 45% -> 100%; 80-question replication **53.8% -> 73.8%** with 0 off-only flips, abstention **70% -> 100%**; only cost is indirect vs the on arm (30% -> 5%) (4.35) |
 | M17 | one-hop evidence bridge for chained questions | join the two facts an indirect answer needs without touching scoring | **MEASURED WIN (opt-in stays OFF):** project-less companion inserted directly behind the top binder via a shared distinctive literal (df cap `max(4, N//20)`, IDF ranking, literal tokenisation so `fd`/`sd`/`xh` are visible); membership and context tokens unchanged. 0-LLM: companion promoted **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean L4.4) with abstention/distractor/knowledge/reflection signals bit-identical to bound. Paired 100-question reader arena-3: indirect **5% -> 95%** (+19/-1), overall **60.0% -> 78.0%** (CI [+10.0, +26.0], p=4.0e-05), four other categories with **zero discordant pairs**. Default flip now gated on packaging + the unspent 553-question holdout, not on indirect (4.36) |
 | M17.1 | conflict surfacing under binding | contradiction converts once the note is present, with no collateral | **NULL (measured complete, no runtime change):** the NOTE fires 20/20 with 0/180 off-category firings at both placements, but converts 3/20 in a single run at the incumbent end placement (L219.8) and **0/20** with the note forced to line 0 (priority 1.0, 0-LLM shape otherwise bit-identical to `bound`), then **0/60** for all four arms over three repeats. Run B also showed the plain `on` arm moving 65% -> 20% on abstention with byte-identical contexts, so single-repeat n=20 cells carry ~45pp noise; the 3/20 is not separable from it. Attribution: the note is reachable and ignored, so contradiction needs an **answer-side obligation**, not another ordering change. Placement reverted to 0.9; flag stays opt-in/off (4.37) |
+| M18 | state-at-date note for dated questions | convert temporal_reasoning without touching any other category | **MEASURED WIN (opt-in stays OFF):** when the question names an ISO date, the entity's dated assertions are ordered by ``valid_from`` and the one in force at that date is surfaced as one NOTE line; no temporal lexicon (ordering is timestamp-only), and the note declines to fire when timestamps cannot order the candidates. 0-LLM: NOTE **20/20** on temporal, names the gold value **20/20**, **0/180** elsewhere, contexts outside temporal **byte-identical** (hash check); tokens 1250 vs 1251. Paired 3-repeat reader: temporal **10% -> 95%** (17 wins / 0 losses, p=1.5e-05), per-repeat 19/19/19 vs 3/2/3; the provenance control alone reaches only 15%. One residual (temporal-01, Aarhus) is a same-entity distractor interaction, note correct. Requires the ``provenance_days`` ingest; both default off (4.38) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

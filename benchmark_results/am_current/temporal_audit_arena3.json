@@ -1,0 +1,210 @@
+[
+  {
+    "arm": "off",
+    "elapsed_s": 19.5,
+    "mean_ctx_tokens": 1265,
+    "flood_dup_ratio": 0.0,
+    "flood_for_project_lines": 17.0,
+    "reflection": {
+      "evidence_all": 0,
+      "oldest_missing": 20,
+      "mean_observation_pos": 0.0
+    },
+    "knowledge_updates": {
+      "gold_present": 19,
+      "old_present": 20,
+      "mean_gold_pos": 127.8
+    },
+    "distractor": {
+      "gold_present": 18,
+      "contra_present": 19,
+      "gold_before_contra": 0,
+      "mean_gold_pos": 126.4,
+      "mean_contra_pos": 52.0
+    },
+    "abstention": {
+      "nearmiss_present": 19,
+      "support_present": 0,
+      "other_attr_present": 3,
+      "mean_nearmiss_pos": 47.8,
+      "mean_support_pos": 0.0,
+      "mean_other_attr_pos": 200.0
+    },
+    "indirect": {
+      "seed_present": 0,
+      "companion_present": 0,
+      "companion_top10": 0,
+      "mean_companion_pos": 0.0
+    },
+    "conflict_note": {
+      "present": 0,
+      "off_category": 0,
+      "mean_pos": 0.0
+    },
+    "temporal_note": {
+      "present": 0,
+      "gold_named": 0,
+      "gold_present": 10,
+      "other_present": 11,
+      "off_category": 0,
+      "mean_pos": 0.0,
+      "mean_gold_pos": 126.0
+    }
+  },
+  {
+    "arm": "bound",
+    "elapsed_s": 22.9,
+    "mean_ctx_tokens": 1251,
+    "flood_dup_ratio": 0.0,
+    "flood_for_project_lines": 18.9,
+    "reflection": {
+      "evidence_all": 20,
+      "oldest_missing": 0,
+      "mean_observation_pos": 42.4
+    },
+    "knowledge_updates": {
+      "gold_present": 20,
+      "old_present": 20,
+      "mean_gold_pos": 0.0
+    },
+    "distractor": {
+      "gold_present": 20,
+      "contra_present": 18,
+      "gold_before_contra": 18,
+      "mean_gold_pos": 0.0,
+      "mean_contra_pos": 142.0
+    },
+    "abstention": {
+      "nearmiss_present": 19,
+      "support_present": 20,
+      "other_attr_present": 20,
+      "mean_nearmiss_pos": 140.0,
+      "mean_support_pos": 0.0,
+      "mean_other_attr_pos": 8.0
+    },
+    "indirect": {
+      "seed_present": 20,
+      "companion_present": 1,
+      "companion_top10": 1,
+      "mean_companion_pos": 4.0
+    },
+    "conflict_note": {
+      "present": 0,
+      "off_category": 0,
+      "mean_pos": 0.0
+    },
+    "temporal_note": {
+      "present": 0,
+      "gold_named": 0,
+      "gold_present": 20,
+      "other_present": 20,
+      "off_category": 0,
+      "mean_pos": 0.0,
+      "mean_gold_pos": 4.0
+    }
+  },
+  {
+    "arm": "boundp",
+    "elapsed_s": 22.8,
+    "mean_ctx_tokens": 1251,
+    "flood_dup_ratio": 0.0,
+    "flood_for_project_lines": 18.9,
+    "reflection": {
+      "evidence_all": 20,
+      "oldest_missing": 0,
+      "mean_observation_pos": 42.4
+    },
+    "knowledge_updates": {
+      "gold_present": 20,
+      "old_present": 20,
+      "mean_gold_pos": 0.0
+    },
+    "distractor": {
+      "gold_present": 20,
+      "contra_present": 18,
+      "gold_before_contra": 18,
+      "mean_gold_pos": 0.0,
+      "mean_contra_pos": 142.0
+    },
+    "abstention": {
+      "nearmiss_present": 19,
+      "support_present": 20,
+      "other_attr_present": 20,
+      "mean_nearmiss_pos": 140.0,
+      "mean_support_pos": 0.0,
+      "mean_other_attr_pos": 8.0
+    },
+    "indirect": {
+      "seed_present": 20,
+      "companion_present": 1,
+      "companion_top10": 1,
+      "mean_companion_pos": 4.0
+    },
+    "conflict_note": {
+      "present": 0,
+      "off_category": 0,
+      "mean_pos": 0.0
+    },
+    "temporal_note": {
+      "present": 0,
+      "gold_named": 0,
+      "gold_present": 20,
+      "other_present": 20,
+      "off_category": 0,
+      "mean_pos": 0.0,
+      "mean_gold_pos": 4.0
+    }
+  },
+  {
+    "arm": "boundt",
+    "elapsed_s": 23.2,
+    "mean_ctx_tokens": 1250,
+    "flood_dup_ratio": 0.0,
+    "flood_for_project_lines": 18.9,
+    "reflection": {
+      "evidence_all": 20,
+      "oldest_missing": 0,
+      "mean_observation_pos": 42.4
+    },
+    "knowledge_updates": {
+      "gold_present": 20,
+      "old_present": 20,
+      "mean_gold_pos": 0.0
+    },
+    "distractor": {
+      "gold_present": 20,
+      "contra_present": 18,
+      "gold_before_contra": 18,
+      "mean_gold_pos": 0.0,
+      "mean_contra_pos": 142.0
+    },
+    "abstention": {
+      "nearmiss_present": 19,
+      "support_present": 20,
+      "other_attr_present": 20,
+      "mean_nearmiss_pos": 140.0,
+      "mean_support_pos": 0.0,
+      "mean_other_attr_pos": 8.0
+    },
+    "indirect": {
+      "seed_present": 20,
+      "companion_present": 1,
+      "companion_top10": 1,
+      "mean_companion_pos": 4.0
+    },
+    "conflict_note": {
+      "present": 0,
+      "off_category": 0,
+      "mean_pos": 0.0
+    },
+    "temporal_note": {
+      "present": 20,
+      "gold_named": 20,
+      "gold_present": 20,
+      "other_present": 20,
+      "off_category": 0,
+      "mean_pos": 238.0,
+      "mean_gold_pos": 4.0
+    }
+  }
+]

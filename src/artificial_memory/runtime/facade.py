@@ -256,6 +256,12 @@ class RuntimeConfig:
     # Inserts up to two project-less facts that share a distinctive term with
     # the entity+attribute binders.  Enable with LETHE_RELEVANCE_FIRST_BRIDGE=1.
     relevance_first_bridge: bool = False
+    # M18 state-at-date note for date-bearing questions (default off).  When
+    # the question names an ISO date, the entity's dated assertions are ordered
+    # by when they were reported (``valid_from``) and the one in force at that
+    # date is surfaced as one NOTE line.  Inert without a date in the question.
+    # Enable with LETHE_TEMPORAL_WINDOW=1.
+    temporal_window: bool = False
     # Optional embedding-based dedupe in the context builder. Off by default:
     # it needs the [vector] extra (sentence-transformers/torch), and the
     # measured default path stays lexical-only. Enable with
@@ -296,7 +302,8 @@ class RuntimeConfig:
         """Build a config from environment variables.
 
         ``LETHE_LEXICAL_RECALL``, ``LETHE_CONFLICT_SURFACING``,
-        ``LETHE_RELEVANCE_FIRST_CURRENT``, ``LETHE_RELEVANCE_FIRST_BINDING`` and
+        ``LETHE_RELEVANCE_FIRST_CURRENT``, ``LETHE_RELEVANCE_FIRST_BINDING``,
+        ``LETHE_RELEVANCE_FIRST_BRIDGE``, ``LETHE_TEMPORAL_WINDOW`` and
         ``LETHE_SEMANTIC_DEDUPE`` accept ``0/1``, ``true/false``, ``on/off``;
         ``LETHE_RELEVANCE_FIRST_DIVERSITY`` takes a float (unset/empty keeps the
         dataclass default). Unset (or empty) values keep the dataclass defaults,
@@ -309,6 +316,7 @@ class RuntimeConfig:
             ("LETHE_RELEVANCE_FIRST_CURRENT", "relevance_first_current"),
             ("LETHE_RELEVANCE_FIRST_BINDING", "relevance_first_binding"),
             ("LETHE_RELEVANCE_FIRST_BRIDGE", "relevance_first_bridge"),
+            ("LETHE_TEMPORAL_WINDOW", "temporal_window"),
             ("LETHE_SEMANTIC_DEDUPE", "semantic_dedupe"),
         ):
             raw = os.environ.get(env_name)
@@ -486,6 +494,7 @@ class ArtificialMemoryRuntime:
             relevance_first_diversity=self.config.relevance_first_diversity,
             relevance_first_binding=self.config.relevance_first_binding,
             relevance_first_bridge=self.config.relevance_first_bridge,
+            temporal_window=self.config.temporal_window,
             semantic_dedupe=self.config.semantic_dedupe,
             semantic_threshold=self.config.semantic_dedupe_threshold,
             embedding_model=self.config.embedding_model,

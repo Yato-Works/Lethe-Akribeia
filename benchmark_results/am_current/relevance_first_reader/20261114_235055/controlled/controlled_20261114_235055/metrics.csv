@@ -1,0 +1,101 @@
+player,question_id,category,context_tokens,retrieval_ms,context_build_ms,answer_ms,total_latency_ms
+AM runtime,temporal_reasoning-00,temporal_reasoning,1295,0.0,0.0,6915.1,1754.3
+AM runtime,temporal_reasoning-01,temporal_reasoning,1159,0.0,0.0,286.4,437.9
+AM runtime,temporal_reasoning-02,temporal_reasoning,1152,0.0,0.0,301.8,417.2
+AM runtime,temporal_reasoning-03,temporal_reasoning,1150,0.0,0.0,306.0,426.0
+AM runtime,temporal_reasoning-04,temporal_reasoning,1149,0.0,0.0,289.8,419.4
+AM runtime,temporal_reasoning-05,temporal_reasoning,1146,0.0,0.0,297.5,420.4
+AM runtime,temporal_reasoning-06,temporal_reasoning,1146,0.0,0.0,320.8,431.1
+AM runtime,temporal_reasoning-07,temporal_reasoning,1144,0.0,0.0,298.1,426.2
+AM runtime,temporal_reasoning-08,temporal_reasoning,1142,0.0,0.0,313.4,435.0
+AM runtime,temporal_reasoning-09,temporal_reasoning,1143,0.0,0.0,291.7,421.8
+AM runtime,temporal_reasoning-10,temporal_reasoning,1159,0.0,0.0,295.5,428.2
+AM runtime,temporal_reasoning-11,temporal_reasoning,1155,0.0,0.0,291.0,430.2
+AM runtime,temporal_reasoning-12,temporal_reasoning,1155,0.0,0.0,290.0,421.6
+AM runtime,temporal_reasoning-13,temporal_reasoning,1153,0.0,0.0,298.3,425.2
+AM runtime,temporal_reasoning-14,temporal_reasoning,1140,0.0,0.0,300.6,425.4
+AM runtime,temporal_reasoning-15,temporal_reasoning,1139,0.0,0.0,981.5,411.6
+AM runtime,temporal_reasoning-16,temporal_reasoning,1141,0.0,0.0,984.6,409.4
+AM runtime,temporal_reasoning-17,temporal_reasoning,1140,0.0,0.0,978.4,413.1
+AM runtime,temporal_reasoning-18,temporal_reasoning,1140,0.0,0.0,308.3,424.6
+AM runtime,temporal_reasoning-19,temporal_reasoning,1142,0.0,0.0,284.7,428.5
+AM runtime relevance,temporal_reasoning-00,temporal_reasoning,1050,0.0,0.0,1093.8,450.4
+AM runtime relevance,temporal_reasoning-01,temporal_reasoning,1074,0.0,0.0,1115.2,503.8
+AM runtime relevance,temporal_reasoning-02,temporal_reasoning,1078,0.0,0.0,1075.0,448.1
+AM runtime relevance,temporal_reasoning-03,temporal_reasoning,1101,0.0,0.0,1089.8,444.5
+AM runtime relevance,temporal_reasoning-04,temporal_reasoning,1105,0.0,0.0,1078.7,441.0
+AM runtime relevance,temporal_reasoning-05,temporal_reasoning,1114,0.0,0.0,1032.2,394.3
+AM runtime relevance,temporal_reasoning-06,temporal_reasoning,1137,0.0,0.0,1076.3,440.1
+AM runtime relevance,temporal_reasoning-07,temporal_reasoning,1139,0.0,0.0,999.8,377.0
+AM runtime relevance,temporal_reasoning-08,temporal_reasoning,1150,0.0,0.0,1088.9,451.0
+AM runtime relevance,temporal_reasoning-09,temporal_reasoning,1142,0.0,0.0,988.1,367.3
+AM runtime relevance,temporal_reasoning-10,temporal_reasoning,1147,0.0,0.0,1118.1,453.5
+AM runtime relevance,temporal_reasoning-11,temporal_reasoning,1151,0.0,0.0,1087.1,450.4
+AM runtime relevance,temporal_reasoning-12,temporal_reasoning,1152,0.0,0.0,1093.2,454.4
+AM runtime relevance,temporal_reasoning-13,temporal_reasoning,1155,0.0,0.0,1086.1,450.7
+AM runtime relevance,temporal_reasoning-14,temporal_reasoning,1147,0.0,0.0,1072.3,445.9
+AM runtime relevance,temporal_reasoning-15,temporal_reasoning,1153,0.0,0.0,1120.8,460.6
+AM runtime relevance,temporal_reasoning-16,temporal_reasoning,1176,0.0,0.0,1032.1,397.5
+AM runtime relevance,temporal_reasoning-17,temporal_reasoning,1174,0.0,0.0,1076.0,458.8
+AM runtime relevance,temporal_reasoning-18,temporal_reasoning,1177,0.0,0.0,1073.5,447.3
+AM runtime relevance,temporal_reasoning-19,temporal_reasoning,1161,0.0,0.0,1105.8,466.1
+AM runtime relevance bound,temporal_reasoning-00,temporal_reasoning,1298,0.0,0.0,1057.5,555.9
+AM runtime relevance bound,temporal_reasoning-01,temporal_reasoning,1157,0.0,0.0,1092.9,579.0
+AM runtime relevance bound,temporal_reasoning-02,temporal_reasoning,1138,0.0,0.0,764.0,527.4
+AM runtime relevance bound,temporal_reasoning-03,temporal_reasoning,1166,0.0,0.0,1097.0,550.1
+AM runtime relevance bound,temporal_reasoning-04,temporal_reasoning,1149,0.0,0.0,738.1,543.1
+AM runtime relevance bound,temporal_reasoning-05,temporal_reasoning,1145,0.0,0.0,1023.4,492.9
+AM runtime relevance bound,temporal_reasoning-06,temporal_reasoning,1167,0.0,0.0,1078.3,550.2
+AM runtime relevance bound,temporal_reasoning-07,temporal_reasoning,1168,0.0,0.0,1077.7,542.2
+AM runtime relevance bound,temporal_reasoning-08,temporal_reasoning,1158,0.0,0.0,1075.1,547.7
+AM runtime relevance bound,temporal_reasoning-09,temporal_reasoning,1158,0.0,0.0,1075.3,536.7
+AM runtime relevance bound,temporal_reasoning-10,temporal_reasoning,1130,0.0,0.0,657.9,479.4
+AM runtime relevance bound,temporal_reasoning-11,temporal_reasoning,1140,0.0,0.0,1076.2,542.5
+AM runtime relevance bound,temporal_reasoning-12,temporal_reasoning,1143,0.0,0.0,793.7,536.8
+AM runtime relevance bound,temporal_reasoning-13,temporal_reasoning,1130,0.0,0.0,1085.5,531.3
+AM runtime relevance bound,temporal_reasoning-14,temporal_reasoning,1135,0.0,0.0,1079.8,541.3
+AM runtime relevance bound,temporal_reasoning-15,temporal_reasoning,1164,0.0,0.0,1080.6,548.5
+AM runtime relevance bound,temporal_reasoning-16,temporal_reasoning,1148,0.0,0.0,755.7,534.1
+AM runtime relevance bound,temporal_reasoning-17,temporal_reasoning,1155,0.0,0.0,1088.1,557.9
+AM runtime relevance bound,temporal_reasoning-18,temporal_reasoning,1178,0.0,0.0,1082.6,543.6
+AM runtime relevance bound,temporal_reasoning-19,temporal_reasoning,1133,0.0,0.0,1101.9,546.1
+AM runtime relevance bound provenance,temporal_reasoning-00,temporal_reasoning,1298,0.0,0.0,356.7,311.1
+AM runtime relevance bound provenance,temporal_reasoning-01,temporal_reasoning,1157,0.0,0.0,319.5,303.2
+AM runtime relevance bound provenance,temporal_reasoning-02,temporal_reasoning,1138,0.0,0.0,268.6,264.9
+AM runtime relevance bound provenance,temporal_reasoning-03,temporal_reasoning,1166,0.0,0.0,317.7,301.3
+AM runtime relevance bound provenance,temporal_reasoning-04,temporal_reasoning,1149,0.0,0.0,329.6,306.9
+AM runtime relevance bound provenance,temporal_reasoning-05,temporal_reasoning,1145,0.0,0.0,265.1,249.0
+AM runtime relevance bound provenance,temporal_reasoning-06,temporal_reasoning,1167,0.0,0.0,327.2,303.0
+AM runtime relevance bound provenance,temporal_reasoning-07,temporal_reasoning,1168,0.0,0.0,320.6,306.9
+AM runtime relevance bound provenance,temporal_reasoning-08,temporal_reasoning,1158,0.0,0.0,319.9,302.1
+AM runtime relevance bound provenance,temporal_reasoning-09,temporal_reasoning,1158,0.0,0.0,318.7,302.1
+AM runtime relevance bound provenance,temporal_reasoning-10,temporal_reasoning,1130,0.0,0.0,240.3,243.2
+AM runtime relevance bound provenance,temporal_reasoning-11,temporal_reasoning,1140,0.0,0.0,321.8,301.7
+AM runtime relevance bound provenance,temporal_reasoning-12,temporal_reasoning,1143,0.0,0.0,324.5,290.6
+AM runtime relevance bound provenance,temporal_reasoning-13,temporal_reasoning,1130,0.0,0.0,327.4,303.6
+AM runtime relevance bound provenance,temporal_reasoning-14,temporal_reasoning,1135,0.0,0.0,319.0,306.3
+AM runtime relevance bound provenance,temporal_reasoning-15,temporal_reasoning,1164,0.0,0.0,321.7,304.0
+AM runtime relevance bound provenance,temporal_reasoning-16,temporal_reasoning,1153,0.0,0.0,329.7,305.2
+AM runtime relevance bound provenance,temporal_reasoning-17,temporal_reasoning,1148,0.0,0.0,323.7,308.8
+AM runtime relevance bound provenance,temporal_reasoning-18,temporal_reasoning,1178,0.0,0.0,321.2,304.8
+AM runtime relevance bound provenance,temporal_reasoning-19,temporal_reasoning,1133,0.0,0.0,330.7,304.0
+AM runtime relevance bound temporal,temporal_reasoning-00,temporal_reasoning,1259,0.0,0.0,359.2,470.6
+AM runtime relevance bound temporal,temporal_reasoning-01,temporal_reasoning,1142,0.0,0.0,381.9,326.4
+AM runtime relevance bound temporal,temporal_reasoning-02,temporal_reasoning,1132,0.0,0.0,335.9,289.7
+AM runtime relevance bound temporal,temporal_reasoning-03,temporal_reasoning,1163,0.0,0.0,337.5,274.9
+AM runtime relevance bound temporal,temporal_reasoning-04,temporal_reasoning,1134,0.0,0.0,392.2,330.7
+AM runtime relevance bound temporal,temporal_reasoning-05,temporal_reasoning,1142,0.0,0.0,332.7,277.4
+AM runtime relevance bound temporal,temporal_reasoning-06,temporal_reasoning,1160,0.0,0.0,919.5,862.8
+AM runtime relevance bound temporal,temporal_reasoning-07,temporal_reasoning,1152,0.0,0.0,321.2,273.6
+AM runtime relevance bound temporal,temporal_reasoning-08,temporal_reasoning,1146,0.0,0.0,476.8,411.5
+AM runtime relevance bound temporal,temporal_reasoning-09,temporal_reasoning,1143,0.0,0.0,344.0,296.9
+AM runtime relevance bound temporal,temporal_reasoning-10,temporal_reasoning,1121,0.0,0.0,312.9,382.8
+AM runtime relevance bound temporal,temporal_reasoning-11,temporal_reasoning,1136,0.0,0.0,332.0,277.2
+AM runtime relevance bound temporal,temporal_reasoning-12,temporal_reasoning,1137,0.0,0.0,446.8,298.3
+AM runtime relevance bound temporal,temporal_reasoning-13,temporal_reasoning,1129,0.0,0.0,375.5,284.2
+AM runtime relevance bound temporal,temporal_reasoning-14,temporal_reasoning,1126,0.0,0.0,313.0,254.6
+AM runtime relevance bound temporal,temporal_reasoning-15,temporal_reasoning,1160,0.0,0.0,367.7,308.4
+AM runtime relevance bound temporal,temporal_reasoning-16,temporal_reasoning,1145,0.0,0.0,329.1,273.8
+AM runtime relevance bound temporal,temporal_reasoning-17,temporal_reasoning,1154,0.0,0.0,428.8,365.5
+AM runtime relevance bound temporal,temporal_reasoning-18,temporal_reasoning,1171,0.0,0.0,929.5,867.1
+AM runtime relevance bound temporal,temporal_reasoning-19,temporal_reasoning,1131,0.0,0.0,357.7,305.1

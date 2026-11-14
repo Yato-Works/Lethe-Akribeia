@@ -1,0 +1,105 @@
+{
+  "scoring_spec": "v0.2.0-scoring-1",
+  "players": [
+    {
+      "player": "AM runtime",
+      "question_count": 20,
+      "pass_count": 0,
+      "partial_count": 0,
+      "fail_count": 20,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.0,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.0,
+      "mean_score": 0.0,
+      "abstention_accuracy": null,
+      "abstention_question_count": 0,
+      "mean_score_consistency": 0.95,
+      "category_accuracy": {
+        "temporal_reasoning": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance",
+      "question_count": 20,
+      "pass_count": 1,
+      "partial_count": 0,
+      "fail_count": 19,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.05,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.05,
+      "mean_score": 0.05,
+      "abstention_accuracy": null,
+      "abstention_question_count": 0,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "temporal_reasoning": 0.05
+      }
+    },
+    {
+      "player": "AM runtime relevance bound",
+      "question_count": 20,
+      "pass_count": 2,
+      "partial_count": 0,
+      "fail_count": 18,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.1,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.1,
+      "mean_score": 0.1,
+      "abstention_accuracy": null,
+      "abstention_question_count": 0,
+      "mean_score_consistency": 0.8999999999999998,
+      "category_accuracy": {
+        "temporal_reasoning": 0.1
+      }
+    },
+    {
+      "player": "AM runtime relevance bound provenance",
+      "question_count": 20,
+      "pass_count": 3,
+      "partial_count": 0,
+      "fail_count": 17,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.15,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.15,
+      "mean_score": 0.15,
+      "abstention_accuracy": null,
+      "abstention_question_count": 0,
+      "mean_score_consistency": 0.9166666666666666,
+      "category_accuracy": {
+        "temporal_reasoning": 0.15
+      }
+    },
+    {
+      "player": "AM runtime relevance bound temporal",
+      "question_count": 20,
+      "pass_count": 19,
+      "partial_count": 0,
+      "fail_count": 1,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.95,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.95,
+      "mean_score": 0.95,
+      "abstention_accuracy": null,
+      "abstention_question_count": 0,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "temporal_reasoning": 0.95
+      }
+    }
+  ]
+}

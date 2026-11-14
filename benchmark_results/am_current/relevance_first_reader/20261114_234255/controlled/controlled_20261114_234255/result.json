@@ -1,0 +1,4729 @@
+{
+  "run_id": "controlled_20261114_234255",
+  "arena_class": "controlled",
+  "dataset_hash": "156a90526591592e99c9210280b34f3945a96b60111c5455f967b579e653dc1d",
+  "dataset_version": "v0.2.0-arena-3",
+  "question_count": 20,
+  "question_ids_sha256": "2e0937a7edb25827a18bf73edea382789a71037b64cde5f82ab2aa02fe4b4326",
+  "started_at": "2026-11-14T23:42:55.143387",
+  "finished_at": "2026-11-14T23:45:30.100448",
+  "failures": [],
+  "players": {
+    "AM runtime": {
+      "player_name": "AM runtime",
+      "arena_class": "controlled",
+      "started_at": "2026-11-14T23:43:01.568427",
+      "finished_at": "2026-11-14T23:43:51.899114",
+      "manifest": {},
+      "final_costs": {
+        "player_name": "AM runtime",
+        "write_llm_calls": 0,
+        "write_llm_prompt_tokens": 0,
+        "write_llm_completion_tokens": 0,
+        "write_latency_ms": 1995.4393000007258,
+        "retrieval_calls": 100,
+        "retrieval_latency_ms": 9762.08090000182,
+        "context_construction_calls": 100,
+        "context_construction_latency_ms": 0.0,
+        "answer_llm_calls": 100,
+        "answer_llm_prompt_tokens": 126721,
+        "answer_llm_completion_tokens": 589,
+        "answer_latency_ms": 40553.32049998833,
+        "total_llm_calls": 300,
+        "total_prompt_tokens": 126721,
+        "total_completion_tokens": 589,
+        "total_tokens": 127310,
+        "total_latency_ms": 52310.84069999088,
+        "context_budget_tokens": 2000,
+        "context_tokens_used": 114842,
+        "budget_violations": 0
+      },
+      "questions": {
+        "temporal_reasoning-00": {
+          "question_id": "temporal_reasoning-00",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:10.076118",
+              "context_tokens_used": 1295,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 8507.587000000058,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 5182,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:11.121065",
+              "context_tokens_used": 1159,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1044.6756000001187,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4639,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:11.396119",
+              "context_tokens_used": 1159,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 274.99360000001616,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4639,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-00",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:10.076118",
+            "context_tokens_used": 1295,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 8507.587000000058,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 5182,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 2074.0233999997145,
+          "p50_latency_ms": 274.99360000001616,
+          "p95_latency_ms": 8507.587000000058
+        },
+        "temporal_reasoning-01": {
+          "question_id": "temporal_reasoning-01",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:12.226594",
+              "context_tokens_used": 1159,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 287.78330000022834,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4639,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:13.288554",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1061.758000001646,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4609,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:13.560099",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.66009999928065,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4609,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-01",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:12.226594",
+            "context_tokens_used": 1159,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 287.78330000022834,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4639,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 435.7955999999831,
+          "p50_latency_ms": 287.78330000022834,
+          "p95_latency_ms": 1061.758000001646
+        },
+        "temporal_reasoning-02": {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:14.405472",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 287.3953000016627,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4609,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Tallinn",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:15.425912",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1020.524800000203,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4602,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Tallinn.",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:15.678599",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 252.76769999982207,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4602,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-02",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:14.405472",
+            "context_tokens_used": 1152,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 287.3953000016627,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4609,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 410.2093200002855,
+          "p50_latency_ms": 252.76769999982207,
+          "p95_latency_ms": 1020.524800000203
+        },
+        "temporal_reasoning-03": {
+          "question_id": "temporal_reasoning-03",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:16.459786",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 291.0518000007869,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4602,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:17.444296",
+              "context_tokens_used": 1149,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 984.2238000001089,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4598,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:17.714111",
+              "context_tokens_used": 1149,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 269.7978999985935,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4598,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-03",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:16.459786",
+            "context_tokens_used": 1150,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 291.0518000007869,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4602,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 416.35648000010406,
+          "p50_latency_ms": 269.7978999985935,
+          "p95_latency_ms": 984.2238000001089
+        },
+        "temporal_reasoning-04": {
+          "question_id": "temporal_reasoning-04",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:18.542182",
+              "context_tokens_used": 1149,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 291.38720000082685,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4598,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:19.558189",
+              "context_tokens_used": 1146,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1015.9585000001243,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4586,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:19.829734",
+              "context_tokens_used": 1146,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.5444000004936,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4586,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-04",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:18.542182",
+            "context_tokens_used": 1149,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 291.38720000082685,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4598,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 424.15127999993274,
+          "p50_latency_ms": 271.95989999927406,
+          "p95_latency_ms": 1015.9585000001243
+        },
+        "temporal_reasoning-05": {
+          "question_id": "temporal_reasoning-05",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:20.658902",
+              "context_tokens_used": 1146,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 287.317800000892,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4586,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:21.640564",
+              "context_tokens_used": 1146,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 981.6068000000087,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4587,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:21.919293",
+              "context_tokens_used": 1146,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 278.8614000000962,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4587,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-05",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:20.658902",
+            "context_tokens_used": 1146,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 287.317800000892,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4586,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 419.7974200003955,
+          "p50_latency_ms": 280.30849999959173,
+          "p95_latency_ms": 981.6068000000087
+        },
+        "temporal_reasoning-06": {
+          "question_id": "temporal_reasoning-06",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:22.759068",
+              "context_tokens_used": 1146,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 288.4458000007726,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4587,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:23.744793",
+              "context_tokens_used": 1144,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 985.7358999997814,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4577,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:24.016177",
+              "context_tokens_used": 1144,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.4185000004363,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4577,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-06",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:22.759068",
+            "context_tokens_used": 1146,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 288.4458000007726,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4587,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 421.41067999982624,
+          "p50_latency_ms": 286.9570999991993,
+          "p95_latency_ms": 985.7358999997814
+        },
+        "temporal_reasoning-07": {
+          "question_id": "temporal_reasoning-07",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:24.866103",
+              "context_tokens_used": 1144,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 288.2203999997728,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4577,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:25.856278",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 990.3969000006327,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4568,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:26.139254",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 282.9933000011806,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4568,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-07",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:24.866103",
+            "context_tokens_used": 1144,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 288.2203999997728,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4577,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 421.3201800001116,
+          "p50_latency_ms": 282.9933000011806,
+          "p95_latency_ms": 990.3969000006327
+        },
+        "temporal_reasoning-08": {
+          "question_id": "temporal_reasoning-08",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:26.971071",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 286.78969999964465,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4568,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:27.954874",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 983.6214000006294,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4572,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:28.224466",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 269.7515999989264,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4572,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-08",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:26.971071",
+            "context_tokens_used": 1142,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 286.78969999964465,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4568,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 416.4911399999255,
+          "p50_latency_ms": 271.48269999997865,
+          "p95_latency_ms": 983.6214000006294
+        },
+        "temporal_reasoning-09": {
+          "question_id": "temporal_reasoning-09",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:29.071145",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 304.1881999997713,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4572,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:30.064053",
+              "context_tokens_used": 1159,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 993.1655999989744,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4636,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:30.335611",
+              "context_tokens_used": 1159,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.43679999971937,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4636,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-09",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:29.071145",
+            "context_tokens_used": 1143,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 304.1881999997713,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4572,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 421.92727999972703,
+          "p50_latency_ms": 271.43679999971937,
+          "p95_latency_ms": 993.1655999989744
+        },
+        "temporal_reasoning-10": {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:31.161418",
+              "context_tokens_used": 1159,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 284.82359999907203,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4636,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:32.150156",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 988.8173999988794,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4623,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:32.421879",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.7688000011549,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4623,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-10",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:31.161418",
+            "context_tokens_used": 1159,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 284.82359999907203,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4636,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 417.82253999990644,
+          "p50_latency_ms": 272.916100000657,
+          "p95_latency_ms": 988.8173999988794
+        },
+        "temporal_reasoning-11": {
+          "question_id": "temporal_reasoning-11",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:33.258564",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 293.0873999994219,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4623,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:34.249357",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 992.1517000002495,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4620,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:34.539757",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 288.95640000155254,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4620,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-11",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:33.258564",
+            "context_tokens_used": 1155,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 293.0873999994219,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4623,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 423.5605599998962,
+          "p50_latency_ms": 288.95640000155254,
+          "p95_latency_ms": 992.1517000002495
+        },
+        "temporal_reasoning-12": {
+          "question_id": "temporal_reasoning-12",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:35.369665",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 286.309799999799,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4620,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:36.363860",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 995.4730000008567,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4614,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:36.640004",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 274.90020000004733,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4614,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-12",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:35.369665",
+            "context_tokens_used": 1155,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 286.309799999799,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4620,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 421.71414000040386,
+          "p50_latency_ms": 279.42849999999453,
+          "p95_latency_ms": 995.4730000008567
+        },
+        "temporal_reasoning-13": {
+          "question_id": "temporal_reasoning-13",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:37.484877",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 292.8534000002401,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4614,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:38.471511",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 986.94500000056,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:38.743614",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.79549999891606,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-13",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:37.484877",
+            "context_tokens_used": 1153,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 292.8534000002401,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4614,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 422.7553799995803,
+          "p50_latency_ms": 287.74519999933545,
+          "p95_latency_ms": 986.94500000056
+        },
+        "temporal_reasoning-14": {
+          "question_id": "temporal_reasoning-14",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:39.603590",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 298.2234999999491,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:40.594638",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 990.6783999995241,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4560,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:40.885080",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 290.42049999952724,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4560,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-14",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:39.603590",
+            "context_tokens_used": 1140,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 298.2234999999491,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4561,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 427.1883400000661,
+          "p50_latency_ms": 290.42049999952724,
+          "p95_latency_ms": 990.6783999995241
+        },
+        "temporal_reasoning-15": {
+          "question_id": "temporal_reasoning-15",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Graz",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:41.655275",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 213.61649999926158,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4560,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:42.642996",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 987.6970000004803,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4558,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:42.919500",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 276.54160000020056,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4558,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-15",
+            "player_name": "AM runtime",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:43:42.642996",
+            "context_tokens_used": 1139,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 987.6970000004803,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4558,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 403.5399000000325,
+          "p50_latency_ms": 270.04350000061095,
+          "p95_latency_ms": 987.6970000004803
+        },
+        "temporal_reasoning-16": {
+          "question_id": "temporal_reasoning-16",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Tartu",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:43.699016",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 239.55209999985527,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4558,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:44.709484",
+              "context_tokens_used": 1141,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1010.5066000014631,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4564,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:44.978994",
+              "context_tokens_used": 1141,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 269.44150000053924,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4564,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-16",
+            "player_name": "AM runtime",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:43:44.709484",
+            "context_tokens_used": 1141,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1010.5066000014631,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4564,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 412.5342200000887,
+          "p50_latency_ms": 270.0691999998526,
+          "p95_latency_ms": 1010.5066000014631
+        },
+        "temporal_reasoning-17": {
+          "question_id": "temporal_reasoning-17",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Bratislava",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:45.782211",
+              "context_tokens_used": 1141,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 260.098000000653,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4564,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:46.781778",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 999.4270999995933,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:47.072068",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 290.3619000007893,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-17",
+            "player_name": "AM runtime",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:43:46.781778",
+            "context_tokens_used": 1140,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 999.4270999995933,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4561,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 419.9149200005195,
+          "p50_latency_ms": 280.1212000013038,
+          "p95_latency_ms": 999.4270999995933
+        },
+        "temporal_reasoning-18": {
+          "question_id": "temporal_reasoning-18",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:47.908070",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 286.4564999999857,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:48.892788",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 984.9156000000221,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4569,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:49.164725",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.5924999993149,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4569,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-18",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:47.908070",
+            "context_tokens_used": 1140,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 286.4564999999857,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4561,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 423.8688599998568,
+          "p50_latency_ms": 288.1714000013744,
+          "p95_latency_ms": 984.9156000000221
+        },
+        "temporal_reasoning-19": {
+          "question_id": "temporal_reasoning-19",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:50.049494",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 308.6137999998755,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4569,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:51.086386",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1036.7866000015056,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4575,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:51.357969",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 271.49670000108017,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4575,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-19",
+            "player_name": "AM runtime",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:50.049494",
+            "context_tokens_used": 1142,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 308.6137999998755,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4569,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 431.6214800004673,
+          "p50_latency_ms": 271.49670000108017,
+          "p95_latency_ms": 1036.7866000015056
+        }
+      }
+    },
+    "AM runtime relevance": {
+      "player_name": "AM runtime relevance",
+      "arena_class": "controlled",
+      "started_at": "2026-11-14T23:43:51.899114",
+      "finished_at": "2026-11-14T23:44:35.606579",
+      "manifest": {},
+      "final_costs": {
+        "player_name": "AM runtime relevance",
+        "write_llm_calls": 0,
+        "write_llm_prompt_tokens": 0,
+        "write_llm_completion_tokens": 0,
+        "write_latency_ms": 1995.7544000008056,
+        "retrieval_calls": 100,
+        "retrieval_latency_ms": 10697.365000003629,
+        "context_construction_calls": 100,
+        "context_construction_latency_ms": 0.0,
+        "answer_llm_calls": 100,
+        "answer_llm_prompt_tokens": 127705,
+        "answer_llm_completion_tokens": 550,
+        "answer_latency_ms": 32994.17489999905,
+        "total_llm_calls": 300,
+        "total_prompt_tokens": 127705,
+        "total_completion_tokens": 550,
+        "total_tokens": 128255,
+        "total_latency_ms": 45687.29430000349,
+        "context_budget_tokens": 2000,
+        "context_tokens_used": 113415,
+        "budget_violations": 0
+      },
+      "questions": {
+        "temporal_reasoning-00": {
+          "question_id": "temporal_reasoning-00",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:53.006603",
+              "context_tokens_used": 1050,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1107.3476000001392,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4203,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:53.282687",
+              "context_tokens_used": 1050,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 276.20759999990696,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4203,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:53.557649",
+              "context_tokens_used": 1050,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 274.97200000107114,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4203,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-00",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:53.006603",
+            "context_tokens_used": 1050,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1107.3476000001392,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4203,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 443.0090400001063,
+          "p50_latency_ms": 277.45710000090185,
+          "p95_latency_ms": 1107.3476000001392
+        },
+        "temporal_reasoning-01": {
+          "question_id": "temporal_reasoning-01",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:55.233989",
+              "context_tokens_used": 1074,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1121.166800001447,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4299,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:55.798127",
+              "context_tokens_used": 1074,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 562.8405999996176,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4299,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:56.078676",
+              "context_tokens_used": 1074,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 280.55350000067847,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4299,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-01",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:55.233989",
+            "context_tokens_used": 1074,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1121.166800001447,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4299,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 504.3087600002764,
+          "p50_latency_ms": 280.55350000067847,
+          "p95_latency_ms": 1121.166800001447
+        },
+        "temporal_reasoning-02": {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:43:57.721461",
+              "context_tokens_used": 1078,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1085.713799999212,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4312,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:43:58.014721",
+              "context_tokens_used": 1078,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 293.3331000003818,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4312,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:43:58.309433",
+              "context_tokens_used": 1078,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 294.48840000077325,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4312,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-02",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:43:57.721461",
+            "context_tokens_used": 1078,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1085.713799999212,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4312,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 452.1377000000939,
+          "p50_latency_ms": 294.48840000077325,
+          "p95_latency_ms": 1085.713799999212
+        },
+        "temporal_reasoning-03": {
+          "question_id": "temporal_reasoning-03",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:00.001954",
+              "context_tokens_used": 1101,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1105.4275999995298,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4406,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:00.292238",
+              "context_tokens_used": 1101,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 290.89440000097966,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4406,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:00.598249",
+              "context_tokens_used": 1101,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 305.4343000003428,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4406,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-03",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:00.001954",
+            "context_tokens_used": 1101,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1105.4275999995298,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4406,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 458.6624399998982,
+          "p50_latency_ms": 296.4083999995637,
+          "p95_latency_ms": 1105.4275999995298
+        },
+        "temporal_reasoning-04": {
+          "question_id": "temporal_reasoning-04",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:02.299380",
+              "context_tokens_used": 1105,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1109.561200000826,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4421,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:02.583624",
+              "context_tokens_used": 1105,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 284.29229999892414,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4421,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:02.861958",
+              "context_tokens_used": 1105,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 278.32909999960975,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4421,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-04",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:02.299380",
+            "context_tokens_used": 1105,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1109.561200000826,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4421,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 446.85457999985374,
+          "p50_latency_ms": 282.07389999988663,
+          "p95_latency_ms": 1109.561200000826
+        },
+        "temporal_reasoning-05": {
+          "question_id": "temporal_reasoning-05",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Bergen",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:04.448539",
+              "context_tokens_used": 1114,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1024.4855000000825,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4458,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Bergen",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:04.675188",
+              "context_tokens_used": 1114,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 226.7176000004838,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4458,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Bergen",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:04.901705",
+              "context_tokens_used": 1114,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 226.4591000002838,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4458,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Bergen",
+            "question_id": "temporal_reasoning-05",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:04.448539",
+            "context_tokens_used": 1114,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1024.4855000000825,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4458,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 389.1473000003316,
+          "p50_latency_ms": 226.7176000004838,
+          "p95_latency_ms": 1024.4855000000825
+        },
+        "temporal_reasoning-06": {
+          "question_id": "temporal_reasoning-06",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:06.452453",
+              "context_tokens_used": 1137,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1082.634300000791,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4548,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:06.739193",
+              "context_tokens_used": 1137,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 286.66440000051807,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4548,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:07.016910",
+              "context_tokens_used": 1137,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 277.9687999991438,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4548,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-06",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:06.452453",
+            "context_tokens_used": 1137,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1082.634300000791,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4548,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 442.06172000012884,
+          "p50_latency_ms": 283.371100000295,
+          "p95_latency_ms": 1082.634300000791
+        },
+        "temporal_reasoning-07": {
+          "question_id": "temporal_reasoning-07",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Turku",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:08.596066",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1015.7886999986658,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4557,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Turku",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:08.805049",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 209.15659999991476,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4557,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Turku",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:09.014951",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 210.16150000104972,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4557,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Turku",
+            "question_id": "temporal_reasoning-07",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:08.596066",
+            "context_tokens_used": 1139,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1015.7886999986658,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4557,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 373.59443999994255,
+          "p50_latency_ms": 212.12840000043798,
+          "p95_latency_ms": 1015.7886999986658
+        },
+        "temporal_reasoning-08": {
+          "question_id": "temporal_reasoning-08",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:10.565306",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1117.0055000002321,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4600,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:10.871639",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 306.66500000006636,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4600,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:11.159219",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 287.5932000006287,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4600,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-08",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:10.565306",
+            "context_tokens_used": 1150,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1117.0055000002321,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4600,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 463.1556400003319,
+          "p50_latency_ms": 302.72580000018934,
+          "p95_latency_ms": 1117.0055000002321
+        },
+        "temporal_reasoning-09": {
+          "question_id": "temporal_reasoning-09",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Bologna",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:12.760487",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 997.1332000004622,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4569,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Bologna",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:12.961345",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 200.23749999927531,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4569,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Bologna",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:13.163951",
+              "context_tokens_used": 1142,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 202.71069999944302,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4569,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Bologna",
+            "question_id": "temporal_reasoning-09",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:12.760487",
+            "context_tokens_used": 1142,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 997.1332000004622,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4569,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 361.42776000015147,
+          "p50_latency_ms": 202.71069999944302,
+          "p95_latency_ms": 997.1332000004622
+        },
+        "temporal_reasoning-10": {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:14.650727",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1079.7099000010348,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4591,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:14.931870",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 280.98559999853023,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4591,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:15.210283",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 278.5533000005671,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4591,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-10",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:14.650727",
+            "context_tokens_used": 1147,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1079.7099000010348,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4591,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 443.2091599999694,
+          "p50_latency_ms": 281.97999999974854,
+          "p95_latency_ms": 1079.7099000010348
+        },
+        "temporal_reasoning-11": {
+          "question_id": "temporal_reasoning-11",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:16.913169",
+              "context_tokens_used": 1151,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1126.1029999986931,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4605,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:17.201402",
+              "context_tokens_used": 1151,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 288.192900001377,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4605,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:17.495470",
+              "context_tokens_used": 1151,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 294.40729999987525,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4605,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-11",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:16.913169",
+            "context_tokens_used": 1151,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1126.1029999986931,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4605,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 461.12448000021686,
+          "p50_latency_ms": 294.40729999987525,
+          "p95_latency_ms": 1126.1029999986931
+        },
+        "temporal_reasoning-12": {
+          "question_id": "temporal_reasoning-12",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:19.204236",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1111.619300001621,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4610,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:19.498932",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 295.83390000152576,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4610,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:19.791471",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 291.3885999987542,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4610,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-12",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:19.204236",
+            "context_tokens_used": 1152,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1111.619300001621,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4610,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 457.22380000006524,
+          "p50_latency_ms": 295.83390000152576,
+          "p95_latency_ms": 1111.619300001621
+        },
+        "temporal_reasoning-13": {
+          "question_id": "temporal_reasoning-13",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:21.474852",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1095.8977000009327,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4622,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:21.753691",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 278.9747000006173,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4622,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:22.040777",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 287.02010000051814,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4622,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-13",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:21.474852",
+            "context_tokens_used": 1155,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1095.8977000009327,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4622,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 444.99180000057095,
+          "p50_latency_ms": 282.78820000014093,
+          "p95_latency_ms": 1095.8977000009327
+        },
+        "temporal_reasoning-14": {
+          "question_id": "temporal_reasoning-14",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:23.676043",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1072.1596000003046,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4589,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:23.957495",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 281.452299999728,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4589,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:24.236839",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 279.639500000485,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4589,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-14",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:23.676043",
+            "context_tokens_used": 1147,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1072.1596000003046,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4589,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 439.6165199999814,
+          "p50_latency_ms": 281.452299999728,
+          "p95_latency_ms": 1072.1596000003046
+        },
+        "temporal_reasoning-15": {
+          "question_id": "temporal_reasoning-15",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:25.873704",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1071.783500001402,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4613,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:26.159175",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 285.50390000054904,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4613,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:26.456292",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 297.21020000033604,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4613,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-15",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:25.873704",
+            "context_tokens_used": 1153,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1071.783500001402,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4613,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 442.71048000045994,
+          "p50_latency_ms": 285.50390000054904,
+          "p95_latency_ms": 1071.783500001402
+        },
+        "temporal_reasoning-16": {
+          "question_id": "temporal_reasoning-16",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Tartu",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:28.037386",
+              "context_tokens_used": 1176,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1022.1810000002733,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4704,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Tartu",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:28.266713",
+              "context_tokens_used": 1176,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 229.01619999902323,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4704,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Tartu",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:28.495446",
+              "context_tokens_used": 1176,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 230.27379999984987,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4704,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Tartu",
+            "question_id": "temporal_reasoning-16",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:28.037386",
+            "context_tokens_used": 1176,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1022.1810000002733,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4704,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 388.7710599999991,
+          "p50_latency_ms": 230.27379999984987,
+          "p95_latency_ms": 1022.1810000002733
+        },
+        "temporal_reasoning-17": {
+          "question_id": "temporal_reasoning-17",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:30.042942",
+              "context_tokens_used": 1174,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1083.6031999988336,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4697,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:30.322760",
+              "context_tokens_used": 1174,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 279.8619000004692,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4697,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:30.604331",
+              "context_tokens_used": 1174,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 281.3941000003979,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4697,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-17",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:30.042942",
+            "context_tokens_used": 1174,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1083.6031999988336,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4697,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 444.98553999983415,
+          "p50_latency_ms": 281.3941000003979,
+          "p95_latency_ms": 1083.6031999988336
+        },
+        "temporal_reasoning-18": {
+          "question_id": "temporal_reasoning-18",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:32.268908",
+              "context_tokens_used": 1177,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1084.62099999997,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4711,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:32.549735",
+              "context_tokens_used": 1177,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 280.85809999902267,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4711,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:32.835240",
+              "context_tokens_used": 1177,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 286.89920000033453,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4711,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-18",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:32.268908",
+            "context_tokens_used": 1177,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1084.62099999997,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4711,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 442.81297999950766,
+          "p50_latency_ms": 280.9749999996711,
+          "p95_latency_ms": 1084.62099999997
+        },
+        "temporal_reasoning-19": {
+          "question_id": "temporal_reasoning-19",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime relevance",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:34.479569",
+              "context_tokens_used": 1161,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1081.3514000001305,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4647,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime relevance",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:34.759275",
+              "context_tokens_used": 1161,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 279.51410000059695,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4647,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime relevance",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:35.038647",
+              "context_tokens_used": 1161,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 279.4761000004655,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4647,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-19",
+            "player_name": "AM runtime relevance",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:34.479569",
+            "context_tokens_used": 1161,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1081.3514000001305,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4647,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 441.6322400000354,
+          "p50_latency_ms": 281.05689999938477,
+          "p95_latency_ms": 1081.3514000001305
+        }
+      }
+    },
+    "AM runtime relevance bound": {
+      "player_name": "AM runtime relevance bound",
+      "arena_class": "controlled",
+      "started_at": "2026-11-14T23:44:35.606579",
+      "finished_at": "2026-11-14T23:45:30.100448",
+      "manifest": {},
+      "final_costs": {
+        "player_name": "AM runtime relevance bound",
+        "write_llm_calls": 0,
+        "write_llm_prompt_tokens": 0,
+        "write_llm_completion_tokens": 0,
+        "write_latency_ms": 2003.7055000011605,
+        "retrieval_calls": 100,
+        "retrieval_latency_ms": 11947.640900005354,
+        "context_construction_calls": 100,
+        "context_construction_latency_ms": 0.0,
+        "answer_llm_calls": 100,
+        "answer_llm_prompt_tokens": 125971,
+        "answer_llm_completion_tokens": 565,
+        "answer_latency_ms": 42530.38910000578,
+        "total_llm_calls": 300,
+        "total_prompt_tokens": 125971,
+        "total_completion_tokens": 565,
+        "total_tokens": 126536,
+        "total_latency_ms": 56481.73550001229,
+        "context_budget_tokens": 2000,
+        "context_tokens_used": 114707,
+        "budget_violations": 0
+      },
+      "questions": {
+        "temporal_reasoning-00": {
+          "question_id": "temporal_reasoning-00",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:36.640389",
+              "context_tokens_used": 1298,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1033.724599999914,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 5192,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:37.477273",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 837.0044999992388,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4558,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-00",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:37.785007",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 307.8449999993609,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4558,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-00",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:36.640389",
+            "context_tokens_used": 1298,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1033.724599999914,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 5192,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 559.2891999996937,
+          "p50_latency_ms": 312.3974999998609,
+          "p95_latency_ms": 1033.724599999914
+        },
+        "temporal_reasoning-01": {
+          "question_id": "temporal_reasoning-01",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:39.503522",
+              "context_tokens_used": 1157,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1100.5560999983572,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4630,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:40.382113",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 878.5672999983944,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4612,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-01",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:40.682264",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 300.1624999997148,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4612,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-01",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:39.503522",
+            "context_tokens_used": 1157,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1100.5560999983572,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4630,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 572.5793999990856,
+          "p50_latency_ms": 300.1624999997148,
+          "p95_latency_ms": 1100.5560999983572
+        },
+        "temporal_reasoning-02": {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:42.346891",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1080.9874999995372,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4559,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Tallinn",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:43.109018",
+              "context_tokens_used": 1138,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 762.1510000008129,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4554,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Tallinn",
+              "question_id": "temporal_reasoning-02",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:43.346733",
+              "context_tokens_used": 1138,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 238.10860000048706,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4554,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Tallinn",
+            "question_id": "temporal_reasoning-02",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:44:43.109018",
+            "context_tokens_used": 1138,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 762.1510000008129,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4554,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 516.8169000004127,
+          "p50_latency_ms": 257.64150000031805,
+          "p95_latency_ms": 1080.9874999995372
+        },
+        "temporal_reasoning-03": {
+          "question_id": "temporal_reasoning-03",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:44.934096",
+              "context_tokens_used": 1166,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1084.0807999993558,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4665,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:45.720704",
+              "context_tokens_used": 1157,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 786.739299999681,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4631,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-03",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:46.028690",
+              "context_tokens_used": 1157,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 308.0097999991267,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4631,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-03",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:44.934096",
+            "context_tokens_used": 1166,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1084.0807999993558,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4665,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 571.928499999558,
+          "p50_latency_ms": 347.04210000018065,
+          "p95_latency_ms": 1084.0807999993558
+        },
+        "temporal_reasoning-04": {
+          "question_id": "temporal_reasoning-04",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Ljubljana",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:47.850006",
+              "context_tokens_used": 1157,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1140.348200000517,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4629,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:48.612928",
+              "context_tokens_used": 1149,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 762.7928000001702,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4598,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-04",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:48.917144",
+              "context_tokens_used": 1149,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 304.16950000108045,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4598,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-04",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:44:48.612928",
+            "context_tokens_used": 1149,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 762.7928000001702,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4598,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 562.4933600003715,
+          "p50_latency_ms": 304.16950000108045,
+          "p95_latency_ms": 1140.348200000517
+        },
+        "temporal_reasoning-05": {
+          "question_id": "temporal_reasoning-05",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Bergen",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:50.618222",
+              "context_tokens_used": 1145,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1096.0935999992216,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4583,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Bergen",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:51.323360",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 705.0287000001845,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4556,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Bergen",
+              "question_id": "temporal_reasoning-05",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:51.560189",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 236.86699999962002,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4556,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Bergen",
+            "question_id": "temporal_reasoning-05",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:50.618222",
+            "context_tokens_used": 1145,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1096.0935999992216,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4583,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 503.45695999967575,
+          "p50_latency_ms": 240.00169999999343,
+          "p95_latency_ms": 1096.0935999992216
+        },
+        "temporal_reasoning-06": {
+          "question_id": "temporal_reasoning-06",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:53.119046",
+              "context_tokens_used": 1167,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1079.5680999999604,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4668,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:53.929783",
+              "context_tokens_used": 1163,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 810.8045000008133,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4653,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-06",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:54.223282",
+              "context_tokens_used": 1163,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 293.39559999971243,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4653,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-06",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:53.119046",
+            "context_tokens_used": 1167,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1079.5680999999604,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4668,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 554.3469000000186,
+          "p50_latency_ms": 298.00059999979567,
+          "p95_latency_ms": 1079.5680999999604
+        },
+        "temporal_reasoning-07": {
+          "question_id": "temporal_reasoning-07",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:55.898612",
+              "context_tokens_used": 1168,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1087.368599999536,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4673,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:56.660199",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 761.5996999993513,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4588,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-07",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:56.969493",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 309.26629999885336,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4588,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-07",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:55.898612",
+            "context_tokens_used": 1168,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1087.368599999536,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4673,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 547.544199999902,
+          "p50_latency_ms": 309.26629999885336,
+          "p95_latency_ms": 1087.368599999536
+        },
+        "temporal_reasoning-08": {
+          "question_id": "temporal_reasoning-08",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:44:58.635391",
+              "context_tokens_used": 1158,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1086.5494000008766,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4633,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:44:59.444228",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 808.7209000004805,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4603,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-08",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:44:59.735858",
+              "context_tokens_used": 1150,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 291.59359999903245,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4603,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-08",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:44:58.635391",
+            "context_tokens_used": 1158,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1086.5494000008766,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4633,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 555.5688599997666,
+          "p50_latency_ms": 297.4912999998196,
+          "p95_latency_ms": 1086.5494000008766
+        },
+        "temporal_reasoning-09": {
+          "question_id": "temporal_reasoning-09",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:01.410973",
+              "context_tokens_used": 1158,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1084.241500000644,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4633,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:02.160393",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 749.3703000000096,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4608,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-09",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:02.452725",
+              "context_tokens_used": 1152,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 293.4513000000152,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4608,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-09",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:01.410973",
+            "context_tokens_used": 1158,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1084.241500000644,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4633,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 550.4104200004804,
+          "p50_latency_ms": 335.3380000007746,
+          "p95_latency_ms": 1084.241500000644
+        },
+        "temporal_reasoning-10": {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:04.179639",
+              "context_tokens_used": 1139,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1100.5765999998403,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4556,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Galway",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:04.847648",
+              "context_tokens_used": 1130,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 668.1458000002749,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4523,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Galway",
+              "question_id": "temporal_reasoning-10",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:05.059732",
+              "context_tokens_used": 1130,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 212.15309999934107,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4523,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "Galway",
+            "question_id": "temporal_reasoning-10",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:45:04.847648",
+            "context_tokens_used": 1130,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 668.1458000002749,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4523,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 481.6471599999204,
+          "p50_latency_ms": 214.38599999964936,
+          "p95_latency_ms": 1100.5765999998403
+        },
+        "temporal_reasoning-11": {
+          "question_id": "temporal_reasoning-11",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:06.578260",
+              "context_tokens_used": 1140,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1091.2148999996134,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4561,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:07.327816",
+              "context_tokens_used": 1134,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 749.695000000429,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4539,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-11",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:07.616483",
+              "context_tokens_used": 1134,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 288.41380000085337,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4539,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-11",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:06.578260",
+            "context_tokens_used": 1140,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1091.2148999996134,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4561,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 542.1434399999271,
+          "p50_latency_ms": 292.3313999999664,
+          "p95_latency_ms": 1091.2148999996134
+        },
+        "temporal_reasoning-12": {
+          "question_id": "temporal_reasoning-12",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Lund",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:09.202748",
+              "context_tokens_used": 1147,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1005.0730000002659,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4588,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:10.019202",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 816.2431000000652,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4574,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-12",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:10.314715",
+              "context_tokens_used": 1143,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 295.56029999912425,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4574,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-12",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:45:10.019202",
+            "context_tokens_used": 1143,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 816.2431000000652,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4574,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 540.684539999711,
+          "p50_latency_ms": 295.5627999999706,
+          "p95_latency_ms": 1005.0730000002659
+        },
+        "temporal_reasoning-13": {
+          "question_id": "temporal_reasoning-13",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:11.981298",
+              "context_tokens_used": 1130,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1080.0414999994246,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4520,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:12.693072",
+              "context_tokens_used": 1126,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 713.3348999996088,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4504,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-13",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:12.986693",
+              "context_tokens_used": 1126,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 292.01040000043577,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4504,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-13",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:11.981298",
+            "context_tokens_used": 1130,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1080.0414999994246,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4520,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 533.8174799999251,
+          "p50_latency_ms": 292.5169999998616,
+          "p95_latency_ms": 1080.0414999994246
+        },
+        "temporal_reasoning-14": {
+          "question_id": "temporal_reasoning-14",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:14.665290",
+              "context_tokens_used": 1135,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1095.0001000001066,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4541,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:15.416335",
+              "context_tokens_used": 1128,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 750.8990999995149,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4514,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-14",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:15.715797",
+              "context_tokens_used": 1128,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 299.5277000009082,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4514,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-14",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:14.665290",
+            "context_tokens_used": 1135,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1095.0001000001066,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4541,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 550.152800000069,
+          "p50_latency_ms": 312.9545000010694,
+          "p95_latency_ms": 1095.0001000001066
+        },
+        "temporal_reasoning-15": {
+          "question_id": "temporal_reasoning-15",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:17.410387",
+              "context_tokens_used": 1164,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1089.4295999987662,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4656,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:18.211292",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 800.6158999996842,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4621,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-15",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:18.503173",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 291.8810000010126,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4621,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-15",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:17.410387",
+            "context_tokens_used": 1164,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1089.4295999987662,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4656,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 555.46863999989,
+          "p50_latency_ms": 298.3918999998423,
+          "p95_latency_ms": 1089.4295999987662
+        },
+        "temporal_reasoning-16": {
+          "question_id": "temporal_reasoning-16",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "Tartu",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:20.135975",
+              "context_tokens_used": 1153,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1037.314699999115,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4615,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:20.889265",
+              "context_tokens_used": 1148,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 753.5343000017747,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4594,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-16",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:21.182129",
+              "context_tokens_used": 1148,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 292.70809999979974,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4594,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-16",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 1,
+            "timestamp": "2026-11-14T23:45:20.889265",
+            "context_tokens_used": 1148,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 753.5343000017747,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4594,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 541.4260800000193,
+          "p50_latency_ms": 312.15489999885904,
+          "p95_latency_ms": 1037.314699999115
+        },
+        "temporal_reasoning-17": {
+          "question_id": "temporal_reasoning-17",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:22.932204",
+              "context_tokens_used": 1155,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1126.5966999999364,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4620,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:23.739006",
+              "context_tokens_used": 1148,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 806.7938999993203,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4593,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "Ljubljana",
+              "question_id": "temporal_reasoning-17",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:24.028844",
+              "context_tokens_used": 1148,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 289.86970000005385,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4593,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-17",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:22.932204",
+            "context_tokens_used": 1155,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1126.5966999999364,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4620,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 563.5056799997983,
+          "p50_latency_ms": 298.803499999849,
+          "p95_latency_ms": 1126.5966999999364
+        },
+        "temporal_reasoning-18": {
+          "question_id": "temporal_reasoning-18",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:25.717784",
+              "context_tokens_used": 1178,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1094.540699999925,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4712,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:26.477587",
+              "context_tokens_used": 1157,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 759.8650999989331,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4631,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-18",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:26.770172",
+              "context_tokens_used": 1157,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 292.474999998376,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4631,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-18",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:25.717784",
+            "context_tokens_used": 1178,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1094.540699999925,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4712,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 545.7247199992707,
+          "p50_latency_ms": 292.474999998376,
+          "p95_latency_ms": 1094.540699999925
+        },
+        "temporal_reasoning-19": {
+          "question_id": "temporal_reasoning-19",
+          "category": "temporal_reasoning",
+          "answers": [
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 0,
+              "timestamp": "2026-11-14T23:45:28.447585",
+              "context_tokens_used": 1133,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 1095.7851000002847,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4532,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 1,
+              "timestamp": "2026-11-14T23:45:29.203685",
+              "context_tokens_used": 1124,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 756.1093999993318,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4499,
+                "conflict_notes": 0
+              }
+            },
+            {
+              "text": "I don't know.",
+              "question_id": "temporal_reasoning-19",
+              "player_name": "AM runtime relevance bound",
+              "run_index": 2,
+              "timestamp": "2026-11-14T23:45:29.515505",
+              "context_tokens_used": 1124,
+              "retrieval_latency_ms": 0.0,
+              "context_build_latency_ms": 0.0,
+              "answer_latency_ms": 311.8285999989894,
+              "metadata": {
+                "path": "product_builder",
+                "conflict_surfacing": false,
+                "ctx_chars": 4499,
+                "conflict_notes": 0
+              }
+            }
+          ],
+          "majority_answer": {
+            "text": "I don't know.",
+            "question_id": "temporal_reasoning-19",
+            "player_name": "AM runtime relevance bound",
+            "run_index": 0,
+            "timestamp": "2026-11-14T23:45:28.447585",
+            "context_tokens_used": 1133,
+            "retrieval_latency_ms": 0.0,
+            "context_build_latency_ms": 0.0,
+            "answer_latency_ms": 1095.7851000002847,
+            "metadata": {
+              "path": "product_builder",
+              "conflict_surfacing": false,
+              "ctx_chars": 4532,
+              "conflict_notes": 0
+            }
+          },
+          "avg_latency_ms": 549.7068199998466,
+          "p50_latency_ms": 311.8285999989894,
+          "p95_latency_ms": 1095.7851000002847
+        }
+      }
+    }
+  }
+}

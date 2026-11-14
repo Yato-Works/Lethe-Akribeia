@@ -1,0 +1,866 @@
+{
+  "meta": {
+    "stamp": "20261114_235055",
+    "run_id": "controlled_20261114_235055",
+    "model": "qwen2.5:7b-instruct",
+    "revision": "b40bb63 (dirty)",
+    "n": 20,
+    "limit": 0,
+    "repeats": 3,
+    "dry_run": false,
+    "diversity": 1.0,
+    "categories": [
+      "temporal_reasoning"
+    ]
+  },
+  "overall": {
+    "n": 20,
+    "accuracy": {
+      "off": 0.0,
+      "on": 0.05
+    },
+    "ci": {
+      "off": [
+        0.0,
+        0.0
+      ],
+      "on": [
+        0.0,
+        0.15
+      ],
+      "diff": [
+        0.0,
+        0.15
+      ]
+    },
+    "mcnemar": {
+      "off_only": 0,
+      "on_only": 1,
+      "p_value": 1.0,
+      "significant": false
+    }
+  },
+  "extras": {
+    "bound": {
+      "vs_off": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.1
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.25
+          ],
+          "diff": [
+            0.0,
+            0.25
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 2,
+          "p_value": 0.47950012218695337,
+          "significant": false
+        }
+      },
+      "vs_on": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.05,
+          "on": 0.1
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.15
+          ],
+          "on": [
+            0.0,
+            0.25
+          ],
+          "diff": [
+            -0.1,
+            0.25
+          ]
+        },
+        "mcnemar": {
+          "off_only": 1,
+          "on_only": 2,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "on_vs_extra_flips": [
+        {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Tallinn",
+          "boundp_correct": true,
+          "boundp_answer": "Tallinn",
+          "boundt_correct": true,
+          "boundt_answer": "Tallinn"
+        },
+        {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Galway",
+          "boundp_correct": true,
+          "boundp_answer": "Galway",
+          "boundt_correct": true,
+          "boundt_answer": "Galway"
+        },
+        {
+          "question_id": "temporal_reasoning-16",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Tartu",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Tartu"
+        }
+      ]
+    },
+    "boundp": {
+      "vs_off": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.15
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.35
+          ],
+          "diff": [
+            0.0,
+            0.3
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 3,
+          "p_value": 0.24821307898992362,
+          "significant": false
+        }
+      },
+      "vs_on": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.05,
+          "on": 0.15
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.15
+          ],
+          "on": [
+            0.0,
+            0.35
+          ],
+          "diff": [
+            -0.1,
+            0.3
+          ]
+        },
+        "mcnemar": {
+          "off_only": 1,
+          "on_only": 3,
+          "p_value": 0.6170750774519739,
+          "significant": false
+        }
+      },
+      "on_vs_extra_flips": [
+        {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Tallinn",
+          "boundp_correct": true,
+          "boundp_answer": "Tallinn",
+          "boundt_correct": true,
+          "boundt_answer": "Tallinn"
+        },
+        {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Galway",
+          "boundp_correct": true,
+          "boundp_answer": "Galway",
+          "boundt_correct": true,
+          "boundt_answer": "Galway"
+        },
+        {
+          "question_id": "temporal_reasoning-16",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": true,
+          "off_answer": "I don't know.",
+          "on_answer": "Tartu",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Tartu"
+        },
+        {
+          "question_id": "temporal_reasoning-17",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": true,
+          "boundp_answer": "Ljubljana",
+          "boundt_correct": true,
+          "boundt_answer": "Ljubljana."
+        }
+      ]
+    },
+    "boundt": {
+      "vs_off": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.95
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.85,
+            1.0
+          ],
+          "diff": [
+            0.85,
+            1.0
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 19,
+          "p_value": 3.814697265625e-06,
+          "significant": true
+        }
+      },
+      "vs_on": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.05,
+          "on": 0.95
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.15
+          ],
+          "on": [
+            0.85,
+            1.0
+          ],
+          "diff": [
+            0.75,
+            1.0
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 18,
+          "p_value": 7.62939453125e-06,
+          "significant": true
+        }
+      },
+      "on_vs_extra_flips": [
+        {
+          "question_id": "temporal_reasoning-00",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Kyoto."
+        },
+        {
+          "question_id": "temporal_reasoning-02",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Tallinn",
+          "boundp_correct": true,
+          "boundp_answer": "Tallinn",
+          "boundt_correct": true,
+          "boundt_answer": "Tallinn"
+        },
+        {
+          "question_id": "temporal_reasoning-03",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Galway."
+        },
+        {
+          "question_id": "temporal_reasoning-04",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Ljubljana"
+        },
+        {
+          "question_id": "temporal_reasoning-05",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Bergen",
+          "bound_correct": false,
+          "bound_answer": "Bergen",
+          "boundp_correct": false,
+          "boundp_answer": "Bergen",
+          "boundt_correct": true,
+          "boundt_answer": "Lund."
+        },
+        {
+          "question_id": "temporal_reasoning-06",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "The user was working from Ghent on 2026-01-27 while project glacier was active."
+        },
+        {
+          "question_id": "temporal_reasoning-07",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Turku",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Utrecht."
+        },
+        {
+          "question_id": "temporal_reasoning-08",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "The user was working from Aarhus."
+        },
+        {
+          "question_id": "temporal_reasoning-09",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "Bologna",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Tartu."
+        },
+        {
+          "question_id": "temporal_reasoning-10",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": true,
+          "bound_answer": "Galway",
+          "boundp_correct": true,
+          "boundp_answer": "Galway",
+          "boundt_correct": true,
+          "boundt_answer": "Galway"
+        },
+        {
+          "question_id": "temporal_reasoning-11",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Trieste."
+        },
+        {
+          "question_id": "temporal_reasoning-12",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "The user was working from Lund."
+        },
+        {
+          "question_id": "temporal_reasoning-13",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Kyoto."
+        },
+        {
+          "question_id": "temporal_reasoning-14",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Utrecht"
+        },
+        {
+          "question_id": "temporal_reasoning-15",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Tallinn."
+        },
+        {
+          "question_id": "temporal_reasoning-17",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": true,
+          "boundp_answer": "Ljubljana",
+          "boundt_correct": true,
+          "boundt_answer": "Ljubljana."
+        },
+        {
+          "question_id": "temporal_reasoning-18",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "The user was working from Trieste on 2026-02-11 while project summit was active."
+        },
+        {
+          "question_id": "temporal_reasoning-19",
+          "category": "temporal_reasoning",
+          "off_correct": false,
+          "on_correct": false,
+          "off_answer": "I don't know.",
+          "on_answer": "I don't know.",
+          "bound_correct": false,
+          "bound_answer": "I don't know.",
+          "boundp_correct": false,
+          "boundp_answer": "I don't know.",
+          "boundt_correct": true,
+          "boundt_answer": "Ghent."
+        }
+      ]
+    }
+  },
+  "per_category": {
+    "temporal_reasoning": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.05
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.15
+        ],
+        "diff": [
+          0.0,
+          0.15
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 1,
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "flips": [
+    {
+      "question_id": "temporal_reasoning-00",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Kyoto."
+    },
+    {
+      "question_id": "temporal_reasoning-02",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Tallinn",
+      "boundp_correct": true,
+      "boundp_answer": "Tallinn",
+      "boundt_correct": true,
+      "boundt_answer": "Tallinn"
+    },
+    {
+      "question_id": "temporal_reasoning-03",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Galway."
+    },
+    {
+      "question_id": "temporal_reasoning-04",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Ljubljana"
+    },
+    {
+      "question_id": "temporal_reasoning-05",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Bergen",
+      "bound_correct": false,
+      "bound_answer": "Bergen",
+      "boundp_correct": false,
+      "boundp_answer": "Bergen",
+      "boundt_correct": true,
+      "boundt_answer": "Lund."
+    },
+    {
+      "question_id": "temporal_reasoning-06",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "The user was working from Ghent on 2026-01-27 while project glacier was active."
+    },
+    {
+      "question_id": "temporal_reasoning-07",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Turku",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Utrecht."
+    },
+    {
+      "question_id": "temporal_reasoning-08",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "The user was working from Aarhus."
+    },
+    {
+      "question_id": "temporal_reasoning-09",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "Bologna",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Tartu."
+    },
+    {
+      "question_id": "temporal_reasoning-10",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": true,
+      "bound_answer": "Galway",
+      "boundp_correct": true,
+      "boundp_answer": "Galway",
+      "boundt_correct": true,
+      "boundt_answer": "Galway"
+    },
+    {
+      "question_id": "temporal_reasoning-11",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Trieste."
+    },
+    {
+      "question_id": "temporal_reasoning-12",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "The user was working from Lund."
+    },
+    {
+      "question_id": "temporal_reasoning-13",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Kyoto."
+    },
+    {
+      "question_id": "temporal_reasoning-14",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Utrecht"
+    },
+    {
+      "question_id": "temporal_reasoning-15",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Tallinn."
+    },
+    {
+      "question_id": "temporal_reasoning-16",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": true,
+      "off_answer": "I don't know.",
+      "on_answer": "Tartu",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Tartu"
+    },
+    {
+      "question_id": "temporal_reasoning-17",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": true,
+      "boundp_answer": "Ljubljana",
+      "boundt_correct": true,
+      "boundt_answer": "Ljubljana."
+    },
+    {
+      "question_id": "temporal_reasoning-18",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "The user was working from Trieste on 2026-02-11 while project summit was active."
+    },
+    {
+      "question_id": "temporal_reasoning-19",
+      "category": "temporal_reasoning",
+      "off_correct": false,
+      "on_correct": false,
+      "off_answer": "I don't know.",
+      "on_answer": "I don't know.",
+      "bound_correct": false,
+      "bound_answer": "I don't know.",
+      "boundp_correct": false,
+      "boundp_answer": "I don't know.",
+      "boundt_correct": true,
+      "boundt_answer": "Ghent."
+    }
+  ]
+}
