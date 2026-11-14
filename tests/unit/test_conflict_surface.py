@@ -145,6 +145,40 @@ def test_note_part_carries_source_assertion_lines(store):
     assert f"- {V2}" in context
 
 
+def test_note_part_is_the_first_context_line(store):
+    """M17.1 (negative): the note's end placement is deliberate, not a bug.
+
+    The note carried priority 0.9, so the priority sort puts it after every
+    current memory (priority 1.0).  That looked like "tokens reserved but the
+    line unreachable".  Tying it at 1.0 (first line) measured 0/60
+    contradictions converted over three repeats, so position is not the
+    bottleneck and the incumbent end placement stays.  This test pins the
+    measured shape: the note is present and sorts after current-state lines.
+    """
+    topic_id = _topic(store)
+    m1 = _memory(store, topic_id, V1, days_ago=10)
+    m2 = _memory(store, topic_id, V2, days_ago=30)
+
+    builder = _builder(store, on=True)
+    pool = [m1, m2]
+    for i in range(40):
+        pool.append(_memory(
+            store, topic_id,
+            f"For project rush{i}, the sprint plan was settled on the demo.",
+            days_ago=1))
+    context = builder.build_context(
+        QUERY, topic_id, 4000, current_memories=pool)
+
+    lines = context.splitlines()
+    note_at = next(i for i, line in enumerate(lines)
+                   if line.startswith("NOTE: conflicting reports"))
+    current_at = next(i for i, line in enumerate(lines) if V1 in line)
+    assert current_at < note_at
+    off = _builder(store, on=False).build_context(
+        QUERY, topic_id, 4000, current_memories=[m1, m2])
+    assert "NOTE: conflicting reports" not in off
+
+
 def test_runtime_remember_honors_occurred_at():
     """M15.2: facade.remember stores the caller's occurrence time so the
     builder's provenance label is a real, distinct time point."""

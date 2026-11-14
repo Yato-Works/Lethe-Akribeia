@@ -27,6 +27,10 @@ same questions with the same frozen reader:
              the two tiers, so a chained question reaches its companion fact
              ("AM runtime relevance bridge", ``relevance_first_bridge`` /
              LETHE_RELEVANCE_FIRST_BRIDGE)
+    boundc   bound plus the M14 conflict-surfacing annotation: the builder
+             reserves one NOTE line naming both contested values and that the
+             conflict is unverified ("AM runtime relevance bound conflict",
+             ``conflict_surfacing`` / LETHE_CONFLICT_SURFACING)
 
 All arms ingest the same scenarios into independent runtimes, so the only
 difference is the allocation order.  Scoring is the frozen, LLM-free scorer
@@ -78,15 +82,22 @@ ON_NAME = "AM runtime relevance"
 DIVERSE_NAME = "AM runtime relevance diverse"
 BOUND_NAME = "AM runtime relevance bound"
 BRIDGE_NAME = "AM runtime relevance bridge"
+BOUNDC_NAME = "AM runtime relevance bound conflict"
 ARM_NAMES = {
     "off": OFF_NAME,
     "on": ON_NAME,
     "diverse": DIVERSE_NAME,
     "bound": BOUND_NAME,
     "bridge": BRIDGE_NAME,
+    "boundc": BOUNDC_NAME,
 }
 # Optional third-arm columns, in report order.
-EXTRA_ARMS = (("diverse", "guarded"), ("bound", "bound"), ("bridge", "bridge"))
+EXTRA_ARMS = (
+    ("diverse", "guarded"),
+    ("bound", "bound"),
+    ("bridge", "bridge"),
+    ("boundc", "bound+conflict"),
+)
 
 
 def _select_questions(dataset, limit: int, categories: set[str]):
@@ -157,24 +168,36 @@ def _make_players(
         },
         answerer=answerer,
     )
+    boundc = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": True,
+            "relevance_first_current": True,
+            "relevance_first_binding": True,
+        },
+        answerer=answerer,
+    )
     # Fail loudly if a future naming change collapses the arms into one key.
     assert off.name == OFF_NAME, off.name
     assert on.name == ON_NAME, on.name
     assert diverse.name == DIVERSE_NAME, diverse.name
     assert bound.name == BOUND_NAME, bound.name
     assert bridge.name == BRIDGE_NAME, bridge.name
+    assert boundc.name == BOUNDC_NAME, boundc.name
     players = {
         "off": off,
         "on": on,
         "diverse": diverse,
         "bound": bound,
         "bridge": bridge,
+        "boundc": boundc,
     }
     if arms is None:
         return list(players.values())
     return [
         players[arm]
-        for arm in ("off", "on", "diverse", "bound", "bridge")
+        for arm in ("off", "on", "diverse", "bound", "bridge", "boundc")
         if arm in arms
     ]
 
@@ -431,7 +454,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--diversity", type=float, default=1.0,
                         help="MMR penalty for the guarded arm (default 1.0)")
     parser.add_argument("--arms", default="off,on,diverse",
-                        help="comma-separated arms: off,on,diverse,bound,bridge "
+                        help="comma-separated arms: off,on,diverse,bound,bridge,boundc "
                              "(default: off,on,diverse)")
     parser.add_argument("--dry-run", action="store_true",
                         help="no LLM: deterministic abstention answers (wiring only)")
@@ -440,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
 
     categories = {c.strip() for c in args.category.split(",") if c.strip()}
     arms = {a.strip() for a in args.arms.split(",") if a.strip()}
-    unknown = arms - {"off", "on", "diverse", "bound", "bridge"}
+    unknown = arms - {"off", "on", "diverse", "bound", "bridge", "boundc"}
     if unknown:
         print(f"error: unknown arms {sorted(unknown)}")
         return 2

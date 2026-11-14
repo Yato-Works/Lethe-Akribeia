@@ -232,6 +232,29 @@ def test_arm_name_separates_the_bound_arm() -> None:
     assert plain.name == "AM runtime relevance"
 
 
+def test_arm_name_separates_the_bound_conflict_arm() -> None:
+    """M17.1: binding + conflict surfacing must not reuse the plain conflict id."""
+    from am_current_player import AMRuntimeConflictPlayer
+
+    combined = AMRuntimeConflictPlayer(
+        {"relevance_first_current": True, "relevance_first_binding": True,
+         "conflict_surfacing": True},
+        answerer=None,
+    )
+    conflict = AMRuntimeConflictPlayer(
+        {"conflict_surfacing": True}, answerer=None,
+    )
+    relevance_conflict = AMRuntimeConflictPlayer(
+        {"relevance_first_current": True, "conflict_surfacing": True},
+        answerer=None,
+    )
+
+    assert combined.name == "AM runtime relevance bound conflict"
+    assert relevance_conflict.name == "AM runtime relevance conflict"
+    assert conflict.name == "AM runtime conflict"
+    assert len({combined.name, relevance_conflict.name, conflict.name}) == 3
+
+
 def test_abstention_near_miss_is_not_promoted() -> None:
     """Arena-3 regression: the decoy debugger never wins the queried entity.
 

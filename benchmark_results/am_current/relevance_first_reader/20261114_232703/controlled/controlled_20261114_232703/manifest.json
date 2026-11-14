@@ -1,0 +1,16 @@
+{
+  "benchmark_version": "v0.2.0-arena-1",
+  "dataset_sha256": "4acf051d1efb9124cdda933335c679c086b88c7630ede3353f5f0971001f3e14",
+  "dataset_version": "v0.2.0-arena-3",
+  "arena_class": "controlled",
+  "run_id": "controlled_20261114_232703",
+  "seed": 42,
+  "answer_repeats": 3,
+  "latency_repeats": 5,
+  "context_budget": 2000,
+  "question_count": 20,
+  "question_ids_sha256": "2fde03f70a4960c05e53c1241e89de157dce192c5b602aeda146d20c6a13a418",
+  "question_filter_active": true,
+  "started_at": "2026-11-14T23:27:03.672888",
+  "finished_at": "2026-11-14T23:30:53.861270"
+}

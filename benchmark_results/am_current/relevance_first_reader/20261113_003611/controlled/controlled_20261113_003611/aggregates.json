@@ -1,0 +1,130 @@
+{
+  "scoring_spec": "v0.2.0-scoring-1",
+  "players": [
+    {
+      "player": "AM runtime",
+      "question_count": 120,
+      "pass_count": 44,
+      "partial_count": 11,
+      "fail_count": 62,
+      "false_positive_count": 3,
+      "answer_accuracy": 0.36666666666666664,
+      "partial_rate": 0.09166666666666666,
+      "false_positive_rate": 0.025,
+      "forbidden_violation_rate": 0.041666666666666664,
+      "mean_ground_truth_coverage": 0.44583333333333336,
+      "mean_score": 0.4125,
+      "abstention_accuracy": 0.85,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 0.85,
+        "contradiction_handling": 0.0,
+        "distractor_resistance": 0.65,
+        "indirect_recall": 0.0,
+        "knowledge_updates": 0.7,
+        "reflection_reinterpretation": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance",
+      "question_count": 120,
+      "pass_count": 42,
+      "partial_count": 0,
+      "fail_count": 71,
+      "false_positive_count": 7,
+      "answer_accuracy": 0.35,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.058333333333333334,
+      "forbidden_violation_rate": 0.05,
+      "mean_ground_truth_coverage": 0.4166666666666667,
+      "mean_score": 0.35,
+      "abstention_accuracy": 0.65,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 0.65,
+        "contradiction_handling": 0.0,
+        "distractor_resistance": 0.65,
+        "indirect_recall": 0.25,
+        "knowledge_updates": 0.55,
+        "reflection_reinterpretation": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance bound",
+      "question_count": 120,
+      "pass_count": 60,
+      "partial_count": 1,
+      "fail_count": 59,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.5,
+      "partial_rate": 0.008333333333333333,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.5041666666666667,
+      "mean_score": 0.5041666666666667,
+      "abstention_accuracy": 1.0,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 1.0,
+        "contradiction_handling": 0.0,
+        "distractor_resistance": 1.0,
+        "indirect_recall": 0.05,
+        "knowledge_updates": 0.95,
+        "reflection_reinterpretation": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance bridge",
+      "question_count": 120,
+      "pass_count": 79,
+      "partial_count": 1,
+      "fail_count": 40,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.6583333333333333,
+      "partial_rate": 0.008333333333333333,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.6625,
+      "mean_score": 0.6625,
+      "abstention_accuracy": 1.0,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 1.0,
+        "contradiction_handling": 0.0,
+        "distractor_resistance": 1.0,
+        "indirect_recall": 1.0,
+        "knowledge_updates": 0.95,
+        "reflection_reinterpretation": 0.0
+      }
+    },
+    {
+      "player": "AM runtime relevance bound conflict",
+      "question_count": 120,
+      "pass_count": 63,
+      "partial_count": 0,
+      "fail_count": 57,
+      "false_positive_count": 0,
+      "answer_accuracy": 0.525,
+      "partial_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "forbidden_violation_rate": 0.0,
+      "mean_ground_truth_coverage": 0.525,
+      "mean_score": 0.525,
+      "abstention_accuracy": 1.0,
+      "abstention_question_count": 20,
+      "mean_score_consistency": 1.0,
+      "category_accuracy": {
+        "abstention": 1.0,
+        "contradiction_handling": 0.15,
+        "distractor_resistance": 1.0,
+        "indirect_recall": 0.05,
+        "knowledge_updates": 0.95,
+        "reflection_reinterpretation": 0.0
+      }
+    }
+  ]
+}

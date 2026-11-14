@@ -1,0 +1,5 @@
+player,write_llm_calls,write_prompt_tokens,write_completion_tokens,retrieval_calls,context_calls,answer_llm_calls,answer_prompt_tokens,answer_completion_tokens,total_tokens,context_budget,context_used,budget_violations
+AM runtime,0,0,0,100,100,100,116493,592,117085,2000,132525,0
+AM runtime relevance,0,0,0,100,100,100,116630,600,117230,2000,129590,0
+AM runtime relevance bound,0,0,0,100,100,100,117925,597,118522,2000,127903,0
+AM runtime relevance bound conflict,0,0,0,100,100,100,119007,600,119607,2000,124201,0

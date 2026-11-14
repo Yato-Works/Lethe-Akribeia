@@ -116,6 +116,16 @@ try:
 
     PLAYER_FACTORIES["AM runtime relevance bridge"] = _runtime_relevance_bridge
 
+    def _runtime_relevance_bound_conflict(config, answerer=None):
+        config = dict(config or {})
+        config["conflict_surfacing"] = True
+        config["relevance_first_current"] = True
+        config["relevance_first_binding"] = True
+        return AMRuntimeConflictPlayer(config, answerer=answerer)
+
+    PLAYER_FACTORIES["AM runtime relevance bound conflict"] = (
+        _runtime_relevance_bound_conflict)
+
     def _runtime_conflict_dt(config, answerer=None):
         config = dict(config or {})
         config["provenance_days"] = True

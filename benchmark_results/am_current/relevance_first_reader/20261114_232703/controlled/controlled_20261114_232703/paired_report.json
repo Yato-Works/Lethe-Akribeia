@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "stamp": "20261114_232703",
+    "run_id": "controlled_20261114_232703",
+    "model": "qwen2.5:7b-instruct",
+    "revision": "1b9bb45 (dirty)",
+    "n": 20,
+    "limit": 0,
+    "repeats": 3,
+    "dry_run": false,
+    "diversity": 1.0,
+    "categories": [
+      "contradiction_handling"
+    ]
+  },
+  "overall": {
+    "n": 20,
+    "accuracy": {
+      "off": 0.0,
+      "on": 0.0
+    },
+    "ci": {
+      "off": [
+        0.0,
+        0.0
+      ],
+      "on": [
+        0.0,
+        0.0
+      ],
+      "diff": [
+        0.0,
+        0.0
+      ]
+    },
+    "mcnemar": {
+      "off_only": 0,
+      "on_only": 0,
+      "p_value": 1.0,
+      "significant": false
+    }
+  },
+  "extras": {
+    "bound": {
+      "vs_off": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.0
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.0
+          ],
+          "diff": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 0,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "vs_on": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.0
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.0
+          ],
+          "diff": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 0,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "on_vs_extra_flips": []
+    },
+    "boundc": {
+      "vs_off": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.0
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.0
+          ],
+          "diff": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 0,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "vs_on": {
+        "n": 20,
+        "accuracy": {
+          "off": 0.0,
+          "on": 0.0
+        },
+        "ci": {
+          "off": [
+            0.0,
+            0.0
+          ],
+          "on": [
+            0.0,
+            0.0
+          ],
+          "diff": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar": {
+          "off_only": 0,
+          "on_only": 0,
+          "p_value": 1.0,
+          "significant": false
+        }
+      },
+      "on_vs_extra_flips": []
+    }
+  },
+  "per_category": {
+    "contradiction_handling": {
+      "n": 20,
+      "accuracy": {
+        "off": 0.0,
+        "on": 0.0
+      },
+      "ci": {
+        "off": [
+          0.0,
+          0.0
+        ],
+        "on": [
+          0.0,
+          0.0
+        ],
+        "diff": [
+          0.0,
+          0.0
+        ]
+      },
+      "mcnemar": {
+        "off_only": 0,
+        "on_only": 0,
+        "p_value": 1.0,
+        "significant": false
+      }
+    }
+  },
+  "flips": []
+}

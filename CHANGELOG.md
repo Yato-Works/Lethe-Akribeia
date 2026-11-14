@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`boundc` measurement arm for conflict surfacing (harness only, no runtime
+  change).** Pairs `relevance_first_binding` with `conflict_surfacing` under one
+  identity (`AM runtime relevance bound conflict`) in the reader runner, the
+  P2 factory table, and the 0-LLM audit (which gained a `conflict_note` metric:
+  present count, mean position, off-category firings). The measurement is a
+  **null**: the note fires **20/20** with **0/180** collateral at both
+  placements but converts **3/20** contradictions in a single run at the
+  incumbent end placement (L219.8) and **0/20** with the note forced to line 0,
+  then **0/60** for all arms over three repeats. The same pair of runs showed
+  the plain `on` arm moving abstention **65% -> 20%** with byte-identical
+  contexts, so single-repeat n=20 cells carry ~45pp reader noise. Placement
+  stays at 0.9 and the flag stays opt-in/off; contradiction is attributed to the
+  reader's answer policy (an answer-side obligation is missing), not to context
+  shape.
 - **Experimental one-hop bridge for chained questions (default off).**
   `relevance_first_bridge` (`LETHE_RELEVANCE_FIRST_BRIDGE`, inert without
   `relevance_first_binding`) is the M17 follow-up to the binding arm's only

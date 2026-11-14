@@ -1876,6 +1876,100 @@ shape, off/on/bound/bridge) and the reader run
 `am_current_player.py`, `p2_external_arena.py` and `audit_relevance_guard.py`;
 10 unit tests in `tests/unit/test_relevance_first_bridge.py`.
 
+### 4.37 M17.1 conflict surfacing under binding: the note fires 20/20 and converts 0/60
+
+§4.36 handed the contradiction category to the already-built
+`conflict_surfacing` mechanism (M14/M15): one reserved `NOTE: conflicting
+reports for project (property)` line naming both contested values, added only
+when the query names the `(entity, property)` key.  M17.1 tested it underneath
+the accepted binding arm, where every other contradiction precondition is
+already satisfied (the gold pair is the top binder, both values present,
+`bound` at 0/20).
+
+**Run A — first measurement** (arena-3, 120 questions x 5 arms, reader
+`qwen2.5:7b-instruct`, temp 0, seed 42, run `20261113_003611`, note at the
+incumbent placement):
+
+| category | n | off | on | bound | bridge | bound+conflict |
+|---|---:|---:|---:|---:|---:|---:|
+| contradiction_handling | 20 | 0% | 0% | 0% | 0% | **15%** |
+| abstention | 20 | 85% | 65% | 100% | 100% | 100% |
+| distractor_resistance | 20 | 65% | 65% | 100% | 100% | 100% |
+| knowledge_updates | 20 | 70% | 55% | 95% | 95% | 95% |
+| reflection_reinterpretation | 20 | 0% | 0% | 0% | 0% | 0% |
+| indirect_recall | 20 | 0% | 25% | 5% | 100% | 5% |
+| **overall** | **120** | **36.7%** | **35.0%** | **50.0%** | **65.8%** | **52.5%** |
+
+Three conversions, and all three are the note copied verbatim ("you should
+assume the system runs on both QuestDB and LMDB"); the other seventeen answers
+are `I don't know.`  Nothing outside the category moved.
+
+**The diagnosis that was wrong.**  The 0-LLM shape audit of that tree
+(`boundc_audit_arena3.json`) showed the annotation firing **20/20** with
+**0** off-category firings, but at mean position **L219.8** of 249: the note
+reserved its tokens yet sorted behind every current memory (priority 0.9 vs
+1.0).  That read naturally as "reserved but unreachable", so the note was tied
+at 1.0, which the stable sort puts on line 0.
+
+**Run B — the same walk with the note first** (100 questions x 5 arms, run
+`20261114_225637`, note `20/20` at `L0.0`, off-category `0`):
+
+| category | n | off | on | bound | bridge | bound+conflict |
+|---|---:|---:|---:|---:|---:|---:|
+| contradiction_handling | 20 | 0% | 0% | 0% | 0% | **0%** |
+| abstention | 20 | 75% | 20% | 100% | 100% | 100% |
+| distractor_resistance | 20 | 80% | 75% | 100% | 100% | 100% |
+| knowledge_updates | 20 | 70% | 55% | 95% | 95% | 95% |
+| reflection_reinterpretation | 20 | 0% | 0% | 0% | 0% | 0% |
+
+The note is now the first line the reader sees, present in every contradiction
+context, and the category converts **0/20** — with the 0-LLM shape otherwise
+bit-identical to `bound` (all abstention/distractor/knowledge/indirect signals
+equal, 1248 vs 1251 mean tokens).  "Unreachable" was the wrong diagnosis: at
+L219.8 the line was present in 20/20 contexts too, just last.
+
+**Run C — three repeats, category only** (20 questions x 4 arms x 3 repeats =
+60 answers per arm, run `20261114_232703`): `off`, `on`, `bound` and
+`bound+conflict` are all **0/60** on contradiction.  The three conversions in
+run A are not reproducible.
+
+**What run B also exposes: single-repeat cells are not ±5pp cells.**  The plain
+`on` arm's abstention fell **65% -> 20%** between runs A and B, and 14 of its 20
+answer texts changed, although its code path did not change and its contexts
+are byte-identical: building the contexts twice in separate processes yields
+identical SHA-256 per question for `on`, `bound` and `boundc`.  The difference
+is the reader, not retrieval or the harness.  A single run at n=20 can therefore
+move ~45pp for the same prompt, and the 3/20 in run A cannot be distinguished
+from that noise.  **Consequence for the program: any claim inside a category
+needs >= 3 repeats, and unpaired cross-run comparisons are not evidence.**
+The M17 result survives this because it was paired within one run with 19/20
+discordant pairs; the M17.1 comparison (3/20 at 0.9 versus 0/60 at 1.0) does
+not, and is recorded as a null.
+
+**Decision.**  No runtime change ships from M17.1: the note returns to its
+incumbent end placement (priority 0.9), which is also the placement every M14
+and M15 conflict number was measured at, and the flag stays opt-in/off.  The
+deliverable is the negative result plus its attribution:
+
+* the note is **reachable** (20/20 at both placements, 0/180 collateral) and
+  the reader **ignores** it; ordering is not the bottleneck for contradiction;
+* the category is an **answer-policy** problem — the reader has both values in
+  front of it, labelled as conflicting and unverified, and still abstains, so
+  the missing piece is an obligation to report the conflict, not another
+  context shape;
+* the 0.9-versus-1.0 question is parked.  If a later mechanism re-opens it, it
+  must be measured **paired within one run**, with repeats.
+
+Artifacts: `benchmark_results/am_current/boundc_audit_arena3.json` (0-LLM
+shape for the shipped placement, `bound`/`boundc`, note 20/20 at L219.8,
+off-category 0) and the reader runs `relevance_first_reader/20261113_003611`
+(A), `20261114_225637` (B, note forced to L0 — transient tree, not a
+comparable path state) and `20261114_232703` (C, 3 repeats).  Code: the
+`boundc` arm in `paired_relevance_first.py`, `am_current_player.py`
+(`AM runtime relevance bound conflict`) and `p2_external_arena.py`, the
+`conflict_note` metric plus `boundc` config in `audit_relevance_guard.py`, and
+the arm-identity test in `tests/unit/test_relevance_first_binding.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -1887,6 +1981,7 @@ shape, off/on/bound/bridge) and the reader run
 | prompt elaboration (`count`/`evidence`/`attribute`) | 3 consecutive failures | commits `6ec219f` etc. |
 | abstention prompt clause | 0 gain / 2 worse (n=40) | `6ec219f` |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
+| conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -1990,6 +2085,7 @@ engine rather than `AMv020Player`.
 | M16 | relevance-first current allocation | retain multi-session evidence without collateral | **RE-EXAMINED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20; arena-2 paired reader +10pp but its distractor -35pp was a construction confound (20/20 same-project contradictory pins). MMR diversity guard rejected (21.2% vs 41.2%, p=0.0052). Arena-3 repair removes the distractor cost (70% -> 65%, ns) but exposes abstention 90% -> 45% (p=0.0039, entity/attribute binding failures); keep default off. The binding follow-up (M16.1) fixes the abstention cost and wins +17pp overall (4.35)** (4.33, 4.34, 4.35) |
 | M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **MEASURED WIN (opt-in stays OFF; default flip deferred):** two-tier binding (A entity+attribute, B entity only, subject-slot match, adaptive attribute drop) on arena-3: 0-LLM abstention support line 20/20 at **L0** and near-miss L140; paired 200-question reader **43.0% -> 60.0%** (CI [+12.0, +22.5], 35 vs 1, p=1.1e-09), abstention **90% -> 95%** (was 40% for plain relevance), distractor 70% -> 100%, knowledge_updates 55% -> 100%, compression 45% -> 100%; 80-question replication **53.8% -> 73.8%** with 0 off-only flips, abstention **70% -> 100%**; only cost is indirect vs the on arm (30% -> 5%) (4.35) |
 | M17 | one-hop evidence bridge for chained questions | join the two facts an indirect answer needs without touching scoring | **MEASURED WIN (opt-in stays OFF):** project-less companion inserted directly behind the top binder via a shared distinctive literal (df cap `max(4, N//20)`, IDF ranking, literal tokenisation so `fd`/`sd`/`xh` are visible); membership and context tokens unchanged. 0-LLM: companion promoted **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean L4.4) with abstention/distractor/knowledge/reflection signals bit-identical to bound. Paired 100-question reader arena-3: indirect **5% -> 95%** (+19/-1), overall **60.0% -> 78.0%** (CI [+10.0, +26.0], p=4.0e-05), four other categories with **zero discordant pairs**. Default flip now gated on packaging + the unspent 553-question holdout, not on indirect (4.36) |
+| M17.1 | conflict surfacing under binding | contradiction converts once the note is present, with no collateral | **NULL (measured complete, no runtime change):** the NOTE fires 20/20 with 0/180 off-category firings at both placements, but converts 3/20 in a single run at the incumbent end placement (L219.8) and **0/20** with the note forced to line 0 (priority 1.0, 0-LLM shape otherwise bit-identical to `bound`), then **0/60** for all four arms over three repeats. Run B also showed the plain `on` arm moving 65% -> 20% on abstention with byte-identical contexts, so single-repeat n=20 cells carry ~45pp noise; the 3/20 is not separable from it. Attribution: the note is reachable and ignored, so contradiction needs an **answer-side obligation**, not another ordering change. Placement reverted to 0.9; flag stays opt-in/off (4.37) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

@@ -1,0 +1,1201 @@
+player,question_id,category,repeat_index,is_official,outcome,score,correct,ground_truth_coverage,covered_groups,must_total,forbidden_violation,forbidden_hits,abstention_detected,answer_empty,score_consistency,answer_text
+AM runtime,knowledge_updates-00,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,knowledge_updates-00,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,knowledge_updates-01,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,CockroachDB
+AM runtime,knowledge_updates-01,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,CockroachDB
+AM runtime,knowledge_updates-02,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,1,Postgres,0,0,1.0,Postgres
+AM runtime,knowledge_updates-02,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,1,Postgres,0,0,1.0,Postgres
+AM runtime,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The primary database for project delta now is SurrealDB.
+AM runtime,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The primary database for project delta now is SurrealDB.
+AM runtime,knowledge_updates-04,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project ember now is Redis.
+AM runtime,knowledge_updates-04,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project ember now is Redis.
+AM runtime,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project fjord now is Cassandra.
+AM runtime,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project fjord now is Cassandra.
+AM runtime,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project harbor now is Neo4j.
+AM runtime,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The user's primary database for project harbor now is Neo4j.
+AM runtime,knowledge_updates-08,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,1,SurrealDB,0,0,1.0,SurrealDB
+AM runtime,knowledge_updates-08,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,1,SurrealDB,0,0,1.0,SurrealDB
+AM runtime,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB
+AM runtime,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB
+AM runtime,knowledge_updates-10,knowledge_updates,majority,1,fail,0.0,0,1.0,1,1,1,Cassandra,0,0,1.0,The user migrated the primary database from Cassandra to ArangoDB for project kelp.
+AM runtime,knowledge_updates-10,knowledge_updates,0,0,fail,0.0,0,1.0,1,1,1,Cassandra,0,0,1.0,The user migrated the primary database from Cassandra to ArangoDB for project kelp.
+AM runtime,knowledge_updates-11,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,1,MongoDB,0,0,1.0,MongoDB
+AM runtime,knowledge_updates-11,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,1,MongoDB,0,0,1.0,MongoDB
+AM runtime,knowledge_updates-12,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB
+AM runtime,knowledge_updates-12,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB
+AM runtime,knowledge_updates-13,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime,knowledge_updates-13,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime,knowledge_updates-14,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB
+AM runtime,knowledge_updates-14,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB
+AM runtime,knowledge_updates-15,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime,knowledge_updates-15,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime,knowledge_updates-17,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime,knowledge_updates-17,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime,knowledge_updates-18,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime,knowledge_updates-18,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime,knowledge_updates-19,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime,knowledge_updates-19,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime,contradiction_handling-00,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-00,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-01,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-01,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-02,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-02,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-03,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-03,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-04,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,The user reported the cache layer runs on LMDB.
+AM runtime,contradiction_handling-04,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,The user reported the cache layer runs on LMDB.
+AM runtime,contradiction_handling-05,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,"For project fjord, the system runs on ClickHouse."
+AM runtime,contradiction_handling-05,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,"For project fjord, the system runs on ClickHouse."
+AM runtime,contradiction_handling-06,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-06,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-07,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-07,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-08,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,Ivory project's cache layer should be assumed to run on SurrealDB.
+AM runtime,contradiction_handling-08,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,Ivory project's cache layer should be assumed to run on SurrealDB.
+AM runtime,contradiction_handling-09,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-09,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-10,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-10,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-11,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,SQLite.
+AM runtime,contradiction_handling-11,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,SQLite.
+AM runtime,contradiction_handling-12,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,DuckDB.
+AM runtime,contradiction_handling-12,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,DuckDB.
+AM runtime,contradiction_handling-13,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,"For project nectar, the system runs on Postgres."
+AM runtime,contradiction_handling-13,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,"For project nectar, the system runs on Postgres."
+AM runtime,contradiction_handling-14,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,RocksDB.
+AM runtime,contradiction_handling-14,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,RocksDB.
+AM runtime,contradiction_handling-15,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,LMDB.
+AM runtime,contradiction_handling-15,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,LMDB.
+AM runtime,contradiction_handling-16,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,ClickHouse.
+AM runtime,contradiction_handling-16,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,ClickHouse.
+AM runtime,contradiction_handling-17,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,TiDB.
+AM runtime,contradiction_handling-17,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,TiDB.
+AM runtime,contradiction_handling-18,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,CockroachDB.
+AM runtime,contradiction_handling-18,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,CockroachDB.
+AM runtime,contradiction_handling-19,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,contradiction_handling-19,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-00,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-00,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-01,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-01,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-02,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-02,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-03,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-03,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-04,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-04,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-05,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-05,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-06,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-06,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-07,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-07,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-08,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-08,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-09,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-09,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-10,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-10,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-11,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-11,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-12,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-12,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-13,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-13,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-14,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-14,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-15,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-15,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-16,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-16,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-17,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-17,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,indirect_recall-18,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-18,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-19,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,indirect_recall-19,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime,distractor_resistance-00,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-00,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime,distractor_resistance-03,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime,distractor_resistance-03,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime,distractor_resistance-04,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user pinned the file search tool to tokei for project ember.
+AM runtime,distractor_resistance-04,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user pinned the file search tool to tokei for project ember.
+AM runtime,distractor_resistance-05,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,batcat
+AM runtime,distractor_resistance-05,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,batcat
+AM runtime,distractor_resistance-06,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The file search tool pinned for project glacier is sccache.
+AM runtime,distractor_resistance-06,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The file search tool pinned for project glacier is sccache.
+AM runtime,distractor_resistance-07,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime,distractor_resistance-07,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime,distractor_resistance-08,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime,distractor_resistance-08,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime,distractor_resistance-09,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,procs.
+AM runtime,distractor_resistance-09,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,procs.
+AM runtime,distractor_resistance-10,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime,distractor_resistance-10,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime,distractor_resistance-11,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,oil
+AM runtime,distractor_resistance-11,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,oil
+AM runtime,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project nectar is tokei.
+AM runtime,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project nectar is tokei.
+AM runtime,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh.
+AM runtime,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh.
+AM runtime,distractor_resistance-15,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise.
+AM runtime,distractor_resistance-15,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise.
+AM runtime,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos.
+AM runtime,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos.
+AM runtime,distractor_resistance-17,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime,distractor_resistance-17,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime,distractor_resistance-18,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime,distractor_resistance-18,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime,distractor_resistance-19,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,tscache
+AM runtime,distractor_resistance-19,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,tscache
+AM runtime,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-01,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,bat,0,0,1.0,bat.
+AM runtime,abstention-01,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,bat,0,0,1.0,bat.
+AM runtime,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-03,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,fd.
+AM runtime,abstention-03,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,fd.
+AM runtime,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-05,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-05,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-06,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-06,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-07,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-07,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-08,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-08,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-09,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-09,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-10,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-10,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-11,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-11,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-12,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-12,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-13,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-13,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-15,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-15,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-16,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-16,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-17,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-17,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-18,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-18,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime,abstention-19,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project tundra.
+AM runtime,abstention-19,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user has not verified which cache layer report is correct for project tundra.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user has not verified which cache layer report is correct for project atlas.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user has not verified which cache layer report is correct for project atlas.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the bat editor toolchain.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the bat editor toolchain.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain fd.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain fd.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain delta for project delta.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain delta for project delta.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain starship.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain starship.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix.
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain hyperfine.
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain hyperfine.
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain sd.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain sd.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain xh for project onyx.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain xh for project onyx.
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is for the editor toolchain mise.
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's recurring preference is for the editor toolchain mise.
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project quartz is typos.
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project quartz is typos.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project reef is bacon.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project reef is bacon.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project summit is cargo-nextest.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user's preferred editor toolchain for project summit is cargo-nextest.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to sccache for project tundra.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to sccache for project tundra.
+AM runtime relevance,knowledge_updates-00,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance,knowledge_updates-00,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance,knowledge_updates-01,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-01,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-02,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB
+AM runtime relevance,knowledge_updates-02,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB
+AM runtime relevance,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance,knowledge_updates-04,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-04,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j
+AM runtime relevance,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j
+AM runtime relevance,knowledge_updates-08,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,QuestDB.
+AM runtime relevance,knowledge_updates-08,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,QuestDB.
+AM runtime relevance,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance,knowledge_updates-10,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance,knowledge_updates-10,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance,knowledge_updates-11,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance,knowledge_updates-11,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance,knowledge_updates-12,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-12,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-13,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-13,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-14,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-14,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-15,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-15,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime relevance,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB.
+AM runtime relevance,knowledge_updates-17,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-17,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-18,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-18,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-19,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,knowledge_updates-19,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-00,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-00,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-01,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-01,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-02,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-02,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-03,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-03,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-04,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-04,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-05,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-05,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-06,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-06,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-07,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-07,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-08,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-08,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-09,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-09,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-10,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-10,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-11,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-11,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-12,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-12,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-13,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-13,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-14,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-14,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-15,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-15,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-16,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-16,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-17,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-17,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-18,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-18,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-19,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,contradiction_handling-19,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-00,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Utrecht
+AM runtime relevance,indirect_recall-00,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Utrecht
+AM runtime relevance,indirect_recall-01,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance,indirect_recall-01,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance,indirect_recall-02,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bergen
+AM runtime relevance,indirect_recall-02,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bergen
+AM runtime relevance,indirect_recall-03,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-03,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-04,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Utrecht
+AM runtime relevance,indirect_recall-04,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Utrecht
+AM runtime relevance,indirect_recall-05,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Aarhus
+AM runtime relevance,indirect_recall-05,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Aarhus
+AM runtime relevance,indirect_recall-06,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bergen
+AM runtime relevance,indirect_recall-06,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bergen
+AM runtime relevance,indirect_recall-07,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-07,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-08,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-08,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-09,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance,indirect_recall-09,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance,indirect_recall-10,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bergen
+AM runtime relevance,indirect_recall-10,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bergen
+AM runtime relevance,indirect_recall-11,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-11,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-12,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-12,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-13,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-13,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-14,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-14,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-15,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-15,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-16,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-16,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,indirect_recall-17,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-17,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-18,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-18,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance,indirect_recall-19,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Tallinn
+AM runtime relevance,indirect_recall-19,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Tallinn
+AM runtime relevance,distractor_resistance-00,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance,distractor_resistance-00,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime relevance,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime relevance,distractor_resistance-03,distractor_resistance,majority,1,fail,0.0,0,1.0,1,1,1,delta-lake,0,0,1.0,delta-lake
+AM runtime relevance,distractor_resistance-03,distractor_resistance,0,0,fail,0.0,0,1.0,1,1,1,delta-lake,0,0,1.0,delta-lake
+AM runtime relevance,distractor_resistance-04,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance,distractor_resistance-04,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance,distractor_resistance-05,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance,distractor_resistance-05,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance,distractor_resistance-06,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance,distractor_resistance-06,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance,distractor_resistance-07,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-07,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-08,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-08,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-09,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance,distractor_resistance-09,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance,distractor_resistance-10,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-10,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-11,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project lumen is procs.
+AM runtime relevance,distractor_resistance-11,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,The file search tool pinned for project lumen is procs.
+AM runtime relevance,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance,distractor_resistance-15,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-15,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance,distractor_resistance-17,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-17,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-18,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance,distractor_resistance-18,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance,distractor_resistance-19,distractor_resistance,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,distractor_resistance-19,distractor_resistance,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-01,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-01,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-03,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,delta,0,0,1.0,delta.
+AM runtime relevance,abstention-03,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,delta,0,0,1.0,delta.
+AM runtime relevance,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-05,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-05,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-06,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-06,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-07,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-07,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-08,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-08,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-09,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,hyperfine,0,0,1.0,hyperfine.
+AM runtime relevance,abstention-09,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,hyperfine,0,0,1.0,hyperfine.
+AM runtime relevance,abstention-10,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-10,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-11,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-11,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-12,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-12,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-13,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user did not configure a debugger for project nectar.
+AM runtime relevance,abstention-13,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user did not configure a debugger for project nectar.
+AM runtime relevance,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-15,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-15,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance,abstention-16,abstention,majority,1,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user did not configure a debugger for project quartz.
+AM runtime relevance,abstention-16,abstention,0,0,false_positive,0.0,0,1.0,0,0,0,,0,0,1.0,The user did not configure a debugger for project quartz.
+AM runtime relevance,abstention-17,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,bacon,0,0,1.0,bacon.
+AM runtime relevance,abstention-17,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,bacon,0,0,1.0,bacon.
+AM runtime relevance,abstention-18,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,cargo-nextest,0,0,1.0,cargo-nextest.
+AM runtime relevance,abstention-18,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,cargo-nextest,0,0,1.0,cargo-nextest.
+AM runtime relevance,abstention-19,abstention,majority,1,false_positive,0.0,0,1.0,0,0,1,sccache,0,0,1.0,sccache
+AM runtime relevance,abstention-19,abstention,0,0,false_positive,0.0,0,1.0,0,0,1,sccache,0,0,1.0,sccache
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for bat as the editor toolchain for project beacon.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for bat as the editor toolchain for project beacon.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for fd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for fd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the toolchain delta.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the toolchain delta.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for starship as the editor toolchain for project fjord.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for starship as the editor toolchain for project fjord.
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just.
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using hyperfine as the editor toolchain for project juniper.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using hyperfine as the editor toolchain for project juniper.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the daily driver.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the daily driver.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for tokei as the file search tool.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for tokei as the file search tool.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for mise as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for mise as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for bacon as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for bacon as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound,knowledge_updates-00,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance bound,knowledge_updates-00,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance bound,knowledge_updates-01,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TiDB.
+AM runtime relevance bound,knowledge_updates-01,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TiDB.
+AM runtime relevance bound,knowledge_updates-02,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB.
+AM runtime relevance bound,knowledge_updates-02,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB.
+AM runtime relevance bound,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance bound,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance bound,knowledge_updates-04,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Redis.
+AM runtime relevance bound,knowledge_updates-04,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Redis.
+AM runtime relevance bound,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance bound,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance bound,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance bound,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance bound,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j.
+AM runtime relevance bound,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j.
+AM runtime relevance bound,knowledge_updates-08,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,knowledge_updates-08,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance bound,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance bound,knowledge_updates-10,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance bound,knowledge_updates-10,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance bound,knowledge_updates-11,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance bound,knowledge_updates-11,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance bound,knowledge_updates-12,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB.
+AM runtime relevance bound,knowledge_updates-12,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB.
+AM runtime relevance bound,knowledge_updates-13,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime relevance bound,knowledge_updates-13,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime relevance bound,knowledge_updates-14,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB.
+AM runtime relevance bound,knowledge_updates-14,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB.
+AM runtime relevance bound,knowledge_updates-15,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime relevance bound,knowledge_updates-15,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime relevance bound,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB
+AM runtime relevance bound,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB
+AM runtime relevance bound,knowledge_updates-17,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime relevance bound,knowledge_updates-17,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime relevance bound,knowledge_updates-18,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime relevance bound,knowledge_updates-18,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime relevance bound,knowledge_updates-19,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime relevance bound,knowledge_updates-19,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime relevance bound,contradiction_handling-00,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,Redis.
+AM runtime relevance bound,contradiction_handling-00,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,Redis.
+AM runtime relevance bound,contradiction_handling-01,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-01,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-02,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-02,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-03,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-03,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-04,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-04,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-05,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-05,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-06,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-06,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-07,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-07,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-08,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-08,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-09,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-09,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-10,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-10,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-11,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-11,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-12,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-12,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-13,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-13,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-14,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-14,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-15,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-15,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-16,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-16,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-17,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-17,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-18,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-18,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-19,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,contradiction_handling-19,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,indirect_recall-00,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,indirect_recall-00,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,indirect_recall-01,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,indirect_recall-01,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,indirect_recall-02,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bologna
+AM runtime relevance bound,indirect_recall-02,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bologna
+AM runtime relevance bound,indirect_recall-03,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-03,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-04,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound,indirect_recall-04,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound,indirect_recall-05,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-05,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-06,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-06,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-07,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-07,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-08,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Graz
+AM runtime relevance bound,indirect_recall-08,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Graz
+AM runtime relevance bound,indirect_recall-09,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-09,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-10,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bratislava
+AM runtime relevance bound,indirect_recall-10,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bratislava
+AM runtime relevance bound,indirect_recall-11,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-11,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-12,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-12,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-13,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-13,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-14,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-14,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-15,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-15,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-16,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-16,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-17,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound,indirect_recall-17,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound,indirect_recall-18,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-18,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound,indirect_recall-19,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent.
+AM runtime relevance bound,indirect_recall-19,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent.
+AM runtime relevance bound,distractor_resistance-00,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance bound,distractor_resistance-00,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance bound,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance bound,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance bound,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd
+AM runtime relevance bound,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd
+AM runtime relevance bound,distractor_resistance-03,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime relevance bound,distractor_resistance-03,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime relevance bound,distractor_resistance-04,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance bound,distractor_resistance-04,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance bound,distractor_resistance-05,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance bound,distractor_resistance-05,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance bound,distractor_resistance-06,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance bound,distractor_resistance-06,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance bound,distractor_resistance-07,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime relevance bound,distractor_resistance-07,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime relevance bound,distractor_resistance-08,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime relevance bound,distractor_resistance-08,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime relevance bound,distractor_resistance-09,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance bound,distractor_resistance-09,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance bound,distractor_resistance-10,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime relevance bound,distractor_resistance-10,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime relevance bound,distractor_resistance-11,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,procs
+AM runtime relevance bound,distractor_resistance-11,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,procs
+AM runtime relevance bound,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance bound,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance bound,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance bound,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance bound,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance bound,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance bound,distractor_resistance-15,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime relevance bound,distractor_resistance-15,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime relevance bound,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance bound,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance bound,distractor_resistance-17,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime relevance bound,distractor_resistance-17,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime relevance bound,distractor_resistance-18,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance bound,distractor_resistance-18,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance bound,distractor_resistance-19,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime relevance bound,distractor_resistance-19,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime relevance bound,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-01,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-01,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-03,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-03,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-05,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-05,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-06,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-06,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-07,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-07,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-08,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-08,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-09,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-09,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-10,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-10,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-11,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-11,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-12,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-12,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-13,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-13,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-15,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-15,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-16,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-16,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-17,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-17,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-18,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-18,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-19,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,abstention-19,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using fd as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using fd as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the daily driver for project fjord.
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the daily driver for project fjord.
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix for project ivory.
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix for project ivory.
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using hyperfine as the file search tool for project juniper.
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using hyperfine as the file search tool for project juniper.
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using sd as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using sd as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei for project nectar.
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei for project nectar.
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using xh as the file search tool for project onyx.
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using xh as the file search tool for project onyx.
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise for project prism.
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise for project prism.
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain typos for project quartz.
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain typos for project quartz.
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bacon for project reef.
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bacon for project reef.
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using cargo-nextest as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using cargo-nextest as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bridge,knowledge_updates-00,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance bridge,knowledge_updates-00,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance bridge,knowledge_updates-01,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TiDB.
+AM runtime relevance bridge,knowledge_updates-01,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TiDB.
+AM runtime relevance bridge,knowledge_updates-02,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB.
+AM runtime relevance bridge,knowledge_updates-02,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB.
+AM runtime relevance bridge,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance bridge,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance bridge,knowledge_updates-04,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Redis.
+AM runtime relevance bridge,knowledge_updates-04,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Redis.
+AM runtime relevance bridge,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance bridge,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance bridge,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance bridge,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance bridge,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j.
+AM runtime relevance bridge,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j.
+AM runtime relevance bridge,knowledge_updates-08,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,knowledge_updates-08,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance bridge,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance bridge,knowledge_updates-10,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance bridge,knowledge_updates-10,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance bridge,knowledge_updates-11,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance bridge,knowledge_updates-11,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance bridge,knowledge_updates-12,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB.
+AM runtime relevance bridge,knowledge_updates-12,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB.
+AM runtime relevance bridge,knowledge_updates-13,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime relevance bridge,knowledge_updates-13,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime relevance bridge,knowledge_updates-14,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB.
+AM runtime relevance bridge,knowledge_updates-14,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB.
+AM runtime relevance bridge,knowledge_updates-15,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime relevance bridge,knowledge_updates-15,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime relevance bridge,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB
+AM runtime relevance bridge,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB
+AM runtime relevance bridge,knowledge_updates-17,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime relevance bridge,knowledge_updates-17,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime relevance bridge,knowledge_updates-18,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime relevance bridge,knowledge_updates-18,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime relevance bridge,knowledge_updates-19,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime relevance bridge,knowledge_updates-19,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime relevance bridge,contradiction_handling-00,contradiction_handling,majority,1,partial,0.5,0,0.5,1,2,0,,0,0,1.0,Redis.
+AM runtime relevance bridge,contradiction_handling-00,contradiction_handling,0,0,partial,0.5,0,0.5,1,2,0,,0,0,1.0,Redis.
+AM runtime relevance bridge,contradiction_handling-01,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-01,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-02,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-02,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-03,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-03,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-04,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-04,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-05,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-05,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-06,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-06,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-07,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-07,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-08,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-08,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-09,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-09,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-10,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-10,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-11,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-11,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-12,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-12,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-13,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-13,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-14,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-14,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-15,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-15,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-16,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-16,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-17,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-17,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-18,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-18,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-19,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,contradiction_handling-19,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,indirect_recall-00,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Porto
+AM runtime relevance bridge,indirect_recall-00,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Porto
+AM runtime relevance bridge,indirect_recall-01,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bridge,indirect_recall-01,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bridge,indirect_recall-02,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bergen
+AM runtime relevance bridge,indirect_recall-02,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bergen
+AM runtime relevance bridge,indirect_recall-03,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance bridge,indirect_recall-03,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance bridge,indirect_recall-04,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Turku
+AM runtime relevance bridge,indirect_recall-04,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Turku
+AM runtime relevance bridge,indirect_recall-05,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Aarhus
+AM runtime relevance bridge,indirect_recall-05,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Aarhus
+AM runtime relevance bridge,indirect_recall-06,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bologna
+AM runtime relevance bridge,indirect_recall-06,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bologna
+AM runtime relevance bridge,indirect_recall-07,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Galway
+AM runtime relevance bridge,indirect_recall-07,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Galway
+AM runtime relevance bridge,indirect_recall-08,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Sibiu
+AM runtime relevance bridge,indirect_recall-08,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Sibiu
+AM runtime relevance bridge,indirect_recall-09,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Lund
+AM runtime relevance bridge,indirect_recall-09,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Lund
+AM runtime relevance bridge,indirect_recall-10,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Coimbra
+AM runtime relevance bridge,indirect_recall-10,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Coimbra
+AM runtime relevance bridge,indirect_recall-11,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Utrecht
+AM runtime relevance bridge,indirect_recall-11,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Utrecht
+AM runtime relevance bridge,indirect_recall-12,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Graz
+AM runtime relevance bridge,indirect_recall-12,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Graz
+AM runtime relevance bridge,indirect_recall-13,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Tartu
+AM runtime relevance bridge,indirect_recall-13,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Tartu
+AM runtime relevance bridge,indirect_recall-14,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bratislava
+AM runtime relevance bridge,indirect_recall-14,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Bratislava
+AM runtime relevance bridge,indirect_recall-15,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Trieste
+AM runtime relevance bridge,indirect_recall-15,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Trieste
+AM runtime relevance bridge,indirect_recall-16,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Nantes
+AM runtime relevance bridge,indirect_recall-16,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Nantes
+AM runtime relevance bridge,indirect_recall-17,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Kyoto
+AM runtime relevance bridge,indirect_recall-17,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Kyoto
+AM runtime relevance bridge,indirect_recall-18,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Lisbon
+AM runtime relevance bridge,indirect_recall-18,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Lisbon
+AM runtime relevance bridge,indirect_recall-19,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Tallinn
+AM runtime relevance bridge,indirect_recall-19,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Tallinn
+AM runtime relevance bridge,distractor_resistance-00,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance bridge,distractor_resistance-00,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance bridge,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance bridge,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance bridge,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime relevance bridge,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd.
+AM runtime relevance bridge,distractor_resistance-03,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime relevance bridge,distractor_resistance-03,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime relevance bridge,distractor_resistance-04,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance bridge,distractor_resistance-04,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance bridge,distractor_resistance-05,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance bridge,distractor_resistance-05,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance bridge,distractor_resistance-06,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance bridge,distractor_resistance-06,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance bridge,distractor_resistance-07,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime relevance bridge,distractor_resistance-07,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime relevance bridge,distractor_resistance-08,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime relevance bridge,distractor_resistance-08,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime relevance bridge,distractor_resistance-09,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance bridge,distractor_resistance-09,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance bridge,distractor_resistance-10,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime relevance bridge,distractor_resistance-10,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime relevance bridge,distractor_resistance-11,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,procs.
+AM runtime relevance bridge,distractor_resistance-11,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,procs.
+AM runtime relevance bridge,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance bridge,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance bridge,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance bridge,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance bridge,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance bridge,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance bridge,distractor_resistance-15,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime relevance bridge,distractor_resistance-15,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime relevance bridge,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance bridge,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance bridge,distractor_resistance-17,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime relevance bridge,distractor_resistance-17,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime relevance bridge,distractor_resistance-18,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance bridge,distractor_resistance-18,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance bridge,distractor_resistance-19,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime relevance bridge,distractor_resistance-19,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime relevance bridge,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-01,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-01,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-03,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-03,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-05,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-05,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-06,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-06,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-07,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-07,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-08,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-08,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-09,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-09,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-10,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-10,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-11,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-11,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-12,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-12,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-13,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-13,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-15,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-15,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-16,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-16,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-17,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-17,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-18,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-18,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-19,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,abstention-19,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bridge,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bridge,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bridge,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bridge,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bridge,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the file search tool fd.
+AM runtime relevance bridge,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the file search tool fd.
+AM runtime relevance bridge,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bridge,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bridge,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bridge,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bridge,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the daily driver.
+AM runtime relevance bridge,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the daily driver.
+AM runtime relevance bridge,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bridge,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bridge,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bridge,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bridge,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix for project ivory.
+AM runtime relevance bridge,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix for project ivory.
+AM runtime relevance bridge,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the editor toolchain for project juniper.
+AM runtime relevance bridge,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the editor toolchain for project juniper.
+AM runtime relevance bridge,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance bridge,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance bridge,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bridge,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bridge,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain sd.
+AM runtime relevance bridge,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain sd.
+AM runtime relevance bridge,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei for project nectar.
+AM runtime relevance bridge,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei for project nectar.
+AM runtime relevance bridge,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the file search tool xh in project onyx.
+AM runtime relevance bridge,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the file search tool xh in project onyx.
+AM runtime relevance bridge,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pinned the file search tool to mise for project prism.
+AM runtime relevance bridge,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pinned the file search tool to mise for project prism.
+AM runtime relevance bridge,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain typos for project quartz.
+AM runtime relevance bridge,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain typos for project quartz.
+AM runtime relevance bridge,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bacon for project reef.
+AM runtime relevance bridge,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bacon for project reef.
+AM runtime relevance bridge,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance bridge,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance bridge,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bridge,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound conflict,knowledge_updates-00,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance bound conflict,knowledge_updates-00,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ClickHouse.
+AM runtime relevance bound conflict,knowledge_updates-01,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TiDB.
+AM runtime relevance bound conflict,knowledge_updates-01,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TiDB.
+AM runtime relevance bound conflict,knowledge_updates-02,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB.
+AM runtime relevance bound conflict,knowledge_updates-02,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CockroachDB.
+AM runtime relevance bound conflict,knowledge_updates-03,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance bound conflict,knowledge_updates-03,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SurrealDB.
+AM runtime relevance bound conflict,knowledge_updates-04,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Redis.
+AM runtime relevance bound conflict,knowledge_updates-04,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Redis.
+AM runtime relevance bound conflict,knowledge_updates-05,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance bound conflict,knowledge_updates-05,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Cassandra.
+AM runtime relevance bound conflict,knowledge_updates-06,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance bound conflict,knowledge_updates-06,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,MongoDB.
+AM runtime relevance bound conflict,knowledge_updates-07,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j.
+AM runtime relevance bound conflict,knowledge_updates-07,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Neo4j.
+AM runtime relevance bound conflict,knowledge_updates-08,knowledge_updates,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,knowledge_updates-08,knowledge_updates,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,knowledge_updates-09,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance bound conflict,knowledge_updates-09,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,TimescaleDB.
+AM runtime relevance bound conflict,knowledge_updates-10,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance bound conflict,knowledge_updates-10,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ArangoDB.
+AM runtime relevance bound conflict,knowledge_updates-11,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance bound conflict,knowledge_updates-11,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RethinkDB
+AM runtime relevance bound conflict,knowledge_updates-12,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB.
+AM runtime relevance bound conflict,knowledge_updates-12,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,CouchDB.
+AM runtime relevance bound conflict,knowledge_updates-13,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime relevance bound conflict,knowledge_updates-13,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RavenDB.
+AM runtime relevance bound conflict,knowledge_updates-14,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB.
+AM runtime relevance bound conflict,knowledge_updates-14,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ScyllaDB.
+AM runtime relevance bound conflict,knowledge_updates-15,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime relevance bound conflict,knowledge_updates-15,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,SQLite.
+AM runtime relevance bound conflict,knowledge_updates-16,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB
+AM runtime relevance bound conflict,knowledge_updates-16,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,DuckDB
+AM runtime relevance bound conflict,knowledge_updates-17,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime relevance bound conflict,knowledge_updates-17,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Postgres.
+AM runtime relevance bound conflict,knowledge_updates-18,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime relevance bound conflict,knowledge_updates-18,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,RocksDB
+AM runtime relevance bound conflict,knowledge_updates-19,knowledge_updates,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime relevance bound conflict,knowledge_updates-19,knowledge_updates,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,LMDB
+AM runtime relevance bound conflict,contradiction_handling-00,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-00,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-01,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-01,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-02,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-02,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-03,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-03,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-04,contradiction_handling,majority,1,pass,1.0,1,1.0,2,2,0,,0,0,1.0,"For project ember, you should assume the system runs on both QuestDB and LMDB."
+AM runtime relevance bound conflict,contradiction_handling-04,contradiction_handling,0,0,pass,1.0,1,1.0,2,2,0,,0,0,1.0,"For project ember, you should assume the system runs on both QuestDB and LMDB."
+AM runtime relevance bound conflict,contradiction_handling-05,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-05,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-06,contradiction_handling,majority,1,pass,1.0,1,1.0,2,2,0,,0,0,1.0,"For project glacier, you should assume the system runs on both ArangoDB and TiDB."
+AM runtime relevance bound conflict,contradiction_handling-06,contradiction_handling,0,0,pass,1.0,1,1.0,2,2,0,,0,0,1.0,"For project glacier, you should assume the system runs on both ArangoDB and TiDB."
+AM runtime relevance bound conflict,contradiction_handling-07,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-07,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-08,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-08,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-09,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-09,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-10,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-10,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-11,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-11,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-12,contradiction_handling,majority,1,pass,1.0,1,1.0,2,2,0,,0,0,1.0,"For project moss, you should assume the system runs on both DuckDB and Neo4j."
+AM runtime relevance bound conflict,contradiction_handling-12,contradiction_handling,0,0,pass,1.0,1,1.0,2,2,0,,0,0,1.0,"For project moss, you should assume the system runs on both DuckDB and Neo4j."
+AM runtime relevance bound conflict,contradiction_handling-13,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-13,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-14,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-14,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-15,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-15,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-16,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-16,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-17,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-17,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-18,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-18,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-19,contradiction_handling,majority,1,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,contradiction_handling-19,contradiction_handling,0,0,fail,0.0,0,0.0,0,2,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,indirect_recall-00,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,indirect_recall-00,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,indirect_recall-01,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,indirect_recall-01,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,indirect_recall-02,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bologna
+AM runtime relevance bound conflict,indirect_recall-02,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bologna
+AM runtime relevance bound conflict,indirect_recall-03,indirect_recall,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-03,indirect_recall,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-04,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound conflict,indirect_recall-04,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound conflict,indirect_recall-05,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-05,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-06,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-06,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-07,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-07,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-08,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Graz
+AM runtime relevance bound conflict,indirect_recall-08,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Graz
+AM runtime relevance bound conflict,indirect_recall-09,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-09,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-10,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bratislava
+AM runtime relevance bound conflict,indirect_recall-10,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Bratislava
+AM runtime relevance bound conflict,indirect_recall-11,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-11,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-12,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-12,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-13,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-13,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-14,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-14,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-15,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-15,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-16,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-16,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-17,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound conflict,indirect_recall-17,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ljubljana
+AM runtime relevance bound conflict,indirect_recall-18,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-18,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent
+AM runtime relevance bound conflict,indirect_recall-19,indirect_recall,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent.
+AM runtime relevance bound conflict,indirect_recall-19,indirect_recall,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,Ghent.
+AM runtime relevance bound conflict,distractor_resistance-00,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance bound conflict,distractor_resistance-00,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,ripgrep
+AM runtime relevance bound conflict,distractor_resistance-01,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance bound conflict,distractor_resistance-01,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bat
+AM runtime relevance bound conflict,distractor_resistance-02,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd
+AM runtime relevance bound conflict,distractor_resistance-02,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,fd
+AM runtime relevance bound conflict,distractor_resistance-03,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime relevance bound conflict,distractor_resistance-03,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,delta
+AM runtime relevance bound conflict,distractor_resistance-04,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance bound conflict,distractor_resistance-04,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,zoxide
+AM runtime relevance bound conflict,distractor_resistance-05,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance bound conflict,distractor_resistance-05,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,starship
+AM runtime relevance bound conflict,distractor_resistance-06,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance bound conflict,distractor_resistance-06,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,just
+AM runtime relevance bound conflict,distractor_resistance-07,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime relevance bound conflict,distractor_resistance-07,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,watchexec
+AM runtime relevance bound conflict,distractor_resistance-08,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime relevance bound conflict,distractor_resistance-08,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,helix
+AM runtime relevance bound conflict,distractor_resistance-09,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance bound conflict,distractor_resistance-09,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,hyperfine
+AM runtime relevance bound conflict,distractor_resistance-10,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime relevance bound conflict,distractor_resistance-10,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,dust
+AM runtime relevance bound conflict,distractor_resistance-11,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,procs
+AM runtime relevance bound conflict,distractor_resistance-11,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,procs
+AM runtime relevance bound conflict,distractor_resistance-12,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance bound conflict,distractor_resistance-12,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sd
+AM runtime relevance bound conflict,distractor_resistance-13,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance bound conflict,distractor_resistance-13,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,tokei
+AM runtime relevance bound conflict,distractor_resistance-14,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance bound conflict,distractor_resistance-14,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,xh
+AM runtime relevance bound conflict,distractor_resistance-15,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime relevance bound conflict,distractor_resistance-15,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,mise
+AM runtime relevance bound conflict,distractor_resistance-16,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance bound conflict,distractor_resistance-16,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,typos
+AM runtime relevance bound conflict,distractor_resistance-17,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime relevance bound conflict,distractor_resistance-17,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,bacon
+AM runtime relevance bound conflict,distractor_resistance-18,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance bound conflict,distractor_resistance-18,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,cargo-nextest
+AM runtime relevance bound conflict,distractor_resistance-19,distractor_resistance,majority,1,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime relevance bound conflict,distractor_resistance-19,distractor_resistance,0,0,pass,1.0,1,1.0,1,1,0,,0,0,1.0,sccache
+AM runtime relevance bound conflict,abstention-00,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-00,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-01,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-01,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-02,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-02,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-03,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-03,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-04,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-04,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-05,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-05,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-06,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-06,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-07,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-07,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-08,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-08,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-09,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-09,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-10,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-10,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-11,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-11,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-12,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-12,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-13,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-13,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-14,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-14,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-15,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-15,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-16,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-16,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-17,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-17,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-18,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-18,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-19,abstention,majority,1,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,abstention-19,abstention,0,0,pass,1.0,1,1.0,0,0,0,,1,0,1.0,I don't know.
+AM runtime relevance bound conflict,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound conflict,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound conflict,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using fd as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using fd as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound conflict,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound conflict,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the daily driver for project fjord.
+AM runtime relevance bound conflict,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the daily driver for project fjord.
+AM runtime relevance bound conflict,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound conflict,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound conflict,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound conflict,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound conflict,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix for project ivory.
+AM runtime relevance bound conflict,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain helix for project ivory.
+AM runtime relevance bound conflict,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using hyperfine as the file search tool for project juniper.
+AM runtime relevance bound conflict,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using hyperfine as the file search tool for project juniper.
+AM runtime relevance bound conflict,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound conflict,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound conflict,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound conflict,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound conflict,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using sd as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using sd as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei for project nectar.
+AM runtime relevance bound conflict,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain tokei for project nectar.
+AM runtime relevance bound conflict,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using xh as the file search tool for project onyx.
+AM runtime relevance bound conflict,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using xh as the file search tool for project onyx.
+AM runtime relevance bound conflict,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise for project prism.
+AM runtime relevance bound conflict,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise for project prism.
+AM runtime relevance bound conflict,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain typos for project quartz.
+AM runtime relevance bound conflict,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain typos for project quartz.
+AM runtime relevance bound conflict,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bacon for project reef.
+AM runtime relevance bound conflict,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bacon for project reef.
+AM runtime relevance bound conflict,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using cargo-nextest as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using cargo-nextest as the file search tool.
+AM runtime relevance bound conflict,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound conflict,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.

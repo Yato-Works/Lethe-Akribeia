@@ -483,6 +483,16 @@ class EnhancedContextBuilder:
             tokens = self.token_counter.count(combined)
             if not budget.allocate(PriorityTier.HIGH, tokens):
                 continue
+            # Placement is deliberate and measured: at 0.9 the note sorts after
+            # every current memory (priority 1.0), so it is the LAST part the
+            # reader sees -- present in 20/20 contradiction contexts, not lost.
+            # M17.1 tested the "tokens reserved but unreachable" reading by
+            # tying it at 1.0 (first line): 0/60 conversions over three
+            # repeats, the same as bound, versus 3/20 in a single run at 0.9.
+            # Position is therefore not the bottleneck and 1.0 bought nothing,
+            # so the incumbent end placement stays.  Keep this line honest: a
+            # future answer-side obligation experiment may re-open placement,
+            # but it must be measured paired, not assumed.
             parts.append(ContextPart(
                 content=combined,
                 tokens=tokens,
