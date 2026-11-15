@@ -1,0 +1,241 @@
+player,question_id,category,repeat_index,is_official,outcome,score,correct,ground_truth_coverage,covered_groups,must_total,forbidden_violation,forbidden_hits,abstention_detected,answer_empty,score_consistency,answer_text
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using bat as the file search tool.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using bat as the file search tool.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using bat as the file search tool.
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using bat as the file search tool.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using fd for file search.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using fd for file search.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using fd for file search.
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using fd for file search.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain zoxide.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain zoxide.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain zoxide.
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain zoxide.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools under the serial number system.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools under the serial number system.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools under the serial number system.
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools under the serial number system.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and not verifying which cache layer report is correct.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and not verifying which cache layer report is correct.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and not verifying which cache layer report is correct.
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and not verifying which cache layer report is correct.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain watchexec.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain helix.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain helix.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain helix.
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers the editor toolchain helix.
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working with file search tools, specifically pinning hyperfine and later to hyperfine again."
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working with file search tools, specifically pinning hyperfine and later to hyperfine again."
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working with file search tools, specifically pinning hyperfine and later to hyperfine again."
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working with file search tools, specifically pinning hyperfine and later to hyperfine again."
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""dust""."
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""dust""."
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""dust""."
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the editor toolchain ""dust""."
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using a serial number for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using a serial number for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using a serial number for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers using a serial number for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and copying files by hand instead of symlinking them.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and copying files by hand instead of symlinking them.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and copying files by hand instead of symlinking them.
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema and copying files by hand instead of symlinking them.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using standard-library solutions before external libraries.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using standard-library solutions before external libraries.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using standard-library solutions before external libraries.
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using standard-library solutions before external libraries.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using serial numbers for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using serial numbers for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using serial numbers for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using serial numbers for measurements and benchmarks.
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working by hand (e.g., copying files by hand, relocating, migrating databases)."
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working by hand (e.g., copying files by hand, relocating, migrating databases)."
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working by hand (e.g., copying files by hand, relocating, migrating databases)."
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for keeping an untouched backup of the previous schema and working by hand (e.g., copying files by hand, relocating, migrating databases)."
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the file search tool.
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the file search tool.
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the file search tool.
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the file search tool.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the file search tool.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the file search tool.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the file search tool.
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the file search tool.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for keeping an untouched backup of the previous schema.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers sccache as the editor toolchain.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers sccache as the editor toolchain.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers sccache as the editor toolchain.
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers sccache as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat.
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to fd.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to fd.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to fd.
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to fd.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for reverting to the last known good state.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for reverting to the last known good state.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for reverting to the last known good state.
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for reverting to the last known good state.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for starship as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for starship as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for starship as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for starship as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the tool ""just"" in project glacier."
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the tool ""just"" in project glacier."
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the tool ""just"" in project glacier."
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,"The user consistently shows a preference for the tool ""just"" in project glacier."
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently prefers standard-library solutions before external libraries.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for helix as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for helix as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for helix as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for helix as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the file search tool.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the file search tool.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the file search tool.
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for hyperfine as the file search tool.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sd as the file search tool.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tokei as the file search tool.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tokei as the file search tool.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tokei as the file search tool.
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tokei as the file search tool.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to xh for project onyx.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to xh for project onyx.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to xh for project onyx.
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool to xh for project onyx.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools from the standard library before external libraries.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools from the standard library before external libraries.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools from the standard library before external libraries.
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using tools from the standard library before external libraries.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool.
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently pins the file search tool.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain.
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain.
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for ripgrep as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain bat for project beacon.
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,fd
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,fd
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,fd
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,fd
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain delta.
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for zoxide as the file search tool.
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the editor toolchain for project fjord.
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the editor toolchain for project fjord.
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the editor toolchain for project fjord.
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using starship as the editor toolchain for project fjord.
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain just for project glacier.
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for watchexec as the editor toolchain for project harbor.
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using helix as the editor toolchain for project ivory.
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using helix as the editor toolchain for project ivory.
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using helix as the editor toolchain for project ivory.
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using helix as the editor toolchain for project ivory.
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,prefers hyperfine as the editor toolchain
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,prefers hyperfine as the editor toolchain
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,prefers hyperfine as the editor toolchain
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,prefers hyperfine as the editor toolchain
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain dust for project kelp.
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain procs for project lumen.
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,sd
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,sd
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,sd
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,sd
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for tokei as the editor toolchain for project nectar.
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for tokei as the editor toolchain for project nectar.
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for tokei as the editor toolchain for project nectar.
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for tokei as the editor toolchain for project nectar.
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh for project onyx.
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh for project onyx.
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh for project onyx.
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain xh for project onyx.
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for the editor toolchain mise.
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the editor toolchain for project quartz.
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the editor toolchain for project quartz.
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the editor toolchain for project quartz.
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for typos as the editor toolchain for project quartz.
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the editor toolchain for project reef.
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the editor toolchain for project reef.
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the editor toolchain for project reef.
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for using bacon as the editor toolchain for project reef.
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for cargo-nextest as the editor toolchain.
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,majority,1,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,0,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,1,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,2,0,fail,0.0,0,0.0,0,1,0,,0,0,1.0,The user consistently shows a preference for sccache as the editor toolchain for project tundra.

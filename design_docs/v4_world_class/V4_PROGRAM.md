@@ -2093,6 +2093,140 @@ shape, off/bound/boundp/boundt) and the reader runs
 and `audit_relevance_guard.py` (new `temporal_note` metric); 17 unit tests in
 `tests/unit/test_temporal_window.py` plus the arm-identity test.
 
+### 4.39 M19 answer-side composition: the obligation is right and inert in the product context
+
+§4.26 diagnosed reflection as an abstraction step and proposed one reader-side
+instruction ("name the recurring pattern at the abstraction level").  M19 priced
+exactly that, with three disciplines attached: one obligation (two wordings, so
+a null is attributable to the obligation and not to one phrasing), no category
+gate, and no gold-marker vocabulary anywhere in the prompt.
+
+**Baseline first, three repeats** (`20261115_001443`, arms off/on/bound):
+
+| arm | reflection_reinterpretation |
+|---|---:|
+| off | **0/20** |
+| on | **0/20** |
+| bound | **0/20** |
+
+Zero abstentions in all 60 answers.  The failure mode is not refusal: every
+answer names one concrete tool --
+
+```
+The user consistently shows a preference for the editor toolchain bat for project beacon.
+fd
+```
+
+-- which is the §4.26 autopsy reproduced under the current arms.
+
+**The 0-LLM ceiling of *verbatim* aggregation is 13/20.**  Applying the scorer's
+own word-boundary rule to the three planted observation lines: theme 1
+(`dependency`) 7/7 and theme 2 (`measurement`) 6/6 already contain a gold marker
+verbatim, while theme 0 (`stability` / `revert` / `conservative`) is **0/7** --
+those observations say "reverts", the marker is "revert", and no marker word for
+that theme appears anywhere in the context.  So any aggregation-only mechanism
+tops out at 65%; the remaining 7 questions require the reader to produce a word
+that is nowhere in its input.  (Recorded before the measurement, so the result
+cannot be retro-fitted to it.)
+
+**Mechanism.**  `answer_composition` appends one sentence to the frozen system
+prompt.  It rides an **attribute** (`OllamaAnswerer.instruction`), next to
+`max_tokens`/`stop`, rather than a parameter: `answer(self, question_text,
+context)` is the leak boundary that keeps label-carrying question objects out of
+the reader (`tests/unit/test_no_label_leak.py`), and a third argument would have
+widened it -- the first implementation did, and the two signature guards caught
+it.  With `instruction = None` -- the production path -- the prompt is
+byte-identical, pinned by hash.  Two wordings of the same obligation:
+
+* `joint` -- "When several context lines bear on the question, answer with the
+  conclusion they jointly support rather than with one line's detail."
+* `common` -- "When several context lines each describe the same subject, answer
+  with what they have in common, not with one of them."
+
+Neither names a category, a question shape, or a trait word; a unit test asserts
+that no `THEME_MARKERS` term matches either sentence, so the arm cannot be
+reading the scorer.
+
+**Measured on the product context: null, both wordings** (`20261115_162530`,
+arms off/on/bound/bound+compose/bound+common, three repeats):
+
+| arm | reflection_reinterpretation | per-repeat |
+|---|---:|---|
+| bound | **0%** | 0 / 0 / 0 |
+| bound+compose (`joint`) | **0%** | 0 / 0 / 0 |
+| bound+common (`common`) | **0%** | 0 / 0 / 0 |
+
+0 discordant pairs against `bound` for both, McNemar p=1.0000.  (An earlier
+run of the same arms, `20261115_002436`, reproduced this exactly: 0/20 for
+every arm with 0 discordant pairs.)  The answers are
+the same single-tool sentences with the same two lines reordered; the instruction
+is *read* (it shapes the wording) and *not applied*.
+
+**Attribution: the reader can do it, and the obligation is the right one.**  The
+instruction is not useless -- it is outcompeted.  Two diagnostics on the same
+questions, same reader, same prompts:
+
+1. **Isolated evidence** (the three observation lines as the whole context;
+   three repeats, `reflection_isolated_evidence.json`):
+
+   | context | none | `joint` | `common` |
+   |---|---:|---:|---:|
+   | three evidence lines only | **11/20** (11/11/11) | **20/20** (19/20/20) | 8/20 (8/8/8) |
+
+   `joint` converts **11 -> 20**: 9 wins / 0 losses, McNemar exact p=0.0039, and
+   it is stable across repeats.  It even solves theme 0 ("conservative",
+   "revert"), i.e. the abstraction the gold requires is inside the 7B's reach
+   when the input is the evidence.  `common` is *worse* than no instruction
+   (8 vs 11): it abstracts to "manual processes", a different word.  Wording
+   matters, which is why both were measured.
+
+2. **Placement is irrelevant.**  Keeping the whole 249-line product context but
+   moving the three evidence lines to L0-L2 (competitors still present) scores
+   **0/20** with `joint`.  Same evidence, same instruction, same reader.
+
+So: the obligation converts 9/20 when nothing competes with it, and 0/20 when a
+fluent single-line answer is anywhere in the context -- and the product context
+has several for this question, e.g. `For project atlas the user said their
+preferred editor toolchain is ripgrep.` and the compressed
+`Noted two file search preferences: atlas uses ripgrep, aurora uses fzf.`  The
+question asks for a "recurring preference"; the context offers a memory that is
+literally a preference.  Position does not matter, which rules out the
+"evidence is buried" reading.
+
+**Why this is not an invitation to gate the prompt by category.**  A trigger for
+a synthesis note would have to be the question's *wording* ("recurring",
+"consistently") -- the one cue the arena hands out that is not data.  M18 could
+stay honest because its cue was an ISO date in the question and its ordering came
+from `valid_from`; reflection has no data cue at all, so a mechanism here is
+necessarily benchmark-shaped.  Per §4.26's guard it is not built.
+
+**Standing: the knob stays default off and the instruction is not shipped.**
+The measured finding is architectural: `AMRuntimeFacade.remember` stores every
+ingested turn as `MemoryType.SEMANTIC` / `ResolutionLevel.SEMANTIC`, so the read
+path cannot distinguish an *observation* from a *synthesis* -- the model has the
+types (`MemoryType.SEMANTIC`, `CONVERSATION_STYLE`) but the arena's ingest path
+never produces a synthesis memory, and a read-side instruction cannot invent the
+missing memory type.  The next lever is therefore write-side (a compile stage
+that emits one synthesis per entity), which is a Phase 5 build, not a knob.
+
+**Collateral is structurally zero, and was verified at 0 LLM.**  The overlay is
+answer-side only: hashing all 200 built contexts for `bound` vs the compose arm
+gives **0/200** differing contexts, so the arm differs in the prompt alone.  No
+reader run on the other nine categories was spent, because any difference there
+would be attributable to the instruction, not to retrieval -- and the instruction
+is not being shipped.
+
+Artifacts: reader runs `relevance_first_reader/20261115_001443` (baseline),
+`.../20261115_162530` (five arms, three repeats, shipped mechanism) and
+`.../20261115_002436` (the same arms before the overlay moved from a parameter
+to an attribute -- identical numbers, so the refactor is prompt-neutral);
+`benchmark_results/am_current/reflection_isolated_evidence.json` (3-repeat
+attribution).  Code: `ANSWER_COMPOSITION_INSTRUCTION` and the `instruction`
+attribute in `research/benchmarks/llm.py`, `_answer_instruction` in the shared
+answer mixin, `COMPOSITION_VARIANTS` + `answer_composition` in the harness
+player, arms `boundi`/`boundj` in the paired runner and P2 factories; 12 unit
+tests in `tests/unit/test_answer_composition.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2105,6 +2239,9 @@ and `audit_relevance_guard.py` (new `temporal_note` metric); 17 unit tests in
 | abstention prompt clause | 0 gain / 2 worse (n=40) | `6ec219f` |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
+| answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
+| answer-side composition instruction (`common`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
+| hoisting the three evidence lines to line 0 (competitors still present) | 0/20 | M19 |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -2210,6 +2347,7 @@ engine rather than `AMv020Player`.
 | M17 | one-hop evidence bridge for chained questions | join the two facts an indirect answer needs without touching scoring | **MEASURED WIN (opt-in stays OFF):** project-less companion inserted directly behind the top binder via a shared distinctive literal (df cap `max(4, N//20)`, IDF ranking, literal tokenisation so `fd`/`sd`/`xh` are visible); membership and context tokens unchanged. 0-LLM: companion promoted **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean L4.4) with abstention/distractor/knowledge/reflection signals bit-identical to bound. Paired 100-question reader arena-3: indirect **5% -> 95%** (+19/-1), overall **60.0% -> 78.0%** (CI [+10.0, +26.0], p=4.0e-05), four other categories with **zero discordant pairs**. Default flip now gated on packaging + the unspent 553-question holdout, not on indirect (4.36) |
 | M17.1 | conflict surfacing under binding | contradiction converts once the note is present, with no collateral | **NULL (measured complete, no runtime change):** the NOTE fires 20/20 with 0/180 off-category firings at both placements, but converts 3/20 in a single run at the incumbent end placement (L219.8) and **0/20** with the note forced to line 0 (priority 1.0, 0-LLM shape otherwise bit-identical to `bound`), then **0/60** for all four arms over three repeats. Run B also showed the plain `on` arm moving 65% -> 20% on abstention with byte-identical contexts, so single-repeat n=20 cells carry ~45pp noise; the 3/20 is not separable from it. Attribution: the note is reachable and ignored, so contradiction needs an **answer-side obligation**, not another ordering change. Placement reverted to 0.9; flag stays opt-in/off (4.37) |
 | M18 | state-at-date note for dated questions | convert temporal_reasoning without touching any other category | **MEASURED WIN (opt-in stays OFF):** when the question names an ISO date, the entity's dated assertions are ordered by ``valid_from`` and the one in force at that date is surfaced as one NOTE line; no temporal lexicon (ordering is timestamp-only), and the note declines to fire when timestamps cannot order the candidates. 0-LLM: NOTE **20/20** on temporal, names the gold value **20/20**, **0/180** elsewhere, contexts outside temporal **byte-identical** (hash check); tokens 1250 vs 1251. Paired 3-repeat reader: temporal **10% -> 95%** (17 wins / 0 losses, p=1.5e-05), per-repeat 19/19/19 vs 3/2/3; the provenance control alone reaches only 15%. One residual (temporal-01, Aarhus) is a same-entity distractor interaction, note correct. Requires the ``provenance_days`` ingest; both default off (4.38) |
+| M19 | answer-side composition obligation for reflection | convert reflection_reinterpretation by instruction alone | **MEASURED NULL (opt-in stays OFF; instruction not shipped):** one category-agnostic sentence appended to the frozen system prompt, two wordings.  Product context, 3 repeats: bound 0/20, `joint` 0/20, `common` 0/20, 0 discordant, p=1.0; failure mode is a single concrete tool name, not refusal. 0-LLM verbatim ceiling 13/20 (theme 0 needs a word absent from the context). **Attribution is positive:** on the three evidence lines alone, `joint` converts **11 -> 20/20** (9 wins / 0 losses, p=0.0039, per-repeat 19/20/20) while `common` is worse than none (8/20) -- the reader can do the abstraction and the obligation is the right one. Hoisting the evidence to L0-L2 with competitors present is still 0/20, so placement is irrelevant: a fluent single-line answer anywhere in the context suppresses the synthesis. Contexts are byte-identical (0/200). Next lever is write-side (a synthesis memory type the ingest path never emits), not a knob (4.39) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

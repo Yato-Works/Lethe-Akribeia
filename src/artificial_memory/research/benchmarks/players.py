@@ -138,6 +138,10 @@ class _SharedAnswerGeneration:
     """
 
     _answerer: OllamaAnswerer | None = None
+    # Benchmark-only answer-side overlay (M19).  ``None`` in every default
+    # configuration, so the frozen prompt is what ships; a player that wants
+    # the composition measurement sets this in its constructor.
+    _answer_instruction: str | None = None
 
     def _generate_answer(self, question_text: str, context: str) -> LLMAnswer:
         assert self._answerer is not None or True  # type guard for readers
@@ -150,6 +154,10 @@ class _SharedAnswerGeneration:
                 total_tokens=0,
                 messages=[],
             )
+        # Per-call, because the answerer instance is shared across arms: this
+        # sets the overlay for this player and resets it to None for a player
+        # that has none, so no arm can inherit another arm's prompt.
+        self._answerer.instruction = self._answer_instruction
         return self._answerer.answer(question_text, context)
 
     def _vector_retrieve(self, query: str, k: int = 20) -> list:

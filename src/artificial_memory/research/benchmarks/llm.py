@@ -85,6 +85,18 @@ FROZEN_ANSWER_USER_TEMPLATE = (
     "Answer:\n"
 )
 
+# Benchmark-only answer-side overlay (Phase 4 / M19), appended AFTER the frozen
+# rules and never replacing them, so an instruction-free call is still
+# bit-for-bit the frozen prompt.  One sentence, category-agnostic: it names the
+# obligation the reflection wall is missing (``V4_PROGRAM.md`` 4.26 diagnosed
+# "name the recurring pattern at the abstraction level") without naming any
+# category, any trait word, or any question shape.  It must stay free of the
+# arena's gold marker vocabulary, or the arm would be reading the scorer.
+ANSWER_COMPOSITION_INSTRUCTION = (
+    "When several context lines bear on the question, answer with the "
+    "conclusion they jointly support rather than with one line's detail."
+)
+
 # Mem0-style single-pass ADD-only extraction prompt (write-side, frozen).
 FROZEN_EXTRACTION_SYSTEM_PROMPT = (
     "You extract durable long-term memories from a conversation exchange.\n"
@@ -115,6 +127,11 @@ FROZEN_PROMPT_HASHES = {
     "extraction_system_prompt_sha256": sha256_of(FROZEN_EXTRACTION_SYSTEM_PROMPT),
     "extraction_user_template_sha256": sha256_of(FROZEN_EXTRACTION_USER_TEMPLATE),
 }
+
+# The overlay is NOT part of the frozen set above: a run that uses it must
+# record this hash alongside the frozen ones, so an instruction-arm artifact is
+# never mistaken for a frozen-prompt run.
+ANSWER_COMPOSITION_SHA256 = sha256_of(ANSWER_COMPOSITION_INSTRUCTION)
 
 
 def frozen_config_sha256() -> str:
@@ -205,15 +222,29 @@ class OllamaAnswerer:
         self.think = think
         self.max_tokens: int | None = None
         self.stop: list[str] | None = None
+        # M19 answer-side overlay (benchmark-only).  ``None`` keeps the frozen
+        # prompt byte-identical; set by a measurement arm, never by production
+        # code.  It is an attribute rather than a parameter so ``answer`` keeps
+        # its two-argument leak boundary.
+        self.instruction: str | None = None
 
     # ---------- prompt construction (frozen) ----------
 
-    def build_answer_messages(self, question_text: str, context: str) -> list[dict[str, str]]:
+    def build_answer_messages(
+        self, question_text: str, context: str
+    ) -> list[dict[str, str]]:
+        system_prompt = FROZEN_ANSWER_SYSTEM_PROMPT
+        if self.instruction:
+            # Appended, never substituted: the frozen rules (including the
+            # abstention contract) stay verbatim and in front, so the overlay
+            # cannot relax them, and an instruction-free call is byte-identical
+            # to the frozen prompt.
+            system_prompt = f"{system_prompt}{self.instruction.strip()}\n"
         user_content = FROZEN_ANSWER_USER_TEMPLATE.format(
             context=context, question_text=question_text
         )
         return [
-            {"role": "system", "content": FROZEN_ANSWER_SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content},
         ]
 
@@ -274,7 +305,15 @@ class OllamaAnswerer:
         question_text: str,
         context: str,
     ) -> LLMAnswer:
-        """Generate the final answer from retrieved context ONLY."""
+        """Generate the final answer from retrieved context ONLY.
+
+        The signature is the leak boundary (see
+        ``tests/unit/test_no_label_leak.py``) and stays exactly
+        ``(question_text, context)``.  The M19 answer-side overlay rides the
+        ``instruction`` ATTRIBUTE, next to ``max_tokens``/``stop``, for the same
+        reason those are attributes: benchmark-only knobs must not widen the
+        reader's input surface.
+        """
         messages = self.build_answer_messages(question_text, context)
         effective_max = self.max_tokens if self.max_tokens is not None else FROZEN_ANSWER_MAX_TOKENS
         return self._chat(messages, effective_max, stop=self.stop)
@@ -290,6 +329,8 @@ class OllamaAnswerer:
 
 __all__ = [
     "ABSTENTION_TEXT",
+    "ANSWER_COMPOSITION_INSTRUCTION",
+    "ANSWER_COMPOSITION_SHA256",
     "FROZEN_ANSWER_MAX_TOKENS",
     "FROZEN_ANSWER_SYSTEM_PROMPT",
     "FROZEN_ANSWER_USER_TEMPLATE",

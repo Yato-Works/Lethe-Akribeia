@@ -1,0 +1,101 @@
+player,question_id,category,p50_ms,p95_ms,avg_ms
+AM runtime,reflection_reinterpretation-00,reflection_reinterpretation,577.7,2780.4,1018.7
+AM runtime,reflection_reinterpretation-01,reflection_reinterpretation,467.1,502.2,458.9
+AM runtime,reflection_reinterpretation-02,reflection_reinterpretation,417.8,493.7,431.3
+AM runtime,reflection_reinterpretation-03,reflection_reinterpretation,570.2,621.7,569.3
+AM runtime,reflection_reinterpretation-04,reflection_reinterpretation,561.5,584.7,544.3
+AM runtime,reflection_reinterpretation-05,reflection_reinterpretation,536.3,588.9,545.9
+AM runtime,reflection_reinterpretation-06,reflection_reinterpretation,748.6,834.8,720.8
+AM runtime,reflection_reinterpretation-07,reflection_reinterpretation,481.1,544.8,503.7
+AM runtime,reflection_reinterpretation-08,reflection_reinterpretation,421.8,460.4,423.7
+AM runtime,reflection_reinterpretation-09,reflection_reinterpretation,970.6,1019.0,886.5
+AM runtime,reflection_reinterpretation-10,reflection_reinterpretation,381.1,522.8,418.4
+AM runtime,reflection_reinterpretation-11,reflection_reinterpretation,457.0,511.7,476.6
+AM runtime,reflection_reinterpretation-12,reflection_reinterpretation,797.6,842.1,702.3
+AM runtime,reflection_reinterpretation-13,reflection_reinterpretation,521.4,571.6,531.0
+AM runtime,reflection_reinterpretation-14,reflection_reinterpretation,529.0,551.4,532.8
+AM runtime,reflection_reinterpretation-15,reflection_reinterpretation,972.4,1021.6,912.0
+AM runtime,reflection_reinterpretation-16,reflection_reinterpretation,507.8,883.5,591.6
+AM runtime,reflection_reinterpretation-17,reflection_reinterpretation,506.8,555.8,510.6
+AM runtime,reflection_reinterpretation-18,reflection_reinterpretation,545.9,582.5,547.8
+AM runtime,reflection_reinterpretation-19,reflection_reinterpretation,457.5,490.5,458.1
+AM runtime relevance,reflection_reinterpretation-00,reflection_reinterpretation,511.1,545.1,517.0
+AM runtime relevance,reflection_reinterpretation-01,reflection_reinterpretation,461.0,508.0,470.2
+AM runtime relevance,reflection_reinterpretation-02,reflection_reinterpretation,412.3,444.4,419.1
+AM runtime relevance,reflection_reinterpretation-03,reflection_reinterpretation,535.2,564.9,543.5
+AM runtime relevance,reflection_reinterpretation-04,reflection_reinterpretation,411.6,440.8,418.4
+AM runtime relevance,reflection_reinterpretation-05,reflection_reinterpretation,512.4,541.6,518.0
+AM runtime relevance,reflection_reinterpretation-06,reflection_reinterpretation,538.9,570.3,546.8
+AM runtime relevance,reflection_reinterpretation-07,reflection_reinterpretation,413.9,443.0,419.6
+AM runtime relevance,reflection_reinterpretation-08,reflection_reinterpretation,513.5,542.7,522.3
+AM runtime relevance,reflection_reinterpretation-09,reflection_reinterpretation,511.0,540.0,516.4
+AM runtime relevance,reflection_reinterpretation-10,reflection_reinterpretation,470.5,492.2,472.9
+AM runtime relevance,reflection_reinterpretation-11,reflection_reinterpretation,488.7,513.7,493.2
+AM runtime relevance,reflection_reinterpretation-12,reflection_reinterpretation,490.6,515.9,495.3
+AM runtime relevance,reflection_reinterpretation-13,reflection_reinterpretation,560.6,591.8,570.2
+AM runtime relevance,reflection_reinterpretation-14,reflection_reinterpretation,538.4,567.5,544.2
+AM runtime relevance,reflection_reinterpretation-15,reflection_reinterpretation,462.0,498.1,468.7
+AM runtime relevance,reflection_reinterpretation-16,reflection_reinterpretation,565.4,592.6,572.9
+AM runtime relevance,reflection_reinterpretation-17,reflection_reinterpretation,366.4,395.6,371.5
+AM runtime relevance,reflection_reinterpretation-18,reflection_reinterpretation,561.1,569.7,554.4
+AM runtime relevance,reflection_reinterpretation-19,reflection_reinterpretation,537.8,564.8,548.0
+AM runtime relevance bound,reflection_reinterpretation-00,reflection_reinterpretation,538.5,555.4,538.2
+AM runtime relevance bound,reflection_reinterpretation-01,reflection_reinterpretation,547.1,582.5,551.7
+AM runtime relevance bound,reflection_reinterpretation-02,reflection_reinterpretation,180.7,551.2,327.1
+AM runtime relevance bound,reflection_reinterpretation-03,reflection_reinterpretation,496.6,872.5,630.1
+AM runtime relevance bound,reflection_reinterpretation-04,reflection_reinterpretation,522.3,922.9,677.3
+AM runtime relevance bound,reflection_reinterpretation-05,reflection_reinterpretation,647.3,1048.4,801.4
+AM runtime relevance bound,reflection_reinterpretation-06,reflection_reinterpretation,545.9,952.6,705.7
+AM runtime relevance bound,reflection_reinterpretation-07,reflection_reinterpretation,598.6,1000.0,752.1
+AM runtime relevance bound,reflection_reinterpretation-08,reflection_reinterpretation,643.2,662.6,640.2
+AM runtime relevance bound,reflection_reinterpretation-09,reflection_reinterpretation,386.1,859.7,540.5
+AM runtime relevance bound,reflection_reinterpretation-10,reflection_reinterpretation,588.9,936.9,715.1
+AM runtime relevance bound,reflection_reinterpretation-11,reflection_reinterpretation,599.4,1050.5,763.2
+AM runtime relevance bound,reflection_reinterpretation-12,reflection_reinterpretation,177.9,877.6,391.4
+AM runtime relevance bound,reflection_reinterpretation-13,reflection_reinterpretation,664.6,1006.1,790.9
+AM runtime relevance bound,reflection_reinterpretation-14,reflection_reinterpretation,608.6,1028.7,755.2
+AM runtime relevance bound,reflection_reinterpretation-15,reflection_reinterpretation,476.0,882.1,631.3
+AM runtime relevance bound,reflection_reinterpretation-16,reflection_reinterpretation,599.5,999.9,757.0
+AM runtime relevance bound,reflection_reinterpretation-17,reflection_reinterpretation,599.9,978.3,739.6
+AM runtime relevance bound,reflection_reinterpretation-18,reflection_reinterpretation,578.8,949.7,714.3
+AM runtime relevance bound,reflection_reinterpretation-19,reflection_reinterpretation,677.1,1011.4,792.1
+AM runtime relevance bound compose,reflection_reinterpretation-00,reflection_reinterpretation,541.9,951.5,618.9
+AM runtime relevance bound compose,reflection_reinterpretation-01,reflection_reinterpretation,549.0,1027.0,656.1
+AM runtime relevance bound compose,reflection_reinterpretation-02,reflection_reinterpretation,501.4,869.9,585.1
+AM runtime relevance bound compose,reflection_reinterpretation-03,reflection_reinterpretation,497.0,1196.1,697.4
+AM runtime relevance bound compose,reflection_reinterpretation-04,reflection_reinterpretation,597.8,1322.6,817.3
+AM runtime relevance bound compose,reflection_reinterpretation-05,reflection_reinterpretation,647.3,1018.3,789.7
+AM runtime relevance bound compose,reflection_reinterpretation-06,reflection_reinterpretation,547.1,1265.8,770.6
+AM runtime relevance bound compose,reflection_reinterpretation-07,reflection_reinterpretation,598.2,1321.0,816.8
+AM runtime relevance bound compose,reflection_reinterpretation-08,reflection_reinterpretation,589.9,1347.1,806.7
+AM runtime relevance bound compose,reflection_reinterpretation-09,reflection_reinterpretation,621.3,1342.8,832.4
+AM runtime relevance bound compose,reflection_reinterpretation-10,reflection_reinterpretation,596.9,1301.7,791.1
+AM runtime relevance bound compose,reflection_reinterpretation-11,reflection_reinterpretation,597.4,1328.5,818.8
+AM runtime relevance bound compose,reflection_reinterpretation-12,reflection_reinterpretation,572.7,1200.7,773.6
+AM runtime relevance bound compose,reflection_reinterpretation-13,reflection_reinterpretation,660.4,1368.4,860.7
+AM runtime relevance bound compose,reflection_reinterpretation-14,reflection_reinterpretation,597.5,1373.3,818.4
+AM runtime relevance bound compose,reflection_reinterpretation-15,reflection_reinterpretation,475.6,1202.7,695.7
+AM runtime relevance bound compose,reflection_reinterpretation-16,reflection_reinterpretation,601.8,1322.7,821.7
+AM runtime relevance bound compose,reflection_reinterpretation-17,reflection_reinterpretation,550.6,1326.9,778.7
+AM runtime relevance bound compose,reflection_reinterpretation-18,reflection_reinterpretation,925.3,1346.6,927.8
+AM runtime relevance bound compose,reflection_reinterpretation-19,reflection_reinterpretation,981.8,1375.4,999.4
+AM runtime relevance bound common,reflection_reinterpretation-00,reflection_reinterpretation,540.6,1264.8,766.1
+AM runtime relevance bound common,reflection_reinterpretation-01,reflection_reinterpretation,553.5,1172.4,772.1
+AM runtime relevance bound common,reflection_reinterpretation-02,reflection_reinterpretation,500.8,1245.7,723.6
+AM runtime relevance bound common,reflection_reinterpretation-03,reflection_reinterpretation,490.1,1117.5,680.0
+AM runtime relevance bound common,reflection_reinterpretation-04,reflection_reinterpretation,524.1,1241.6,742.8
+AM runtime relevance bound common,reflection_reinterpretation-05,reflection_reinterpretation,573.8,1301.8,808.9
+AM runtime relevance bound common,reflection_reinterpretation-06,reflection_reinterpretation,550.3,1277.9,773.3
+AM runtime relevance bound common,reflection_reinterpretation-07,reflection_reinterpretation,598.9,1317.6,815.7
+AM runtime relevance bound common,reflection_reinterpretation-08,reflection_reinterpretation,593.1,1266.9,790.4
+AM runtime relevance bound common,reflection_reinterpretation-09,reflection_reinterpretation,373.5,1367.6,640.1
+AM runtime relevance bound common,reflection_reinterpretation-10,reflection_reinterpretation,575.0,1290.3,782.5
+AM runtime relevance bound common,reflection_reinterpretation-11,reflection_reinterpretation,606.0,1319.1,822.6
+AM runtime relevance bound common,reflection_reinterpretation-12,reflection_reinterpretation,572.3,1196.2,771.4
+AM runtime relevance bound common,reflection_reinterpretation-13,reflection_reinterpretation,639.1,1340.9,835.6
+AM runtime relevance bound common,reflection_reinterpretation-14,reflection_reinterpretation,598.9,1369.8,817.7
+AM runtime relevance bound common,reflection_reinterpretation-15,reflection_reinterpretation,473.5,1196.6,693.2
+AM runtime relevance bound common,reflection_reinterpretation-16,reflection_reinterpretation,589.8,1298.8,795.9
+AM runtime relevance bound common,reflection_reinterpretation-17,reflection_reinterpretation,566.8,1273.5,773.3
+AM runtime relevance bound common,reflection_reinterpretation-18,reflection_reinterpretation,983.1,1333.4,966.3
+AM runtime relevance bound common,reflection_reinterpretation-19,reflection_reinterpretation,1043.2,1462.1,1065.2

@@ -147,6 +147,26 @@ try:
     PLAYER_FACTORIES["AM runtime relevance bound temporal"] = (
         _runtime_relevance_bound_temporal)
 
+    def _runtime_relevance_bound_compose(config, answerer=None):
+        config = dict(config or {})
+        config["relevance_first_current"] = True
+        config["relevance_first_binding"] = True
+        config["answer_composition"] = "joint"
+        return AMRuntimeConflictPlayer(config, answerer=answerer)
+
+    PLAYER_FACTORIES["AM runtime relevance bound compose"] = (
+        _runtime_relevance_bound_compose)
+
+    def _runtime_relevance_bound_common(config, answerer=None):
+        config = dict(config or {})
+        config["relevance_first_current"] = True
+        config["relevance_first_binding"] = True
+        config["answer_composition"] = "common"
+        return AMRuntimeConflictPlayer(config, answerer=answerer)
+
+    PLAYER_FACTORIES["AM runtime relevance bound common"] = (
+        _runtime_relevance_bound_common)
+
     def _runtime_conflict_dt(config, answerer=None):
         config = dict(config or {})
         config["provenance_days"] = True

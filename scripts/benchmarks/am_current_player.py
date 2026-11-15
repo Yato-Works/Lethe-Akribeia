@@ -48,6 +48,9 @@ from artificial_memory.recall.conflict_surface import (  # noqa: E402
     note_line as _note_line,
     query_gated_keys as _query_gated_keys,
 )
+from artificial_memory.research.benchmarks.llm import (  # noqa: E402
+    ANSWER_COMPOSITION_INSTRUCTION,
+)
 from artificial_memory.research.benchmarks.player import (  # noqa: E402
     Answer,
     ControlledPlayer,
@@ -58,6 +61,21 @@ from artificial_memory.research.benchmarks.players import (  # noqa: E402
 )
 
 ARENA_TOKEN_ESTIMATE = 2000  # the shared Controlled-Arena context contract
+
+# M19: two wordings of ONE answer-side obligation, both category-agnostic.
+# "joint" states the obligation abstractly ("the conclusion they jointly
+# support"); "common" states it operationally ("what they have in common, not
+# one of them").  They are measured as separate arms so the null (if any) is
+# attributable to the obligation rather than to a single phrasing -- neither
+# variant is chosen after seeing a score, and neither names a category, a
+# trait word, or a question shape.
+COMPOSITION_VARIANTS: dict[str, str] = {
+    "joint": ANSWER_COMPOSITION_INSTRUCTION,
+    "common": (
+        "When several context lines each describe the same subject, answer "
+        "with what they have in common, not with one of them."
+    ),
+}
 
 
 def _load_v4_retriever():
@@ -325,6 +343,11 @@ class AMCurrentPlayer(_SharedAnswerGeneration, ControlledPlayer):
     def __init__(self, config: dict[str, Any] | None = None, answerer=None):
         super().__init__(self.PLAYER_NAME, config)
         self._answerer = answerer
+        # M19 answer-side overlay; off unless a measurement arm asks for it.
+        variant = self.config.get("answer_composition")
+        self._answer_instruction = (
+            COMPOSITION_VARIANTS.get(str(variant)) if variant else None
+        )
         self._pipeline = None
         self._all_turns: list = []
         self._fact_index = None
@@ -477,6 +500,13 @@ class AMRuntimeConflictPlayer(AMv020Player):
         config.setdefault("lexical_recall", True)
         config.setdefault("conflict_surfacing", True)
         super().__init__(config, answerer)
+        # M19: the answer-side composition overlay is a property of the answer
+        # path, not of the context, so it is set here and travels with every
+        # arm that opts in.  Default off: the frozen prompt is what ships.
+        variant = self.config.get("answer_composition")
+        self._answer_instruction = (
+            COMPOSITION_VARIANTS.get(str(variant)) if variant else None
+        )
         # AMv020Player hard-codes its own name; the arena needs the flag
         # arms distinguishable, and ControlledPlayer takes the name
         # through the constructor string.  Name follows the flag: the
@@ -511,7 +541,13 @@ class AMRuntimeConflictPlayer(AMv020Player):
                 diversity = float(
                     self.config.get("relevance_first_diversity", 0.0) or 0.0)
                 if self.config.get("relevance_first_binding", False):
-                    if self.config.get("temporal_window", False):
+                    if self.config.get("answer_composition", False):
+                        self.name = (
+                            "AM runtime relevance bound common"
+                            if str(self.config["answer_composition"]) == "common"
+                            else "AM runtime relevance bound compose"
+                        )
+                    elif self.config.get("temporal_window", False):
                         self.name = "AM runtime relevance bound temporal"
                     elif self.config.get("provenance_days", False):
                         self.name = "AM runtime relevance bound provenance"

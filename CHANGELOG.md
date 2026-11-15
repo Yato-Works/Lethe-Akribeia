@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Answer-side composition overlay (benchmark-only, default off, measured
+  null).** M19 asked whether one category-agnostic sentence appended to the
+  frozen system prompt ("answer with the conclusion several lines jointly
+  support") converts `reflection_reinterpretation`, the last conversion wall.
+  On the product context it does not: bound 0/20, `joint` 0/20, `common` 0/20
+  over three repeats, 0 discordant pairs. The attribution is positive and was
+  measured separately: on the three planted evidence lines alone the same
+  `joint` instruction converts **11/20 -> 20/20** (9 wins / 0 losses,
+  p=0.0039), so the obligation is right and the reader can do the abstraction;
+  hoisting the evidence to line 0 with the competing lines still present stays
+  0/20, so placement is irrelevant and a fluent single-line answer anywhere in
+  the context suppresses the synthesis. Contexts are byte-identical to `bound`
+  (0/200 hashes); the instruction is not shipped and the knob stays off.
+  `OllamaAnswerer.answer(..., instruction=None)` leaves the frozen prompt
+  byte-identical (hash-pinned by test), and neither wording carries a category
+  name or a gold-marker term.
 - **State-at-date note for date-bearing questions (default off).**
   `temporal_window` (`LETHE_TEMPORAL_WINDOW`) is the M18 mechanism for
   `temporal_reasoning`, the category that stayed at 0-10% while both planted

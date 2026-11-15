@@ -38,6 +38,15 @@ same questions with the same frozen reader:
              an ISO date, one NOTE line states the entity's assertion in force
              at that date ("AM runtime relevance bound temporal",
              ``temporal_window`` / LETHE_TEMPORAL_WINDOW)
+    boundi   bound plus the M19 answer-side composition instruction ("the
+             conclusion several lines jointly support"): identical context, one
+             sentence appended to the frozen system prompt ("AM runtime
+             relevance bound compose", ``answer_composition: "joint"``)
+    boundj   the same obligation stated operationally ("what they have in
+             common, not one of them"), measured as its own arm so a null is
+             attributable to the obligation and not to one phrasing
+             ("AM runtime relevance bound common", ``answer_composition:
+             "common"``)
 
 All arms ingest the same scenarios into independent runtimes, so the only
 difference is the allocation order.  Scoring is the frozen, LLM-free scorer
@@ -72,6 +81,10 @@ from artificial_memory.research.benchmarks.arena import (  # noqa: E402
     ARENA_VERSION,
     build_dataset,
 )
+from artificial_memory.research.benchmarks.llm import (  # noqa: E402
+    ANSWER_COMPOSITION_SHA256,
+    sha256_of,
+)
 from artificial_memory.research.benchmarks.runner import (  # noqa: E402
     ArenaRunner,
     RunConfig,
@@ -80,7 +93,10 @@ from artificial_memory.research.benchmarks.scorer import (  # noqa: E402
     player_aggregates,
     score_run_dir,
 )
-from am_current_player import AMRuntimeConflictPlayer  # noqa: E402
+from am_current_player import (  # noqa: E402
+    COMPOSITION_VARIANTS,
+    AMRuntimeConflictPlayer,
+)
 
 OUT_ROOT = REPO / "benchmark_results" / "am_current" / "relevance_first_reader"
 
@@ -92,6 +108,8 @@ BRIDGE_NAME = "AM runtime relevance bridge"
 BOUNDC_NAME = "AM runtime relevance bound conflict"
 BOUNDP_NAME = "AM runtime relevance bound provenance"
 BOUNDT_NAME = "AM runtime relevance bound temporal"
+BOUNDI_NAME = "AM runtime relevance bound compose"
+BOUNDJ_NAME = "AM runtime relevance bound common"
 ARM_NAMES = {
     "off": OFF_NAME,
     "on": ON_NAME,
@@ -101,6 +119,8 @@ ARM_NAMES = {
     "boundc": BOUNDC_NAME,
     "boundp": BOUNDP_NAME,
     "boundt": BOUNDT_NAME,
+    "boundi": BOUNDI_NAME,
+    "boundj": BOUNDJ_NAME,
 }
 # Optional third-arm columns, in report order.
 EXTRA_ARMS = (
@@ -110,6 +130,8 @@ EXTRA_ARMS = (
     ("boundc", "bound+conflict"),
     ("boundp", "bound+prov"),
     ("boundt", "bound+window"),
+    ("boundi", "bound+compose"),
+    ("boundj", "bound+common"),
 )
 
 
@@ -217,6 +239,31 @@ def _make_players(
         },
         answerer=answerer,
     )
+    # M19 answer-side overlay: identical context to bound (same config, no
+    # context knob), so the only difference between bound and boundi is the
+    # sentence appended to the frozen system prompt.
+    boundi = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+            "relevance_first_binding": True,
+            "answer_composition": "joint",
+        },
+        answerer=answerer,
+    )
+    boundj = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+            "relevance_first_binding": True,
+            "answer_composition": "common",
+        },
+        answerer=answerer,
+    )
     # Fail loudly if a future naming change collapses the arms into one key.
     assert off.name == OFF_NAME, off.name
     assert on.name == ON_NAME, on.name
@@ -226,6 +273,8 @@ def _make_players(
     assert boundc.name == BOUNDC_NAME, boundc.name
     assert boundp.name == BOUNDP_NAME, boundp.name
     assert boundt.name == BOUNDT_NAME, boundt.name
+    assert boundi.name == BOUNDI_NAME, boundi.name
+    assert boundj.name == BOUNDJ_NAME, boundj.name
     players = {
         "off": off,
         "on": on,
@@ -235,13 +284,15 @@ def _make_players(
         "boundc": boundc,
         "boundp": boundp,
         "boundt": boundt,
+        "boundi": boundi,
+        "boundj": boundj,
     }
     if arms is None:
         return list(players.values())
     return [
         players[arm]
         for arm in ("off", "on", "diverse", "bound", "bridge", "boundc",
-                    "boundp", "boundt")
+                    "boundp", "boundt", "boundi", "boundj")
         if arm in arms
     ]
 
@@ -344,7 +395,8 @@ def _report(
     lines = [f"# Relevance-first reader E2E - {meta['stamp']}", ""]
     lines.append(
         "> **Paired experiment.** Same frozen reader, same questions, "
-        "product-path arms that differ only in current-pool allocation order. "
+        "product-path arms that differ only in current-pool allocation order "
+        "or in the recorded answer-side instruction. "
         f"Questions: {meta['n']}. `--limit {meta['limit']}`."
     )
     lines.append("")
@@ -357,6 +409,16 @@ def _report(
     lines.append(f"| repeats | {meta['repeats']} |")
     if any(arm == "diverse" for arm, _ in present):
         lines.append(f"| diversity | {meta.get('diversity', 0.0)} |")
+    if any(arm in ("boundi", "boundj") for arm, _ in present):
+        # The overlay is not part of the frozen prompt hash, so an
+        # instruction arm must carry its own hash in the artifact.
+        lines.append(
+            f"| answer instruction (joint) | "
+            f"`sha256:{ANSWER_COMPOSITION_SHA256[:16]}` |")
+        if any(arm == "boundj" for arm, _ in present):
+            lines.append(
+                f"| answer instruction (common) | "
+                f"`sha256:{sha256_of(COMPOSITION_VARIANTS['common'])[:16]}` |")
     lines.append("")
     lines.append("## Headline")
     lines.append("")
@@ -498,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--diversity", type=float, default=1.0,
                         help="MMR penalty for the guarded arm (default 1.0)")
     parser.add_argument("--arms", default="off,on,diverse",
-                        help="comma-separated arms: off,on,diverse,bound,bridge,boundc,boundp,boundt "
+                        help="comma-separated arms: off,on,diverse,bound,bridge,boundc,boundp,boundt,boundi,boundj "
                              "(default: off,on,diverse)")
     parser.add_argument("--dry-run", action="store_true",
                         help="no LLM: deterministic abstention answers (wiring only)")
@@ -508,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     categories = {c.strip() for c in args.category.split(",") if c.strip()}
     arms = {a.strip() for a in args.arms.split(",") if a.strip()}
     unknown = arms - {"off", "on", "diverse", "bound", "bridge", "boundc",
-                      "boundp", "boundt"}
+                      "boundp", "boundt", "boundi", "boundj"}
     if unknown:
         print(f"error: unknown arms {sorted(unknown)}")
         return 2
