@@ -507,6 +507,8 @@ class AMRuntimeConflictPlayer(AMv020Player):
         self._answer_instruction = (
             COMPOSITION_VARIANTS.get(str(variant)) if variant else None
         )
+        # M20: what the write side actually stored, for the run artifact.
+        self._synthesis_written: list[str] = []
         # AMv020Player hard-codes its own name; the arena needs the flag
         # arms distinguishable, and ControlledPlayer takes the name
         # through the constructor string.  Name follows the flag: the
@@ -549,6 +551,8 @@ class AMRuntimeConflictPlayer(AMv020Player):
                         )
                     elif self.config.get("temporal_window", False):
                         self.name = "AM runtime relevance bound temporal"
+                    elif self.config.get("synthesis_memory", False):
+                        self.name = "AM runtime relevance bound synthesis"
                     elif self.config.get("provenance_days", False):
                         self.name = "AM runtime relevance bound provenance"
                     else:
@@ -562,6 +566,54 @@ class AMRuntimeConflictPlayer(AMv020Player):
                         "AM runtime relevance diverse" if diversity > 0.0
                         else "AM runtime relevance"
                     )
+
+    def ingest(self, scenarios) -> None:
+        """Ingest, then (M20, opt-in) write synthesis memories.
+
+        The write side is a separate, priced step: ``AMv020Player.ingest``
+        records ``calls=0`` because ingest is deterministic, and this override
+        adds the synthesis LLM calls to ``write_llm_calls`` so the write cost
+        of the mechanism is visible in the cost report instead of hidden.
+        """
+        super().ingest(scenarios)
+        if not self.config.get("synthesis_memory", False):
+            return
+        if self._runtime is None or self._answerer is None:
+            return
+        self._synthesis_written = self._write_synthesis()
+
+    def _write_synthesis(self) -> list[str]:
+        from artificial_memory.memory.synthesis import (
+            SYNTHESIS_INSTRUCTION,
+            SYNTHESIS_QUESTION,
+        )
+
+        answerer = self._answerer
+        assert answerer is not None
+        assert self._runtime is not None
+        counters = {"calls": 0, "prompt": 0, "completion": 0}
+
+        def generate(evidence: str) -> str:
+            previous = answerer.instruction
+            answerer.instruction = SYNTHESIS_INSTRUCTION
+            try:
+                llm = answerer.answer(SYNTHESIS_QUESTION, evidence)
+            finally:
+                answerer.instruction = previous
+            counters["calls"] += 1
+            counters["prompt"] += llm.prompt_tokens or 0
+            counters["completion"] += llm.completion_tokens or 0
+            return llm.text
+
+        started = time.perf_counter()
+        written = self._runtime.synthesize_topic("Arena", generate)
+        self._update_costs(self.costs.add_write_cost(
+            calls=counters["calls"],
+            prompt_tokens=counters["prompt"],
+            completion_tokens=counters["completion"],
+            latency_ms=(time.perf_counter() - started) * 1000,
+        ))
+        return written
 
     def _ingest_scenario(self, scenario) -> None:
         """Remember BOTH speakers for the conflict player.

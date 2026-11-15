@@ -8,6 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Write-side per-entity synthesis memory (default off, measured null).**
+  M20 built the memory type §4.39 said was missing: `MemoryType.SYNTHESIS`
+  (also added to the IR enum so the round-trip adapter accepts it) plus
+  `synthesis_memory` (`LETHE_SYNTHESIS_MEMORY`), an after-ingest writer that
+  groups a topic's active current memories by the conflict detector's own
+  `project_subject` key and, for every group of **>= 3** observations, spends
+  one write call carrying the M19 `joint` obligation. No question, category, or
+  gold enters the writer, and a re-run is idempotent (`covered_subjects`).
+  `benchmark_results/am_current/synthesis_pricing_arena.json` prices it with 0
+  LLM calls on the read side: 20 groups x 21 members, 20 write calls / 10,044
+  prompt tokens, pool 520 -> 540, and **200/200 contexts changed** (+76 tokens)
+  — the digest reaches L<=8 on 20/20 reflection and 20/20 multi-session
+  questions, 0/20 elsewhere. It is measured as a **null**: the content ceiling
+  is **6/20 before any reader call** (theme1 6/7, theme0 0/7, theme2 0/6),
+  15/20 digests adopt the salient single-line fact, and the paired 3-repeat
+  reader (run `20261115_165231`) is 0/20 for off, on, bound, and bound+synth
+  with 0 discordant pairs. Conclusion recorded as structural: a per-entity
+  group is not a pattern group; the next lever is a stance/aspect key at
+  ingest. New arm `boundsy`, 12 unit tests in
+  `tests/unit/test_synthesis_memory.py`; the knob is not shipped.
 - **Answer-side composition overlay (benchmark-only, default off, measured
   null).** M19 asked whether one category-agnostic sentence appended to the
   frozen system prompt ("answer with the conclusion several lines jointly

@@ -1199,6 +1199,10 @@ class AMv020Player(ControlledPlayer, _SharedAnswerGeneration):
             # M18: state-at-date note; off by default.
             temporal_window=bool(
                 (self.config or {}).get("temporal_window", False)),
+            # M20: write-side synthesis memories; off by default so every
+            # pre-M20 reproduction stays byte-identical.
+            synthesis_memory=bool(
+                (self.config or {}).get("synthesis_memory", False)),
         ))
 
         start = time.perf_counter()

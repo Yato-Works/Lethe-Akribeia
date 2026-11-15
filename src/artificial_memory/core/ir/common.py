@@ -14,6 +14,7 @@ class MemoryType(StrEnum):
     EPISODE = "episode"
     SEMANTIC = "semantic"
     CONVERSATION_STYLE = "conversation_style"
+    SYNTHESIS = "synthesis"
 
 
 class MemoryStatus(StrEnum):

@@ -2227,6 +2227,150 @@ answer mixin, `COMPOSITION_VARIANTS` + `answer_composition` in the harness
 player, arms `boundi`/`boundj` in the paired runner and P2 factories; 12 unit
 tests in `tests/unit/test_answer_composition.py`.
 
+### 4.40 M20 write-side synthesis: the pattern key is the wall, not the writer
+
+§4.39 ended on an architectural sentence: `facade.remember` stores every
+ingested turn as `MemoryType.SEMANTIC`, so the read path cannot tell an
+*observation* from a *synthesis*, and a reader-side instruction cannot invent
+the missing memory type.  M20 built that memory type and measured what happens
+when the ingest path actually writes one.
+
+**Mechanism (opt-in, default off).**  `synthesis_memory`
+(`LETHE_SYNTHESIS_MEMORY`) makes the ingest path run one write pass after the
+turns are stored:
+
+* `memory/synthesis.py` groups the topic's active current memories by the
+  project subject each memory names, reusing the exact key the conflict
+  detector already extracts (`project_subject`, `for project <name>`), so two
+  mechanisms cannot disagree about which entity a memory is about;
+* every group with **>= 3** observations gets ONE fixed, question-free
+  synthesis call: *"These lines are separate observations recorded at
+  different times. Write one sentence stating what they jointly indicate about
+  the user's habits or preferences ... Keep the observations' own wording
+  where it fits."*  The instruction is the M19 `joint` obligation -- the one
+  measured to convert 11/20 -> 20/20 on isolated evidence -- plus a
+  wording-preservation clause, because the scorer matches surface forms;
+* the result is stored as **`MemoryType.SYNTHESIS`** (new type, distinct from
+  `SEMANTIC`), `ResolutionLevel.LIGHT`, confidence 0.6: an inference over
+  several records, not a quoted assertion.  The stored line keeps its
+  provenance in text: `Across N recorded observations for project <name>: ...`;
+* a re-run is idempotent (`covered_subjects`), and a synthesis is never
+  grouped into another synthesis.
+
+No question, category, or gold ever enters the writer.  A unit test asserts
+that neither the writer question nor its instruction contains a category name
+or any `THEME_MARKERS` term.
+
+**0-LLM pricing, run before any reader budget** (arena-3, 200 questions;
+`synthesis_pricing_arena.json`):
+
+| signal | value |
+|---|---:|
+| groups formed (>= 3 observations) | 20 |
+| members per group | 21 (the arena's 10 categories share the same 20 project names) |
+| write LLM calls / prompt / completion tokens | 20 / 10,044 / 401 |
+| memories in the current pool | 520 -> 540 |
+| contexts that changed | **200/200** (+76.1 tokens mean, 62-90) |
+
+Where the digest lands, per category (0 LLM; the first synthesis line's
+position in that question's context):
+
+| category | contexts with a synthesis line at L<=8 | mean first position |
+|---|---:|---:|
+| reflection_reinterpretation | **20/20** | 4.0 |
+| multi_session_recall | **20/20** | 3.8 |
+| factual_recall | 16/20 | 18.4 |
+| indirect_recall | 4/20 | 28.0 |
+| temporal_reasoning | 2/20 | 43.6 |
+| knowledge_updates | 2/20 | 61.2 |
+| distractor_resistance | 1/20 | 83.8 |
+| contradiction_handling | 0/20 | 76.2 |
+| abstention | 0/20 | 68.0 |
+| compression_recovery | 0/20 | 70.2 |
+
+Two facts follow immediately.  The synthesis is *reachable where the trigger
+is*: the pool is newest-first, so the memory written last arrives first, and
+the entity binder promotes the digest of the project the question names -- for
+reflection that is 20/20 at line 4 (pinned by a unit test).  And the exposure
+is *total*: every context changes (+76 tokens, one 120-210-char digest), so
+this mechanism could not be shipped without a nine-category collateral run --
+unlike M18 and M19, whose flags were structurally inert outside their trigger.
+
+**What the writer actually wrote (0 LLM, `synthesis_pricing_arena.json`).**
+This is the part that decides the milestone.  Of the 20 digests:
+
+| digest content | count |
+|---|---:|
+| repeats the salient single-line fact ("... as their editor toolchain") | **15/20** |
+| recovers the repeated-attribute trait ("... avoids adding new dependencies") | 6/20 |
+| mentions measurement vocabulary (in a form the scorer rejects) | 6/20 |
+
+The digest for the project a reflection question asks about carries that
+question's gold marker in **6/20** cases -- theme 1 (dependency) **6/7**,
+theme 0 (stability) **0/7**, theme 2 (measurement) **0/6**.  So the mechanism's
+*content ceiling* is 6/20 before a single reader call: a digest that says
+"prefers X as their editor toolchain" cannot answer a question whose gold is
+"conservative".
+
+The per-theme split is the attribution, and it is not about the writer's
+competence:
+
+* **theme 1** is the only theme whose three observations share a lexical
+  attribute (dependency / library / package).  Repetition is the signal the
+  writer can see, and it generalizes correctly 6/7.
+* **theme 0** is three *different* conservative behaviours (revert, hand-copy,
+  backup) under one project name.  The only surface signal is the project, and
+  the group of 21 also contains a fluent, literally preference-shaped line
+  ("their preferred editor toolchain is X").  The writer picks that line 15/20
+  times -- the same salience the reader shows in §4.39, now at the write side.
+* **theme 2** does get summarized ("benchmarks and measures compile times"),
+  but the gold markers are `benchmark` / `measure` / `measurement` and the
+  writer produced `benchmarks` / `measures`.  Under the scorer's word-boundary
+  rule that is a miss.  This is a *scorer-vocabulary* artifact, recorded as an
+  attribution rather than engineered around: making the writer emit singular
+  forms would be tuning to the grader.
+
+**Reader measurement** (three repeats, arms `off,on,bound,bound+synth`, run
+`20261115_165231`): **0/20 in all four arms**, 0 discordant pairs between off
+and any treatment, McNemar exact p=1.0000, difference CI [+0.0%, +0.0%].
+`bound+synth` does not move the one conversion that any of these mechanisms
+could have moved, and neither does the bare allocation it builds on.
+
+This is not a measurement that could have gone the other way at this ceiling.
+The digest reaches line 4 for 20/20 reflection contexts, so reachability was
+never the question; the digest *content* carries the question's gold marker in
+only 6/20 cases, and the reader cannot answer from a sentence that is about the
+project's toolchain when the question asks about a working style.  A 6/20
+content ceiling and 0/20 measured outcome are consistent, and the missing 14
+are structurally missing (7 theme 0, 6 theme 2, 1 theme 1, per the
+attribution above), not noise the reader could have recovered.
+
+Because the mechanism is null *where it was designed to help*, no nine-category
+collateral run was spent: paying for it would only have priced damage from a
+knob that is staying off.  The exposure measurement (200/200 contexts changed)
+is nevertheless recorded above, so that the collateral cost is known if the
+design is ever revived with a real pattern key.
+
+**Standing.**  Knob default off; nothing is shipped.  The milestone's
+conclusion is structural: a **per-entity** group is not a **pattern** group.
+The memory store has no key that says "these three observations are the same
+kind of behaviour" -- the only keys it has are the entity (project) and the
+surface assertion, and the entity key deliberately mixes ten categories of
+fact.  A better writer prompt cannot fix that: it would have to *invent* the
+grouping, and any instruction that told it which observations belong together
+would be reading the question this benchmark asks.  The next lever is a
+pattern-level record written at ingest (a stance/aspect key per observation),
+which is a memory-model change, not a knob -- and, unlike M18/M19, one whose
+exposure is total, so it must arrive with its own collateral design.
+
+Artifacts: `benchmark_results/am_current/synthesis_pricing_arena.json`
+(groups, digests, positions, per-category context diffs) and
+`relevance_first_reader/20261115_165231` (four-arm reader run).  Code:
+`memory/synthesis.py`, `MemoryType.SYNTHESIS`,
+`RuntimeConfig.synthesis_memory` / `LETHE_SYNTHESIS_MEMORY`,
+`facade.synthesize_topic`, arm `boundsy`, 12 unit tests in
+`tests/unit/test_synthesis_memory.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2242,6 +2386,7 @@ tests in `tests/unit/test_answer_composition.py`.
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
 | answer-side composition instruction (`common`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
 | hoisting the three evidence lines to line 0 (competitors still present) | 0/20 | M19 |
+| write-side per-entity synthesis digest (new memory type, 20 write calls) | content ceiling **6/20 before any reader call** (theme1 6/7, theme0 0/7, theme2 0/6); 15/20 digests adopt the salient single-line fact; every context changes (+76 tokens) | M20 |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -2348,6 +2493,7 @@ engine rather than `AMv020Player`.
 | M17.1 | conflict surfacing under binding | contradiction converts once the note is present, with no collateral | **NULL (measured complete, no runtime change):** the NOTE fires 20/20 with 0/180 off-category firings at both placements, but converts 3/20 in a single run at the incumbent end placement (L219.8) and **0/20** with the note forced to line 0 (priority 1.0, 0-LLM shape otherwise bit-identical to `bound`), then **0/60** for all four arms over three repeats. Run B also showed the plain `on` arm moving 65% -> 20% on abstention with byte-identical contexts, so single-repeat n=20 cells carry ~45pp noise; the 3/20 is not separable from it. Attribution: the note is reachable and ignored, so contradiction needs an **answer-side obligation**, not another ordering change. Placement reverted to 0.9; flag stays opt-in/off (4.37) |
 | M18 | state-at-date note for dated questions | convert temporal_reasoning without touching any other category | **MEASURED WIN (opt-in stays OFF):** when the question names an ISO date, the entity's dated assertions are ordered by ``valid_from`` and the one in force at that date is surfaced as one NOTE line; no temporal lexicon (ordering is timestamp-only), and the note declines to fire when timestamps cannot order the candidates. 0-LLM: NOTE **20/20** on temporal, names the gold value **20/20**, **0/180** elsewhere, contexts outside temporal **byte-identical** (hash check); tokens 1250 vs 1251. Paired 3-repeat reader: temporal **10% -> 95%** (17 wins / 0 losses, p=1.5e-05), per-repeat 19/19/19 vs 3/2/3; the provenance control alone reaches only 15%. One residual (temporal-01, Aarhus) is a same-entity distractor interaction, note correct. Requires the ``provenance_days`` ingest; both default off (4.38) |
 | M19 | answer-side composition obligation for reflection | convert reflection_reinterpretation by instruction alone | **MEASURED NULL (opt-in stays OFF; instruction not shipped):** one category-agnostic sentence appended to the frozen system prompt, two wordings.  Product context, 3 repeats: bound 0/20, `joint` 0/20, `common` 0/20, 0 discordant, p=1.0; failure mode is a single concrete tool name, not refusal. 0-LLM verbatim ceiling 13/20 (theme 0 needs a word absent from the context). **Attribution is positive:** on the three evidence lines alone, `joint` converts **11 -> 20/20** (9 wins / 0 losses, p=0.0039, per-repeat 19/20/20) while `common` is worse than none (8/20) -- the reader can do the abstraction and the obligation is the right one. Hoisting the evidence to L0-L2 with competitors present is still 0/20, so placement is irrelevant: a fluent single-line answer anywhere in the context suppresses the synthesis. Contexts are byte-identical (0/200). Next lever is write-side (a synthesis memory type the ingest path never emits), not a knob (4.39) |
+| M20 | write-side per-entity synthesis memory | convert reflection_reinterpretation by giving the ingest path a synthesis memory type | **MEASURED NULL (opt-in stays OFF; mechanism not shipped):** a new `MemoryType.SYNTHESIS` plus an after-ingest writer that groups a topic's current memories by the conflict detector's own `project_subject` key and, for every group of **>= 3** observations, writes one digest with the M19 `joint` obligation. 0-LLM pricing (200q): 20 groups x 21 members, **20 write calls / 10,044 prompt tokens**, pool 520 -> 540, **every context changes (200/200, +76 tokens)**; the digest sits at L4 for **20/20** reflection and **20/20** multi-session contexts, 0/20 for contradiction/abstention/compression. **Content ceiling 6/20 before any reader call**: theme1 6/7, theme0 0/7, theme2 0/6; 15/20 digests adopt the salient "editor toolchain" line instead of the shared behaviour. Paired 3-repeat reader (`20261115_165231`): off 0/20, on 0/20, bound 0/20, bound+synth **0/20**, 0 discordant, p=1.0. No collateral run spent (null where designed to help). Root cause recorded as structural: a **per-entity group is not a pattern group** -- the store has no key saying which observations are the same kind of behaviour, so the writer follows surface salience. Next lever is a pattern/aspect key written at ingest (memory-model change, total exposure, needs its own collateral design) (4.40) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

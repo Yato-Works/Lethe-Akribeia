@@ -62,6 +62,16 @@ def _norm_prop(prop: str) -> str:
     return " ".join(tokens)
 
 
+def project_subject(content: str) -> set[str]:
+    """Lower-case project names this document is *about*.
+
+    Public because the M20 synthesis writer needs the same subject key the
+    conflict detector already uses, so the two cannot disagree about which
+    entity a memory names.  Empty for documents with no project anchor.
+    """
+    return {match.group(1).lower() for match in _RE_PROJECT.finditer(content)}
+
+
 def index_assertions(documents: list[tuple[str, str]]) -> dict[tuple[str, str], list[tuple[str, str]]]:
     """Index assertions over ``(content, provenance_label)`` documents.
 

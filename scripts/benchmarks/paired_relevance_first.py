@@ -47,9 +47,15 @@ same questions with the same frozen reader:
              attributable to the obligation and not to one phrasing
              ("AM runtime relevance bound common", ``answer_composition:
              "common"``)
+    boundsy  bound plus the M20 write-side synthesis memory: one
+             ``MemoryType.SYNTHESIS`` line per project subject written at
+             ingest from a fixed, question-free instruction, allocated first in
+             the current pool ("AM runtime relevance bound synthesis",
+             ``synthesis_memory`` / LETHE_SYNTHESIS_MEMORY)
 
 All arms ingest the same scenarios into independent runtimes, so the only
-difference is the allocation order.  Scoring is the frozen, LLM-free scorer
+difference is the allocation order (and, for ``boundsy``, the memories written
+at ingest).  Scoring is the frozen, LLM-free scorer
 replayed from the recorded traces.  Comparisons are paired by question_id and
 reported with McNemar's exact test.
 
@@ -110,6 +116,7 @@ BOUNDP_NAME = "AM runtime relevance bound provenance"
 BOUNDT_NAME = "AM runtime relevance bound temporal"
 BOUNDI_NAME = "AM runtime relevance bound compose"
 BOUNDJ_NAME = "AM runtime relevance bound common"
+BOUNDSY_NAME = "AM runtime relevance bound synthesis"
 ARM_NAMES = {
     "off": OFF_NAME,
     "on": ON_NAME,
@@ -121,6 +128,7 @@ ARM_NAMES = {
     "boundt": BOUNDT_NAME,
     "boundi": BOUNDI_NAME,
     "boundj": BOUNDJ_NAME,
+    "boundsy": BOUNDSY_NAME,
 }
 # Optional third-arm columns, in report order.
 EXTRA_ARMS = (
@@ -132,6 +140,7 @@ EXTRA_ARMS = (
     ("boundt", "bound+window"),
     ("boundi", "bound+compose"),
     ("boundj", "bound+common"),
+    ("boundsy", "bound+synth"),
 )
 
 
@@ -265,6 +274,17 @@ def _make_players(
         answerer=answerer,
     )
     # Fail loudly if a future naming change collapses the arms into one key.
+    boundsy = AMRuntimeConflictPlayer(
+        {
+            "context_budget": 2000,
+            "lexical_recall": True,
+            "conflict_surfacing": False,
+            "relevance_first_current": True,
+            "relevance_first_binding": True,
+            "synthesis_memory": True,
+        },
+        answerer=answerer,
+    )
     assert off.name == OFF_NAME, off.name
     assert on.name == ON_NAME, on.name
     assert diverse.name == DIVERSE_NAME, diverse.name
@@ -275,6 +295,7 @@ def _make_players(
     assert boundt.name == BOUNDT_NAME, boundt.name
     assert boundi.name == BOUNDI_NAME, boundi.name
     assert boundj.name == BOUNDJ_NAME, boundj.name
+    assert boundsy.name == BOUNDSY_NAME, boundsy.name
     players = {
         "off": off,
         "on": on,
@@ -286,13 +307,14 @@ def _make_players(
         "boundt": boundt,
         "boundi": boundi,
         "boundj": boundj,
+        "boundsy": boundsy,
     }
     if arms is None:
         return list(players.values())
     return [
         players[arm]
         for arm in ("off", "on", "diverse", "bound", "bridge", "boundc",
-                    "boundp", "boundt", "boundi", "boundj")
+                    "boundp", "boundt", "boundi", "boundj", "boundsy")
         if arm in arms
     ]
 
@@ -570,7 +592,7 @@ def main(argv: list[str] | None = None) -> int:
     categories = {c.strip() for c in args.category.split(",") if c.strip()}
     arms = {a.strip() for a in args.arms.split(",") if a.strip()}
     unknown = arms - {"off", "on", "diverse", "bound", "bridge", "boundc",
-                      "boundp", "boundt", "boundi", "boundj"}
+                      "boundp", "boundt", "boundi", "boundj", "boundsy"}
     if unknown:
         print(f"error: unknown arms {sorted(unknown)}")
         return 2

@@ -167,6 +167,16 @@ try:
     PLAYER_FACTORIES["AM runtime relevance bound common"] = (
         _runtime_relevance_bound_common)
 
+    def _runtime_relevance_bound_synthesis(config, answerer=None):
+        config = dict(config or {})
+        config["relevance_first_current"] = True
+        config["relevance_first_binding"] = True
+        config["synthesis_memory"] = True
+        return AMRuntimeConflictPlayer(config, answerer=answerer)
+
+    PLAYER_FACTORIES["AM runtime relevance bound synthesis"] = (
+        _runtime_relevance_bound_synthesis)
+
     def _runtime_conflict_dt(config, answerer=None):
         config = dict(config or {})
         config["provenance_days"] = True

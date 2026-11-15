@@ -39,6 +39,11 @@ class MemoryType(StrEnum):
     EPISODE = "episode"
     SEMANTIC = "semantic"
     CONVERSATION_STYLE = "conversation_style"
+    # M20: a statement *derived* from several observations, written at ingest
+    # time.  Storing it as its own type is the architectural half of V4 4.39:
+    # the read path could not previously tell an observation from a synthesis,
+    # so every consolidated line looked like one more single-line answer.
+    SYNTHESIS = "synthesis"
 
 
 class MemoryStatus(StrEnum):

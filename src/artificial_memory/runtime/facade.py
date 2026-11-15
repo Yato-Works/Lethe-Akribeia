@@ -115,6 +115,13 @@ from artificial_memory.memory.integrity import (
 )
 from artificial_memory.memory.stale import StaleMemoryDetector, StalenessAssessment
 from artificial_memory.memory.style import StyleEngine
+from artificial_memory.memory.synthesis import (
+    MIN_OBSERVATIONS,
+    covered_subjects,
+    group_by_subject,
+    synthesis_memory,
+    synthesize,
+)
 from artificial_memory.memory.temporal import TemporalEngine
 from artificial_memory.memory.validation import (
     CompressionValidationReport,
@@ -262,6 +269,15 @@ class RuntimeConfig:
     # date is surfaced as one NOTE line.  Inert without a date in the question.
     # Enable with LETHE_TEMPORAL_WINDOW=1.
     temporal_window: bool = False
+    # M20 write-side synthesis (default off, V4_PROGRAM.md 4.40).  M19 measured
+    # that the read path cannot produce a pattern-level answer while a fluent
+    # single-line memory competes with it, and that every ingested turn is
+    # stored as SEMANTIC -- there is no synthesis memory to read.  With this on,
+    # ``synthesize_topic`` writes ONE ``MemoryType.SYNTHESIS`` memory per
+    # project subject (>= 3 active observations) using a fixed, question-free
+    # instruction, and the builder allocates it first.
+    # Enable with LETHE_SYNTHESIS_MEMORY=1.
+    synthesis_memory: bool = False
     # Optional embedding-based dedupe in the context builder. Off by default:
     # it needs the [vector] extra (sentence-transformers/torch), and the
     # measured default path stays lexical-only. Enable with
@@ -317,6 +333,7 @@ class RuntimeConfig:
             ("LETHE_RELEVANCE_FIRST_BINDING", "relevance_first_binding"),
             ("LETHE_RELEVANCE_FIRST_BRIDGE", "relevance_first_bridge"),
             ("LETHE_TEMPORAL_WINDOW", "temporal_window"),
+            ("LETHE_SYNTHESIS_MEMORY", "synthesis_memory"),
             ("LETHE_SEMANTIC_DEDUPE", "semantic_dedupe"),
         ):
             raw = os.environ.get(env_name)
@@ -757,6 +774,51 @@ class ArtificialMemoryRuntime:
 
         # Convert to IR
         return self.memory_ir_adapter.to_ir(memory)
+
+    def synthesize_topic(
+        self,
+        topic: str,
+        generate: Callable[[str], str],
+        *,
+        min_observations: int = MIN_OBSERVATIONS,
+        importance: float = 0.8,
+        confidence: float = 0.6,
+    ) -> list[str]:
+        """Write one synthesis memory per project subject of a topic (M20).
+
+        ``generate`` receives a group's evidence lines and returns one
+        sentence; the caller owns the model, so this method has no LLM
+        dependency and is testable with a pure function.  No-op returning
+        ``[]`` unless ``RuntimeConfig.synthesis_memory`` is on, which keeps the
+        frozen ingest path untouched.
+
+        Returns the stored contents, in group order, so a harness can record
+        exactly what the write side produced.
+        """
+        if not self.config.synthesis_memory:
+            return []
+        topic_obj = self.conversation_manager.get_or_create_topic(topic)
+        memories = self.store.get_memories(
+            topic_id=topic_obj.id,
+            status=MemoryStatus.ACTIVE,
+            is_current=True,
+            limit=10000,
+        )
+        groups = group_by_subject(
+            memories, min_observations, covered_subjects(memories))
+        written: list[str] = []
+        for group, text in synthesize(groups, generate):
+            memory = synthesis_memory(
+                group,
+                text,
+                topic_obj.id,
+                importance=importance,
+                confidence=confidence,
+            )
+            memory.valid_from = datetime.now()
+            stored = self.store.create_memory(memory)
+            written.append(stored.content)
+        return written
 
     async def recall(
         self,
