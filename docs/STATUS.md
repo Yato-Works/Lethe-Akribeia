@@ -54,6 +54,7 @@ not check. Treat that as debt, not a passing signal.
 - `forb_hit`: falsified; do not use as a success metric.
 - Learned reranker: weak negative (n=18). Cross-encoder: unmeasured.
 - The 553-question holdout must not be consumed until the evaluation protocol is frozen.
+- **Next lever (M21, pre-registered, not run):** an ingest-side pattern/aspect key, with the key, the digest, and the context surface split into three flags and three gates, and a mandatory placebo arm in every reader run. A lexical key is already measured at **purity 0/20** (0 calls), so the key must be semantic; the protocol is `design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md`.
 
 ### Determinism fix (Phase 2 finding)
 
