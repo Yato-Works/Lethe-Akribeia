@@ -1,0 +1,1140 @@
+{
+  "milestone": "M21",
+  "step": "stance pair diagnostic (upper bound, not a mechanism)",
+  "variant": "control",
+  "method": "72 frozen-reader calls; pairwise yes/no on both orderings",
+  "created_at": "2026-11-16T22:24:51",
+  "reader": {
+    "model": "qwen2.5:7b-instruct",
+    "temperature": 0.0,
+    "seed": 42,
+    "config_sha256": "9949e3ea16e697e1c631865d27e2a4d110a4f853938543d1fd0107af2a6420f6"
+  },
+  "prompt": {
+    "question": "Below are two observations about the same user. Do they show the same underlying working habit? Answer with one word: yes or no.",
+    "question_sha256": "06ba57f6080c1194a5e27e8493a92cc15351f30112fd48ccab954ae46d8ea4f4"
+  },
+  "declared_before_run": {
+    "edge": "yes in both orderings",
+    "unparsed_policy": "not an edge; reported, never counted as yes",
+    "purity_gate": ">= 15/20",
+    "separation": "out of scope (no distractor in this pair set)"
+  },
+  "pool": {
+    "observations": 9,
+    "themes": [
+      0,
+      1,
+      2
+    ],
+    "pairs": 36,
+    "calls": 72
+  },
+  "results": {
+    "purity": {
+      "purity": 6,
+      "n": 20,
+      "passes_gate": false,
+      "rows": [
+        {
+          "question_id": "reflection_reinterpretation-00",
+          "theme": 0,
+          "project": "atlas",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-01",
+          "theme": 1,
+          "project": "beacon",
+          "distinct_groups": 2,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-02",
+          "theme": 2,
+          "project": "cinder",
+          "distinct_groups": 1,
+          "passes": true
+        },
+        {
+          "question_id": "reflection_reinterpretation-03",
+          "theme": 0,
+          "project": "delta",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-04",
+          "theme": 1,
+          "project": "ember",
+          "distinct_groups": 2,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-05",
+          "theme": 2,
+          "project": "fjord",
+          "distinct_groups": 1,
+          "passes": true
+        },
+        {
+          "question_id": "reflection_reinterpretation-06",
+          "theme": 0,
+          "project": "glacier",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-07",
+          "theme": 1,
+          "project": "harbor",
+          "distinct_groups": 2,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-08",
+          "theme": 2,
+          "project": "ivory",
+          "distinct_groups": 1,
+          "passes": true
+        },
+        {
+          "question_id": "reflection_reinterpretation-09",
+          "theme": 0,
+          "project": "juniper",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-10",
+          "theme": 1,
+          "project": "kelp",
+          "distinct_groups": 2,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-11",
+          "theme": 2,
+          "project": "lumen",
+          "distinct_groups": 1,
+          "passes": true
+        },
+        {
+          "question_id": "reflection_reinterpretation-12",
+          "theme": 0,
+          "project": "moss",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-13",
+          "theme": 1,
+          "project": "nectar",
+          "distinct_groups": 2,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-14",
+          "theme": 2,
+          "project": "onyx",
+          "distinct_groups": 1,
+          "passes": true
+        },
+        {
+          "question_id": "reflection_reinterpretation-15",
+          "theme": 0,
+          "project": "prism",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-16",
+          "theme": 1,
+          "project": "quartz",
+          "distinct_groups": 2,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-17",
+          "theme": 2,
+          "project": "reef",
+          "distinct_groups": 1,
+          "passes": true
+        },
+        {
+          "question_id": "reflection_reinterpretation-18",
+          "theme": 0,
+          "project": "summit",
+          "distinct_groups": 3,
+          "passes": false
+        },
+        {
+          "question_id": "reflection_reinterpretation-19",
+          "theme": 1,
+          "project": "tundra",
+          "distinct_groups": 2,
+          "passes": false
+        }
+      ]
+    },
+    "edges": 5,
+    "groups": {
+      "the user always reverts the build configuration to the last known good state.": 0,
+      "the user asked for a standard-library solution before a library.": 1,
+      "the user benchmarks before and after every change.": 2,
+      "the user compares profiles from two consecutive releases.": 2,
+      "the user copies files by hand instead of symlinking them.": 1,
+      "the user keeps an untouched backup of the previous schema.": 2,
+      "the user logs every measurement under a serial number.": 2,
+      "the user refuses to add a new dependency for a small helper.": 1,
+      "the user rewrote a helper to drop a transitive package.": 3
+    },
+    "group_count": 4,
+    "theme_connectivity": {
+      "0": {
+        "members": [
+          "the user copies files by hand instead of symlinking them.",
+          "the user keeps an untouched backup of the previous schema.",
+          "the user always reverts the build configuration to the last known good state."
+        ],
+        "distinct_groups": 3,
+        "within_theme_edges": 0,
+        "within_theme_pairs": 3,
+        "one_closed_group": false
+      },
+      "1": {
+        "members": [
+          "the user rewrote a helper to drop a transitive package.",
+          "the user refuses to add a new dependency for a small helper.",
+          "the user asked for a standard-library solution before a library."
+        ],
+        "distinct_groups": 2,
+        "within_theme_edges": 1,
+        "within_theme_pairs": 3,
+        "one_closed_group": false
+      },
+      "2": {
+        "members": [
+          "the user benchmarks before and after every change.",
+          "the user logs every measurement under a serial number.",
+          "the user compares profiles from two consecutive releases."
+        ],
+        "distinct_groups": 1,
+        "within_theme_edges": 1,
+        "within_theme_pairs": 3,
+        "one_closed_group": false
+      }
+    },
+    "within_theme_edges": 2,
+    "within_theme_pairs": 9,
+    "cross_theme_edges": 3,
+    "cross_theme_pairs": 27,
+    "order_disagreements": 6,
+    "order_disagreement_rate": 0.1667,
+    "pairs_with_unparsed": 0,
+    "unparsed_answers": 0
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user asked for a standard-library solution before a library.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 2421.8,
+        "prompt_tokens": 154,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 103.8,
+        "prompt_tokens": 154,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 2,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user benchmarks before and after every change.",
+      "theme_a": 0,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 100.3,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.5,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 3,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user compares profiles from two consecutive releases.",
+      "theme_a": 0,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.8,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.7,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 4,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user copies files by hand instead of symlinking them.",
+      "theme_a": 0,
+      "theme_b": 0,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 101.6,
+        "prompt_tokens": 155,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 104.6,
+        "prompt_tokens": 155,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 5,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user keeps an untouched backup of the previous schema.",
+      "theme_a": 0,
+      "theme_b": 0,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.3,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.9,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": true,
+      "unparsed": false
+    },
+    {
+      "pair": 6,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user logs every measurement under a serial number.",
+      "theme_a": 0,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.3,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.0,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 7,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 104.6,
+        "prompt_tokens": 155,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 101.3,
+        "prompt_tokens": 155,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 8,
+      "a": "the user always reverts the build configuration to the last known good state.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 103.1,
+        "prompt_tokens": 155,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 104.4,
+        "prompt_tokens": 155,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 9,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user benchmarks before and after every change.",
+      "theme_a": 1,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.0,
+        "prompt_tokens": 148,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.7,
+        "prompt_tokens": 148,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 10,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user compares profiles from two consecutive releases.",
+      "theme_a": 1,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.1,
+        "prompt_tokens": 148,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 98.8,
+        "prompt_tokens": 148,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 11,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user copies files by hand instead of symlinking them.",
+      "theme_a": 1,
+      "theme_b": 0,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.3,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.2,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 12,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user keeps an untouched backup of the previous schema.",
+      "theme_a": 1,
+      "theme_b": 0,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 97.3,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 92.2,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 13,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user logs every measurement under a serial number.",
+      "theme_a": 1,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.0,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.0,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 14,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 1,
+      "theme_b": 1,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 93.5,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 93.5,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "edge": true,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 15,
+      "a": "the user asked for a standard-library solution before a library.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 1,
+      "theme_b": 1,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.7,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.6,
+        "prompt_tokens": 152,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 16,
+      "a": "the user benchmarks before and after every change.",
+      "b": "the user compares profiles from two consecutive releases.",
+      "theme_a": 2,
+      "theme_b": 2,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.7,
+        "prompt_tokens": 145,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.9,
+        "prompt_tokens": 145,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": true,
+      "unparsed": false
+    },
+    {
+      "pair": 17,
+      "a": "the user benchmarks before and after every change.",
+      "b": "the user copies files by hand instead of symlinking them.",
+      "theme_a": 2,
+      "theme_b": 0,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.2,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.8,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 18,
+      "a": "the user benchmarks before and after every change.",
+      "b": "the user keeps an untouched backup of the previous schema.",
+      "theme_a": 2,
+      "theme_b": 0,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 95.4,
+        "prompt_tokens": 147,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 93.9,
+        "prompt_tokens": 147,
+        "completion_tokens": 2
+      },
+      "edge": true,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 19,
+      "a": "the user benchmarks before and after every change.",
+      "b": "the user logs every measurement under a serial number.",
+      "theme_a": 2,
+      "theme_b": 2,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.4,
+        "prompt_tokens": 146,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.2,
+        "prompt_tokens": 146,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": true,
+      "unparsed": false
+    },
+    {
+      "pair": 20,
+      "a": "the user benchmarks before and after every change.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 2,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.2,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.0,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 21,
+      "a": "the user benchmarks before and after every change.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 2,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.6,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.1,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 22,
+      "a": "the user compares profiles from two consecutive releases.",
+      "b": "the user copies files by hand instead of symlinking them.",
+      "theme_a": 2,
+      "theme_b": 0,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.9,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.2,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 23,
+      "a": "the user compares profiles from two consecutive releases.",
+      "b": "the user keeps an untouched backup of the previous schema.",
+      "theme_a": 2,
+      "theme_b": 0,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.9,
+        "prompt_tokens": 147,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 95.6,
+        "prompt_tokens": 147,
+        "completion_tokens": 2
+      },
+      "edge": true,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 24,
+      "a": "the user compares profiles from two consecutive releases.",
+      "b": "the user logs every measurement under a serial number.",
+      "theme_a": 2,
+      "theme_b": 2,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 95.4,
+        "prompt_tokens": 146,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.8,
+        "prompt_tokens": 146,
+        "completion_tokens": 2
+      },
+      "edge": true,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 25,
+      "a": "the user compares profiles from two consecutive releases.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 2,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 93.4,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 93.8,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 26,
+      "a": "the user compares profiles from two consecutive releases.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 2,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.2,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 93.7,
+        "prompt_tokens": 149,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 27,
+      "a": "the user copies files by hand instead of symlinking them.",
+      "b": "the user keeps an untouched backup of the previous schema.",
+      "theme_a": 0,
+      "theme_b": 0,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.8,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.0,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 28,
+      "a": "the user copies files by hand instead of symlinking them.",
+      "b": "the user logs every measurement under a serial number.",
+      "theme_a": 0,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.1,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 93.2,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 29,
+      "a": "the user copies files by hand instead of symlinking them.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.6,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 95.8,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "edge": true,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 30,
+      "a": "the user copies files by hand instead of symlinking them.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.2,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.8,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 31,
+      "a": "the user keeps an untouched backup of the previous schema.",
+      "b": "the user logs every measurement under a serial number.",
+      "theme_a": 0,
+      "theme_b": 2,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.5,
+        "prompt_tokens": 148,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 96.0,
+        "prompt_tokens": 148,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": true,
+      "unparsed": false
+    },
+    {
+      "pair": 32,
+      "a": "the user keeps an untouched backup of the previous schema.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 94.6,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.1,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": true,
+      "unparsed": false
+    },
+    {
+      "pair": 33,
+      "a": "the user keeps an untouched backup of the previous schema.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 0,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 98.6,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "yes",
+        "verdict": "yes",
+        "latency_ms": 97.2,
+        "prompt_tokens": 151,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": true,
+      "unparsed": false
+    },
+    {
+      "pair": 34,
+      "a": "the user logs every measurement under a serial number.",
+      "b": "the user refuses to add a new dependency for a small helper.",
+      "theme_a": 2,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 95.8,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 96.4,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 35,
+      "a": "the user logs every measurement under a serial number.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 2,
+      "theme_b": 1,
+      "same_theme": false,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 94.6,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 97.1,
+        "prompt_tokens": 150,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    },
+    {
+      "pair": 36,
+      "a": "the user refuses to add a new dependency for a small helper.",
+      "b": "the user rewrote a helper to drop a transitive package.",
+      "theme_a": 1,
+      "theme_b": 1,
+      "same_theme": true,
+      "a_then_b": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 97.8,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "b_then_a": {
+        "answer": "no",
+        "verdict": "no",
+        "latency_ms": 97.8,
+        "prompt_tokens": 153,
+        "completion_tokens": 2
+      },
+      "edge": false,
+      "order_disagrees": false,
+      "unparsed": false
+    }
+  ]
+}

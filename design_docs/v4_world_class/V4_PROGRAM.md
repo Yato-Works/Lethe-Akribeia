@@ -2443,7 +2443,58 @@ per-question rows, neighbour composition, overlap diagnostics).  Harness:
 `scripts/benchmarks/price_pattern_key.py`, 18 unit tests in
 `tests/unit/test_pattern_key_screen.py`.
 
-## 5. What is already measured as not working (do not re-spend)| direction | result | mission |
+### 4.42 M21 G1b: the text does not carry the key either
+
+G1 could be read two ways: the *grouping rule* is wrong, or the *text* is.  G1b
+separates them with the most favourable instrument available and **closes the
+milestone**.
+
+**Design.**  The 20 reflection questions reuse only **9 unique** observation
+texts (3 themes x 3), so the question costs 36 unordered pairs x 2 orderings =
+**72 frozen-reader calls**: *"Do these two recorded observations reveal the same
+kind of working preference or habit? Answer with one word: yes or no."*  A pair
+is an edge only if both orderings say yes.  Primary gate: purity >= 15/20 (the
+same bar as G1, so a Track C labeller would face it too).  Decision rule,
+declared before the run: pass -> the failure was the grouping function and
+Track C's ~520 calls are funded; fail -> an ingest-only key is dead.
+
+| variant | purity | within-theme edges | cross-theme edges | order disagreements |
+|---|---:|---:|---:|---:|
+| **primary** (pre-registered) | **0/20** | **0/9** | 2/27 | 2/36 (5.6%) |
+| control (declared after, reported alongside) | 6/20 | 2/9 | 3/27 | 6/36 (16.7%) |
+
+The primary run answers **"no" to every within-theme pair** -- 0/9, all three
+themes in three singletons, and its only two edges are cross-theme false
+positives.  The control changes one wording ("same underlying working habit",
+observations framed as about the same user) and reaches 6/20 while **tripling
+order disagreements** and producing *more* cross-theme edges than within-theme
+ones.  That is the same near-zero signal with more variance, not a better key.
+
+**Determinism.**  The primary run was repeated (72 more calls, identical
+prompts, temperature 0, seed 42): all 72 answers were byte-identical, so 0/9 is
+not reader sampling noise.
+
+**Conclusion (negative result, recorded).**  A judge holding *both* sentences
+cannot recover the stance the arena's oracle planted.  So the G1 failure was not
+the grouping rule, and G1's two readings collapse into one fact: similarity
+groups wording, and a pairwise judge groups wording too.  **An ingest-only
+pattern key is dead in this store** -- the stance is recoverable only when the
+*question* is the lens, which is exactly what ingest does not have.  Track C is
+not funded; G2-G5 stay unspent; the holdout stays untouched.
+
+**Scope.**  This says nothing about a store whose memories are longer and
+self-describing; it says that *these stored facts* do not carry a nameable shared
+stance.  It also does not license a lower gate: 3 of the control's 5 edges are
+cross-theme, so 6/20 is not "close".
+
+Artifacts: `benchmark_results/am_current/stance_pair_screen.json` (primary) and
+`..._control.json`; harness `scripts/benchmarks/price_stance_pairs.py`
+(`--variant primary|control`); 25 unit tests in
+`tests/unit/test_stance_pair_screen.py`, none of which touch a model.
+
+## 5. What is already measured as not working (do not re-spend)
+
+| direction | result | mission |
 |---|---|---|
 | more candidates | top-50 found +1 gold | M5 |
 | more context | net 0, +21% tokens | M6 |
@@ -2457,6 +2508,8 @@ per-question rows, neighbour composition, overlap diagnostics).  Harness:
 | answer-side composition instruction (`common`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
 | hoisting the three evidence lines to line 0 (competitors still present) | 0/20 | M19 |
 | write-side per-entity synthesis digest (new memory type, 20 write calls) | content ceiling **6/20 before any reader call** (theme1 6/7, theme0 0/7, theme2 0/6); 15/20 digests adopt the salient single-line fact; every context changes (+76 tokens) | M20 |
+| ingest-side pattern key by sentence embedding (0 LLM calls) | purity **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) vs a 15/20 gate; 38.6% of cross-theme pairs above the weakest true pair; neighbours are same-frame facts, not the distractor | M21 G1 |
+| ingest-side pattern key by pairwise judge on the two texts (72 calls) | purity **0/20**: "no" to **every** within-theme pair (0/9), two cross-theme edges; declared control wording 6/20 with 3 cross-theme edges and 16.7% order flips | M21 G1b |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -2564,7 +2617,7 @@ engine rather than `AMv020Player`.
 | M18 | state-at-date note for dated questions | convert temporal_reasoning without touching any other category | **MEASURED WIN (opt-in stays OFF):** when the question names an ISO date, the entity's dated assertions are ordered by ``valid_from`` and the one in force at that date is surfaced as one NOTE line; no temporal lexicon (ordering is timestamp-only), and the note declines to fire when timestamps cannot order the candidates. 0-LLM: NOTE **20/20** on temporal, names the gold value **20/20**, **0/180** elsewhere, contexts outside temporal **byte-identical** (hash check); tokens 1250 vs 1251. Paired 3-repeat reader: temporal **10% -> 95%** (17 wins / 0 losses, p=1.5e-05), per-repeat 19/19/19 vs 3/2/3; the provenance control alone reaches only 15%. One residual (temporal-01, Aarhus) is a same-entity distractor interaction, note correct. Requires the ``provenance_days`` ingest; both default off (4.38) |
 | M19 | answer-side composition obligation for reflection | convert reflection_reinterpretation by instruction alone | **MEASURED NULL (opt-in stays OFF; instruction not shipped):** one category-agnostic sentence appended to the frozen system prompt, two wordings.  Product context, 3 repeats: bound 0/20, `joint` 0/20, `common` 0/20, 0 discordant, p=1.0; failure mode is a single concrete tool name, not refusal. 0-LLM verbatim ceiling 13/20 (theme 0 needs a word absent from the context). **Attribution is positive:** on the three evidence lines alone, `joint` converts **11 -> 20/20** (9 wins / 0 losses, p=0.0039, per-repeat 19/20/20) while `common` is worse than none (8/20) -- the reader can do the abstraction and the obligation is the right one. Hoisting the evidence to L0-L2 with competitors present is still 0/20, so placement is irrelevant: a fluent single-line answer anywhere in the context suppresses the synthesis. Contexts are byte-identical (0/200). Next lever is write-side (a synthesis memory type the ingest path never emits), not a knob (4.39) |
 | M20 | write-side per-entity synthesis memory | convert reflection_reinterpretation by giving the ingest path a synthesis memory type | **MEASURED NULL (opt-in stays OFF; mechanism not shipped):** a new `MemoryType.SYNTHESIS` plus an after-ingest writer that groups a topic's current memories by the conflict detector's own `project_subject` key and, for every group of **>= 3** observations, writes one digest with the M19 `joint` obligation. 0-LLM pricing (200q): 20 groups x 21 members, **20 write calls / 10,044 prompt tokens**, pool 520 -> 540, **every context changes (200/200, +76 tokens)**; the digest sits at L4 for **20/20** reflection and **20/20** multi-session contexts, 0/20 for contradiction/abstention/compression. **Content ceiling 6/20 before any reader call**: theme1 6/7, theme0 0/7, theme2 0/6; 15/20 digests adopt the salient "editor toolchain" line instead of the shared behaviour. Paired 3-repeat reader (`20261115_165231`): off 0/20, on 0/20, bound 0/20, bound+synth **0/20**, 0 discordant, p=1.0. No collateral run spent (null where designed to help). Root cause recorded as structural: a **per-entity group is not a pattern group** -- the store has no key saying which observations are the same kind of behaviour, so the writer follows surface salience. Next lever is a pattern/aspect key written at ingest (memory-model change, total exposure, needs its own collateral design) (4.40) |
-| M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **G1 FAILED (measured, 0 reader calls; G2-G5 unspent):** lexical key purity **0/20**; embedding key with two pre-registered rules **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) against a >= 15/20 gate, with 20/20 and 14/20 separation and 0 over-merge. The 7/20 is exactly theme 1 (themes 0/2 are 0/7 and 0/6) -- M20's theme split reproduced at the representation level. Pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235, cross-theme p99 0.344, **38.6% of cross-theme pairs at or above the weakest true pair**, best balanced accuracy over any global threshold 0.942. Neighbourhood is crowded by same-frame facts about the same entity ("the user pinned ...", "the user measured ..."), not by the salience line (0.178, below the cross-theme mean). Conclusion: similarity groups wording, not stance; a key must be stance/aspect-conditioned, and a threshold re-run is not the next step (4.41) |
+| M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **CLOSED — G1 and G1b both FAILED (measured; 72 reader calls total, G2-G5 unspent).** Lexical key purity **0/20**; embedding key **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) against a >= 15/20 gate, the 7/20 being exactly theme 1 (themes 0/2 are 0/7 and 0/6) — M20's theme split reproduced at the representation level. Pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235, cross-theme p99 0.344, **38.6% of cross-theme pairs at or above the weakest true pair**, best balanced accuracy over any global threshold 0.942; neighbours are same-frame facts ("the user pinned ...", "the user measured ..."), not the salience line (0.178). G1b then asked the most favourable question — a judge holding **both** texts, all 36 pairs x both orderings — and got purity **0/20**: "no" to **every** within-theme pair (0/9) plus 2 cross-theme edges; a declared control wording reached 6/20 but with **3 cross-theme edges and 16.7% order flips**. 72/72 answers reproduced byte-identically on a repeat run. Conclusion: **an ingest-only pattern key is dead in this store** — similarity groups wording and a pairwise judge groups wording too, so the stance exists only under the question. Track C is not funded; a threshold re-run is not the next step (4.41, 4.42) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

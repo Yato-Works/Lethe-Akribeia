@@ -1,9 +1,10 @@
 # M21 pattern-key protocol — collateral design for an ingest-side aspect/stance key
 
-**Status:** G1 measured and **failed** under both pre-registered rules; the
-milestone stops before any digest or reader call. No code ships, no knob, no
-reader spend. This document fixed the gates *before* the mechanism existed, so
-that its first result cannot be a post-hoc story.
+**Status:** G1 measured and **failed** under both pre-registered rules; G1b (the
+stance pair diagnostic) then **failed too**, which closes the milestone and
+records an ingest-only pattern key as dead. No code ships, no knob, no reader
+spend. This document fixed the gates *before* the mechanism existed, so that its
+first result cannot be a post-hoc story.
 **Builds on:** §4.40 (M20 write-side synthesis, measured null).
 **Out of scope:** the 553-question holdout. Its protocol freeze is a separate
 milestone and nothing here consumes it.
@@ -198,6 +199,85 @@ wrong on ~6% of pairs). The honest next lever is a representation conditioned on
 **stance/aspect**, not on similarity -- and that is a new pre-registered gate,
 not a re-run of this one.
 
+### G1b — stance pair diagnostic: the text does not carry the key either
+
+G1 left two readings. Either (a) the grouping rule is wrong and the text still
+contains the stance, or (b) the text does not contain it and only the question
+does. G1b separates them with the most favourable possible instrument: a judge
+that sees **both** observation texts at once, with no retrieval, no budget, no
+distractor, answering one category-agnostic yes/no question.
+
+Declared before the run:
+
+* pairs: all 36 unordered pairs of the 9 unique entity-stripped observation
+  texts, each asked in **both orderings** (72 frozen-reader calls);
+* edge: "yes" in both orderings (order is a free consistency check);
+* unparsed answers (both words, or neither) are **not** edges;
+* primary gate: purity >= **15/20** -- the same number as G1, so a Track C
+  labeller competes against the same bar;
+* attribution only: per-theme connectivity, within-theme edges, cross-theme
+  edges. Separation is out of scope (this pair set has no distractor), so a pass
+  here licenses the Track C gate, never a write;
+* decision rule: pass -> the text carries the stance and the failure is the
+  grouping function, so spend Track C's ~520 calls. Fail -> an ingest-only
+  (text-only) key is dead and the program pivots.
+
+Question (primary, fixed): *"Do these two recorded observations reveal the same
+kind of working preference or habit? Answer with one word: yes or no."*
+
+| variant | purity | within-theme edges | cross-theme edges | order disagreements | unparsed |
+|---|---:|---:|---:|---:|---:|
+| **primary** (pre-registered) | **0/20** | **0/9** | 2/27 | 2/36 (5.6%) | 0 |
+| control (declared after) | 6/20 | 2/9 | 3/27 | 6/36 (16.7%) | 0 |
+
+The primary run says "no" to **every** within-theme pair: 0/9, with all three
+themes split into three singletons. Its only two edges are cross-theme
+false positives ("compares profiles from two consecutive releases" ~ "keeps an
+untouched backup"; "copies files by hand" ~ "refuses to add a new dependency").
+Purity 0/20, groups 7, and no theme closes.
+
+The control was declared **after** that result and is reported alongside it,
+never instead of it. It changes exactly one thing -- "same kind of working
+preference" becomes "same underlying working habit", and it states that both
+observations are about the same user (true of the arena, and what ingest knows).
+It moves purity to 6/20 while **tripling order disagreements to 16.7%** and
+producing 3 cross-theme edges against 2 within-theme edges. That is not a
+better key; it is the same near-zero signal with more variance. Two edges out of
+nine within-theme pairs, against three false positives out of twenty-seven, is
+indistinguishable from a coin flip at this n.
+
+Determinism: the primary run was repeated once (72 further calls, identical
+prompts, temperature 0, seed 42) and all **72 answers were byte-identical**, so
+the 0/9 is not sampling noise from the reader.
+
+**Conclusion (recorded as a negative result).** Even a judge holding both
+sentences cannot recover the stance that the arena's own oracle says is there.
+That closes reading (a): the failure is **not** the grouping rule, and no
+labeller built on observation text alone can succeed at 15/20. Combined with
+G1 it also closes reading (b)'s optimistic half: similarity fails on wording,
+and a pairwise judge fails on wording too -- the two failures are not
+independent, they are the same fact observed twice. **An ingest-only pattern key
+is dead in this store**: the stance is only recoverable when the *question* is
+the lens, which is exactly the signal that ingest does not have.
+
+**What this does not say.** (i) It does not say the 9 sentences are
+uninformative in general -- it says that, as stored facts, they do not carry a
+shared stance that a 7B reader can name. (ii) It does not say Track C is
+impossible *on a richer store*: with longer, self-described observations the
+answer could differ. That is a different store and a different pre-registration,
+not a re-run here. (iii) It does not license a smaller gate: 6/20 in the
+control is not "close", because 3 of its 5 edges are cross-theme.
+
+Artifacts: `benchmark_results/am_current/stance_pair_screen.json` (primary) and
+`benchmark_results/am_current/stance_pair_screen_control.json` (control).
+Harness `scripts/benchmarks/price_stance_pairs.py`; 25 unit tests in
+`tests/unit/test_stance_pair_screen.py` (parsing, edge assembly, components,
+purity, closure; no model).
+
+**Standing.** G1b fails, so Track C is not funded, G2-G5 remain unspent, and the
+program pivots off ingest-side pattern keys. 553-question holdout still
+untouched.
+
 ### G2 — digest content (0 reader calls)
 
 One digest per group with the M20 writer (same fixed prompt, same
@@ -331,8 +411,10 @@ proposed.
   without the question. This is the most likely outcome and is still a
   deliverable: it turns "the writer is bad" into "the memory model cannot
   represent the pattern", which is a stronger and more useful negative.
-  **Track B has now failed this way** (see the G1 result): similarity
-  connectivity groups wording, not stance.
+  **Both tracks have now failed this way**: G1 showed similarity connectivity
+  groups wording, not stance, and G1b showed that even a judge holding both
+  sentences answers "no" to every within-theme pair (0/9). The key is not in
+  the text.
 - **G3 shows `boundkey` ~ `boundplacebo`.** Any gain is exposure, not
   grouping. The key must not ship.
 - **G4 damage concentrates in one category.** The surface is not
@@ -375,9 +457,21 @@ allowlist every new arm; category claims require `--repeats 3`.
 
 Screen harness: `scripts/benchmarks/price_pattern_key.py` (0 LLM calls,
 `all-MiniLM-L6-v2`, 18 unit tests in `tests/unit/test_pattern_key_screen.py`).
+Stance pair harness: `scripts/benchmarks/price_stance_pairs.py` (72 frozen-reader
+calls per variant, `--variant primary|control`, 25 unit tests in
+`tests/unit/test_stance_pair_screen.py`); artifacts
+`benchmark_results/am_current/stance_pair_screen.json` and
+`...stance_pair_screen_control.json`.
 
 ## 11. Open questions (to resolve before code)
 
+0. Is the stance in the text at all? **Answered (G1b, no).** A pairwise judge
+   holding both observation texts answers "no" to every within-theme pair
+   (0/9, purity 0/20) and "yes" to two cross-theme pairs; a declared control
+   wording reaches only 6/20 while tripling order disagreements and producing
+   more cross-theme than within-theme edges. An ingest-only key is dead, so
+   questions 1, 4 and 5 below are moot for this store: there is nothing to
+   key or to digest. They stay on record for a richer store.
 1. Where does the key live: a column on `Memory` (migration + IR round-trip, as
    M20 needed for `MemoryType.SYNTHESIS`) or a side table with a foreign key?
 2. Does the existing embedding space already separate "preferred editor

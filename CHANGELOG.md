@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M21 G1b — stance pair diagnostic: the letter of the text does not carry the
+  key.** New `scripts/benchmarks/price_stance_pairs.py` asks the frozen reader,
+  72 times, whether two observation texts "reveal the same kind of working
+  preference or habit" — all 36 pairs of the 9 unique entity-stripped
+  observations, both orderings, no retrieval and no distractor. It answers
+  **"no" to every within-theme pair**: purity **0/20**, within-theme edges
+  **0/9**, and its only two edges are cross-theme false positives. A control
+  wording declared after that result reaches 6/20, but with **3 cross-theme
+  edges against 2 within-theme ones and 16.7% order disagreements**, i.e. the
+  same near-zero signal with more variance. A repeat primary run reproduced all
+  72 answers byte-identically. Conclusion, recorded as a negative: the stance is
+  recoverable only when the *question* is the lens, so **an ingest-only pattern
+  key is dead in this store**; Track C (per-observation labeller) is not funded
+  and G2-G5 stay unspent. Artifacts
+  `benchmark_results/am_current/stance_pair_screen.json` and
+  `..._control.json`; 25 unit tests in `tests/unit/test_stance_pair_screen.py`
+  (parsing, edges, components, purity, closure; no model).
 - **M21 pattern-key screen: G1 measured and failed (default off, nothing
   shipped).** New `scripts/benchmarks/price_pattern_key.py` measures, with zero
   LLM or reader calls, whether a key derived from an observation's text alone
