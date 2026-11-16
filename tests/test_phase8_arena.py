@@ -3,11 +3,18 @@
 import pytest
 
 # The controlled players embed their memories, which needs the optional `vector`
-# extra (sentence-transformers).  CI installs it (``.[dev,web,llm,vector,mcp]``),
-# so these tests run there; a lean local venv skips them with a stated reason
-# instead of failing with ModuleNotFoundError from deep inside embeddings.py.
+# extra (sentence-transformers and faiss).  CI installs it
+# (``.[dev,web,llm,vector,mcp]``), so these tests run there; a lean local venv
+# skips them with a stated reason instead of failing with ImportError from deep
+# inside the vector engine.  Both names are required: the engine constructs
+# faiss *and* sentence-transformers, so guarding on only one lets a half-
+# installed env through and fails later.
 pytest.importorskip(
     "sentence_transformers",
+    reason="requires the 'vector' extra (pip install -e '.[vector]')",
+)
+pytest.importorskip(
+    "faiss",
     reason="requires the 'vector' extra (pip install -e '.[vector]')",
 )
 

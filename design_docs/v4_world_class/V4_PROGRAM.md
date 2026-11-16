@@ -2370,12 +2370,8 @@ the context surface get **three separate flags and three separate gates**, so a
 failure is attributable (M20 turned all three on at once); (b) every reader run
 gets a **placebo arm** -- the same writer, the same group size and token
 budget, permuted membership -- so a gain from exposure cannot be credited to
-the grouping.  Its first measurement is already on record and it is negative:
-a lexical/surface key has **purity 0/20** (no theme's three observations share
-a content token; theme 1 links only 2 of 3 via "helper"), so the key must be
-semantic, and G1 stops the milestone before a digest is written if embedding
-grouping cannot exceed 15/20 purity with 20/20 separation from the salience
-line.
+the grouping.  G1 (key purity, 0 reader calls) has since been measured and
+**failed**: see §4.41.  The gates below G1 are unspent.
 
 Artifacts: `benchmark_results/am_current/synthesis_pricing_arena.json`
 (groups, digests, positions, per-category context diffs) and
@@ -2385,9 +2381,69 @@ Artifacts: `benchmark_results/am_current/synthesis_pricing_arena.json`
 `facade.synthesize_topic`, arm `boundsy`, 12 unit tests in
 `tests/unit/test_synthesis_memory.py`.
 
-## 5. What is already measured as not working (do not re-spend)
+### 4.41 M21 G1: similarity groups wording, not stance
 
-| direction | result | mission |
+M20 said the store has no key for "these observations are the same kind of
+behaviour".  M21 asked whether such a key can be derived at ingest with **zero
+reader calls**, and pre-registered its gates first
+(`M21_PATTERN_KEY_PROTOCOL.md`).  G1 has now run and it fails.
+
+**Setup (0 LLM calls).**  The 460 entity-scoped facts of the arena history
+(stripped of the `For project <name>` prefix, because a key is a kind of
+behaviour, not an entity) collapse to 371 unique texts.  Two grouping rules
+were declared before the run: R1 single-link at cosine >= 0.50, R2 mutual kNN
+with k=2.  Target: the three observations of each of the 20 reflection
+questions must land in one group, and the "preferred editor toolchain" line
+must not join it.
+
+| rule | purity (gate >= 15/20) | separation (gate 20/20) | over-merge (gate <= 1) | verdict |
+|---|---:|---:|---:|---|
+| R1 single-link 0.50 | **0/20** | 14/20 | 0 | FAIL |
+| R2 mutual kNN k=2 | **7/20** | 20/20 | 0 | FAIL |
+
+R2's 7/20 is exactly theme 1; themes 0 and 2 are 0/7 and 0/6.  The theme split
+is the same one M20 measured on the write side, now reproduced at the
+representation level -- which is what makes it attributable rather than
+incidental.
+
+**The embedding is not the problem; the grouping rule is.**  Pair-level
+signal is real: AUC 0.955 for within-question pairs vs cross-theme pairs,
+within-question cosines 0.235 / 0.406 / 0.367 (weakest pair per theme) against
+cross-theme p50 0.212 / p90 0.308 / p99 0.344.  But the distributions overlap:
+**38.6% of cross-theme pairs sit at or above the weakest true pair**, and the
+best balanced accuracy achievable by *any* global threshold is 0.942 -- wrong
+on about one pair in twenty no matter where the cut is placed.  A threshold
+sweep cannot fix that; it would only choose which pairs are wrong.
+
+**What actually occupies the neighbourhood** is the new finding.  For 2 of 3
+theme-0 observations and 3 of 3 theme-2 observations, **neither sibling is in
+the top 3**; the slots are taken by same-frame facts about the same entity --
+"the user pinned the file search tool to fd/xh/dust" (0.45) for
+"copies files by hand", and measurement facts ("the user measured ... as
+12.5 ms") for "benchmarks before and after every change".  The M20 salience
+line is *far* (0.178 mean, below the cross-theme mean of 0.198): it was the
+adversary for the writer, not for the encoder.  Here the adversary is any fact
+that shares the sentence frame and the entity, which entity-scoped ingest
+guarantees is present.
+
+**Standing.**  G1 fails, so G2 (digest content), G3 (target reader), G4
+(collateral), G5 (replication) are unspent: no digest was written, no context
+changed, no reader was called, and no embedding dependency was added to ingest
+(the `[vector]` extra was installed only to run this screen).  This is the
+designed outcome -- a key must demonstrate grouping before it is allowed to
+write.  The conclusion sharpens M20's: the wall is not the writer's competence
+and not the absence of semantic similarity; it is that **similarity groups
+wording**, and a pattern key has to be conditioned on stance/aspect rather than
+on closeness.  A threshold re-run is explicitly not the next step (the overlap
+is 38.6% and the best global threshold is still wrong); the next lever needs a
+new pre-registration.
+
+Artifact: `benchmark_results/am_current/pattern_key_screen.json` (rules,
+per-question rows, neighbour composition, overlap diagnostics).  Harness:
+`scripts/benchmarks/price_pattern_key.py`, 18 unit tests in
+`tests/unit/test_pattern_key_screen.py`.
+
+## 5. What is already measured as not working (do not re-spend)| direction | result | mission |
 |---|---|---|
 | more candidates | top-50 found +1 gold | M5 |
 | more context | net 0, +21% tokens | M6 |
@@ -2508,7 +2564,7 @@ engine rather than `AMv020Player`.
 | M18 | state-at-date note for dated questions | convert temporal_reasoning without touching any other category | **MEASURED WIN (opt-in stays OFF):** when the question names an ISO date, the entity's dated assertions are ordered by ``valid_from`` and the one in force at that date is surfaced as one NOTE line; no temporal lexicon (ordering is timestamp-only), and the note declines to fire when timestamps cannot order the candidates. 0-LLM: NOTE **20/20** on temporal, names the gold value **20/20**, **0/180** elsewhere, contexts outside temporal **byte-identical** (hash check); tokens 1250 vs 1251. Paired 3-repeat reader: temporal **10% -> 95%** (17 wins / 0 losses, p=1.5e-05), per-repeat 19/19/19 vs 3/2/3; the provenance control alone reaches only 15%. One residual (temporal-01, Aarhus) is a same-entity distractor interaction, note correct. Requires the ``provenance_days`` ingest; both default off (4.38) |
 | M19 | answer-side composition obligation for reflection | convert reflection_reinterpretation by instruction alone | **MEASURED NULL (opt-in stays OFF; instruction not shipped):** one category-agnostic sentence appended to the frozen system prompt, two wordings.  Product context, 3 repeats: bound 0/20, `joint` 0/20, `common` 0/20, 0 discordant, p=1.0; failure mode is a single concrete tool name, not refusal. 0-LLM verbatim ceiling 13/20 (theme 0 needs a word absent from the context). **Attribution is positive:** on the three evidence lines alone, `joint` converts **11 -> 20/20** (9 wins / 0 losses, p=0.0039, per-repeat 19/20/20) while `common` is worse than none (8/20) -- the reader can do the abstraction and the obligation is the right one. Hoisting the evidence to L0-L2 with competitors present is still 0/20, so placement is irrelevant: a fluent single-line answer anywhere in the context suppresses the synthesis. Contexts are byte-identical (0/200). Next lever is write-side (a synthesis memory type the ingest path never emits), not a knob (4.39) |
 | M20 | write-side per-entity synthesis memory | convert reflection_reinterpretation by giving the ingest path a synthesis memory type | **MEASURED NULL (opt-in stays OFF; mechanism not shipped):** a new `MemoryType.SYNTHESIS` plus an after-ingest writer that groups a topic's current memories by the conflict detector's own `project_subject` key and, for every group of **>= 3** observations, writes one digest with the M19 `joint` obligation. 0-LLM pricing (200q): 20 groups x 21 members, **20 write calls / 10,044 prompt tokens**, pool 520 -> 540, **every context changes (200/200, +76 tokens)**; the digest sits at L4 for **20/20** reflection and **20/20** multi-session contexts, 0/20 for contradiction/abstention/compression. **Content ceiling 6/20 before any reader call**: theme1 6/7, theme0 0/7, theme2 0/6; 15/20 digests adopt the salient "editor toolchain" line instead of the shared behaviour. Paired 3-repeat reader (`20261115_165231`): off 0/20, on 0/20, bound 0/20, bound+synth **0/20**, 0 discordant, p=1.0. No collateral run spent (null where designed to help). Root cause recorded as structural: a **per-entity group is not a pattern group** -- the store has no key saying which observations are the same kind of behaviour, so the writer follows surface salience. Next lever is a pattern/aspect key written at ingest (memory-model change, total exposure, needs its own collateral design) (4.40) |
-| M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **PRE-REGISTERED (not run; no code, no reader spend):** three layers with three separate flags and gates -- key metadata (0 exposure), digest (0 exposure until surfaced), surface (total). G1 key purity: >= 15/20 groups, 20/20 separation from the salience line, <= 1 over-merge; G2 digest ceiling >= 15/20 (M20: 6/20) and distractor adoption <= 5/20 (M20: 15/20); G3 target reader with a **placebo arm** (same writer/budget, permuted membership), >= 12/20 and >= +10pp vs placebo; G4 collateral n=180, non-inferiority delta=8pp, stop-the-line at -15pp per category, line-eviction audit with zero-tolerance presence gates; G5 independent replication. Already measured (0 calls): a lexical/surface key has **purity 0/20**, so the key must be semantic. Protocol: `M21_PATTERN_KEY_PROTOCOL.md` (4.40) |
+| M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **G1 FAILED (measured, 0 reader calls; G2-G5 unspent):** lexical key purity **0/20**; embedding key with two pre-registered rules **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) against a >= 15/20 gate, with 20/20 and 14/20 separation and 0 over-merge. The 7/20 is exactly theme 1 (themes 0/2 are 0/7 and 0/6) -- M20's theme split reproduced at the representation level. Pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235, cross-theme p99 0.344, **38.6% of cross-theme pairs at or above the weakest true pair**, best balanced accuracy over any global threshold 0.942. Neighbourhood is crowded by same-frame facts about the same entity ("the user pinned ...", "the user measured ..."), not by the salience line (0.178, below the cross-theme mean). Conclusion: similarity groups wording, not stance; a key must be stance/aspect-conditioned, and a threshold re-run is not the next step (4.41) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

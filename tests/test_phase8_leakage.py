@@ -39,7 +39,13 @@ from artificial_memory.research.benchmarks.players import (
 )
 
 #: The controlled players need the optional `vector` extra to embed memories.
-HAS_VECTOR_EXTRA = importlib.util.find_spec("sentence_transformers") is not None
+#: The engine constructs faiss *and* sentence-transformers, so guard on both:
+#: an env with only one of them used to pass this gate and then fail inside
+#: ``create_vector_search_engine``.
+HAS_VECTOR_EXTRA = all(
+    importlib.util.find_spec(name) is not None
+    for name in ("sentence_transformers", "faiss")
+)
 
 SENTINEL = "GROUND_TRUTH_SENTINEL_9f83a"
 

@@ -4,16 +4,16 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-11-15 (M20 write-side synthesis measured — null; version `0.3.3`).
+Last updated: 2026-11-16 (M21 pattern-key G1 measured — failed; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1467 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1054 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
-| Coverage (CI condition) | **56.48%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
-| Coverage floor | **55%** (`pyproject.toml`) | 1.48pt margin |
+| Full test suite | **1485 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1072 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Coverage (CI condition) | **56.49%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
+| Coverage floor | **55%** (`pyproject.toml`) | 1.49pt margin |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
 | mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
 | Tracked repository size | ~64 MB | dominated by `benchmark_results/` (562 files) and `scripts/` (416) |
@@ -54,7 +54,7 @@ not check. Treat that as debt, not a passing signal.
 - `forb_hit`: falsified; do not use as a success metric.
 - Learned reranker: weak negative (n=18). Cross-encoder: unmeasured.
 - The 553-question holdout must not be consumed until the evaluation protocol is frozen.
-- **Next lever (M21, pre-registered, not run):** an ingest-side pattern/aspect key, with the key, the digest, and the context surface split into three flags and three gates, and a mandatory placebo arm in every reader run. A lexical key is already measured at **purity 0/20** (0 calls), so the key must be semantic; the protocol is `design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md`.
+- **M21 pattern-key screen — G1 FAILED (measured, 0 reader calls).** An ingest-side key was pre-registered with three separate flags (key metadata / digest / surface) and a mandatory placebo arm, then its first gate was measured before any digest: the 460 entity-scoped arena facts (371 unique after stripping the project prefix) must group the three observations of each reflection question. A lexical key is **0/20**; the sentence-embedding key is **0/20** under single-link at 0.50 and **7/20** under mutual kNN k=2 (gate >= 15/20), with separation 14/20 and 20/20, over-merge 0. The 7/20 is exactly theme 1; themes 0 and 2 are 0/7 and 0/6 — M20's theme split reproduced at the representation level. The pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235 vs cross-theme p99 0.344, and **38.6% of cross-theme pairs sit at or above the weakest true pair** (best balanced accuracy over any global threshold 0.942), so a threshold re-run is not the next step. The neighbourhood is crowded by same-frame facts about the same entity ("the user pinned the file search tool to fd", "the user measured ... as 12.5 ms"), not by the M20 salience line (0.178, below the cross-theme mean of 0.198). Standing: G2 (digest), G3 (target reader with placebo), G4 (collateral n=180, 8pp non-inferiority, -15pp stop-the-line), G5 (replication) are **unspent**; no digest was written, no context changed, no ingest dependency was added. Conclusion: similarity groups wording, not stance; the next lever must be stance/aspect-conditioned and needs a new pre-registration. Artifact `benchmark_results/am_current/pattern_key_screen.json`; harness `scripts/benchmarks/price_pattern_key.py`; protocol `design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md`.
 
 ### Determinism fix (Phase 2 finding)
 

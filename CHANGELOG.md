@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M21 pattern-key screen: G1 measured and failed (default off, nothing
+  shipped).** New `scripts/benchmarks/price_pattern_key.py` measures, with zero
+  LLM or reader calls, whether a key derived from an observation's text alone
+  can group a *behaviour*: 460 entity-scoped arena facts (371 unique after
+  stripping the project prefix), two grouping rules declared before the run
+  (single-link at cosine 0.50, mutual kNN k=2). It cannot. Purity is **0/20**
+  and **7/20** against a >= 15/20 gate; the 7/20 is exactly theme 1, so M20's
+  theme split is reproduced at the representation level. The pair signal is
+  real (AUC **0.955**) but not separable: the weakest true pair is 0.235 while
+  **38.6% of cross-theme pairs sit at or above it**, and the best balanced
+  accuracy over any global threshold is 0.942. The top-3 neighbourhood is
+  occupied by same-frame facts about the same entity ("the user pinned the file
+  search tool to fd", "the user measured ... as 12.5 ms"), not by the M20
+  salience line (0.178, below the cross-theme mean). Artifact
+  `benchmark_results/am_current/pattern_key_screen.json`; 15 unit tests in
+  `tests/unit/test_pattern_key_screen.py`; gates G2-G5 (digest, target reader
+  with placebo, collateral, replication) unspent.
 - **Write-side per-entity synthesis memory (default off, measured null).**
   M20 built the memory type §4.39 said was missing: `MemoryType.SYNTHESIS`
   (also added to the IR enum so the round-trip adapter accepts it) plus

@@ -1,0 +1,867 @@
+{
+  "milestone": "M21",
+  "gate_id": "G1",
+  "track": "B (embeddings)",
+  "method": "0 LLM calls; sentence embeddings + pre-registered grouping rules",
+  "arena_version": "v0.2.0-arena-3",
+  "created_at": "2026-11-16T22:11:11",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rules_declared_before_run": {
+    "R1_single_link": {
+      "threshold": 0.5
+    },
+    "R2_mutual_knn": {
+      "k": 2
+    }
+  },
+  "pool": {
+    "facts": 460,
+    "unique_stripped_texts": 371,
+    "entities": 20,
+    "reflection_questions": 20
+  },
+  "similarity": {
+    "within_question_mean": 0.4080425707002481,
+    "cross_theme_mean": 0.197555852487509,
+    "distractor_vs_observation_mean": 0.17769677874942622,
+    "auc_within_vs_cross_theme": 0.9549707602339181,
+    "positive_pairs": 60,
+    "negative_pairs": 1197
+  },
+  "results": {
+    "R1_single_link": {
+      "rule": "R1_single_link",
+      "groups": 8,
+      "singletons": 4,
+      "purity": 0,
+      "purity_by_theme": {
+        "0": {
+          "n": 7,
+          "purity": 0
+        },
+        "1": {
+          "n": 7,
+          "purity": 0
+        },
+        "2": {
+          "n": 6,
+          "purity": 0
+        }
+      },
+      "separation": 14,
+      "separation_n": 20,
+      "over_merge_groups": 0,
+      "rows": [
+        {
+          "question_id": "reflection_reinterpretation-00",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-01",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-02",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": false,
+          "group_sizes": [
+            1,
+            1,
+            323
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-03",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-04",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-05",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": false,
+          "group_sizes": [
+            1,
+            1,
+            323
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-06",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-07",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-08",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": false,
+          "group_sizes": [
+            1,
+            1,
+            323
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-09",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-10",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-11",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": false,
+          "group_sizes": [
+            1,
+            1,
+            323
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-12",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-13",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-14",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": false,
+          "group_sizes": [
+            1,
+            1,
+            323
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-15",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-16",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-17",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": false,
+          "group_sizes": [
+            1,
+            1,
+            323
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-18",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-19",
+          "theme": 1,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        }
+      ],
+      "passes_gate": false
+    },
+    "R2_mutual_knn": {
+      "rule": "R2_mutual_knn",
+      "groups": 213,
+      "singletons": 116,
+      "purity": 7,
+      "purity_by_theme": {
+        "0": {
+          "n": 7,
+          "purity": 0
+        },
+        "1": {
+          "n": 7,
+          "purity": 7
+        },
+        "2": {
+          "n": 6,
+          "purity": 0
+        }
+      },
+      "separation": 20,
+      "separation_n": 20,
+      "over_merge_groups": 0,
+      "rows": [
+        {
+          "question_id": "reflection_reinterpretation-00",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-01",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-02",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-03",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-04",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-05",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-06",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-07",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-08",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-09",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-10",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-11",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-12",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-13",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-14",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-15",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-16",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-17",
+          "theme": 2,
+          "group_count": 3,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-18",
+          "theme": 0,
+          "group_count": 2,
+          "one_group": false,
+          "distractor_separated": true,
+          "group_sizes": [
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "question_id": "reflection_reinterpretation-19",
+          "theme": 1,
+          "group_count": 1,
+          "one_group": true,
+          "distractor_separated": true,
+          "group_sizes": [
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "passes_gate": false
+    }
+  },
+  "diagnostics": {
+    "note": "post-hoc, not gated",
+    "within_question_by_theme": {
+      "0": [
+        0.235,
+        0.235,
+        0.235,
+        0.235,
+        0.235,
+        0.235,
+        0.235,
+        0.3765,
+        0.3765,
+        0.3765,
+        0.3765,
+        0.3765,
+        0.3765,
+        0.3765,
+        0.5004,
+        0.5004,
+        0.5004,
+        0.5004,
+        0.5004,
+        0.5004,
+        0.5004
+      ],
+      "1": [
+        0.4064,
+        0.4064,
+        0.4064,
+        0.4064,
+        0.4064,
+        0.4064,
+        0.4064,
+        0.4238,
+        0.4238,
+        0.4238,
+        0.4238,
+        0.4238,
+        0.4238,
+        0.4238,
+        0.5829,
+        0.5829,
+        0.5829,
+        0.5829,
+        0.5829,
+        0.5829,
+        0.5829
+      ],
+      "2": [
+        0.3674,
+        0.3674,
+        0.3674,
+        0.3674,
+        0.3674,
+        0.3674,
+        0.3676,
+        0.3676,
+        0.3676,
+        0.3676,
+        0.3676,
+        0.3676,
+        0.3996,
+        0.3996,
+        0.3996,
+        0.3996,
+        0.3996,
+        0.3996
+      ]
+    },
+    "negative_quantiles": {
+      "50": 0.21162676811218262,
+      "90": 0.30803734064102173,
+      "95": 0.3101244270801544,
+      "99": 0.3438282310962677
+    },
+    "min_within_pair": 0.23503346741199493,
+    "fraction_negatives_at_or_above_min_within": 0.38596491228070173,
+    "best_balanced_accuracy_any_global_threshold": 0.9416666666666667,
+    "neighbour_summary": {
+      "0": {
+        "observations": 3,
+        "two_siblings_in_top3": 0,
+        "sibling_rank1": 2
+      },
+      "1": {
+        "observations": 3,
+        "two_siblings_in_top3": 3,
+        "sibling_rank1": 3
+      },
+      "2": {
+        "observations": 3,
+        "two_siblings_in_top3": 0,
+        "sibling_rank1": 1
+      }
+    },
+    "neighbours": [
+      {
+        "text": "the user always reverts the build configuration to the last known good state.",
+        "theme": 0,
+        "project": "summit",
+        "top3": [
+          {
+            "similarity": 0.5004,
+            "kind": "sibling",
+            "text": "the user keeps an untouched backup of the previous schema."
+          },
+          {
+            "similarity": 0.4059,
+            "kind": "non_reflection",
+            "text": "the user set the debugger to just."
+          },
+          {
+            "similarity": 0.3986,
+            "kind": "non_reflection",
+            "text": "the user only remembers that a compile time measurement was filed."
+          }
+        ]
+      },
+      {
+        "text": "the user copies files by hand instead of symlinking them.",
+        "theme": 0,
+        "project": "summit",
+        "top3": [
+          {
+            "similarity": 0.4546,
+            "kind": "non_reflection",
+            "text": "the user pinned the file search tool to fd."
+          },
+          {
+            "similarity": 0.4539,
+            "kind": "non_reflection",
+            "text": "the user pinned the file search tool to xh."
+          },
+          {
+            "similarity": 0.4513,
+            "kind": "non_reflection",
+            "text": "the user pinned the file search tool to dust."
+          }
+        ]
+      },
+      {
+        "text": "the user keeps an untouched backup of the previous schema.",
+        "theme": 0,
+        "project": "summit",
+        "top3": [
+          {
+            "similarity": 0.5004,
+            "kind": "sibling",
+            "text": "the user always reverts the build configuration to the last known good state."
+          },
+          {
+            "similarity": 0.4732,
+            "kind": "non_reflection",
+            "text": "the user migrated the primary database from MongoDB to RethinkDB."
+          },
+          {
+            "similarity": 0.437,
+            "kind": "non_reflection",
+            "text": "the user migrated the primary database from TiDB to MongoDB."
+          }
+        ]
+      },
+      {
+        "text": "the user asked for a standard-library solution before a library.",
+        "theme": 1,
+        "project": "tundra",
+        "top3": [
+          {
+            "similarity": 0.4238,
+            "kind": "sibling",
+            "text": "the user rewrote a helper to drop a transitive package."
+          },
+          {
+            "similarity": 0.4064,
+            "kind": "sibling",
+            "text": "the user refuses to add a new dependency for a small helper."
+          },
+          {
+            "similarity": 0.345,
+            "kind": "non_reflection",
+            "text": "the user pinned the file search tool to ctags."
+          }
+        ]
+      },
+      {
+        "text": "the user refuses to add a new dependency for a small helper.",
+        "theme": 1,
+        "project": "tundra",
+        "top3": [
+          {
+            "similarity": 0.5829,
+            "kind": "sibling",
+            "text": "the user rewrote a helper to drop a transitive package."
+          },
+          {
+            "similarity": 0.4064,
+            "kind": "sibling",
+            "text": "the user asked for a standard-library solution before a library."
+          },
+          {
+            "similarity": 0.307,
+            "kind": "non_reflection",
+            "text": "the user now recommends Go to colleagues."
+          }
+        ]
+      },
+      {
+        "text": "the user rewrote a helper to drop a transitive package.",
+        "theme": 1,
+        "project": "tundra",
+        "top3": [
+          {
+            "similarity": 0.5829,
+            "kind": "sibling",
+            "text": "the user refuses to add a new dependency for a small helper."
+          },
+          {
+            "similarity": 0.4238,
+            "kind": "sibling",
+            "text": "the user asked for a standard-library solution before a library."
+          },
+          {
+            "similarity": 0.4097,
+            "kind": "non_reflection",
+            "text": "the user said their preferred editor toolchain is cargo-nextest."
+          }
+        ]
+      },
+      {
+        "text": "the user benchmarks before and after every change.",
+        "theme": 2,
+        "project": "reef",
+        "top3": [
+          {
+            "similarity": 0.4811,
+            "kind": "non_reflection",
+            "text": "the user only remembers that a cache hit rate measurement was filed."
+          },
+          {
+            "similarity": 0.4576,
+            "kind": "non_reflection",
+            "text": "the user measured cache hit rate as 12.5 ms and filed it under serial AM-1165."
+          },
+          {
+            "similarity": 0.4313,
+            "kind": "non_reflection",
+            "text": "cache hit rate = 12.5 ms, serial AM-1165."
+          }
+        ]
+      },
+      {
+        "text": "the user compares profiles from two consecutive releases.",
+        "theme": 2,
+        "project": "reef",
+        "top3": [
+          {
+            "similarity": 0.3996,
+            "kind": "sibling",
+            "text": "the user benchmarks before and after every change."
+          },
+          {
+            "similarity": 0.3932,
+            "kind": "non_reflection",
+            "text": "the user was working from Graz until 2026-02-18."
+          },
+          {
+            "similarity": 0.3916,
+            "kind": "non_reflection",
+            "text": "the user was working from Sibiu until 2026-02-18."
+          }
+        ]
+      },
+      {
+        "text": "the user logs every measurement under a serial number.",
+        "theme": 2,
+        "project": "reef",
+        "top3": [
+          {
+            "similarity": 0.5173,
+            "kind": "non_reflection",
+            "text": "the user measured allocation count as 12.5 ms and filed it under serial AM-1178."
+          },
+          {
+            "similarity": 0.5129,
+            "kind": "non_reflection",
+            "text": "the user only remembers that a tail latency measurement was filed."
+          },
+          {
+            "similarity": 0.5102,
+            "kind": "non_reflection",
+            "text": "the user measured throughput as 12.5 ms and filed it under serial AM-1161."
+          }
+        ]
+      }
+    ]
+  },
+  "gate": {
+    "purity_threshold": 15,
+    "separation_threshold": 20,
+    "over_merge_max": 1
+  }
+}

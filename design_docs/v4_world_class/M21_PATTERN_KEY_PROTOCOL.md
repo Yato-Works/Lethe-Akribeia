@@ -1,8 +1,9 @@
 # M21 pattern-key protocol — collateral design for an ingest-side aspect/stance key
 
-**Status:** pre-registered, no code, no reader spend, no knob. This document fixes
-the gates *before* the mechanism exists, so that its first result cannot be a
-post-hoc story.
+**Status:** G1 measured and **failed** under both pre-registered rules; the
+milestone stops before any digest or reader call. No code ships, no knob, no
+reader spend. This document fixed the gates *before* the mechanism existed, so
+that its first result cannot be a post-hoc story.
 **Builds on:** §4.40 (M20 write-side synthesis, measured null).
 **Out of scope:** the 553-question holdout. Its protocol freeze is a separate
 milestone and nothing here consumes it.
@@ -77,7 +78,7 @@ group the writer sees is still the wrong group.
 | track | key | calls | can group | expected failure mode |
 |---|---|---|---|---|
 | **A surface** | shared content token(s) / predicate head | 0 | literal repetition only | measured below: cannot represent the pattern at all |
-| **B embedding** | nearest-neighbour cluster in the store's existing vector space | 0 (amortised) | semantic similarity | the toolchain line is *also* preference-shaped and may cluster with the behaviours |
+| **B embedding** | nearest-neighbour cluster in the existing vector space | 0 LLM calls (needs a local encoder at ingest) | semantic similarity | the toolchain line is *also* preference-shaped and may cluster with the behaviours |
 | **C label** | one fixed prompt per observation -> aspect/stance label | 1/observation (~520) | abstraction | label drift, and 26x M20's write cost |
 
 **Track A is already measured** (constants only, 0 LLM calls, no dataset):
@@ -123,6 +124,79 @@ Why 15/20: M20's 6/20 content ceiling produced 0/20 at the reader. The gate is
 not statistical noise (the measurement is deterministic); it is the minimum
 headroom at which a reader run is informative at all. A track that reaches 8/20
 is stopped here and recorded, not pushed to G3.
+
+**Grouping rules, fixed before the first run.** Track B is not a threshold
+sweep. Two rules are declared, both are reported whatever they show, and the
+gate is "either rule passes":
+
+| rule | definition | why this rule |
+|---|---|---|
+| **R1 single-link** | edge at cosine >= **0.50**, groups = connected components | 0.50 is the conventional "related" cut for MiniLM-family sentence embeddings; connected components are the simplest transitive closure, and its chaining failure is itself a measured over-merge signal |
+| **R2 mutual kNN** | both observations list the other in their top **2** neighbours (no absolute threshold) | scale-free; does not assume the embedding's cosine is calibrated as a probability of "same behaviour" |
+
+R1's chaining is reported as `over_merge_groups`, not hidden. R2 is included
+because a single absolute threshold on an uncalibrated space can fail for
+reasons unrelated to the key. A threshold-free AUC of within-question pairs vs
+cross-theme pairs is reported as a diagnostic, not as a gate: it says whether
+the space separates the pattern at all, independently of either rule.
+
+### G1 result — measured, and the gate fails
+
+Run: `benchmark_results/am_current/pattern_key_screen.json`
+(`all-MiniLM-L6-v2`, 2026-11-16, 0 LLM calls, 460 entity-scoped facts -> 371
+unique entity-stripped texts, 20 reflection questions).
+
+| rule | purity | separation | over-merge | groups | singletons | gate |
+|---|---:|---:|---:|---:|---:|---|
+| R1 single-link, cos >= 0.50 | **0/20** | 14/20 | 0 | 8 | 4 | **FAIL** |
+| R2 mutual kNN, k=2 | **7/20** | 20/20 | 0 | 213 | 116 | **FAIL** |
+
+R2's 7/20 is exactly theme 1 (7/7); themes 0 and 2 are **0/7 and 0/6**. That is
+the same theme split M20 measured on the write side, now reproduced at the
+representation level.
+
+**Why it fails is not "the embedding is bad".** The pair-level signal is real:
+
+| diagnostic | value |
+|---|---:|
+| AUC, within-question pairs vs cross-theme pairs | **0.955** |
+| within-question cosine, theme 0 / 1 / 2 | 0.235 / 0.406 / 0.367 (min pair each) |
+| cross-theme cosine p50 / p90 / p95 / p99 | 0.212 / 0.308 / 0.310 / 0.344 |
+| cross-theme pairs at or above the weakest within-pair (0.235) | **38.6%** |
+| best balanced accuracy over *any* global threshold | 0.942 |
+| distractor vs observation mean | **0.178** (below the cross-theme mean) |
+
+The representation ranks the pattern above unrelated facts on average, but the
+distributions overlap: nearly two in five cross-theme pairs sit at or above the
+weakest true pair, so no global threshold can cluster the pattern without
+admitting unrelated facts. And the local neighbourhood is crowded by
+*same-frame* facts, not by the M20 salience line:
+
+| theme | observations with 2 siblings in top-3 | sibling at rank 1 | what occupies the other slots |
+|---|---:|---:|---|
+| 0 | **0/3** | 2/3 | "the user pinned the file search tool to fd/xh/dust" (0.45) |
+| 1 | **3/3** | 3/3 | - |
+| 2 | **0/3** | 1/3 | measurement facts ("the user measured ... as 12.5 ms") |
+
+So the failure is structural in a different place than M20's. In M20 the
+writer followed the fluent single-line distractor. Here the encoder follows
+**shared vocabulary and sentence frame**: "the user copies files by hand" is
+more similar to "the user pinned the file search tool to fd" than to "the user
+keeps an untouched backup". The M20 distractor is actually *far* (0.178) -- it
+is not the adversary at all. The adversary is "another fact about the same
+entity, phrased the same way", which the entity scope guarantees is present.
+
+**Standing.** G1 fails; G2-G5 are unspent. No digest, no surface, no reader
+call, no new ingest dependency. This is the designed outcome: the key must be
+shown to group before it is allowed to write.
+
+**What this does not say.** It does not say no semantic key can work; it says a
+key defined as *similarity connectivity in a sentence-embedding space* puts
+same-wording facts together and same-stance facts apart. Tuning the threshold
+would not fix it (the overlap is 38.6% and the best global threshold is still
+wrong on ~6% of pairs). The honest next lever is a representation conditioned on
+**stance/aspect**, not on similarity -- and that is a new pre-registered gate,
+not a re-run of this one.
 
 ### G2 — digest content (0 reader calls)
 
@@ -244,8 +318,12 @@ context delta per surfaced digest.
 | G5 | 640-2,160 | 20 | ~8-25 min |
 
 Track C's 520 per-observation calls are 26x M20's write pass. That cost is the
-reason track B (embedding grouping, 0 calls) is preferred, and the reason G1 is
-run before any digest is written.
+reason track B is preferred, and the reason G1 is run before any digest is
+written. Track B is 0 LLM calls but not 0 cost: the default runtime stores
+lexical memories and does not populate an embedding pipeline (`[vector]` is an
+optional extra), so shipping a semantic key adds a local encoder to ingest. G1
+measures whether that cost would buy anything *before* the dependency is
+proposed.
 
 ## 8. What would falsify this design
 
@@ -253,6 +331,8 @@ run before any digest is written.
   without the question. This is the most likely outcome and is still a
   deliverable: it turns "the writer is bad" into "the memory model cannot
   represent the pattern", which is a stronger and more useful negative.
+  **Track B has now failed this way** (see the G1 result): similarity
+  connectivity groups wording, not stance.
 - **G3 shows `boundkey` ~ `boundplacebo`.** Any gain is exposure, not
   grouping. The key must not ship.
 - **G4 damage concentrates in one category.** The surface is not
@@ -293,16 +373,22 @@ New arms follow the existing harness: `ARM_NAMES` / `EXTRA_ARMS` in
 `LETHE_PATTERN_SURFACE`). Runner invocations must include `off`; `--arms` must
 allowlist every new arm; category claims require `--repeats 3`.
 
+Screen harness: `scripts/benchmarks/price_pattern_key.py` (0 LLM calls,
+`all-MiniLM-L6-v2`, 18 unit tests in `tests/unit/test_pattern_key_screen.py`).
+
 ## 11. Open questions (to resolve before code)
 
 1. Where does the key live: a column on `Memory` (migration + IR round-trip, as
    M20 needed for `MemoryType.SYNTHESIS`) or a side table with a foreign key?
 2. Does the existing embedding space already separate "preferred editor
-   toolchain" from "reverts the build configuration"? G1 answers this for free;
-   no model is added to find out.
-3. Cluster threshold: fixed cosine radius, or a df-based rule (M17's
-   `2 <= df <= max(4, N//20)`)? Must be fixed before G1 is run, or G1 is a
-   sweep and the sweep's best cell is not a result.
+   toolchain" from "reverts the build configuration"? **Answered (G1).** The
+   distractor is far (0.178 mean, below the cross-theme 0.198); the crowding
+   comes from same-frame facts about the same entity ("the user pinned ...",
+   "the user measured ..."), and 38.6% of cross-theme pairs sit at or above the
+   weakest true pair, so no global threshold separates the pattern.
+3. Cluster threshold: **resolved before the run** -- R1 single-link at cosine
+   0.50 and R2 mutual kNN with k=2, both reported, gate = either passes (see
+   G1). No sweep is run; a sweep's best cell would not be a result.
 4. Does a key group that spans two projects produce a digest that leaks project
    identity ("for several projects, the user ...")? That is what the G2
    contamination check exists for.
