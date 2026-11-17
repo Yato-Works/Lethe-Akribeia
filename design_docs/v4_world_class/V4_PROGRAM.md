@@ -121,6 +121,13 @@ would be metric manipulation. The system itself emits the canonical refusal.
 total 390). The official wrapper counts all categories (499). Both are correct
 for their stated scope; every report must say which one it uses.
 
+**Both are now spent (M22).** The 553 M10 split, the 390 config split and LME's
+250-question split all score 100% of their questions in existing artifacts, and
+the underlying datasets are 100% scored (1986/1986 and 500/500). The seal and its
+audit are the authority: `benchmark_config/eval_seal.json`,
+`benchmark_results/am_current/holdout_audit.json`,
+`design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md`.
+
 Artifacts: `benchmark_results/official_locomo_score_v4r7_aligned.json`,
 `..._v4r7_refusal_form.json`, `..._v030_rules_commit.json`.
 
@@ -670,7 +677,9 @@ Artifacts: `benchmark/results/p2_external/controlled/controlled_20261024_234709/
 questions (it showed +1.81pt). The filter is fixed. Consequence: for *this gate*
 the holdout is no longer clean, so it can neither be tuned on nor cited as
 validation. The design number is the dev figure (+4.33pt). The 553-question
-M5-M13 holdout remains unspent and is a different slice.
+M5-M13 holdout was believed unspent and different at the time of writing; M22
+audited it and found it 100% scored (§4.43), so it cannot serve as validation
+either.
 
 ### 4.18 A selective committer by engine source: observed, not promoted
 
@@ -1857,8 +1866,8 @@ already at L0, and a second link cannot outrank the first.
 (`LETHE_RELEVANCE_FIRST_BRIDGE`, default off, inert without binding).  It
 closes the `indirect_recall` cost that gated M16.2: against the on arm the
 category moves **30% -> 95%** with zero change anywhere else.  Flipping the
-default remains a Phase 5 release decision, but the gate is now packaging and
-the unspent 553-question holdout, not indirect recall.  Reflection stays
+default remains a Phase 5 release decision, but the gate is now packaging and a
+freshly sealed slice (the 553 was found spent in M22, §4.43), not indirect recall.  Reflection stays
 **0/20 with evidence 20/20** on every arm, including bridge (mean observation
 position L50.2), so ordering cannot cross the abstraction step.  The next
 experiments are therefore reader synthesis (one generic composition
@@ -2078,7 +2087,8 @@ second 100-question run was spent here.
 data-backed `valid_from`, i.e. the `provenance_days` ingest), default off, like
 every other Phase 4 knob.  It is the first mechanism that converts one of the
 "conversion walls" without touching any other category.  The default-flip gate
-is unchanged: packaging (M16.2) plus the unspent 553-question holdout.
+is unchanged: packaging (M16.2) plus a freshly sealed slice -- not the 553,
+which M22 found spent (§4.43).
 Contradiction (4.37) and reflection remain walls -- contradiction now has a
 measured attribution (answer-side obligation) and reflection still has none.
 
@@ -2492,6 +2502,59 @@ Artifacts: `benchmark_results/am_current/stance_pair_screen.json` (primary) and
 (`--variant primary|control`); 25 unit tests in
 `tests/unit/test_stance_pair_screen.py`, none of which touch a model.
 
+### 4.43 M22: the holdout was spent before it was declared
+
+The program had one rule it never questioned: 553 questions, fixed in M10 before
+any measurement, unspent. M22 was meant to freeze the protocol that would finally
+spend them. It audited them first, and the audit says the rule was already false.
+
+**Method.** `scripts/benchmarks/verify_eval_seal.py` recomputes each split's id
+set and SHA-256, hashes the dataset the ids index into (LoCoMo ids are
+positional: `lc_conv-26_100` -> `conv-26` `qa[100]`), then walks every `*.json`
+under `benchmark_results/` and separates *referenced* (mentioned in an audit)
+from *scored* (a record carries a prediction or a correctness flag). Vocabulary
+declared before the first run: `clean`, `referenced`, `spent`.
+
+| split | n | verdict | scored | earliest scored run |
+|---|---:|---|---:|---|
+| M10 convs 26/30/41/42/44/48 | 553 | **spent** | 553/553 | `locomo_full_20261010_115839.json` |
+| `holdout.yaml` conv-42 + conv-48, cats 1-4 | 390 | **spent** | 390/390 | `locomo_full_20261010_115839.json` |
+| LME stratified half | 250 | **spent** | 250/250 | `pipeline_v4/lme_dev250_v4_R7_holdout.json` |
+
+The two LoCoMo definitions also **conflict**: `holdout.yaml` lists conv-26/30/41/44
+as development while the 553 split calls them holdout, so "the holdout score" was
+never one number. And the split could not be rescued by re-cutting it:
+
+| dataset | questions | scored |
+|---|---:|---:|
+| `locomo10.json` | 1986 | **1986** |
+| `longmemeval_s_cleaned.json` | 500 | **500** |
+
+203 artifacts reference at least one of the 553; eleven `locomo_full_*` runs score
+all 1986 questions each. The earliest is stamped **2026-10-10**, five days before
+the split was committed (**2026-10-15**). Exposure predates the declaration, which
+is precisely what "declared before measurement" was supposed to rule out. The 553
+qids themselves are well-formed (0 unresolved; 46/39/3/307/158 by category).
+
+**Consequence, recorded rather than softened.** No confirmatory claim is possible
+on LoCoMo or LongMemEval; every number they produced is a development number and
+is relabelled as such. Per-category claims were never powered either: at 20%
+discordance the smallest detectable net gain is 5.3pp on 553, 6.3pp on 390, 10.0pp
+on cat 5 (n=158), and 72pp on cat 3 (n=3). "Cat 3 improved" is not a discipline
+problem, it is arithmetic.
+
+**Deliverable.** The seal (`benchmark_config/eval_seal.json`, `--check` = "seal
+intact") plus a twelve-clause contract for what a future run may call
+confirmatory: clean sealed slice, one knob, context hashes identical unless the
+knob changes context, frozen reader, paired within-run McNemar, >= 3 repeats for
+category claims, pre-registered gates, -15pp stop-the-line, one shot per slice,
+crash and leak policies, and a fixed reporting block. Zero reader calls were
+spent on M22 itself.
+
+Artifacts: `design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md`;
+`benchmark_results/am_current/holdout_audit.json`; 66 unit tests in
+`tests/unit/test_eval_seal.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2510,6 +2573,7 @@ Artifacts: `benchmark_results/am_current/stance_pair_screen.json` (primary) and
 | write-side per-entity synthesis digest (new memory type, 20 write calls) | content ceiling **6/20 before any reader call** (theme1 6/7, theme0 0/7, theme2 0/6); 15/20 digests adopt the salient single-line fact; every context changes (+76 tokens) | M20 |
 | ingest-side pattern key by sentence embedding (0 LLM calls) | purity **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) vs a 15/20 gate; 38.6% of cross-theme pairs above the weakest true pair; neighbours are same-frame facts, not the distractor | M21 G1 |
 | ingest-side pattern key by pairwise judge on the two texts (72 calls) | purity **0/20**: "no" to **every** within-theme pair (0/9), two cross-theme edges; declared control wording 6/20 with 3 cross-theme edges and 16.7% order flips | M21 G1b |
+| treating the 553 questions as an unspent holdout | **false**: 553/553, 390/390 and 250/250 scored; both datasets 100% scored (1986/1986, 500/500); earliest scored run **2026-10-10**, five days before the split was committed | M22 |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -2573,8 +2637,12 @@ engine rather than `AMv020Player`.
 
 ## 7. Guards (non-negotiable)
 
-1. **Dev / holdout.** 553 questions (convs 26, 30, 41, 42, 44, 48) and conv-48's
-   191 cats-1-4 questions stay unspent until a method is frozen. One shot.
+1. **Dev / holdout.** The 553 questions (convs 26, 30, 41, 42, 44, 48), the
+   390-question `holdout.yaml` split and LME's 250 are **spent** (M22: 100%
+   scored, both datasets 100% scored) and must never be cited as holdout again.
+   A confirmatory claim needs a slice that is `clean` in
+   `benchmark_config/eval_seal.json`, with `n >= mcnemar_n_required(...)`, sealed
+   before the first call. One shot per slice.
 2. **Integration gate.** FIXED / BROKE / SPURIOUS, matched count asserted, scorer
    generation named on both sides. No bare "accuracy went up".
 3. **Synthetic tests.** New engines are tested on `tests/unit/synthetic` shapes
@@ -2600,7 +2668,7 @@ engine rather than `AMv020Player`.
 | M6 | date binding (temporal 59.9% -> 66%+) | zero date regressions | **REJECTED by its ceiling: 23% vs a 61% pipeline** (4.15) |
 | M7 | single-value extraction (single-hop 52% -> 58%+) | precision >= 55% | open |
 | M8 | committer A/B (is the deterministic fallback worth it?) | paired official F1 | **DONE: reader +10.31pt on the 312 claims; committer now opt-in** (4.17) |
-| M9 | holdout validation, once | frozen method | report honestly |
+| M9 | holdout validation, once | frozen method | **SUPERSEDED by M22**: the method is now frozen (4.43), but the audit shows no unspent slice remains on LoCoMo or LME, so this milestone cannot run as written |
 | M10 | R7 chain behind the arena player + hybrid union | arena rows comparable | **DIAGNOSTIC: R7 46.5%, hybrid 54.0% vs lexical 53.0%; abstention fixed by compile (2 -> 19/20); union ceiling 65.5%, realized 54.0%; contradiction + reflection walls remain** (4.21) |
 | M11 | hybrid fill from the runtime's own recall stack | paired E2E >= raw fill | **REJECTED: 44.0% vs 54.0%, raw 5 exclusive wins / runtime 0 -- reachability is not conversion; decoy pollution** (4.22) |
 | M12 | two-sided probe metric (gold-reach x forbidden-presence) | metric must predict E2E refusal splits | **LIMIT RECORDED: forb-presence does NOT separate refusal conversions; the differentiator is line shape (raw turn vs fact-formatted semantic content). Metric kept as a reported dimension; E2E stays the arbiter** (4.23) |
@@ -2612,12 +2680,13 @@ engine rather than `AMv020Player`.
 | M15.3 | fill-mass ablation | query-unrelated recency fill measured, then removed | **INVERTED (measured complete): fill = 92% of a ~1270-token contradiction context, note at 93% position; ablation priced 0-LLM (reserved part byte-identical 20/20, 180/180 non-fired byte-identical, fired ctx 1270 -> 95 tokens); reader run 50q: conflict 42.0 (1/5) -> bare 40.0 (0/5) -- fill removal LOST the single conversion; fill presence is a necessary condition, not a burying mass； hypothesis axis measured against; next: reader register axis or bench pivot； bare knob stays OFF (do-not-enable)** (4.30) |
 | M16 | relevance-first current allocation | retain multi-session evidence without collateral | **RE-EXAMINED (opt-in stays OFF): 0-LLM reflection evidence 10/20 -> 20/20; arena-2 paired reader +10pp but its distractor -35pp was a construction confound (20/20 same-project contradictory pins). MMR diversity guard rejected (21.2% vs 41.2%, p=0.0052). Arena-3 repair removes the distractor cost (70% -> 65%, ns) but exposes abstention 90% -> 45% (p=0.0039, entity/attribute binding failures); keep default off. The binding follow-up (M16.1) fixes the abstention cost and wins +17pp overall (4.35)** (4.33, 4.34, 4.35) |
 | M16.1 | entity/attribute binding guard | stop relevance-first answering other-entity / other-attribute facts | **MEASURED WIN (opt-in stays OFF; default flip deferred):** two-tier binding (A entity+attribute, B entity only, subject-slot match, adaptive attribute drop) on arena-3: 0-LLM abstention support line 20/20 at **L0** and near-miss L140; paired 200-question reader **43.0% -> 60.0%** (CI [+12.0, +22.5], 35 vs 1, p=1.1e-09), abstention **90% -> 95%** (was 40% for plain relevance), distractor 70% -> 100%, knowledge_updates 55% -> 100%, compression 45% -> 100%; 80-question replication **53.8% -> 73.8%** with 0 off-only flips, abstention **70% -> 100%**; only cost is indirect vs the on arm (30% -> 5%) (4.35) |
-| M17 | one-hop evidence bridge for chained questions | join the two facts an indirect answer needs without touching scoring | **MEASURED WIN (opt-in stays OFF):** project-less companion inserted directly behind the top binder via a shared distinctive literal (df cap `max(4, N//20)`, IDF ranking, literal tokenisation so `fd`/`sd`/`xh` are visible); membership and context tokens unchanged. 0-LLM: companion promoted **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean L4.4) with abstention/distractor/knowledge/reflection signals bit-identical to bound. Paired 100-question reader arena-3: indirect **5% -> 95%** (+19/-1), overall **60.0% -> 78.0%** (CI [+10.0, +26.0], p=4.0e-05), four other categories with **zero discordant pairs**. Default flip now gated on packaging + the unspent 553-question holdout, not on indirect (4.36) |
+| M17 | one-hop evidence bridge for chained questions | join the two facts an indirect answer needs without touching scoring | **MEASURED WIN (opt-in stays OFF):** project-less companion inserted directly behind the top binder via a shared distinctive literal (df cap `max(4, N//20)`, IDF ranking, literal tokenisation so `fd`/`sd`/`xh` are visible); membership and context tokens unchanged. 0-LLM: companion promoted **1/20 -> 20/20** (top-10 **1 -> 19/20**, mean L4.4) with abstention/distractor/knowledge/reflection signals bit-identical to bound. Paired 100-question reader arena-3: indirect **5% -> 95%** (+19/-1), overall **60.0% -> 78.0%** (CI [+10.0, +26.0], p=4.0e-05), four other categories with **zero discordant pairs**. Default flip now gated on packaging + a freshly sealed slice (the 553 was found spent in M22), not on indirect (4.36) |
 | M17.1 | conflict surfacing under binding | contradiction converts once the note is present, with no collateral | **NULL (measured complete, no runtime change):** the NOTE fires 20/20 with 0/180 off-category firings at both placements, but converts 3/20 in a single run at the incumbent end placement (L219.8) and **0/20** with the note forced to line 0 (priority 1.0, 0-LLM shape otherwise bit-identical to `bound`), then **0/60** for all four arms over three repeats. Run B also showed the plain `on` arm moving 65% -> 20% on abstention with byte-identical contexts, so single-repeat n=20 cells carry ~45pp noise; the 3/20 is not separable from it. Attribution: the note is reachable and ignored, so contradiction needs an **answer-side obligation**, not another ordering change. Placement reverted to 0.9; flag stays opt-in/off (4.37) |
 | M18 | state-at-date note for dated questions | convert temporal_reasoning without touching any other category | **MEASURED WIN (opt-in stays OFF):** when the question names an ISO date, the entity's dated assertions are ordered by ``valid_from`` and the one in force at that date is surfaced as one NOTE line; no temporal lexicon (ordering is timestamp-only), and the note declines to fire when timestamps cannot order the candidates. 0-LLM: NOTE **20/20** on temporal, names the gold value **20/20**, **0/180** elsewhere, contexts outside temporal **byte-identical** (hash check); tokens 1250 vs 1251. Paired 3-repeat reader: temporal **10% -> 95%** (17 wins / 0 losses, p=1.5e-05), per-repeat 19/19/19 vs 3/2/3; the provenance control alone reaches only 15%. One residual (temporal-01, Aarhus) is a same-entity distractor interaction, note correct. Requires the ``provenance_days`` ingest; both default off (4.38) |
 | M19 | answer-side composition obligation for reflection | convert reflection_reinterpretation by instruction alone | **MEASURED NULL (opt-in stays OFF; instruction not shipped):** one category-agnostic sentence appended to the frozen system prompt, two wordings.  Product context, 3 repeats: bound 0/20, `joint` 0/20, `common` 0/20, 0 discordant, p=1.0; failure mode is a single concrete tool name, not refusal. 0-LLM verbatim ceiling 13/20 (theme 0 needs a word absent from the context). **Attribution is positive:** on the three evidence lines alone, `joint` converts **11 -> 20/20** (9 wins / 0 losses, p=0.0039, per-repeat 19/20/20) while `common` is worse than none (8/20) -- the reader can do the abstraction and the obligation is the right one. Hoisting the evidence to L0-L2 with competitors present is still 0/20, so placement is irrelevant: a fluent single-line answer anywhere in the context suppresses the synthesis. Contexts are byte-identical (0/200). Next lever is write-side (a synthesis memory type the ingest path never emits), not a knob (4.39) |
 | M20 | write-side per-entity synthesis memory | convert reflection_reinterpretation by giving the ingest path a synthesis memory type | **MEASURED NULL (opt-in stays OFF; mechanism not shipped):** a new `MemoryType.SYNTHESIS` plus an after-ingest writer that groups a topic's current memories by the conflict detector's own `project_subject` key and, for every group of **>= 3** observations, writes one digest with the M19 `joint` obligation. 0-LLM pricing (200q): 20 groups x 21 members, **20 write calls / 10,044 prompt tokens**, pool 520 -> 540, **every context changes (200/200, +76 tokens)**; the digest sits at L4 for **20/20** reflection and **20/20** multi-session contexts, 0/20 for contradiction/abstention/compression. **Content ceiling 6/20 before any reader call**: theme1 6/7, theme0 0/7, theme2 0/6; 15/20 digests adopt the salient "editor toolchain" line instead of the shared behaviour. Paired 3-repeat reader (`20261115_165231`): off 0/20, on 0/20, bound 0/20, bound+synth **0/20**, 0 discordant, p=1.0. No collateral run spent (null where designed to help). Root cause recorded as structural: a **per-entity group is not a pattern group** -- the store has no key saying which observations are the same kind of behaviour, so the writer follows surface salience. Next lever is a pattern/aspect key written at ingest (memory-model change, total exposure, needs its own collateral design) (4.40) |
 | M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **CLOSED — G1 and G1b both FAILED (measured; 72 reader calls total, G2-G5 unspent).** Lexical key purity **0/20**; embedding key **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) against a >= 15/20 gate, the 7/20 being exactly theme 1 (themes 0/2 are 0/7 and 0/6) — M20's theme split reproduced at the representation level. Pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235, cross-theme p99 0.344, **38.6% of cross-theme pairs at or above the weakest true pair**, best balanced accuracy over any global threshold 0.942; neighbours are same-frame facts ("the user pinned ...", "the user measured ..."), not the salience line (0.178). G1b then asked the most favourable question — a judge holding **both** texts, all 36 pairs x both orderings — and got purity **0/20**: "no" to **every** within-theme pair (0/9) plus 2 cross-theme edges; a declared control wording reached 6/20 but with **3 cross-theme edges and 16.7% order flips**. 72/72 answers reproduced byte-identically on a repeat run. Conclusion: **an ingest-only pattern key is dead in this store** — similarity groups wording and a pairwise judge groups wording too, so the stance exists only under the question. Track C is not funded; a threshold re-run is not the next step (4.41, 4.42) |
+| M22 | evaluation protocol freeze | machine-checkable seal + a contract a number must satisfy | **DELIVERED (audit, not a benchmark): no unspent holdout remains.** 553/553, 390/390 and 250/250 split questions are scored; LoCoMo 1986/1986 and LME 500/500 are 100% scored; earliest scored run **2026-10-10** vs split committed **2026-10-15**; the two LoCoMo split definitions conflict. Seal + `--check` + 12-clause contract + power table (`mcnemar_n_required`: 157 for +10pp at 20% discordance) with **zero reader calls** (4.43) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the
@@ -2640,6 +2709,8 @@ out-of-sample), and five directions closed with negative evidence.
   so the remaining test is the Reader-side verifier, not another string rule.
 - Plural/list union lands below 55% precision on its cluster (the 14%-precision
   generic branch is the precedent).
-- Dev gains do not survive the 553-question holdout (then the engines were fitted).
+- A gain measured on an exposed slice does not reproduce on a newly sealed slice
+  (then the engines were fitted to the exposed set). Note: the 553-question set
+  can no longer serve this role — it is spent (§3.3, §4.43).
 - P2 shows the memory strategy is not the differentiator at all, in which case the
   program pivots to reader and context quality rather than engine count.

@@ -8,6 +8,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M22 evaluation protocol freeze — the audit found no unspent holdout.**
+  New `scripts/benchmarks/verify_eval_seal.py` recomputes each declared split's
+  id set and SHA-256, hashes the dataset the ids index into (LoCoMo ids are
+  *positional*: `lc_conv-26_100` -> `conv-26` `qa[100]`, so a dataset edit
+  silently re-points the split), and walks `benchmark_results/**` to separate
+  *referenced* from *scored* records, with the verdict vocabulary declared before
+  the first run (`clean` / `referenced` / `spent`). Result: **every declared
+  split is spent at 100% coverage** — M10's 553/553, `holdout.yaml`'s 390/390,
+  LME's 250/250 — and both datasets are 100% scored (LoCoMo 1986/1986,
+  LongMemEval-S 500/500). The earliest scored run is stamped **2026-10-10**,
+  five days before the 553 split was committed (2026-10-15), so exposure
+  predates the declaration. The two LoCoMo split definitions also conflict
+  (`holdout.yaml` calls conv-26/30/41/44 development; the 553 split calls them
+  holdout), so "the holdout score" was never one number. Deliverables: the seal
+  `benchmark_config/eval_seal.json` (`--check` prints "seal intact"), the audit
+  artifact `benchmark_results/am_current/holdout_audit.json`, a twelve-clause
+  contract for what a future run may call confirmatory (clean sealed slice, one
+  knob, context-identity check, frozen reader, paired within-run McNemar, >= 3
+  repeats for category claims, pre-registered gates, -15pp stop-the-line, one
+  shot per slice, crash and leak policy, fixed report block), and a power table
+  (`mcnemar_n_required`: 157 for +10pp at 20% discordance; a 46-question category
+  cannot detect better than 18.5pp). Zero reader calls, zero questions spent.
+  Protocol: `design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md`; 64 unit
+  tests in `tests/unit/test_eval_seal.py` (no model, no real data).
 - **M21 G1b — stance pair diagnostic: the letter of the text does not carry the
   key.** New `scripts/benchmarks/price_stance_pairs.py` asks the frozen reader,
   72 times, whether two observation texts "reveal the same kind of working
@@ -662,7 +686,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Category-Bounded Sampling & Stop Sequences** (`artificial_memory/research/benchmarks/llm.py`, `locomo_adapter.py`, `longmemeval_adapter.py`):
   - Category-specific output token ceilings and stop sequences without violating the strict `["self", "question_text", "context"]` leakage boundary test (`test_phase8_leakage.py`).
   - Physically suppresses runaway reasoning loops and verbose preambles on 1.5B / 7B small reader models.
-- **Unit Test Suite Expansion**: Expanded suite from 214 to 264 tests (100% passing across all 264 unit tests and leakage boundary tests).
+- **Unit Test Suite Expansion**: Expanded suite from 214 to 264 tests (100% passing across all 266 unit tests and leakage boundary tests).
 - **Deterministic Speaker Attribution & Pronoun Binding** (`artificial_memory/compiler/speaker_normalizer.py`):
   - Normalizes ambiguous first-person pronouns ("I", "my", "me") into explicit speaker entities ("Caroline", "Caroline's").
   - Deterministically binds kinship and possession terms ("my sister", "my dog") to the speaking actor context.

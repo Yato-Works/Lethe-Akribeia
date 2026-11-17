@@ -1,4 +1,16 @@
 # LoCoMo Holdout & Validation Configuration
+#
+# !! SPENT (M22, 2026-11-17) -- DO NOT CITE AS A HOLDOUT !!
+# `verify_eval_seal.py --audit` found every id in this file scored in existing
+# artifacts (390/390), and LoCoMo as a whole 1986/1986 scored:
+#   benchmark_config/eval_seal.json          (seal, `--check` must say "seal intact")
+#   benchmark_results/am_current/holdout_audit.json
+#   design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md
+# This file is kept as the record of the tiered split, not as a promise that the
+# questions are unseen. It also conflicts with the M10 split
+# (benchmark_results/evidence_audit/v4_holdout_split.json), which calls
+# conv-26/30/41/44 holdout while this file calls them development.
+#
 # Conversations separated from iterative prompt engineering and heuristic mining.
 # Provides a tiered validation split to verify that improvements generalize
 # beyond development set patterns:

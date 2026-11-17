@@ -1,0 +1,343 @@
+{
+  "milestone": "M22",
+  "step": "evaluation protocol freeze -- holdout consumption audit",
+  "created_at": "2026-11-17T21:23:28",
+  "vocabulary": {
+    "clean": "no result artifact mentions an id",
+    "referenced": "ids appear in audits/manifests, none with a prediction",
+    "spent": "at least one id has a prediction or correctness flag"
+  },
+  "splits": {
+    "locomo_m10_553": {
+      "note": "M10 conversation split (convs 26,30,41,42,44,48); the '553' guard",
+      "n": 553,
+      "ids_sha256": "679736ce8348d58a921551164b69ba84350f38a4535ff0cefbee88f3c923088b",
+      "dataset": "datasets\\external\\locomo10.json",
+      "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "unresolved_ids": 0,
+      "verdict": "spent",
+      "files_referencing": 407,
+      "qids_referenced": 553,
+      "qids_scored": 553,
+      "coverage": 1.0,
+      "files_scoring": 304,
+      "files_scoring_undated": 207,
+      "earliest_scored_artifact": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_115839.json",
+      "earliest_scored_stamp": "20261010_115839",
+      "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\ab\\merged_no_committer.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": "20261023_010055"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\ab\\reader_first_committer_recovery.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": "20261023_010055"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\evidence_audit\\v4_reader_h9.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\evidence_audit\\v4_stage_ledger.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_115839.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": "20261010_115839"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_133824.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": "20261010_133824"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_151930.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": "20261010_151930"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261011_195837.json",
+          "referenced": 553,
+          "scored": 553,
+          "stamp": "20261011_195837"
+        }
+      ]
+    },
+    "locomo_config_390": {
+      "note": "benchmark_config/holdout.yaml: conv-42 + conv-48, categories 1-4",
+      "n": 390,
+      "ids_sha256": "827911adf2c989e261ab6f6a032bac85d234ace514795c5545544780f68151ef",
+      "dataset": "datasets\\external\\locomo10.json",
+      "dataset_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "unresolved_ids": 0,
+      "verdict": "spent",
+      "files_referencing": 195,
+      "qids_referenced": 390,
+      "qids_scored": 390,
+      "coverage": 1.0,
+      "files_scoring": 109,
+      "files_scoring_undated": 85,
+      "earliest_scored_artifact": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_115839.json",
+      "earliest_scored_stamp": "20261010_115839",
+      "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\ab\\merged_no_committer.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261023_010055"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\ab\\reader_first_committer_recovery.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261023_010055"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\evidence_audit\\v4_stage_ledger.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_115839.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261010_115839"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_133824.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261010_133824"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_151930.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261010_151930"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261011_195837.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261011_195837"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261011_230313.json",
+          "referenced": 390,
+          "scored": 390,
+          "stamp": "20261011_230313"
+        }
+      ]
+    },
+    "lme_250": {
+      "note": "stratified LongMemEval holdout (250 of 500)",
+      "n": 250,
+      "ids_sha256": "bb5a00f251f732257dea1554c6d10dc8f98cca068094941a078018c7734caf1b",
+      "dataset": "datasets/external/longmemeval_s_cleaned.json",
+      "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "unresolved_ids": 0,
+      "verdict": "spent",
+      "files_referencing": 29,
+      "qids_referenced": 250,
+      "qids_scored": 250,
+      "coverage": 1.0,
+      "files_scoring": 27,
+      "files_scoring_undated": 27,
+      "earliest_scored_artifact": null,
+      "earliest_scored_stamp": null,
+      "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\baseline_checkpoint.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_15b_apex_ctx8192.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_7b_apex_ctx8192_postfix.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_7b_rescued_834.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_nemotron_final.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_qwen7b.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\pipeline_v4\\lme_dev250_v4_R7_holdout.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        }
+      ]
+    }
+  },
+  "datasets": {
+    "locomo10": {
+      "path": "datasets\\external\\locomo10.json",
+      "n": 1986,
+      "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+      "verdict": "spent",
+      "files_referencing": 495,
+      "qids_referenced": 1986,
+      "qids_scored": 1986,
+      "coverage": 1.0,
+      "files_scoring": 369,
+      "files_scoring_undated": 264,
+      "earliest_scored_artifact": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_115839.json",
+      "earliest_scored_stamp": "20261010_115839",
+      "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\ab\\merged_no_committer.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261023_010055"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\ab\\reader_first_committer_recovery.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261023_010055"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\evidence_audit\\v4_stage_ledger.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_115839.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261010_115839"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_133824.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261010_133824"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261010_151930.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261010_151930"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261011_195837.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261011_195837"
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\locomo_full_20261011_230313.json",
+          "referenced": 1986,
+          "scored": 1986,
+          "stamp": "20261011_230313"
+        }
+      ]
+    },
+    "longmemeval_s_cleaned": {
+      "path": "datasets\\external\\longmemeval_s_cleaned.json",
+      "n": 500,
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "verdict": "spent",
+      "files_referencing": 140,
+      "qids_referenced": 500,
+      "qids_scored": 500,
+      "coverage": 1.0,
+      "files_scoring": 136,
+      "files_scoring_undated": 135,
+      "earliest_scored_artifact": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\pipeline_v4\\lme_dev_fastloop_R7_69fee5aa_71017276_7401057b_d23cf73b.json",
+      "earliest_scored_stamp": "71017276_740105",
+      "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\baseline_checkpoint.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_15b_apex_ctx8192.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_7b_apex_ctx8192_postfix.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_7b_rescued_834.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_nemotron_final.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\longmemeval\\grand_longmemeval_report_qwen7b.json",
+          "referenced": 500,
+          "scored": 500,
+          "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\gold_ceiling\\lme_dev250_coprocessor_ceiling_7b.json",
+          "referenced": 250,
+          "scored": 250,
+          "stamp": ""
+        }
+      ]
+    }
+  }
+}
