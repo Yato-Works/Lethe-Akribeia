@@ -59,9 +59,9 @@ and that is exposure.
 
 | split | n | verdict | qids scored | coverage | earliest scored run |
 |---|---:|---|---:|---:|---|
-| `locomo_m10_553` | 553 | **spent** | 553 | 100% | `locomo_full_20261010_115839.json` |
+| `locomo_m10_553` | 553 | **spent** | 553 | 100% | `locomo_full_20261010_115839.json` (207 of 304 scoring files undated) |
 | `locomo_config_390` | 390 | **spent** | 390 | 100% | `locomo_full_20261010_115839.json` |
-| `lme_250` | 250 | **spent** | 250 | 100% | `pipeline_v4/lme_dev250_v4_R7_holdout.json` |
+| `lme_250` | 250 | **spent** | 250 | 100% | **none — all 27 scoring files are undated** (e.g. `pipeline_v4/lme_dev250_v4_R7_holdout.json`) |
 
 And the reason the splits could not be saved by re-cutting them:
 
@@ -71,11 +71,17 @@ And the reason the splits could not be saved by re-cutting them:
 | `datasets/external/longmemeval_s_cleaned.json` | 500 | 500 | **100%** |
 
 203 result files reference at least one of the 553. Eleven `locomo_full_*` runs
-score all 1986 questions each. The earliest of them is stamped
+score all 1986 questions each. The earliest dated one is stamped
 **2026-10-10 11:58:39**; the 553 split was committed **2026-10-15**. Exposure
 predates the declaration by five days, which is exactly the failure mode a
 "declared before measurement" rule is meant to prevent, and it is not visible
 from the split file alone.
+
+**The dates are incomplete and that is recorded, not smoothed.** 207 of the 304
+files that score a 553 id carry no `run_stamp` and no dated filename, and all 27
+LME scoring files are undated. The earliest *dated* run is therefore a lower
+bound on how long the slice has been exposed, not an upper bound. This is why
+clause 4.5 makes `run_stamp` mandatory for future runs.
 
 **The 553 qids do resolve cleanly** (0 unresolved): category mix 46 / 39 / 3 /
 307 / 158 for categories 1-5. The split is well-formed. It is simply no longer

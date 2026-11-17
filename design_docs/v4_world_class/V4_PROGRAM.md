@@ -2519,7 +2519,7 @@ declared before the first run: `clean`, `referenced`, `spent`.
 |---|---:|---|---:|---|
 | M10 convs 26/30/41/42/44/48 | 553 | **spent** | 553/553 | `locomo_full_20261010_115839.json` |
 | `holdout.yaml` conv-42 + conv-48, cats 1-4 | 390 | **spent** | 390/390 | `locomo_full_20261010_115839.json` |
-| LME stratified half | 250 | **spent** | 250/250 | `pipeline_v4/lme_dev250_v4_R7_holdout.json` |
+| LME stratified half | 250 | **spent** | 250/250 | **undated** (all 27 scoring files lack a stamp; e.g. `pipeline_v4/lme_dev250_v4_R7_holdout.json`) |
 
 The two LoCoMo definitions also **conflict**: `holdout.yaml` lists conv-26/30/41/44
 as development while the 553 split calls them holdout, so "the holdout score" was
@@ -2531,7 +2531,7 @@ never one number. And the split could not be rescued by re-cutting it:
 | `longmemeval_s_cleaned.json` | 500 | **500** |
 
 203 artifacts reference at least one of the 553; eleven `locomo_full_*` runs score
-all 1986 questions each. The earliest is stamped **2026-10-10**, five days before
+all 1986 questions each. The earliest *dated* one is stamped **2026-10-10**, five days before
 the split was committed (**2026-10-15**). Exposure predates the declaration, which
 is precisely what "declared before measurement" was supposed to rule out. The 553
 qids themselves are well-formed (0 unresolved; 46/39/3/307/158 by category).

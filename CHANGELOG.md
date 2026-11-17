@@ -17,9 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the first run (`clean` / `referenced` / `spent`). Result: **every declared
   split is spent at 100% coverage** — M10's 553/553, `holdout.yaml`'s 390/390,
   LME's 250/250 — and both datasets are 100% scored (LoCoMo 1986/1986,
-  LongMemEval-S 500/500). The earliest scored run is stamped **2026-10-10**,
+  LongMemEval-S 500/500). The earliest *dated* run is stamped **2026-10-10**,
   five days before the 553 split was committed (2026-10-15), so exposure
-  predates the declaration. The two LoCoMo split definitions also conflict
+  predates the declaration -- and that is a lower bound: 207 of the 304 LoCoMo
+  scoring files and all 27 LME scoring files carry no date at all. The two LoCoMo split definitions also conflict
   (`holdout.yaml` calls conv-26/30/41/44 development; the 553 split calls them
   holdout), so "the holdout score" was never one number. Deliverables: the seal
   `benchmark_config/eval_seal.json` (`--check` prints "seal intact"), the audit
