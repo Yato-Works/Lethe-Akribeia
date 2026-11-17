@@ -2555,6 +2555,78 @@ Artifacts: `design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md`;
 `benchmark_results/am_current/holdout_audit.json`; 66 unit tests in
 `tests/unit/test_eval_seal.py`.
 
+### 4.44 M23: BEAM is 2.4% exposed, and its harness is not reusable
+
+M22 left one open question: is there a dataset whose *pipeline* artifacts are
+empty?  Two candidates existed.  PersonaMem-v2 is unexposed for the pipeline but
+is a **multiple-choice** persona protocol with no adapter (a new mechanism, not a
+new slice).  BEAM already flows through `ProteinContextCompiler`, so M23 audited
+it, extended the seal to a second id scheme, and sealed the one clean slice in
+the repository.
+
+**Exposure.**  BEAM has 2000 questions across four scales (100K 400, 500K 700,
+1M 700, 10M 200).  Five artifacts exist, all undated, and together they score
+**48 questions (2.4%)**, every one of them in **conversation 1**:
+
+| scale | questions | scored | scored / total | location |
+|---|---:|---:|---:|---|
+| 100K | 400 | 20 | 5.0% | conversation 1 |
+| 500K | 700 | 20 | 2.9% | conversation 1 |
+| 1M | 700 | 5 | 0.7% | conversation 1 |
+| 10M | 200 | 3 | 1.5% | conversation 1 |
+| **all** | **2000** | **48** | **2.4%** | conversation 1 |
+
+**The id hazard.**  BEAM keys a question as `"<chat>-<category>-<index>"` with
+no scale (`beam_adapter.py:142`), so `1-abstention-0` names four different
+questions.  Counting scored ids as strings gives 20; counting `(scale, id)`
+pairs gives 48.  The extended auditor uses the qualified form
+`beam_<scale>_c<conv>_<category>_<index>`, resolves the legacy form only when
+the artifact declares its scale, and records an unscaled legacy id as
+*ambiguous* (exposure, never a score).  The ambiguity count is 0 here because
+all five artifacts declare `"scale"`.
+
+**The harness is not reusable.**  Four violations, all in
+`src/artificial_memory/research/benchmarks/external/beam_adapter.py`:
+
+1. **Gold injected before retrieval.**  `evaluate_question` (`:430-447`) reads
+   the `source_chat_ids` annotation (`:156-174`, present on 18/20 conv-1
+   questions), selects the matching IR records and prepends up to six of them to
+   the compiled context.  The system is handed its evidence.
+2. **Per-category prompts containing conv-1's answers.**  `build_prompt`
+   (`:224-338`) branches on the category name and hard-codes `120ms` (`:289`),
+   the Socket.io/Redis/MongoDB/Jest summary (`:320`), "ending March 29" (`:332`),
+   "March 1, 2024" (`:335`) and the exact 3- and 5-item sequences (`:262-263`).
+3. **The scorer rewrites the prediction.**  For abstention, a non-abstaining
+   output is replaced by the canonical refusal (`:454-471`) before
+   `score_answer` (`:347-356`) passes on any abstention marker.
+4. **Unqualified ids.**  Cross-scale runs cannot be resumed, audited or compared.
+
+Consequence: the five existing BEAM numbers (40.0%, 90.0%, 100.0%, 100.0%,
+100.0%) are harness artifacts, not memory measurements.  The 100% figures rest
+on 20, 5 and 3 questions (500K, 1M, 10M).
+
+**The sealed slice.**  `beam_100k_conv2_20` = 100K conversations **2-20** (19
+conversations, all 10 categories, 20 questions each) = **380 questions**, 38 per
+category.  Conversation 1 is excluded because it is the only one ever scored.
+The audit reads **clean**: 0 referenced, 0 ambiguous, 0 scored, 0 unresolved,
+`ids_sha256` `a335e1058d6d...`, `dataset_sha256` `4c946592d5f2...` (tree hash
+over `datasets/official/beam/100K`).  The dataset stays `spent` at 48/2000; the
+slice is `clean` at 0/380.
+
+**Power.**  Paired McNemar at alpha 0.05 / power 0.8: 380 questions detect
+**6.4pp** at 20% discordance (4.5pp at 10%); one category (n=38) detects only
+**20.3pp** (14.4pp at 10%).  The same arithmetic wall as M22, at a smaller n.
+
+**What a confirmatory BEAM run needs.**  A rebuilt adapter with a generic prompt
+(no category, no `source_chat_ids`, no scorer rewrite, qualified ids) and a
+separated gold view (`{id, category, question}` for the context builder, gold
+fields only for the scorer).  Then the M22 contract applies unchanged: clean
+sealed slice, two arms one knob, pre-registered gate, one shot.
+
+Artifacts: `design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md`;
+`benchmark_config/eval_seal.json`; `benchmark_results/am_current/holdout_audit.json`;
+96 unit tests in `tests/unit/test_eval_seal.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2574,6 +2646,8 @@ Artifacts: `design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md`;
 | ingest-side pattern key by sentence embedding (0 LLM calls) | purity **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) vs a 15/20 gate; 38.6% of cross-theme pairs above the weakest true pair; neighbours are same-frame facts, not the distractor | M21 G1 |
 | ingest-side pattern key by pairwise judge on the two texts (72 calls) | purity **0/20**: "no" to **every** within-theme pair (0/9), two cross-theme edges; declared control wording 6/20 with 3 cross-theme edges and 16.7% order flips | M21 G1b |
 | treating the 553 questions as an unspent holdout | **false**: 553/553, 390/390 and 250/250 scored; both datasets 100% scored (1986/1986, 500/500); earliest scored run **2026-10-10**, five days before the split was committed | M22 |
+| reusing the existing BEAM numbers | **invalid**: 48/2000 scored, all in conversation 1; the harness injects `source_chat_ids` gold (18/20 conv-1 questions), carries conv-1 answers in per-category prompts (`120ms`, `March 29`, Socket.io/Redis/MongoDB/Jest), and rewrites abstention predictions into the canonical refusal before scoring | M23 |
+| auditing BEAM by unqualified id string | **under-counts exposure**: `1-abstention-0` names four questions (one per scale); 20 strings vs 48 `(scale, id)` pairs | M23 |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -2642,7 +2716,9 @@ engine rather than `AMv020Player`.
    scored, both datasets 100% scored) and must never be cited as holdout again.
    A confirmatory claim needs a slice that is `clean` in
    `benchmark_config/eval_seal.json`, with `n >= mcnemar_n_required(...)`, sealed
-   before the first call. One shot per slice.
+   before the first call. One shot per slice. `beam_100k_conv2_20` (380
+   questions, conv 2-20 of BEAM 100K) is the only such slice today (M23); the
+   BEAM dataset itself is 48/2000 spent, so do not call it clean.
 2. **Integration gate.** FIXED / BROKE / SPURIOUS, matched count asserted, scorer
    generation named on both sides. No bare "accuracy went up".
 3. **Synthetic tests.** New engines are tested on `tests/unit/synthetic` shapes
@@ -2687,6 +2763,7 @@ engine rather than `AMv020Player`.
 | M20 | write-side per-entity synthesis memory | convert reflection_reinterpretation by giving the ingest path a synthesis memory type | **MEASURED NULL (opt-in stays OFF; mechanism not shipped):** a new `MemoryType.SYNTHESIS` plus an after-ingest writer that groups a topic's current memories by the conflict detector's own `project_subject` key and, for every group of **>= 3** observations, writes one digest with the M19 `joint` obligation. 0-LLM pricing (200q): 20 groups x 21 members, **20 write calls / 10,044 prompt tokens**, pool 520 -> 540, **every context changes (200/200, +76 tokens)**; the digest sits at L4 for **20/20** reflection and **20/20** multi-session contexts, 0/20 for contradiction/abstention/compression. **Content ceiling 6/20 before any reader call**: theme1 6/7, theme0 0/7, theme2 0/6; 15/20 digests adopt the salient "editor toolchain" line instead of the shared behaviour. Paired 3-repeat reader (`20261115_165231`): off 0/20, on 0/20, bound 0/20, bound+synth **0/20**, 0 discordant, p=1.0. No collateral run spent (null where designed to help). Root cause recorded as structural: a **per-entity group is not a pattern group** -- the store has no key saying which observations are the same kind of behaviour, so the writer follows surface salience. Next lever is a pattern/aspect key written at ingest (memory-model change, total exposure, needs its own collateral design) (4.40) |
 | M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **CLOSED — G1 and G1b both FAILED (measured; 72 reader calls total, G2-G5 unspent).** Lexical key purity **0/20**; embedding key **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) against a >= 15/20 gate, the 7/20 being exactly theme 1 (themes 0/2 are 0/7 and 0/6) — M20's theme split reproduced at the representation level. Pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235, cross-theme p99 0.344, **38.6% of cross-theme pairs at or above the weakest true pair**, best balanced accuracy over any global threshold 0.942; neighbours are same-frame facts ("the user pinned ...", "the user measured ..."), not the salience line (0.178). G1b then asked the most favourable question — a judge holding **both** texts, all 36 pairs x both orderings — and got purity **0/20**: "no" to **every** within-theme pair (0/9) plus 2 cross-theme edges; a declared control wording reached 6/20 but with **3 cross-theme edges and 16.7% order flips**. 72/72 answers reproduced byte-identically on a repeat run. Conclusion: **an ingest-only pattern key is dead in this store** — similarity groups wording and a pairwise judge groups wording too, so the stance exists only under the question. Track C is not funded; a threshold re-run is not the next step (4.41, 4.42) |
 | M22 | evaluation protocol freeze | machine-checkable seal + a contract a number must satisfy | **DELIVERED (audit, not a benchmark): no unspent holdout remains.** 553/553, 390/390 and 250/250 split questions are scored; LoCoMo 1986/1986 and LME 500/500 are 100% scored; earliest scored run **2026-10-10** vs split committed **2026-10-15**; the two LoCoMo split definitions conflict. Seal + `--check` + 12-clause contract + power table (`mcnemar_n_required`: 157 for +10pp at 20% discordance) with **zero reader calls** (4.43) |
+| M23 | find and seal a genuinely unexposed slice | a `clean` slice with `n >= mcnemar_n_required` and a dataset hash | **DELIVERED (audit, not a benchmark): `beam_100k_conv2_20` is clean at 0/380.** BEAM is 48/2000 (2.4%) scored, all 48 in **conversation 1**; the slice excludes conv 1 and spans 19 conversations x 20 questions, 38 per category. Seal adds qualified BEAM ids, a directory tree hash and an ambiguity counter; `--check` = "seal intact". Power: 6.4pp at 20% discordance (one category n=38: 20.3pp). The existing BEAM numbers are **invalid** (gold `source_chat_ids` injected, conv-1 answers in per-category prompts, abstention predictions rewritten before scoring), so a confirmatory run needs a rebuilt generic adapter first. Zero reader calls (4.44) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the

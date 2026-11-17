@@ -196,6 +196,14 @@ After a confirmatory run the verdict is expected to be `spent` — that is what 
 run does. What must *not* change is `n`, `ids_sha256` or `dataset_sha256`; if any
 of them changes, the split being reported is not the split that was sealed.
 
+`--check` enforces exactly that: the three identity fields must match byte for
+byte, and the verdict is compared only by *rank* (`clean < referenced < spent`).
+So `clean -> referenced -> spent` passes (a manifest, then a run), while
+`spent -> clean` fails — moving toward clean means the exposure record was lost
+(deleted artifacts, rewritten ids), and the slice would look reusable when it is
+not. M23 is the first change to need this: it is the first commit that seals a
+slice while it is still `clean`.
+
 ## 5. Reporting template
 
 Any confirmatory report is one block, in this order, and nothing else:
@@ -225,7 +233,7 @@ Candidates in the repository, and their honest status:
 | LoCoMo (1986) | **spent**, 100% |
 | LongMemEval-S (500) | **spent**, 100% |
 | PersonaMem-v2 | only `personamem_32k_first50.csv` is scored, under the *upstream raw-context protocol*, and the scorecard states it is not an Apex measurement. Unexposed for the pipeline, but it is a multiple-choice persona protocol with no adapter — a new mechanism, not a new slice. |
-| BEAM | artifacts exist (`benchmark_results/beam`); needs an audit before any claim |
+| BEAM | **audited in M23**: 48/2000 (2.4%) scored, all in conversation 1; the five artifacts are invalid as evidence (gold `source_chat_ids` injection, per-category prompts carrying conv-1 answers, abstention predictions rewritten before scoring, unqualified ids). `beam_100k_conv2_20` (380 questions, conv 2-20) is sealed `clean`; a confirmatory run needs a rebuilt generic adapter first. |
 | any new dataset | requires `dataset_sha256` + `ids_sha256` in the seal before first use |
 
 The size the slice must reach, for a target net gain at a given discordance
@@ -279,7 +287,7 @@ justify itself is not a freeze.
 | `scripts/benchmarks/verify_eval_seal.py` | auditor (`--audit`), seal writer (`--write-seal`), drift check (`--check`), power (`--power`, `--detect`) |
 | `benchmark_config/eval_seal.json` | the seal: `n`, `ids_sha256`, `dataset_sha256`, `verdict` per split |
 | `benchmark_results/am_current/holdout_audit.json` | the full audit: per-split and per-dataset exposure, earliest scored run |
-| `tests/unit/test_eval_seal.py` | 66 unit tests, no model, no real data (two of them recheck the checked-in seal against the checked-in split/dataset hashes, so a dataset edit fails the suite) |
+| `tests/unit/test_eval_seal.py` | 66 unit tests at M22 (96 after M23 added the BEAM cases), no model, no real data (some of them recheck the checked-in seal against the checked-in split/dataset hashes, so a dataset edit fails the suite) |
 
 Artifacts are checked in with the code: a dataset or split edit fails
 `TestRepositorySeal` in the unit suite (seconds) and shows up as `DRIFT` from

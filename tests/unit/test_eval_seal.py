@@ -54,7 +54,126 @@ class TestSha256OfFile:
         assert seal.sha256_of_file(first) != seal.sha256_of_file(second)
 
 
-class TestNormaliseId:
+class TestSha256OfTree:
+    def _tree(self, tmp_path: Path) -> Path:
+        root = tmp_path / "data"
+        (root / "a").mkdir(parents=True)
+        (root / "a" / "one.json").write_bytes(b"one")
+        (root / "two.json").write_bytes(b"two")
+        return root
+
+    def test_input_order_does_not_matter(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path)
+        files = [root / "two.json", root / "a" / "one.json"]
+        assert seal.sha256_of_tree(root, files) == seal.sha256_of_tree(root, reversed(files))
+
+    def test_path_prefix_does_not_matter(self, tmp_path: Path) -> None:
+        # Moving the tree must not change the digest: only relative paths count.
+        root = self._tree(tmp_path)
+        moved = tmp_path / "elsewhere"
+        moved.mkdir()
+        (moved / "a").mkdir()
+        (moved / "a" / "one.json").write_bytes(b"one")
+        (moved / "two.json").write_bytes(b"two")
+        assert seal.sha256_of_tree(root, [root / "two.json", root / "a" / "one.json"]) == (
+            seal.sha256_of_tree(moved, [moved / "two.json", moved / "a" / "one.json"])
+        )
+
+    def test_one_byte_change_changes_the_digest(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path)
+        before = seal.sha256_of_tree(root, [root / "two.json"])
+        (root / "two.json").write_bytes(b"twO")
+        assert seal.sha256_of_tree(root, [root / "two.json"]) != before
+
+    def test_a_new_file_changes_the_digest(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path)
+        before = seal.sha256_of_tree(root, [root / "two.json"])
+        (root / "three.json").write_bytes(b"three")
+        after = seal.sha256_of_tree(root, [root / "two.json", root / "three.json"])
+        assert after != before
+
+
+class TestDatasetSha256:
+    def test_a_single_file_matches_sha256_of_file(self, tmp_path: Path) -> None:
+        path = tmp_path / "one.json"
+        path.write_bytes(b"abc")
+        assert seal.dataset_sha256(tmp_path, path) == seal.sha256_of_file(path)
+
+    def test_a_directory_is_hashed_as_a_tree(self, tmp_path: Path) -> None:
+        root = tmp_path / "beam"
+        (root / "100K" / "1").mkdir(parents=True)
+        (root / "100K" / "1" / "chat.json").write_bytes(b"chat")
+        (root / "100K" / "1" / "probing_questions.json").write_bytes(b"q")
+        digest = seal.dataset_sha256(tmp_path, root)
+        assert digest == seal.sha256_of_tree(
+            tmp_path,
+            [root / "100K" / "1" / "chat.json", root / "100K" / "1" / "probing_questions.json"],
+        )
+
+    def test_a_nested_edit_reaches_the_directory_digest(self, tmp_path: Path) -> None:
+        root = tmp_path / "beam"
+        (root / "100K" / "1").mkdir(parents=True)
+        nested = root / "100K" / "1" / "probing_questions.json"
+        nested.write_bytes(b"q1")
+        before = seal.dataset_sha256(tmp_path, root)
+        nested.write_bytes(b"q2")
+        assert seal.dataset_sha256(tmp_path, root) != before
+
+
+class TestLoadBeam:
+    def _write_questions(self, path: Path, payload: object) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+    def test_loads_both_layouts_and_qualifies_ids(self, tmp_path: Path) -> None:
+        self._write_questions(
+            tmp_path / "datasets" / "official" / "beam" / "100K" / "1" / "probing_questions.json",
+            {"abstention": [{"question": "q0"}, {"question": "q1"}]},
+        )
+        self._write_questions(
+            tmp_path
+            / "datasets"
+            / "official"
+            / "beam"
+            / "1M"
+            / "2"
+            / "probing_questions"
+            / "probing_questions.json",
+            {"temporal_reasoning": [{"question": "q2"}]},
+        )
+        meta = seal.load_beam(tmp_path)
+        assert set(meta) == {
+            "beam_100K_c1_abstention_0",
+            "beam_100K_c1_abstention_1",
+            "beam_1M_c2_temporal_reasoning_0",
+        }
+        assert meta["beam_100K_c1_abstention_1"]["conversation"] == "1"
+        assert meta["beam_100K_c1_abstention_1"]["index"] == 1
+        assert meta["beam_1M_c2_temporal_reasoning_0"]["scale"] == "1M"
+
+    def test_missing_tree_is_empty(self, tmp_path: Path) -> None:
+        assert seal.load_beam(tmp_path) == {}
+
+    def test_ids_for_filters_scale_and_conversation(self, tmp_path: Path) -> None:
+        self._write_questions(
+            tmp_path / "datasets" / "official" / "beam" / "100K" / "1" / "probing_questions.json",
+            {"abstention": [{"question": "q"}]},
+        )
+        self._write_questions(
+            tmp_path / "datasets" / "official" / "beam" / "100K" / "2" / "probing_questions.json",
+            {"abstention": [{"question": "q"}]},
+        )
+        self._write_questions(
+            tmp_path / "datasets" / "official" / "beam" / "500K" / "2" / "probing_questions.json",
+            {"abstention": [{"question": "q"}]},
+        )
+        meta = seal.load_beam(tmp_path)
+        assert seal.beam_ids_for(meta, ("100K",)) == [
+            "beam_100K_c1_abstention_0",
+            "beam_100K_c2_abstention_0",
+        ]
+        assert seal.beam_ids_for(meta, ("100K",), ("2",)) == ["beam_100K_c2_abstention_0"]
+        assert seal.beam_ids_for(meta, ("1M",)) == []
     def test_split_scheme_passes_through(self) -> None:
         assert seal.normalise_id("lc_conv-26_100") == "lc_conv-26_100"
 
@@ -67,6 +186,34 @@ class TestNormaliseId:
     def test_unrelated_ids_are_rejected(self) -> None:
         for raw in ("", "9bbe84a2", "conv-26-qa-x", "lc_conv26_1", "conv-26-qa-1-2"):
             assert seal.normalise_id(raw) is None
+
+    def test_qualified_beam_id_passes_through(self) -> None:
+        qid = "beam_100K_c2_abstention_0"
+        assert seal.normalise_id(qid) == qid
+
+    def test_legacy_beam_id_needs_a_scale(self) -> None:
+        assert seal.normalise_id("2-abstention-0", scale="1M") == "beam_1M_c2_abstention_0"
+
+    def test_legacy_beam_id_without_a_scale_is_not_resolved(self) -> None:
+        # `1-abstention-0` exists in all four scales, so guessing is wrong.
+        assert seal.normalise_id("1-abstention-0") is None
+
+    def test_legacy_beam_id_with_an_unknown_scale_is_not_resolved(self) -> None:
+        assert seal.normalise_id("2-abstention-0", scale="250K") is None
+
+
+class TestBeamCandidates:
+    def test_one_candidate_per_scale(self) -> None:
+        assert seal.beam_candidates("2-abstention-0") == [
+            "beam_100K_c2_abstention_0",
+            "beam_500K_c2_abstention_0",
+            "beam_1M_c2_abstention_0",
+            "beam_10M_c2_abstention_0",
+        ]
+
+    def test_non_legacy_ids_have_no_candidates(self) -> None:
+        for raw in ("beam_100K_c2_abstention_0", "lc_conv-26_1", "", "conv-26-qa-1"):
+            assert seal.beam_candidates(raw) == []
 
 
 # ---------------------------------------------------------------- datasets
@@ -187,6 +334,53 @@ class TestScanFile:
         assert reference is not None
         assert reference.stamp == "20260202_030405"
 
+    def test_scaled_beam_legacy_id_is_resolved_and_scored(self, tmp_path: Path) -> None:
+        path = _write(
+            tmp_path / "beam_100k.json",
+            {
+                "scale": "100K",
+                "results": [{"question_id": "2-abstention-0", "is_correct": True}],
+            },
+        )
+        reference = seal.scan_file(path, {"beam_100K_c2_abstention_0"})
+        assert reference is not None
+        assert reference.referenced == {"beam_100K_c2_abstention_0"}
+        assert reference.scored == {"beam_100K_c2_abstention_0"}
+        assert reference.ambiguous == set()
+
+    def test_unscaled_legacy_id_is_ambiguous_and_never_scored(self, tmp_path: Path) -> None:
+        path = _write(
+            tmp_path / "beam_unknown.json",
+            {"results": [{"question_id": "2-abstention-0", "is_correct": True}]},
+        )
+        wanted = {"beam_100K_c2_abstention_0", "beam_1M_c2_abstention_0"}
+        reference = seal.scan_file(path, wanted)
+        assert reference is not None
+        assert reference.referenced == set()
+        assert reference.scored == set()
+        assert reference.ambiguous == wanted
+
+    def test_unscaled_legacy_id_outside_the_slice_is_not_reported(self, tmp_path: Path) -> None:
+        path = _write(
+            tmp_path / "beam_unknown.json",
+            {"results": [{"question_id": "2-abstention-0"}]},
+        )
+        assert seal.scan_file(path, {"beam_500K_c3_abstention_0"}) is None
+
+    def test_qualified_beam_id_crosses_scales_only_by_exact_match(self, tmp_path: Path) -> None:
+        path = _write(
+            tmp_path / "beam_1m.json",
+            {
+                "results": [
+                    {"question_id": "beam_1M_c2_abstention_0", "predicted_answer": "x"}
+                ]
+            },
+        )
+        assert seal.scan_file(path, {"beam_1M_c2_abstention_0"}).scored == {
+            "beam_1M_c2_abstention_0"
+        }
+        assert seal.scan_file(path, {"beam_100K_c2_abstention_0"}) is None
+
 
 class TestScanResults:
     def test_skipped_files_are_ignored(self, tmp_path: Path) -> None:
@@ -220,6 +414,18 @@ class TestRestrict:
         original = [seal.Reference(path="a.json", referenced={"lc_conv-26_1"})]
         assert seal.restrict(original, {"lc_conv-48_1"}) == []
 
+    def test_ambiguous_ids_are_narrowed_but_kept(self) -> None:
+        original = [
+            seal.Reference(
+                path="a.json",
+                ambiguous={"beam_100K_c2_abstention_0", "beam_1M_c2_abstention_0"},
+            )
+        ]
+        narrowed = seal.restrict(original, {"beam_1M_c2_abstention_0"})
+        assert len(narrowed) == 1
+        assert narrowed[0].ambiguous == {"beam_1M_c2_abstention_0"}
+        assert narrowed[0].referenced == set()
+
 
 # ---------------------------------------------------------------- verdicts
 
@@ -237,6 +443,29 @@ class TestVerdict:
             seal.Reference(path="b", referenced={"y"}, scored={"y"}),
         ]
         assert seal.verdict(references, 10) == "spent"
+
+    def test_ambiguous_only_is_referenced_not_clean(self) -> None:
+        references = [seal.Reference(path="a", ambiguous={"x"})]
+        assert seal.verdict(references, 10) == "referenced"
+
+
+class TestVerdictRank:
+    def test_exposure_increases_from_clean_to_spent(self) -> None:
+        assert (
+            seal._verdict_rank("clean")
+            < seal._verdict_rank("referenced")
+            < seal._verdict_rank("spent")
+        )
+
+    def test_the_three_declared_verdicts_are_ranked(self) -> None:
+        assert seal._verdict_rank("clean") == 0
+        assert seal._verdict_rank("referenced") == 1
+        assert seal._verdict_rank("spent") == 2
+
+    def test_unknown_or_missing_verdict_ranks_below_clean(self) -> None:
+        # Nothing may move *toward* clean, and an unreadable verdict proves nothing.
+        for value in (None, "", "empty", 0, ["clean"]):
+            assert seal._verdict_rank(value) < seal._verdict_rank("clean")
 
 
 class TestSummarise:
@@ -274,6 +503,14 @@ class TestSummarise:
         summary = seal.summarise([], 3)
         assert summary["verdict"] == "clean"
         assert summary["coverage"] == 0.0
+
+    def test_ambiguous_ids_are_counted_separately(self) -> None:
+        references = [seal.Reference(path="a", ambiguous={"x", "y"})]
+        summary = seal.summarise(references, 4)
+        assert summary["qids_ambiguous"] == 2
+        assert summary["qids_referenced"] == 0
+        assert summary["qids_scored"] == 0
+        assert summary["verdict"] == "referenced"
 
 
 # ---------------------------------------------------------------- power
@@ -374,6 +611,19 @@ def fake_repo(tmp_path: Path) -> Path:
         tmp_path / "benchmark_results" / "lme_run_20261011_000000.json",
         {"results": [{"question_id": "aaaa1111", "predicted_answer": "x"}]},
     )
+    # BEAM: conversation 1 is the only scored one, so a slice of 2-20 is clean.
+    _write(
+        tmp_path / "datasets" / "official" / "beam" / "100K" / "1" / "probing_questions.json",
+        {"abstention": [{"question": "q1"}]},
+    )
+    _write(
+        tmp_path / "datasets" / "official" / "beam" / "100K" / "2" / "probing_questions.json",
+        {"abstention": [{"question": "q2"}]},
+    )
+    _write(
+        tmp_path / "benchmark_results" / "beam" / "beam_run_100K.json",
+        {"scale": "100K", "results": [{"question_id": "1-abstention-0", "is_correct": True}]},
+    )
     return tmp_path
 
 
@@ -390,20 +640,39 @@ class TestRepositorySeal:
         expected = json.loads(seal_path.read_text(encoding="utf-8"))["splits"]
         specs = {spec.name: spec for spec in seal.build_specs(REPO)}
         assert set(expected) == set(specs)
+        checked: list[str] = []
         for name, entry in expected.items():
             spec = specs[name]
+            dataset_path = REPO / spec.dataset
+            if not dataset_path.exists():
+                # Datasets are gitignored: CI checks id hashes, a developer
+                # checkout checks the bytes too.
+                continue
             assert len(spec.ids) == entry["n"], name
             assert seal.sha256_of_ids(spec.ids) == entry["ids_sha256"], name
-            assert seal.sha256_of_file(REPO / spec.dataset) == entry["dataset_sha256"], name
+            assert seal.dataset_sha256(REPO, dataset_path) == entry["dataset_sha256"], name
+            checked.append(name)
+        assert checked, "no sealed dataset is present; the seal cannot be verified"
 
-    def test_every_sealed_split_is_recorded_as_spent(self) -> None:
+    def test_the_historical_splits_are_recorded_as_spent(self) -> None:
         # M22's finding: do not let a future commit quietly re-label a spent split.
         expected = json.loads(
             (REPO / "benchmark_config" / "eval_seal.json").read_text(encoding="utf-8")
         )["splits"]
-        for name, entry in expected.items():
-            assert entry["verdict"] == "spent", name
-            assert entry["coverage"] == 1.0, name
+        for name in ("locomo_m10_553", "locomo_config_390", "lme_250"):
+            assert expected[name]["verdict"] == "spent", name
+            assert expected[name]["coverage"] == 1.0, name
+
+    def test_the_beam_slice_is_recorded_as_clean(self) -> None:
+        # M23's sealed slice: if this ever reads `spent`, the slice is gone.
+        expected = json.loads(
+            (REPO / "benchmark_config" / "eval_seal.json").read_text(encoding="utf-8")
+        )["splits"]
+        entry = expected["beam_100k_conv2_20"]
+        assert entry["n"] == 380
+        assert entry["verdict"] == "clean"
+        assert entry["qids_scored"] == 0
+        assert entry["coverage"] == 0.0
 
 
 class TestAuditAndSeal:
@@ -411,17 +680,30 @@ class TestAuditAndSeal:
         self, fake_repo: Path
     ) -> None:
         payload = seal.audit(fake_repo)
-        assert set(payload["splits"]) == {"locomo_m10_553", "locomo_config_390", "lme_250"}
+        assert set(payload["splits"]) == {
+            "locomo_m10_553",
+            "locomo_config_390",
+            "lme_250",
+            "beam_100k_conv2_20",
+        }
         assert payload["splits"]["locomo_m10_553"]["n"] == 2
         assert payload["splits"]["locomo_m10_553"]["verdict"] == "spent"
         assert payload["splits"]["locomo_m10_553"]["unresolved_ids"] == 0
         # conv-42 + conv-48, categories 1-4 -> conv-42_0 (cat 1) and conv-48_0 (cat 4);
         # conv-42_1 is category 5 and is outside the config split by construction.
         assert payload["splits"]["locomo_config_390"]["n"] == 2
+        assert payload["splits"]["beam_100k_conv2_20"]["n"] == 1
+        assert payload["splits"]["beam_100k_conv2_20"]["verdict"] == "clean"
+        assert payload["splits"]["beam_100k_conv2_20"]["qids_scored"] == 0
+        assert payload["splits"]["beam_100k_conv2_20"]["unresolved_ids"] == 0
         assert payload["datasets"]["locomo10"]["n"] == 3
         assert payload["datasets"]["locomo10"]["qids_scored"] == 2
         assert payload["datasets"]["longmemeval_s_cleaned"]["n"] == 2
         assert payload["datasets"]["longmemeval_s_cleaned"]["qids_scored"] == 1
+        # The whole BEAM dataset is exposed through conversation 1 only.
+        assert payload["datasets"]["beam"]["n"] == 2
+        assert payload["datasets"]["beam"]["qids_scored"] == 1
+        assert payload["datasets"]["beam"]["verdict"] == "spent"
 
     def test_seal_written_and_checked_intact(self, fake_repo: Path) -> None:
         seal_path = fake_repo / "benchmark_config" / "eval_seal.json"
@@ -460,3 +742,49 @@ class TestAuditAndSeal:
         payload = seal.audit(fake_repo)
         assert payload["splits"]["lme_250"]["verdict"] == "clean"
         assert payload["splits"]["lme_250"]["qids_scored"] == 0
+
+    def test_spending_a_clean_slice_is_not_drift(self, fake_repo: Path) -> None:
+        # M22's contract: a confirmatory run is *supposed* to spend the slice it
+        # was sealed for, so `clean -> spent` is the normal outcome, not drift.
+        # Only n / ids_sha256 / dataset_sha256 are identity.
+        seal_path = fake_repo / "benchmark_config" / "eval_seal.json"
+        seal_path.parent.mkdir(parents=True, exist_ok=True)
+        seal_path.write_text(json.dumps(seal.build_seal(seal.audit(fake_repo))), encoding="utf-8")
+        assert seal.check(fake_repo, seal_path) == []
+
+        _write(
+            fake_repo / "benchmark_results" / "beam" / "confirmatory_100K.json",
+            {"scale": "100K", "results": [{"question_id": "2-abstention-0", "is_correct": True}]},
+        )
+        payload = seal.audit(fake_repo)
+        assert payload["splits"]["beam_100k_conv2_20"]["verdict"] == "spent"
+        assert payload["splits"]["beam_100k_conv2_20"]["qids_scored"] == 1
+        assert seal.check(fake_repo, seal_path) == []
+
+    def test_referencing_a_clean_slice_is_not_drift(self, fake_repo: Path) -> None:
+        # A manifest or audit that names the ids without scoring them moves
+        # `clean -> referenced`; that is progress in exposure, not loss of it.
+        seal_path = fake_repo / "benchmark_config" / "eval_seal.json"
+        seal_path.parent.mkdir(parents=True, exist_ok=True)
+        seal_path.write_text(json.dumps(seal.build_seal(seal.audit(fake_repo))), encoding="utf-8")
+        _write(
+            fake_repo / "benchmark_results" / "manifests" / "beam_manifest.json",
+            {"items": [{"question_id": "beam_100K_c2_abstention_0"}]},
+        )
+        payload = seal.audit(fake_repo)
+        assert payload["splits"]["beam_100k_conv2_20"]["verdict"] == "referenced"
+        assert payload["splits"]["beam_100k_conv2_20"]["qids_scored"] == 0
+        assert seal.check(fake_repo, seal_path) == []
+
+    def test_a_verdict_moving_toward_clean_is_drift(self, fake_repo: Path) -> None:
+        # The M23 hazard: a seal that says `spent` while the audit reads `clean`
+        # means the exposure record was lost (artifacts deleted, ids rewritten),
+        # so the slice would look reusable when it is not.
+        seal_path = fake_repo / "benchmark_config" / "eval_seal.json"
+        seal_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = seal.build_seal(seal.audit(fake_repo))
+        payload["splits"]["beam_100k_conv2_20"]["verdict"] = "spent"
+        seal_path.write_text(json.dumps(payload), encoding="utf-8")
+        problems = seal.check(fake_repo, seal_path)
+        assert any("beam_100k_conv2_20.verdict" in problem for problem in problems)
+        assert any("toward clean" in problem for problem in problems)

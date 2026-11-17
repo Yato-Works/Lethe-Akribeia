@@ -63,6 +63,27 @@ RESULTS_ROOT = ROOT / "benchmark_results"
 LOCOMO_ID = re.compile(r"^lc_(conv-\d+)_(\d+)$")
 LOCOMO_RUN_ID = re.compile(r"^(conv-\d+)-qa-(\d+)$")
 
+#: BEAM has four scales whose conversation directories restart at 1, and its
+#: artifacts key questions as ``"<chat>-<category>-<index>"`` with no scale, so
+#: ``1-abstention-0`` names four different questions.  The qualified form below
+#: is the only one the seal may use; the legacy form is resolved only when the
+#: artifact itself says which scale it belongs to.
+BEAM_ID = re.compile(r"^beam_(100K|500K|1M|10M)_c(\d+)_([a-z_]+)_(\d+)$")
+BEAM_LEGACY = re.compile(r"^(\d+)-([a-z_]+)-(\d+)$")
+BEAM_SCALES: tuple[str, ...] = ("100K", "500K", "1M", "10M")
+
+
+def beam_id(scale: str, conversation: str, category: str, index: int | str) -> str:
+    return f"beam_{scale}_c{conversation}_{category}_{index}"
+
+
+def beam_candidates(raw: str) -> list[str]:
+    """Qualified ids a legacy BEAM id could denote: one per scale."""
+    match = BEAM_LEGACY.match(raw.strip())
+    if match is None:
+        return []
+    return [beam_id(scale, *match.groups()) for scale in BEAM_SCALES]
+
 
 # ---------------------------------------------------------------- ids
 
@@ -85,21 +106,117 @@ def sha256_of_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def normalise_id(raw: str) -> str | None:
-    """Map a run-side id onto the split's id scheme.
+def sha256_of_tree(root: Path, files: Iterable[Path]) -> str:
+    """Deterministic hash of a set of files under ``root``.
 
-    Two LoCoMo id schemes exist in this repository: the split uses
+    Each file contributes ``relpath NUL sha256 newline`` in sorted order, so
+    reordering the input or moving the tree does not change the digest, while
+    any byte change or any added/removed file does.
+    """
+    root = root.resolve()
+    lines = [
+        f"{path.resolve().relative_to(root).as_posix()}\0{sha256_of_file(path)}\n"
+        for path in sorted({p.resolve() for p in files})
+    ]
+    return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+
+
+def dataset_sha256(root: Path, path: Path) -> str:
+    """Hash a dataset that is either one file or a directory tree.
+
+    A single file keeps the original :func:`sha256_of_file` digest, so every
+    seal entry written before M23 stays valid; a directory becomes a tree hash
+    over its files (BEAM's ids index into ``<scale>/<conversation>/`` pairs, not
+    into one positional file).
+    """
+    if path.is_file():
+        return sha256_of_file(path)
+    return sha256_of_tree(root, (p for p in path.rglob("*") if p.is_file()))
+
+
+def normalise_id(raw: str, *, scale: str | None = None) -> str | None:
+    """Map a run-side id onto the seal's id scheme.
+
+    LoCoMo has two schemes in this repository: the split uses
     ``lc_conv-26_100`` and the 1540-question artifact uses
     ``conv-26-qa-100``.  They address the same question, so the audit must treat
     them as one id or it would under-report exposure.
+
+    BEAM's legacy scheme (``1-abstention-0``) omits the scale, so it can only be
+    resolved when the caller supplies one; without it the id is *ambiguous* and
+    :func:`beam_candidates` lists what it could mean.
     """
     raw = raw.strip()
-    if LOCOMO_ID.match(raw):
+    if LOCOMO_ID.match(raw) or BEAM_ID.match(raw):
         return raw
     match = LOCOMO_RUN_ID.match(raw)
     if match:
         return f"lc_{match.group(1)}_{match.group(2)}"
+    if scale in BEAM_SCALES:
+        legacy = BEAM_LEGACY.match(raw)
+        if legacy:
+            return beam_id(scale, *legacy.groups())
     return None
+
+
+# ---------------------------------------------------------------- beam ids
+
+
+def load_beam(root: Path) -> dict[str, dict[str, Any]]:
+    """Every BEAM question, keyed by the qualified id, with its provenance."""
+    meta: dict[str, dict[str, Any]] = {}
+    base = root / "datasets" / "official" / "beam"
+    for scale in BEAM_SCALES:
+        scale_dir = base / scale
+        if not scale_dir.is_dir():
+            continue
+        for conversation_dir in sorted(
+            (d for d in scale_dir.iterdir() if d.is_dir()),
+            key=lambda d: (len(d.name), d.name),
+        ):
+            questions = _beam_question_file(conversation_dir)
+            if questions is None:
+                continue
+            data = json.loads(questions.read_text(encoding="utf-8"))
+            for category, items in data.items():
+                if not isinstance(items, list):
+                    continue
+                for index, item in enumerate(items):
+                    meta[beam_id(scale, conversation_dir.name, category, index)] = {
+                        "scale": scale,
+                        "conversation": conversation_dir.name,
+                        "category": category,
+                        "index": index,
+                        "question": item.get("question", "") if isinstance(item, dict) else "",
+                        "question_file": str(questions.relative_to(root)),
+                    }
+    return meta
+
+
+def _beam_question_file(conversation_dir: Path) -> Path | None:
+    for candidate in (
+        conversation_dir / "probing_questions" / "probing_questions.json",
+        conversation_dir / "probing_questions.json",
+    ):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def beam_ids_for(
+    meta: dict[str, dict[str, Any]],
+    scales: Iterable[str],
+    conversations: Iterable[str] | None = None,
+) -> list[str]:
+    """BEAM ids of the given scales, optionally restricted to some conversations."""
+    wanted_scales = set(scales)
+    wanted_convs = {str(c) for c in conversations} if conversations is not None else None
+    return canonical_ids(
+        qid
+        for qid, item in meta.items()
+        if item["scale"] in wanted_scales
+        and (wanted_convs is None or item["conversation"] in wanted_convs)
+    )
 
 
 # ---------------------------------------------------------------- datasets
@@ -147,6 +264,9 @@ class Reference:
     path: str
     referenced: set[str] = field(default_factory=set)
     scored: set[str] = field(default_factory=set)
+    #: Legacy BEAM ids with no document-level scale: they may denote any of the
+    #: ids listed here, so they are exposure evidence but never a score.
+    ambiguous: set[str] = field(default_factory=set)
     stamp: str = ""
 
 
@@ -168,10 +288,11 @@ def _is_scored(record: dict[str, Any]) -> bool:
 def _raw_tokens(ids: Iterable[str]) -> set[str]:
     """Strings whose presence makes a file worth parsing.
 
-    A file may carry either id scheme, and the 1540-question artifact zero-pads
-    the index (``conv-26-qa-000``), so the run form is registered unpadded: it is
-    then a prefix of the padded form.  These tokens are a *prefilter* only --
-    scoring is decided by exact id comparison after parsing.
+    A file may carry either LoCoMo id scheme, and the 1540-question artifact
+    zero-pads the index (``conv-26-qa-000``), so the run form is registered
+    unpadded: it is then a prefix of the padded form.  BEAM adds its unqualified
+    legacy form (``1-abstention-0``) for the same reason.  These tokens are a
+    *prefilter* only -- scoring is decided by exact id comparison after parsing.
     """
     tokens: set[str] = set()
     for qid in ids:
@@ -179,7 +300,18 @@ def _raw_tokens(ids: Iterable[str]) -> set[str]:
         match = LOCOMO_ID.match(qid)
         if match:
             tokens.add(f"{match.group(1)}-qa-{int(match.group(2))}")
+        beam = BEAM_ID.match(qid)
+        if beam:
+            tokens.add(f"{beam.group(2)}-{beam.group(3)}-{beam.group(4)}")
     return tokens
+
+
+def _document_scale(document: Any) -> str | None:
+    """The BEAM scale an artifact declares at top level, if any."""
+    if not isinstance(document, dict):
+        return None
+    scale = document.get("scale")
+    return scale if isinstance(scale, str) and scale in BEAM_SCALES else None
 
 
 def scan_file(path: Path, wanted: set[str]) -> Reference | None:
@@ -195,12 +327,19 @@ def scan_file(path: Path, wanted: set[str]) -> Reference | None:
     except ValueError:
         # Not JSON we can parse: record the reference but never claim a score.
         mentioned: set[str] = set()
+        ambiguous: set[str] = set()
         for qid in wanted:
             match = LOCOMO_ID.match(qid)
             run_form = f"{match.group(1)}-qa-{int(match.group(2))}" if match else None
             if qid in raw or (run_form and run_form in raw):
                 mentioned.add(qid)
-        return Reference(path=str(path), referenced=mentioned) if mentioned else None
+                continue
+            beam = BEAM_ID.match(qid)
+            if beam and f"{beam.group(2)}-{beam.group(3)}-{beam.group(4)}" in raw:
+                ambiguous.add(qid)
+        if not (mentioned or ambiguous):
+            return None
+        return Reference(path=str(path), referenced=mentioned, ambiguous=ambiguous)
 
     buckets: list[dict[str, Any]] = []
     _records(document, buckets)
@@ -211,14 +350,31 @@ def scan_file(path: Path, wanted: set[str]) -> Reference | None:
         match = re.search(r"(\d{8}_\d{6})", path.name)
         stamp = match.group(1) if match else ""
     reference.stamp = stamp
+    scale = _document_scale(document)
     for record in buckets:
-        qid = normalise_id(record["question_id"]) or record["question_id"].strip()
-        if qid not in wanted:
+        raw_id = record["question_id"]
+        qid = normalise_id(raw_id, scale=scale)
+        if qid is not None:
+            if qid not in wanted:
+                continue
+            reference.referenced.add(qid)
+            if _is_scored(record):
+                reference.scored.add(qid)
             continue
-        reference.referenced.add(qid)
-        if _is_scored(record):
-            reference.scored.add(qid)
-    return reference if reference.referenced else None
+        if scale is None and BEAM_LEGACY.match(raw_id.strip()):
+            # An unscaled legacy BEAM id may denote several questions; record
+            # the ones this split contains, but never attribute a score to any.
+            reference.ambiguous.update(
+                qid for qid in beam_candidates(raw_id) if qid in wanted
+            )
+            continue
+        # Anything else (e.g. LongMemEval hex ids) is compared verbatim.
+        plain = raw_id.strip()
+        if plain in wanted:
+            reference.referenced.add(plain)
+            if _is_scored(record):
+                reference.scored.add(plain)
+    return reference if (reference.referenced or reference.ambiguous) else None
 
 
 def scan_results(root: Path, wanted: set[str], skip: Iterable[Path] = ()) -> list[Reference]:
@@ -244,13 +400,15 @@ def restrict(reference: Iterable[Reference], ids: set[str]) -> list[Reference]:
     narrowed: list[Reference] = []
     for item in reference:
         referenced = item.referenced & ids
-        if not referenced:
+        ambiguous = item.ambiguous & ids
+        if not (referenced or ambiguous):
             continue
         narrowed.append(
             Reference(
                 path=item.path,
                 referenced=referenced,
                 scored=item.scored & ids,
+                ambiguous=ambiguous,
                 stamp=item.stamp,
             )
         )
@@ -259,8 +417,10 @@ def restrict(reference: Iterable[Reference], ids: set[str]) -> list[Reference]:
 
 def summarise(reference: list[Reference], total: int) -> dict[str, Any]:
     scored: set[str] = set()
+    ambiguous: set[str] = set()
     for item in reference:
         scored |= item.scored
+        ambiguous |= item.ambiguous
     scored_files = [item for item in reference if item.scored]
     # `run_stamp` is `YYYYMMDD_HHMMSS`, so lexicographic order is chronological.
     # Artifacts without a stamp cannot be dated; they are counted, never called first.
@@ -271,6 +431,7 @@ def summarise(reference: list[Reference], total: int) -> dict[str, Any]:
         "qids_referenced": len(set().union(*[item.referenced for item in reference]))
         if reference
         else 0,
+        "qids_ambiguous": len(ambiguous),
         "qids_scored": len(scored),
         "coverage": round(len(scored) / total, 4) if total else None,
         "files_scoring": len(scored_files),
@@ -281,6 +442,7 @@ def summarise(reference: list[Reference], total: int) -> dict[str, Any]:
             {
                 "path": item.path,
                 "referenced": len(item.referenced),
+                "ambiguous": len(item.ambiguous),
                 "scored": len(item.scored),
                 "stamp": item.stamp,
             }
@@ -410,7 +572,7 @@ class SplitSpec:
 
 
 def build_datasets(root: Path) -> list[DatasetSpec]:
-    """Every question id in each dataset file, so exposure can be stated as a fraction."""
+    """Every question id in each dataset, so exposure can be stated as a fraction."""
     locomo_path = root / "datasets" / "external" / "locomo10.json"
     locomo = load_locomo(locomo_path)
     locomo_ids = canonical_ids(
@@ -421,9 +583,11 @@ def build_datasets(root: Path) -> list[DatasetSpec]:
     lme_path = root / "datasets" / "external" / "longmemeval_s_cleaned.json"
     lme = json.loads(lme_path.read_text(encoding="utf-8"))
     lme_ids = canonical_ids(item["question_id"] for item in lme)
+    beam = load_beam(root)
     return [
         DatasetSpec("locomo10", str(locomo_path.relative_to(root)), locomo_ids),
         DatasetSpec("longmemeval_s_cleaned", str(lme_path.relative_to(root)), lme_ids),
+        DatasetSpec("beam", "datasets/official/beam", canonical_ids(beam)),
     ]
 
 
@@ -434,6 +598,7 @@ def build_specs(root: Path) -> list[SplitSpec]:
     m10_ids = canonical_ids(json.loads(m10.read_text(encoding="utf-8"))["holdout_qids"])
     lme = root / "benchmark_results" / "splits" / "lme_holdout_qids.json"
     lme_ids = canonical_ids(json.loads(lme.read_text(encoding="utf-8")))
+    beam = load_beam(root)
     return [
         SplitSpec(
             name="locomo_m10_553",
@@ -452,6 +617,15 @@ def build_specs(root: Path) -> list[SplitSpec]:
             note="stratified LongMemEval holdout (250 of 500)",
             dataset="datasets/external/longmemeval_s_cleaned.json",
             ids=lme_ids,
+        ),
+        SplitSpec(
+            name="beam_100k_conv2_20",
+            note=(
+                "BEAM 100K conversations 2-20 (380 questions); conversation 1 is "
+                "excluded because it is the only conversation ever scored"
+            ),
+            dataset="datasets/official/beam/100K",
+            ids=beam_ids_for(beam, ("100K",), (str(n) for n in range(2, 21))),
         ),
     ]
 
@@ -481,8 +655,8 @@ def audit(root: Path = ROOT, scan_root: Path | None = None) -> dict[str, Any]:
     references = scan_results(scan_root or (root / "benchmark_results"), wanted, skip=skip)
 
     payload: dict[str, Any] = {
-        "milestone": "M22",
-        "step": "evaluation protocol freeze -- holdout consumption audit",
+        "milestone": "M23",
+        "step": "clean-slice audit -- BEAM exposure and a sealed 100K slice",
         "created_at": _now(),
         "vocabulary": {
             "clean": "no result artifact mentions an id",
@@ -492,20 +666,24 @@ def audit(root: Path = ROOT, scan_root: Path | None = None) -> dict[str, Any]:
         "splits": {},
         "datasets": {},
     }
+    beam_meta = load_beam(root)
     for spec in specs:
         dataset_path = root / spec.dataset
-        data = load_locomo(dataset_path) if spec.name.startswith("locomo") else None
-        unresolved = (
-            sum(1 for qid in spec.ids if resolve_locomo(qid, data) is None)
-            if data is not None
-            else 0
-        )
+        if spec.name.startswith("locomo"):
+            data = load_locomo(dataset_path)
+            unresolved = sum(1 for qid in spec.ids if resolve_locomo(qid, data) is None)
+        elif spec.name.startswith("beam"):
+            unresolved = sum(1 for qid in spec.ids if qid not in beam_meta)
+        else:
+            unresolved = 0
         payload["splits"][spec.name] = {
             "note": spec.note,
             "n": len(spec.ids),
             "ids_sha256": sha256_of_ids(spec.ids),
             "dataset": spec.dataset,
-            "dataset_sha256": sha256_of_file(dataset_path) if dataset_path.exists() else None,
+            "dataset_sha256": dataset_sha256(root, dataset_path)
+            if dataset_path.exists()
+            else None,
             "unresolved_ids": unresolved,
             **summarise(restrict(references, set(spec.ids)), len(spec.ids)),
         }
@@ -514,7 +692,7 @@ def audit(root: Path = ROOT, scan_root: Path | None = None) -> dict[str, Any]:
         payload["datasets"][dataset.name] = {
             "path": dataset.path,
             "n": len(dataset.ids),
-            "sha256": sha256_of_file(path) if path.exists() else None,
+            "sha256": dataset_sha256(root, path) if path.exists() else None,
             **summarise(restrict(references, set(dataset.ids)), len(dataset.ids)),
         }
     return payload
@@ -564,14 +742,29 @@ def check(root: Path = ROOT, seal_path: Path = SEAL_PATH) -> list[str]:
                 problems.append(
                     f"{name}.{key}: sealed {expected.get(key)!r} != actual {actual.get(key)!r}"
                 )
-        if expected.get("verdict") != actual.get("verdict"):
+        # M22's leak policy: a confirmatory run is *supposed* to spend a clean
+        # slice, and only n / ids_sha256 / dataset_sha256 are identity.  So
+        # `clean -> referenced -> spent` is allowed; moving toward clean means
+        # the exposure record was lost, and that is drift.
+        expected_verdict, actual_verdict = expected.get("verdict"), actual.get("verdict")
+        if _verdict_rank(actual_verdict) < _verdict_rank(expected_verdict):
             problems.append(
-                f"{name}.verdict: sealed {expected.get('verdict')!r} != actual "
-                f"{actual.get('verdict')!r}"
+                f"{name}.verdict: sealed {expected_verdict!r} but the audit now reads "
+                f"{actual_verdict!r} -- exposure cannot move toward clean"
             )
     for name in sorted(set(current) - set(seal["splits"])):
         problems.append(f"{name}: unsealed split present")
     return problems
+
+
+_VERDICT_RANK: dict[str, int] = {"clean": 0, "referenced": 1, "spent": 2}
+
+
+def _verdict_rank(verdict: Any) -> int:
+    """Monotone exposure rank; an unknown verdict is below clean (always drift)."""
+    if not isinstance(verdict, str):
+        return -1
+    return _VERDICT_RANK.get(verdict, -1)
 
 
 def main(argv: list[str] | None = None) -> int:

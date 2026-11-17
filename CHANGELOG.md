@@ -8,6 +8,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M23 clean-slice audit — BEAM is 2.4% exposed, and its harness is not
+  reusable.** The M22 seal was extended with a second id scheme (qualified BEAM
+  ids `beam_<scale>_c<conv>_<category>_<index>`), a directory tree hash and an
+  *ambiguity* counter for unscaled legacy ids, then run over all 2000 BEAM
+  questions. Only **48 (2.4%)** have ever been scored, and all 48 are in
+  **conversation 1** (100K 20/400, 500K 20/700, 1M 5/700, 10M 3/200); the five
+  artifacts are all undated. The legacy id `1-abstention-0` names four
+  questions (one per scale), so the same artifacts are 20 ids counted as strings
+  and 48 counted as `(scale, id)` pairs — the audit now refuses to guess. The
+  existing BEAM numbers are **not evidence**: `beam_adapter.py` injects the
+  `source_chat_ids` gold annotation into the context (`:430-447`, present on
+  18/20 conv-1 questions), carries conv-1 answers in per-category prompts
+  (`:289` `120ms`, `:320` Socket.io/Redis/MongoDB/Jest, `:332` "ending March
+  29", `:335` "March 1, 2024"), rewrites non-abstaining predictions into the
+  canonical refusal before scoring (`:454-471` then `:347-356`), and keys ids
+  without the scale (`:142`). The deliverable is a sealed slice, not a number:
+  `beam_100k_conv2_20` = 100K conversations 2-20 (19 x 20 questions = **380**,
+  38 per category) reads **clean** (0 referenced, 0 ambiguous, 0 scored), with
+  `dataset_sha256` a tree hash over `datasets/official/beam/100K`; `--check`
+  prints "seal intact". Paired McNemar power: **6.4pp** at 20% discordance
+  overall (4.5pp at 10%), **20.3pp** per category (n=38). A confirmatory BEAM
+  run requires a rebuilt generic adapter and a separated gold view first.
+  Protocol: `design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md`; 96 unit tests
+  in `tests/unit/test_eval_seal.py`. Zero reader calls.
 - **M22 evaluation protocol freeze — the audit found no unspent holdout.**
   New `scripts/benchmarks/verify_eval_seal.py` recomputes each declared split's
   id set and SHA-256, hashes the dataset the ids index into (LoCoMo ids are
