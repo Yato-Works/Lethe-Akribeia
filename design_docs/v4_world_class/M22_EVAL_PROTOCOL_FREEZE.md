@@ -233,7 +233,7 @@ Candidates in the repository, and their honest status:
 | LoCoMo (1986) | **spent**, 100% |
 | LongMemEval-S (500) | **spent**, 100% |
 | PersonaMem-v2 | only `personamem_32k_first50.csv` is scored, under the *upstream raw-context protocol*, and the scorecard states it is not an Apex measurement. Unexposed for the pipeline, but it is a multiple-choice persona protocol with no adapter — a new mechanism, not a new slice. |
-| BEAM | **audited in M23**: 48/2000 (2.4%) scored, all in conversation 1; the five artifacts are invalid as evidence (gold `source_chat_ids` injection, per-category prompts carrying conv-1 answers, abstention predictions rewritten before scoring, unqualified ids). `beam_100k_conv2_20` (380 questions, conv 2-20) is sealed `clean`; a confirmatory run needs a rebuilt generic adapter first. |
+| BEAM | **audited in M23, spent in M24**: 48/2000 (2.4%) scored before the audit, all in conversation 1; the five artifacts are invalid as evidence (gold `source_chat_ids` injection, per-category prompts carrying conv-1 answers, abstention predictions rewritten before scoring, unqualified ids). `beam_100k_conv2_20` (380 questions, conv 2-20) was sealed `clean`, then spent exactly once by the rebuilt harness: **+2.57pp** rubric coverage (CI [+0.84, +4.26]), below the pre-registered 3pp floor, no pass/fail movement (McNemar 10 vs 16), at 2.12x context. The slice is now `spent`; there is no clean slice in the repository. |
 | any new dataset | requires `dataset_sha256` + `ids_sha256` in the seal before first use |
 
 The size the slice must reach, for a target net gain at a given discordance

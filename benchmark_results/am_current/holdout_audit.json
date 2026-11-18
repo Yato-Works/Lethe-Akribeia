@@ -1,7 +1,7 @@
 {
-  "milestone": "M23",
-  "step": "clean-slice audit -- BEAM exposure and a sealed 100K slice",
-  "created_at": "2026-11-17T21:58:47",
+  "milestone": "M24",
+  "step": "post-run re-audit -- the M23 sealed slice is spent, and paired artifacts ('answers'/'scores') now count as scored",
+  "created_at": "2026-11-19T00:02:40",
   "vocabulary": {
     "clean": "no result artifact mentions an id",
     "referenced": "ids appear in audits/manifests, none with a prediction",
@@ -243,17 +243,25 @@
       "dataset": "datasets/official/beam/100K",
       "dataset_sha256": "4c946592d5f2467d66b5c7f056d6bd03e5272f6d47f65fd9dff8ac7a2b3737ab",
       "unresolved_ids": 0,
-      "verdict": "clean",
-      "files_referencing": 0,
-      "qids_referenced": 0,
+      "verdict": "spent",
+      "files_referencing": 1,
+      "qids_referenced": 380,
       "qids_ambiguous": 0,
-      "qids_scored": 0,
-      "coverage": 0.0,
-      "files_scoring": 0,
+      "qids_scored": 380,
+      "coverage": 1.0,
+      "files_scoring": 1,
       "files_scoring_undated": 0,
-      "earliest_scored_artifact": null,
-      "earliest_scored_stamp": null,
-      "top_files": []
+      "earliest_scored_artifact": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\m24_confirmatory_20261118_232049.json",
+      "earliest_scored_stamp": "20261118_232050",
+      "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\m24_confirmatory_20261118_232049.json",
+          "referenced": 380,
+          "ambiguous": 0,
+          "scored": 380,
+          "stamp": "20261118_232050"
+        }
+      ]
     }
   },
   "datasets": {
@@ -408,16 +416,23 @@
       "n": 2000,
       "sha256": "c08dfb3158deae90cda6f4ea5a5d1461e753ad667236ba048a44c1c1aaa938d5",
       "verdict": "spent",
-      "files_referencing": 5,
-      "qids_referenced": 48,
+      "files_referencing": 7,
+      "qids_referenced": 428,
       "qids_ambiguous": 0,
-      "qids_scored": 48,
-      "coverage": 0.024,
-      "files_scoring": 5,
+      "qids_scored": 428,
+      "coverage": 0.214,
+      "files_scoring": 7,
       "files_scoring_undated": 5,
-      "earliest_scored_artifact": null,
-      "earliest_scored_stamp": null,
+      "earliest_scored_artifact": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\m24_wiring_smoke_100K_conv1.json",
+      "earliest_scored_stamp": "20261117_222434",
       "top_files": [
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\m24_confirmatory_20261118_232049.json",
+          "referenced": 380,
+          "ambiguous": 0,
+          "scored": 380,
+          "stamp": "20261118_232050"
+        },
         {
           "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\beam_coder7b_apex_100K.json",
           "referenced": 20,
@@ -431,6 +446,13 @@
           "ambiguous": 0,
           "scored": 20,
           "stamp": ""
+        },
+        {
+          "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\m24_wiring_smoke_100K_conv1.json",
+          "referenced": 20,
+          "ambiguous": 0,
+          "scored": 20,
+          "stamp": "20261117_222434"
         },
         {
           "path": "C:\\Users\\smily\\Lethe-Akribeia\\benchmark_results\\beam\\beam_100k_first_strike_100K.json",

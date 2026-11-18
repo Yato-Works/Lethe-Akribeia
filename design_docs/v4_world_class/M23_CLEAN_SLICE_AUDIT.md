@@ -1,10 +1,12 @@
 # M23 clean-slice audit — BEAM is 2.4% exposed, and its harness is not reusable
 
-**Status:** measured. The audit finds one genuinely unexposed slice in this
-repository and seals it: **380 BEAM questions** (`beam_100k_conv2_20`) read
-`clean` in `benchmark_config/eval_seal.json`. It also finds that the existing
-BEAM numbers cannot be reused: the harness injects gold evidence, carries
-per-category answer shapes, and rewrites predictions into passes.
+**Status:** measured, and **spent in M24**. The audit finds one genuinely
+unexposed slice in this repository and seals it: **380 BEAM questions**
+(`beam_100k_conv2_20`) read `clean` in `benchmark_config/eval_seal.json`. M24
+then spent it exactly once — `spent` at 380/380, `+2.57pp`, below its
+pre-registered floor (§5, status paragraph). The audit also finds that the
+existing BEAM numbers cannot be reused: the harness injects gold evidence,
+carries per-category answer shapes, and rewrites predictions into passes.
 
 **Builds on:** M22 (the protocol freeze and seal), §4.43 (no unspent
 LoCoMo/LME holdout remains), and §6 of `M22_EVAL_PROTOCOL_FREEZE.md`
@@ -182,6 +184,18 @@ n: `mcnemar_n_required(0.15, 0.05) = 157` for +10pp at 20% discordance, and
 5. **One shot.** After the run the slice is `spent`; a rerun is a new experiment
    on an exposed slice and must say so.
 
+**Status: done in M24** (`4.45` in `V4_PROGRAM.md`,
+`M24_BEAM_CONFIRMATORY_PROTOCOL.md`). 1 and 2 shipped as
+`scripts/benchmarks/beam_confirmatory.py` with a structural gold split
+(`QuestionView` five frozen fields; `Gold` read only inside `score_answer`,
+enforced by a trap mapping and a source audit); 3-5 were satisfied as written —
+pre-registration `d68b9ad` before the first call, one knob (`top_k_evidence` 8 vs
+16), and the slice now reads **`spent`** at 380/380. Result: **+2.57pp** coverage
+(CI [+0.84, +4.26]), **below the pre-registered 3pp floor**, `DETECTABLE_BUT_IMMATERIAL`;
+McNemar 10 vs 16 (p=0.33), so no pass/fail movement, at **2.12x** context. The
+abstention scorer bias named in §6's open question 1 is now measured: 130/380
+questions score 0.0 in both arms, 28 of them abstention.
+
 ## 6. What M23 measured, and what it did not
 
 **Measured:** the BEAM inventory (2000: 400/700/700/200), the scored fraction
@@ -210,8 +224,10 @@ spent, which is the only order that makes `clean` mean anything.
 
 | file | role |
 |---|---|
-| `scripts/benchmarks/verify_eval_seal.py` | now models BEAM ids, directory tree hashes and ambiguous legacy ids; `--audit`, `--check`, `--power`, `--detect` |
-| `benchmark_config/eval_seal.json` | adds `beam_100k_conv2_20` (`clean`, n=380) beside the three spent splits |
-| `benchmark_results/am_current/holdout_audit.json` | the full audit, including the `beam` dataset at 48/2000 |
-| `tests/unit/test_eval_seal.py` | 96 tests: BEAM id normalisation, both question-file layouts, scale filtering, tree-hash determinism, ambiguity counting, an end-to-end clean-slice audit, and the `check()` verdict monotonicity (`clean -> spent` is not drift; moving toward clean is) |
+| `scripts/benchmarks/verify_eval_seal.py` | now models BEAM ids, directory tree hashes and ambiguous legacy ids; `--audit`, `--check`, `--power`, `--detect`. M24 taught `_is_scored` the paired shape (`answers`/`scores`), which it had been under-counting as unscored |
+| `benchmark_config/eval_seal.json` | adds `beam_100k_conv2_20` beside the three spent splits; **`spent` at 380/380 since M24** |
+| `benchmark_results/am_current/holdout_audit.json` | the full audit, including the `beam` dataset at 48/2000 in M23 and **428/2000** after M24 |
+| `tests/unit/test_eval_seal.py` | M23 added 96 tests: BEAM id normalisation, both question-file layouts, scale filtering, tree-hash determinism, ambiguity counting, an end-to-end clean-slice audit, and the `check()` verdict monotonicity (`clean -> spent` is not drift; moving toward clean is). M24 adds four paired-artifact cases (100 total) |
+| `scripts/benchmarks/beam_confirmatory.py` | the rebuilt harness M24 used: five-field `QuestionView`, separate `Gold`, one category-free prompt, one scorer, the seal gate |
+| `design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md` | the pre-registration written before the first call, and the measurement appended after it |
 | `src/artificial_memory/research/benchmarks/external/beam_adapter.py` | the harness M23 rules out; unchanged, and cited by line |

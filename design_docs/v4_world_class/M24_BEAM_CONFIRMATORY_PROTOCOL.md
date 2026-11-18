@@ -1,9 +1,11 @@
 # M24 pre-registration — the first confirmatory run on a clean slice
 
-**Status:** **pre-registered.** This file was written and committed **before**
-the first reader call on the sealed slice. §5 (the decision rule) and
-§6 (the power statement) were not edited after the run; the measurement is
-appended in §10, below the line.
+**Status:** **pre-registered, then measured.** §1–§9 were written and committed
+(`d68b9ad`) **before** the first reader call on the sealed slice; §5 (the
+decision rule) and §6 (the power statement) were not edited afterwards. The
+measurement is §10, below the line. Result: **+2.57pp** (95% CI [+0.84, +4.26]),
+**`DETECTABLE_BUT_IMMATERIAL`** against the pre-registered 3pp floor, slice now
+`spent`.
 
 **Why this run exists.** M22 proved there was no unspent holdout left in
 LoCoMo or LongMemEval. M23 found the only unexposed slice in the repository
@@ -178,4 +180,133 @@ It is **not** evidence about the sealed slice and is not cited as such.
 
 ## 10. Measurement
 
-*(appended after the run; §1-§9 above were committed first)*
+*(appended after the run; §1–§9 above were committed first as `d68b9ad`)*
+
+### 10.1 The run
+
+| field | value |
+|---|---|
+| artifact | `benchmark_results/beam/m24_confirmatory_20261118_232049.json` |
+| run_stamp | `20261118_232050` |
+| n | **380** (380/380 answered, `partial: false`) |
+| model / temp / seed | `qwen2.5:7b-instruct` / 0 / 42, `num_ctx=8192`, frozen `config_sha256` |
+| elapsed | 1551.5 s (**4.1 s/question** for both arms) |
+| arms | `top_k_evidence` 8 vs 16, everything else identical |
+| seal at start | `clean` (ids hash `a335e1058d6d…`) |
+
+### 10.2 Primary endpoint
+
+| | control (top-8) | treatment (top-16) | delta |
+|---|---:|---:|---:|
+| mean rubric coverage | **0.225735** | **0.251481** | **+2.5746pp** |
+
+* paired t = **2.9229**, two-sided **p = 0.003676**, n = 380
+* bootstrap 95% CI of the mean paired delta (4000 resamples, seed 42): **[+0.8386pp, +4.2551pp]**
+* per question: **102 better, 50 worse, 228 identical** (median delta 0.000)
+
+The interval excludes zero, so the effect is not noise. It is also **below the
+pre-registered 3pp materiality floor**, so §5 returns:
+
+> **decision = `DETECTABLE_BUT_IMMATERIAL`** (endpoint status `TESTED`: control
+> 0.226 sits inside the 0.10–0.90 band).
+
+The floor is not moved. A post-hoc threshold would be a different experiment and
+would have to be reported *beside* this one, never instead of it. The original
+verdict stands: **+2.57pp, CI [+0.84, +4.26]**.
+
+### 10.3 Secondary endpoint
+
+| pass ≥ 0.5 | count |
+|---|---:|
+| both arms pass | 56 |
+| treatment only | **16** |
+| control only | **10** |
+| neither | 298 |
+
+Exact McNemar: **p = 0.3269**. Binary pass/fail did **not** move. Read with
+§10.2: the knob buys *partial* coverage on already-partially-correct answers; it
+does not convert failures into passes. 82 of 380 questions pass in at least one
+arm.
+
+### 10.4 What it cost
+
+| | control | treatment | ratio |
+|---|---:|---:|---:|
+| mean context words | **968** | **2052** | **2.12×** |
+| contexts changed | — | **100%** of questions | — |
+| empty answers | — | 0 | — |
+
+Honest one-line summary of the knob: **+2.6pp coverage for 2.1× prompt tokens and
+no movement in pass/fail.** A 3pp floor is what separated that from a win.
+
+### 10.5 Per category (descriptive only, n = 38)
+
+| category | control | treatment | delta | better / worse | inert (both 0) |
+|---|---:|---:|---:|---:|---:|
+| summarization | 0.1651 | 0.2399 | **+7.48pp** | **28 / 5** | 10 / 38 |
+| preference_following | 0.1827 | 0.2311 | +4.84pp | 9 / 7 | 13 / 38 |
+| instruction_following | 0.0720 | 0.1191 | +4.71pp | 8 / 3 | 28 / 38 |
+| event_ordering | 0.2082 | 0.2376 | +2.94pp | 19 / 11 | 6 / 38 |
+| temporal_reasoning | 0.2020 | 0.2282 | +2.62pp | 7 / 3 | 17 / 38 |
+| abstention | 0.0523 | 0.0678 | +1.55pp | 6 / 2 | **28 / 38** |
+| multi_session_reasoning | 0.2697 | 0.2824 | +1.27pp | 9 / 5 | 20 / 38 |
+| knowledge_update | 0.4732 | 0.4820 | +0.88pp | 4 / 3 | 11 / 38 |
+| information_extraction | 0.5910 | 0.5874 | **−0.36pp** | 9 / 8 | 5 / 38 |
+| contradiction_resolution | 0.0561 | 0.0542 | −0.19pp | 3 / 3 | 31 / 38 |
+
+At n = 38 the detectable effect is ~20pp (§6), so **no row supports a category
+claim**; they are reported because a reader will ask. Two observations that
+survive without a claim:
+
+* the gains sit in the composite-answer categories that need several passages at
+  once (summarization +7.5pp, **28 better / 5 worse**; preference +4.8;
+  instruction_following +4.7) — the mechanism the knob was chosen for;
+* the categories that need a *single specific fact* are flat to slightly down
+  (`information_extraction` −0.4pp at an already-high 0.591;
+  `contradiction_resolution` −0.2pp). Doubling the budget does not help when the
+  binding constraint is the reader, not the candidate set.
+
+### 10.6 Inertness of the endpoint
+
+**130 of 380 questions score 0.0 in both arms** (34%). Twenty-eight are the
+abstention questions whose rubric payload is the full canonical refusal — the
+bias disclosed in §4, now measured: 58 of 76 abstention answers begin
+`I don't know`, and a correct refusal earns 0.0 by the stated rule. Another 31
+contradiction-resolution questions are zero in both arms. The effective
+sensitivity of this slice is therefore roughly **250 questions**, not 380, which
+is consistent with the pre-registered power statement and explains a CI as wide
+as 3.4pp on 380 pairs.
+
+### 10.7 Seal record
+
+`clean` → **`spent`**, 380/380 scored, coverage 1.0, earliest scored run
+`20261118_232050`. `verify_eval_seal.py --check` still prints **`seal intact`**
+(identity is `n` + `ids_sha256` + `dataset_sha256`), and the verdict-rank guard
+reads `clean → spent` as exposure, not drift. **The slice is used up**; a second
+run on it would be an experiment on an exposed slice and would have to say so.
+
+### 10.8 A defect the run exposed in the auditor
+
+The first re-audit reported the finished run as `referenced` with `scored=0` —
+it **under-reported 380 questions of exposure**. Cause: `_is_scored` recognised
+only `is_correct` / `predicted_answer` / `prediction`; the M24 artifact carries
+per-arm predictions under `answers` with a `scores` block and matched none of
+them. Fixed by teaching the auditor the paired shape (empty `answers` / empty
+`scores` still do not count), guarded by four new tests in
+`tests/unit/test_eval_seal.py`. Same failure mode as M22: an auditor that cannot
+see a shape fails toward *under*-reporting exposure, which is the direction that
+loses holdouts.
+
+### 10.9 What this licenses
+
+* **Licensed:** on this clean slice, with this reader and this compiler,
+  `top_k_evidence` 8 → 16 raises mean rubric coverage by **2.57pp** (95% CI
+  [+0.84, +4.26]) while doubling the context and leaving the 0.5 pass rate
+  flat. The allocation path is live on BEAM, not inert.
+* **Not licensed:** shipping the knob on this evidence (below the 3pp floor),
+  any per-category claim (n=38), any "BEAM accuracy" number, any cross-system
+  comparison, and any reuse of this slice.
+* **Implication for the programme:** the next BEAM question is not "more
+  candidates" but "what makes a partial answer complete" — the reader-side
+  composition question, where the abstention and contradiction inertness sits.
+  That needs a *different* clean slice or a new corpus, not another run here.

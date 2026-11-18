@@ -8,6 +8,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M24 — the first confirmatory run on a clean slice: +2.57pp, below the floor,
+  and the slice is spent.** `scripts/benchmarks/beam_confirmatory.py` rebuilds
+  the BEAM harness M23 ruled unusable. Gold is separated *structurally*:
+  `QuestionView` is a frozen dataclass holding exactly
+  `qid/scale/conversation/category/question_text`; `Gold` is a separate type read
+  at exactly one place (`score_answer`), enforced by a field-set check, a trap
+  mapping that raises if the view builder touches a gold key, and a source audit
+  (one `gold[` in the run loop; the reader is called `(question_text, context)`
+  only). No `source_chat_ids`; one category-free frozen prompt; one scorer for
+  every category (per-rubric-item content-token coverage, 4-char prefix stems,
+  998 items, no branch, no rewrite). The pre-registration
+  (`design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md`, `d68b9ad`)
+  was committed **before** the first reader call. One knob, `top_k_evidence`
+  8 → 16, 380/380 paired questions: rubric coverage **0.2257 → 0.2515**,
+  **+2.5746pp**, paired t p=0.003676, bootstrap 95% CI **[+0.84, +4.26]pp**,
+  102 better / 50 worse / 228 identical. The interval excludes zero and the
+  effect is **0.4pp under the pre-registered 3pp materiality bar**, so the
+  verdict is **`DETECTABLE_BUT_IMMATERIAL`**: the knob is not shipped and the
+  floor is not moved post hoc. Secondary exact McNemar **10 vs 16, p=0.3269** —
+  no pass/fail movement (82/380 pass in at least one arm). Cost **968 → 2052**
+  context words (**2.12×**), 100% of contexts changed, 0 empty answers. Per
+  category (descriptive, n=38, ~20pp detectable): summarization +7.5pp (28
+  questions better / 5 worse), preference +4.8, instruction_following +4.7,
+  event_ordering +2.9, temporal +2.6, abstention +1.6, multi_session +1.3,
+  knowledge_update +0.9, information_extraction −0.4 (0.591), contradiction
+  −0.2. **130/380 questions score 0.0 in both arms** (28 abstention — 58/76
+  answers are `I don't know.`, which the stated rule scores 0.0 — and 31
+  contradiction), so effective sensitivity is ~250 questions. Seal: `clean` →
+  **`spent`** at 380/380, `--check` = "seal intact". 69 tests in
+  `tests/unit/test_beam_confirmatory.py`; a conv-1 wiring smoke
+  (`m24_wiring_smoke_100K_conv1.json`, n=20, p=0.67) is committed and disclosed
+  as not evidence.
 - **M23 clean-slice audit — BEAM is 2.4% exposed, and its harness is not
   reusable.** The M22 seal was extended with a second id scheme (qualified BEAM
   ids `beam_<scale>_c<conv>_<category>_<index>`), a directory tree hash and an
@@ -374,6 +406,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reproduction path; both arms remain off.
 
 ### Fixed
+- **`docs/STATUS.md`'s coverage row was reporting the full-suite number under
+  the CI command.** The row said `65.91%` with
+  `pytest tests/unit -q --cov=...`; that command actually yields **56.49%**
+  (unchanged since before M23), and 65.91% is what the *full* suite covers
+  (`pytest -q --cov=...`, 21,707/32,933 lines). Both numbers are now recorded,
+  the gated one beside the floor it is compared against (55%, 1.49pt margin).
+  Test counts are refreshed (full 1679 passed; unit 1266).
+- **The exposure auditor was blind to paired artifacts (found by the M24 run).**
+  `verify_eval_seal._is_scored` recognised only `is_correct` /
+  `predicted_answer` / `prediction`, so a completed paired run — which carries
+  one prediction per arm under `answers` plus a per-arm `scores` block — read as
+  `referenced` with `scored=0`. The first re-audit of the just-spent BEAM slice
+  therefore **under-reported 380 questions of exposure** and would have left the
+  most valuable slice on record looking unspent. The auditor now accepts the
+  paired shape (a non-blank string under `answers`, or any numeric/dict entry
+  under `scores`), while an empty `answers`/`scores` block — a checkpoint written
+  before the first reader call — still counts as a reference only. Four new tests
+  in `tests/unit/test_eval_seal.py` pin both directions, including the manifest
+  case that must stay unscored.
 - **CRD additional printer columns moved under the version.** In
   `apiextensions.k8s.io/v1` `additionalPrinterColumns` is a field of
   `spec.versions[]`, not `spec`. All five CRDs declared it at the spec level,

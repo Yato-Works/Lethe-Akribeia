@@ -282,7 +282,27 @@ def _records(node: Any, out: list[dict[str, Any]]) -> None:
 
 
 def _is_scored(record: dict[str, Any]) -> bool:
-    return any(key in record for key in ("is_correct", "predicted_answer", "prediction"))
+    """Does this record carry a prediction (as opposed to merely naming an id)?
+
+    Two shapes exist.  A single-arm artifact writes ``is_correct`` /
+    ``predicted_answer`` / ``prediction`` next to the id.  A paired artifact
+    writes one prediction per arm under ``answers`` (and a per-arm numeric
+    ``scores`` block).  The second shape is still a scored record; an audit that
+    only knew the first would report a fully spent slice as "referenced" and
+    under-count exposure by its whole n.
+    """
+    if any(key in record for key in ("is_correct", "predicted_answer", "prediction")):
+        return True
+    answers = record.get("answers")
+    if isinstance(answers, dict) and any(
+        isinstance(value, str) and value.strip() for value in answers.values()
+    ):
+        return True
+    scores = record.get("scores")
+    return isinstance(scores, dict) and any(
+        isinstance(value, (int, float)) or isinstance(value, dict)
+        for value in scores.values()
+    )
 
 
 def _raw_tokens(ids: Iterable[str]) -> set[str]:
@@ -655,8 +675,11 @@ def audit(root: Path = ROOT, scan_root: Path | None = None) -> dict[str, Any]:
     references = scan_results(scan_root or (root / "benchmark_results"), wanted, skip=skip)
 
     payload: dict[str, Any] = {
-        "milestone": "M23",
-        "step": "clean-slice audit -- BEAM exposure and a sealed 100K slice",
+        "milestone": "M24",
+        "step": (
+            "post-run re-audit -- the M23 sealed slice is spent, and paired "
+            "artifacts ('answers'/'scores') now count as scored"
+        ),
         "created_at": _now(),
         "vocabulary": {
             "clean": "no result artifact mentions an id",

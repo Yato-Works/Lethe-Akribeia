@@ -2627,6 +2627,85 @@ Artifacts: `design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md`;
 `benchmark_config/eval_seal.json`; `benchmark_results/am_current/holdout_audit.json`;
 96 unit tests in `tests/unit/test_eval_seal.py`.
 
+### 4.45 M24: the first confirmatory run — +2.57pp, below the floor, slice spent
+
+M23 left an order of work: rebuild the harness generically, separate the gold
+view, then spend the 380-question slice once under the M22 contract. All three
+were done in that order, and the pre-registration was committed (`d68b9ad`)
+**before** the first reader call, so §5 of the protocol (the decision rule) and
+§6 (the power statement) were fixed in advance.
+
+**The rebuild** (`scripts/benchmarks/beam_confirmatory.py`, 69 unit tests):
+
+* gold separation is **structural**: `QuestionView` is frozen with exactly
+  `qid / scale / conversation / category / question_text`; `Gold` is a separate
+  type read at exactly one place (`score_answer`), enforced by a field-set test,
+  a trap mapping that raises if the view builder touches a gold key, and a
+  source audit that the run loop has one `gold[` lookup and calls the reader with
+  `(question_text, context)`;
+* no `source_chat_ids`: the context is `compile(question_text, records)` over the
+  conversation's own turns;
+* one frozen prompt, category-free, no instruction overlay (the M23 literals
+  `120ms`, `March 29`, Socket.io, MongoDB, Jest, ESLint are absent, asserted by
+  a source test);
+* one scorer for every category: per-rubric-item content-token coverage with
+  4-char prefix stems (998 items, mean 2.63), the prediction scored exactly as
+  emitted. No branch, no rewrite.
+
+Endpoint: mean per-question rubric coverage. Secondary: exact McNemar at
+pass ≥ 0.5. Arms differ in one constructor argument, `top_k_evidence` 8 vs 16.
+
+**The result** (380/380 answered, 4.1 s/question, `qwen2.5:7b-instruct`, temp 0,
+seed 42, `num_ctx=8192`):
+
+| | top-8 | top-16 | delta |
+|---|---:|---:|---:|
+| mean rubric coverage | 0.225735 | 0.251481 | **+2.5746pp** |
+
+paired t = 2.9229, p = **0.003676**; bootstrap 95% CI **[+0.84, +4.26]pp**;
+**102 better / 50 worse / 228 identical**; McNemar **10 vs 16, p = 0.3269**;
+context **968 → 2052** words (**2.12×**), **100%** of contexts changed, 0 empty
+answers.
+
+**Verdict: `DETECTABLE_BUT_IMMATERIAL`.** The effect is real — the interval
+excludes zero — and it is **below the pre-registered 3pp floor**, so the knob is
+not shipped. The floor was not moved afterwards. Binary pass/fail did not move:
+the knob buys partial coverage on already-partially-correct answers, not
+conversions (82/380 questions pass in at least one arm).
+
+Per category (descriptive only, n=38, ~20pp needed): summarization **+7.5pp**
+(28 questions better / 5 worse), preference_following +4.8, instruction_following +4.7,
+event_ordering +2.9, temporal_reasoning +2.6, abstention +1.6,
+multi_session_reasoning +1.3, knowledge_update +0.9, information_extraction
+**−0.4** (0.591 → 0.587), contradiction_resolution −0.2. The gains sit where the
+answer needs several passages at once; the single-fact categories are flat.
+
+**Inertness, measured:** **130/380 questions score 0.0 in both arms** — 28
+abstention questions (the disclosed rubric bias: 58/76 abstention answers are
+`I don't know.`, which the stated rule scores 0.0) and 31 contradiction
+questions. Effective sensitivity is ~250 questions, which explains a 3.4pp
+interval on 380 pairs.
+
+**Seal:** `clean` → **`spent`**, 380/380 scored, `--check` = "seal intact"
+(identity is `n` + hashes; the verdict-rank guard reads the transition as
+exposure, not drift). **The slice is used up.**
+
+**Auditor defect the run exposed:** the first re-audit reported the finished run
+as `referenced` with `scored=0`, i.e. it **under-reported 380 questions of
+exposure**, because `_is_scored` only recognised `is_correct` /
+`predicted_answer` / `prediction` and the paired artifact carries per-arm
+predictions under `answers` with a `scores` block. Fixed in
+`verify_eval_seal.py` (empty `answers` / empty `scores` still do not count), with
+four new tests. Same direction of failure as M22: an auditor blind to a shape
+fails toward under-reporting exposure, which is the direction that loses
+holdouts.
+
+Artifacts: protocol `design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md`;
+run `benchmark_results/beam/m24_confirmatory_20261118_232049.json`;
+wiring smoke on conv 1 (spent, not evidence)
+`benchmark_results/beam/m24_wiring_smoke_100K_conv1.json`; 69 tests in
+`tests/unit/test_beam_confirmatory.py`, 100 in `tests/unit/test_eval_seal.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2648,6 +2727,8 @@ Artifacts: `design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md`;
 | treating the 553 questions as an unspent holdout | **false**: 553/553, 390/390 and 250/250 scored; both datasets 100% scored (1986/1986, 500/500); earliest scored run **2026-10-10**, five days before the split was committed | M22 |
 | reusing the existing BEAM numbers | **invalid**: 48/2000 scored, all in conversation 1; the harness injects `source_chat_ids` gold (18/20 conv-1 questions), carries conv-1 answers in per-category prompts (`120ms`, `March 29`, Socket.io/Redis/MongoDB/Jest), and rewrites abstention predictions into the canonical refusal before scoring | M23 |
 | auditing BEAM by unqualified id string | **under-counts exposure**: `1-abstention-0` names four questions (one per scale); 20 strings vs 48 `(scale, id)` pairs | M23 |
+| widening the evidence budget (`top_k_evidence` 8 → 16) on the clean BEAM slice | **below the pre-registered floor**: +2.57pp rubric coverage (CI [+0.84, +4.26], p=0.0037) for **2.12×** context (968 → 2052 words) and **no** pass/fail movement (McNemar 10 vs 16, p=0.33); `DETECTABLE_BUT_IMMATERIAL`, not shipped | M24 |
+| auditing a paired artifact by `is_correct` / `predicted_answer` only | **under-reports exposure**: a fully spent 380-question slice read as `referenced` with `scored=0`; the paired shape carries `answers` / `scores` | M24 |
 
 The last row used n=40 and `p=0.48`; it is a **weak** negative, and it tested a
 *prompt* intervention. It does not test a deterministic decision.
@@ -2716,9 +2797,12 @@ engine rather than `AMv020Player`.
    scored, both datasets 100% scored) and must never be cited as holdout again.
    A confirmatory claim needs a slice that is `clean` in
    `benchmark_config/eval_seal.json`, with `n >= mcnemar_n_required(...)`, sealed
-   before the first call. One shot per slice. `beam_100k_conv2_20` (380
-   questions, conv 2-20 of BEAM 100K) is the only such slice today (M23); the
-   BEAM dataset itself is 48/2000 spent, so do not call it clean.
+   before the first call. One shot per slice. **`beam_100k_conv2_20` is now
+   `spent` (M24: 380/380)**; it was the only clean slice in the repository, so
+   there is **no clean slice today** — a new confirmatory run needs a newly
+   audited and sealed slice (the BEAM 500K/1M/10M conversations 2+ are
+   unexposed but unaudited), and the BEAM dataset itself is 428/2000 spent, so
+   do not call any of it clean without running the auditor.
 2. **Integration gate.** FIXED / BROKE / SPURIOUS, matched count asserted, scorer
    generation named on both sides. No bare "accuracy went up".
 3. **Synthetic tests.** New engines are tested on `tests/unit/synthetic` shapes
@@ -2764,6 +2848,7 @@ engine rather than `AMv020Player`.
 | M21 | ingest-side pattern/aspect key | give the writer a group that is a *kind of behaviour*, not an entity | **CLOSED — G1 and G1b both FAILED (measured; 72 reader calls total, G2-G5 unspent).** Lexical key purity **0/20**; embedding key **0/20** (single-link 0.50) and **7/20** (mutual kNN k=2) against a >= 15/20 gate, the 7/20 being exactly theme 1 (themes 0/2 are 0/7 and 0/6) — M20's theme split reproduced at the representation level. Pair signal is real but not separable: AUC **0.955**, weakest true pair 0.235, cross-theme p99 0.344, **38.6% of cross-theme pairs at or above the weakest true pair**, best balanced accuracy over any global threshold 0.942; neighbours are same-frame facts ("the user pinned ...", "the user measured ..."), not the salience line (0.178). G1b then asked the most favourable question — a judge holding **both** texts, all 36 pairs x both orderings — and got purity **0/20**: "no" to **every** within-theme pair (0/9) plus 2 cross-theme edges; a declared control wording reached 6/20 but with **3 cross-theme edges and 16.7% order flips**. 72/72 answers reproduced byte-identically on a repeat run. Conclusion: **an ingest-only pattern key is dead in this store** — similarity groups wording and a pairwise judge groups wording too, so the stance exists only under the question. Track C is not funded; a threshold re-run is not the next step (4.41, 4.42) |
 | M22 | evaluation protocol freeze | machine-checkable seal + a contract a number must satisfy | **DELIVERED (audit, not a benchmark): no unspent holdout remains.** 553/553, 390/390 and 250/250 split questions are scored; LoCoMo 1986/1986 and LME 500/500 are 100% scored; earliest scored run **2026-10-10** vs split committed **2026-10-15**; the two LoCoMo split definitions conflict. Seal + `--check` + 12-clause contract + power table (`mcnemar_n_required`: 157 for +10pp at 20% discordance) with **zero reader calls** (4.43) |
 | M23 | find and seal a genuinely unexposed slice | a `clean` slice with `n >= mcnemar_n_required` and a dataset hash | **DELIVERED (audit, not a benchmark): `beam_100k_conv2_20` is clean at 0/380.** BEAM is 48/2000 (2.4%) scored, all 48 in **conversation 1**; the slice excludes conv 1 and spans 19 conversations x 20 questions, 38 per category. Seal adds qualified BEAM ids, a directory tree hash and an ambiguity counter; `--check` = "seal intact". Power: 6.4pp at 20% discordance (one category n=38: 20.3pp). The existing BEAM numbers are **invalid** (gold `source_chat_ids` injected, conv-1 answers in per-category prompts, abstention predictions rewritten before scoring), so a confirmatory run needs a rebuilt generic adapter first. Zero reader calls (4.44) |
+| M24 | the first confirmatory run: one knob, one clean slice, pre-registered | the pre-registered decision rule applied verbatim | **MEASURED, NOT SHIPPED: `DETECTABLE_BUT_IMMATERIAL`.** Harness rebuilt with a structural gold split, no injected ids, one category-free prompt and one scorer (69 tests); pre-registration committed before the first call. 380/380 paired, `top_k_evidence` 8 → 16: coverage **0.2257 → 0.2515**, **+2.57pp**, CI **[+0.84, +4.26]**, p=0.0037, **below the 3pp floor**. McNemar **10 vs 16, p=0.33** — no pass/fail movement. Cost: **2.12×** context. Gains in summarization (+7.5pp) / preference (+4.8) / instruction (+4.7); single-fact categories flat. 130/380 questions inert in both arms. Slice **spent** (`--check` = "seal intact"); the run also exposed and fixed an auditor shape blind spot that had under-reported 380 questions of exposure (4.45) |
 
 **Current standing** (pinned official LoCoMo F1, 1,986 questions): **54.94%** with
 the answer-provenance gate and the committer off, against 49.91% for the
@@ -2774,7 +2859,10 @@ went 11.5% -> 53.0% with the lexical channel, against Simple RAG 51.0%.
 "World-class" is still **not** claimed. The honest summary is: two measured engine
 changes (+4.33 dev / +3.87 full for the gate, +1.16 full for removing the
 committer), one product-side recall fix (+41.5pt on the arena, +16.7pt
-out-of-sample), and five directions closed with negative evidence.
+out-of-sample), and five directions closed with negative evidence. M24 added the
+first number from a genuinely clean slice: **+2.57pp coverage for 2.1x context**
+on BEAM, below its pre-registered 3pp floor, so it is recorded as a priced
+non-shipped knob rather than a sixth win.
 
 ---
 

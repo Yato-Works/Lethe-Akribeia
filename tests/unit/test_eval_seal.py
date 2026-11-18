@@ -295,6 +295,84 @@ class TestScanFile:
         assert reference.referenced == {"lc_conv-26_1"}
         assert reference.scored == set()
 
+    def test_a_paired_artifact_counts_as_scored(self, tmp_path: Path) -> None:
+        # M24's shape: one prediction per arm under `answers`, plus a per-arm
+        # numeric block.  Neither key was known to the auditor, so a fully spent
+        # 380-question slice read as "referenced" with scored=0 -- an
+        # under-report of the whole slice's exposure.
+        path = _write(
+            tmp_path / "m24.json",
+            {
+                "results": [
+                    {
+                        "question_id": "beam_100K_c2_abstention_0",
+                        "answers": {"control": "no idea", "treatment": "no idea"},
+                        "scores": {
+                            "control": {"score": 0.0, "passed": False},
+                            "treatment": {"score": 0.0, "passed": False},
+                        },
+                    }
+                ]
+            },
+        )
+        reference = seal.scan_file(path, {"beam_100K_c2_abstention_0"})
+        assert reference is not None
+        assert reference.referenced == {"beam_100K_c2_abstention_0"}
+        assert reference.scored == {"beam_100K_c2_abstention_0"}
+
+    def test_a_paired_artifact_with_only_scores_counts_as_scored(self, tmp_path: Path) -> None:
+        path = _write(
+            tmp_path / "scores_only.json",
+            {
+                "results": [
+                    {
+                        "question_id": "beam_100K_c2_abstention_0",
+                        "answers": {"control": "", "treatment": ""},
+                        "scores": {"control": 0.25, "treatment": 0.5},
+                    }
+                ]
+            },
+        )
+        reference = seal.scan_file(path, {"beam_100K_c2_abstention_0"})
+        assert reference is not None
+        assert reference.scored == {"beam_100K_c2_abstention_0"}
+
+    def test_empty_answers_and_scores_do_not_count_as_scored(self, tmp_path: Path) -> None:
+        # A record that carries the paired keys but no prediction yet (a
+        # checkpoint written before any reader call) is a reference, not a score.
+        path = _write(
+            tmp_path / "empty.json",
+            {
+                "results": [
+                    {
+                        "question_id": "beam_100K_c2_abstention_0",
+                        "answers": {"control": "  ", "treatment": ""},
+                        "scores": {},
+                    }
+                ]
+            },
+        )
+        reference = seal.scan_file(path, {"beam_100K_c2_abstention_0"})
+        assert reference is not None
+        assert reference.referenced == {"beam_100K_c2_abstention_0"}
+        assert reference.scored == set()
+
+    def test_a_manifest_naming_ids_is_referenced_only(self, tmp_path: Path) -> None:
+        # The other half: a split manifest lists the ids it will run, which is
+        # exposure of a different kind and must never read as a score.
+        path = _write(
+            tmp_path / "manifest.json",
+            {
+                "questions": [
+                    {"question_id": "beam_100K_c2_abstention_0", "category": "abstention"}
+                ]
+            },
+        )
+        reference = seal.scan_file(path, {"beam_100K_c2_abstention_0"})
+        assert reference is not None
+        assert reference.referenced == {"beam_100K_c2_abstention_0"}
+        assert reference.scored == set()
+
     def test_run_side_ids_are_normalised(self, tmp_path: Path) -> None:
         path = _write(
             tmp_path / "old.json",
@@ -663,16 +741,24 @@ class TestRepositorySeal:
             assert expected[name]["verdict"] == "spent", name
             assert expected[name]["coverage"] == 1.0, name
 
-    def test_the_beam_slice_is_recorded_as_clean(self) -> None:
-        # M23's sealed slice: if this ever reads `spent`, the slice is gone.
+    def test_the_beam_slice_is_recorded_as_spent(self) -> None:
+        # M23 sealed this slice clean; M24 spent it exactly once (380 questions,
+        # one paired run).  If it ever reads `clean` again, an exposure record
+        # was lost -- the hazard the verdict-rank guard exists for.
         expected = json.loads(
             (REPO / "benchmark_config" / "eval_seal.json").read_text(encoding="utf-8")
         )["splits"]
         entry = expected["beam_100k_conv2_20"]
         assert entry["n"] == 380
-        assert entry["verdict"] == "clean"
-        assert entry["qids_scored"] == 0
-        assert entry["coverage"] == 0.0
+        assert entry["ids_sha256"] == (
+            "a335e1058d6d6ecd385c2dda10aa6023a8235eaacdbe8048fea852ce50f22798"
+        )
+        assert entry["dataset_sha256"] == (
+            "4c946592d5f2467d66b5c7f056d6bd03e5272f6d47f65fd9dff8ac7a2b3737ab"
+        )
+        assert entry["verdict"] == "spent"
+        assert entry["qids_scored"] == 380
+        assert entry["coverage"] == 1.0
 
 
 class TestAuditAndSeal:

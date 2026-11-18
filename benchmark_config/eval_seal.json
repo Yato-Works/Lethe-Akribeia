@@ -1,7 +1,7 @@
 {
-  "milestone": "M23",
+  "milestone": "M24",
   "note": "Written by scripts/benchmarks/verify_eval_seal.py. A changed n, ids_sha256 or dataset_sha256 means the split is no longer the one that was audited.",
-  "created_at": "2026-11-17T21:58:47",
+  "created_at": "2026-11-19T00:02:40",
   "splits": {
     "locomo_m10_553": {
       "n": 553,
@@ -31,9 +31,9 @@
       "n": 380,
       "ids_sha256": "a335e1058d6d6ecd385c2dda10aa6023a8235eaacdbe8048fea852ce50f22798",
       "dataset_sha256": "4c946592d5f2467d66b5c7f056d6bd03e5272f6d47f65fd9dff8ac7a2b3737ab",
-      "verdict": "clean",
-      "qids_scored": 0,
-      "coverage": 0.0
+      "verdict": "spent",
+      "qids_scored": 380,
+      "coverage": 1.0
     }
   }
 }
