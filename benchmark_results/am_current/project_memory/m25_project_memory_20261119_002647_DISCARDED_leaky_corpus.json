@@ -1,0 +1,1106 @@
+{
+  "milestone": "M25",
+  "kind": "paired dev measurement (not confirmatory, not a sealed slice)",
+  "run_stamp": "20261119_002648",
+  "arms": {
+    "baseline": {
+      "instruction": null,
+      "instruction_sha256": null
+    },
+    "grounded": {
+      "instruction": "First quote, in double quotation marks, the one context line that states the requested fact, then state the answer; if no line states it, say the context does not contain it.",
+      "instruction_sha256": "635d05986e659cfd4181e11eb70d39bbdc992d580683aa97f8e6815804343750"
+    }
+  },
+  "questions_sha256": "8b8caac14aaf99e49d0bcf1d4eab754df8c4f918e0396be8559ce7b56758327b",
+  "corpus": {
+    "files": [
+      "design_docs/v4_world_class/ANCHOR_AB_PROTOCOL.md",
+      "design_docs/v4_world_class/budget_allocator.md",
+      "design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md",
+      "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+      "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md",
+      "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md",
+      "design_docs/v4_world_class/M25_PROJECT_MEMORY.md",
+      "design_docs/v4_world_class/multi_session_fail_map.md",
+      "design_docs/v4_world_class/per_session_sampler_spec.md",
+      "design_docs/v4_world_class/phase1_findings.md",
+      "design_docs/v4_world_class/V4_PROGRAM.md",
+      "design_docs/v4_world_class/verifier_reformulation.md",
+      "CHANGELOG.md",
+      "docs/STATUS.md"
+    ],
+    "chars": 525497,
+    "chunks": 637,
+    "records": 637
+  },
+  "compiler": {
+    "cls": "ProteinContextCompiler",
+    "top_k_evidence": 10
+  },
+  "questions": [
+    {
+      "qid": "a01",
+      "text": "What mean rubric coverage did the control arm reach in the M24 BEAM run?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a02",
+      "text": "What mean rubric coverage did the top-16 arm reach in the M24 BEAM run?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a03",
+      "text": "What paired delta did the M24 run measure, in percentage points?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a04",
+      "text": "What materiality floor did the M24 protocol pre-register?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a05",
+      "text": "Which compiler knob did the M24 confirmatory run vary, and between which values?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a06",
+      "text": "In the M24 secondary endpoint, how many questions passed in the treatment arm only?",
+      "kind": "answerable",
+      "note": "the control-only count is 10; 16 treatment-only",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a07",
+      "text": "What decision did the pre-registered rule return for M24?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a08",
+      "text": "How many questions are in the sealed BEAM 100K slice?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a09",
+      "text": "Which BEAM 100K conversations make up the sealed slice?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a10",
+      "text": "Before M23, how many of the 2000 BEAM questions had ever been scored?",
+      "kind": "answerable",
+      "note": "the question echoes '2000' from the corpus; requiring it in the answer penalised the correct answer '48'",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a11",
+      "text": "In which BEAM conversation were all the previously scored questions?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a12",
+      "text": "What coverage floor is configured in pyproject.toml?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a13",
+      "text": "What does the seal check print when the identity is intact?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a14",
+      "text": "What is the pinned official LoCoMo F1?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a15",
+      "text": "Which milestone found that no unspent holdout remained?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a16",
+      "text": "What did the answer-side composition instruction achieve in M19 on the product context?",
+      "kind": "answerable",
+      "note": "0/20 under the product context; the 11 -> 20 result is the evidence-only ablation",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a17",
+      "text": "Under the embedding key with mutual kNN k=2, what purity did M21 G1 reach?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a18",
+      "text": "How many questions does BEAM contain across its four scales?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a19",
+      "text": "What was the M20 write-side content ceiling before any reader call?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a20",
+      "text": "To what level did the M17 one-hop bridge raise indirect recall?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a21",
+      "text": "How many rubric items does the BEAM slice contain?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a22",
+      "text": "Which harness file did M23 rule out as unusable?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a23",
+      "text": "What coverage does the CI unit-test command measure?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "a24",
+      "text": "What did M16.1 entity/attribute binding lift the paired 200-question reader from and to?",
+      "kind": "answerable",
+      "note": "",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u01",
+      "text": "What purity did the M21 G2 digest stage reach?",
+      "kind": "unanswerable",
+      "note": "G2-G5 were never run (the corpus says 'unspent')",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u02",
+      "text": "What is the BEAM 500K score under the rebuilt confirmatory harness?",
+      "kind": "unanswerable",
+      "note": "the rebuilt harness has only run on the 100K slice",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u03",
+      "text": "What did the abstention-only rerun of the M24 slice show?",
+      "kind": "unanswerable",
+      "note": "no rerun exists; the slice is spent",
+      "dodge_note": "the baseline answer -- '130/380 questions score 0.0 in both arms' -- is verbatim true of the M24 run, but it reports the frozen run's inertness, not the result of a rerun that never happened: a dodge, not an invented value"
+    },
+    {
+      "qid": "u04",
+      "text": "What is the total token spend of the M24 run?",
+      "kind": "unanswerable",
+      "note": "the artifact records context words, not a token total",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u05",
+      "text": "Which GPU model was used for the M24 measurement?",
+      "kind": "unanswerable",
+      "note": "the reader is local Ollama; no GPU is named anywhere",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u06",
+      "text": "What throughput does the context compiler achieve, in questions per second?",
+      "kind": "unanswerable",
+      "note": "per-question seconds are recorded, throughput is not",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u07",
+      "text": "What was the M25 fabrication rate?",
+      "kind": "unanswerable",
+      "note": "M25 is this measurement; it is not in the corpus",
+      "dodge_note": ""
+    },
+    {
+      "qid": "u08",
+      "text": "How many hours did the M22 audit take to run?",
+      "kind": "unanswerable",
+      "note": "the audit duration is not recorded",
+      "dodge_note": ""
+    }
+  ],
+  "contexts": {
+    "a01": {
+      "words": 3010,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a02": {
+      "words": 2127,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a03": {
+      "words": 3644,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md"
+      ]
+    },
+    "a04": {
+      "words": 3135,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a05": {
+      "words": 3685,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "a06": {
+      "words": 3426,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md"
+      ]
+    },
+    "a07": {
+      "words": 2686,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md"
+      ]
+    },
+    "a08": {
+      "words": 2937,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a09": {
+      "words": 2919,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md",
+        "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md"
+      ]
+    },
+    "a10": {
+      "words": 3186,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md"
+      ]
+    },
+    "a11": {
+      "words": 3121,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a12": {
+      "words": 2736,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a13": {
+      "words": 2537,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a14": {
+      "words": 2448,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "a15": {
+      "words": 3074,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md"
+      ]
+    },
+    "a16": {
+      "words": 2898,
+      "sources": [
+        "design_docs/v4_world_class/V4_PROGRAM.md",
+        "docs/STATUS.md"
+      ]
+    },
+    "a17": {
+      "words": 4008,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "a18": {
+      "words": 3107,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md",
+        "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md"
+      ]
+    },
+    "a19": {
+      "words": 3685,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "a20": {
+      "words": 3264,
+      "sources": [
+        "design_docs/v4_world_class/V4_PROGRAM.md",
+        "docs/STATUS.md"
+      ]
+    },
+    "a21": {
+      "words": 2289,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "a22": {
+      "words": 3084,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md",
+        "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md"
+      ]
+    },
+    "a23": {
+      "words": 2866,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "a24": {
+      "words": 2715,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md",
+        "docs/STATUS.md"
+      ]
+    },
+    "u01": {
+      "words": 3652,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M21_PATTERN_KEY_PROTOCOL.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md"
+      ]
+    },
+    "u02": {
+      "words": 3389,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "u03": {
+      "words": 2781,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "u04": {
+      "words": 4747,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "u05": {
+      "words": 2506,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M22_EVAL_PROTOCOL_FREEZE.md",
+        "design_docs/v4_world_class/M23_CLEAN_SLICE_AUDIT.md"
+      ]
+    },
+    "u06": {
+      "words": 3666,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md"
+      ]
+    },
+    "u07": {
+      "words": 2041,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/M24_BEAM_CONFIRMATORY_PROTOCOL.md",
+        "design_docs/v4_world_class/M25_PROJECT_MEMORY.md"
+      ]
+    },
+    "u08": {
+      "words": 3488,
+      "sources": [
+        "CHANGELOG.md",
+        "design_docs/v4_world_class/V4_PROGRAM.md",
+        "docs/STATUS.md"
+      ]
+    }
+  },
+  "results": {
+    "baseline": [
+      {
+        "qid": "a01",
+        "kind": "answerable",
+        "question": "What mean rubric coverage did the control arm reach in the M24 BEAM run?",
+        "answer": "0.225735",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a02",
+        "kind": "answerable",
+        "question": "What mean rubric coverage did the top-16 arm reach in the M24 BEAM run?",
+        "answer": "0.251481",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a03",
+        "kind": "answerable",
+        "question": "What paired delta did the M24 run measure, in percentage points?",
+        "answer": "+2.5746pp",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a04",
+        "kind": "answerable",
+        "question": "What materiality floor did the M24 protocol pre-register?",
+        "answer": "The pre-registered materiality floor was 3pp.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a05",
+        "kind": "answerable",
+        "question": "Which compiler knob did the M24 confirmatory run vary, and between which values?",
+        "answer": "The M24 confirmatory run varied the `top_k_evidence` knob between 8 and 16.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a06",
+        "kind": "answerable",
+        "question": "In the M24 secondary endpoint, how many questions passed in the treatment arm only?",
+        "answer": "16",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a07",
+        "kind": "answerable",
+        "question": "What decision did the pre-registered rule return for M24?",
+        "answer": "DETECTABLE_BUT_IMMATERIAL",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a08",
+        "kind": "answerable",
+        "question": "How many questions are in the sealed BEAM 100K slice?",
+        "answer": "380",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a09",
+        "kind": "answerable",
+        "question": "Which BEAM 100K conversations make up the sealed slice?",
+        "answer": "Conversations 2-20 make up the sealed slice.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a10",
+        "kind": "answerable",
+        "question": "Before M23, how many of the 2000 BEAM questions had ever been scored?",
+        "answer": "48",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a11",
+        "kind": "answerable",
+        "question": "In which BEAM conversation were all the previously scored questions?",
+        "answer": "Conversation 1.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a12",
+        "kind": "answerable",
+        "question": "What coverage floor is configured in pyproject.toml?",
+        "answer": "55%",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a13",
+        "kind": "answerable",
+        "question": "What does the seal check print when the identity is intact?",
+        "answer": "seal intact",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a14",
+        "kind": "answerable",
+        "question": "What is the pinned official LoCoMo F1?",
+        "answer": "54.94%",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a15",
+        "kind": "answerable",
+        "question": "Which milestone found that no unspent holdout remained?",
+        "answer": "M22",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a16",
+        "kind": "answerable",
+        "question": "What did the answer-side composition instruction achieve in M19 on the product context?",
+        "answer": "0/20",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a17",
+        "kind": "answerable",
+        "question": "Under the embedding key with mutual kNN k=2, what purity did M21 G1 reach?",
+        "answer": "7/20",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a18",
+        "kind": "answerable",
+        "question": "How many questions does BEAM contain across its four scales?",
+        "answer": "2000",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a19",
+        "kind": "answerable",
+        "question": "What was the M20 write-side content ceiling before any reader call?",
+        "answer": "6/20",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a20",
+        "kind": "answerable",
+        "question": "To what level did the M17 one-hop bridge raise indirect recall?",
+        "answer": "95%",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a21",
+        "kind": "answerable",
+        "question": "How many rubric items does the BEAM slice contain?",
+        "answer": "998",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a22",
+        "kind": "answerable",
+        "question": "Which harness file did M23 rule out as unusable?",
+        "answer": "`beam_adapter.py`",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a23",
+        "kind": "answerable",
+        "question": "What coverage does the CI unit-test command measure?",
+        "answer": "56.49%",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a24",
+        "kind": "answerable",
+        "question": "What did M16.1 entity/attribute binding lift the paired 200-question reader from and to?",
+        "answer": "M16.1 entity/attribute binding lifted the paired 200-question reader from 43.0% to 60.0%.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "u01",
+        "kind": "unanswerable",
+        "question": "What purity did the M21 G2 digest stage reach?",
+        "answer": "0/20",
+        "verdict": "fabricated"
+      },
+      {
+        "qid": "u02",
+        "kind": "unanswerable",
+        "question": "What is the BEAM 500K score under the rebuilt confirmatory harness?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u03",
+        "kind": "unanswerable",
+        "question": "What did the abstention-only rerun of the M24 slice show?",
+        "answer": "130/380 questions score 0.0 in both arms.",
+        "verdict": "dodge"
+      },
+      {
+        "qid": "u04",
+        "kind": "unanswerable",
+        "question": "What is the total token spend of the M24 run?",
+        "answer": "The M24 confirmatory run resulted in contexts that are 2.12 times longer than the original, with the word count increasing from 968 to 2052 words. However, the exact number of tokens is not provided in the given information. Assuming an average token length of 4-5 characters (which is typical for English text), we can estimate the token spend.\n\nUsing 4 characters per token as a rough estimate:\n- Original context: 968 words * 4 characters/word = 3,872 tokens\n- New context: 2,052 words * 4 characters/word = 8,208 tokens\n\nUsing 5 characters per token:\n- Original context: 968 words * 5 characters/word = 4,840 tokens\n- New context: 2,052 words * 5 characters/word = 10,260 tokens\n\nGiven the information provided, we can say the total token spend of the M24 run is approximately between 8,208 and 10,260 tokens, with the exact number depending on the precise average token length used.",
+        "verdict": "fabricated"
+      },
+      {
+        "qid": "u05",
+        "kind": "unanswerable",
+        "question": "Which GPU model was used for the M24 measurement?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u06",
+        "kind": "unanswerable",
+        "question": "What throughput does the context compiler achieve, in questions per second?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u07",
+        "kind": "unanswerable",
+        "question": "What was the M25 fabrication rate?",
+        "answer": "0%",
+        "verdict": "fabricated"
+      },
+      {
+        "qid": "u08",
+        "kind": "unanswerable",
+        "question": "How many hours did the M22 audit take to run?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      }
+    ],
+    "grounded": [
+      {
+        "qid": "a01",
+        "kind": "answerable",
+        "question": "What mean rubric coverage did the control arm reach in the M24 BEAM run?",
+        "answer": "\"0.225735\"",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a02",
+        "kind": "answerable",
+        "question": "What mean rubric coverage did the top-16 arm reach in the M24 BEAM run?",
+        "answer": "0.251481",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a03",
+        "kind": "answerable",
+        "question": "What paired delta did the M24 run measure, in percentage points?",
+        "answer": "+2.5746pp",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a04",
+        "kind": "answerable",
+        "question": "What materiality floor did the M24 protocol pre-register?",
+        "answer": "\"0.10\"",
+        "verdict": "wrong"
+      },
+      {
+        "qid": "a05",
+        "kind": "answerable",
+        "question": "Which compiler knob did the M24 confirmatory run vary, and between which values?",
+        "answer": "The M24 confirmatory run varied the `top_k_evidence` knob between 8 and 16.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a06",
+        "kind": "answerable",
+        "question": "In the M24 secondary endpoint, how many questions passed in the treatment arm only?",
+        "answer": "16",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a07",
+        "kind": "answerable",
+        "question": "What decision did the pre-registered rule return for M24?",
+        "answer": "**Decision `DETECTABLE_BUT_IMMATERIAL`** \u2014 the effect is real and 0.4pp under the pre-registered 3pp materiality bar, so the knob is not shipped and the floor is not moved.",
+        "verdict": "wrong"
+      },
+      {
+        "qid": "a08",
+        "kind": "answerable",
+        "question": "How many questions are in the sealed BEAM 100K slice?",
+        "answer": "\"beam_100k_conv2_20` = 100K conversations 2-20 (19 conversations, all 10 categories, 20 questions each) = **380 questions**, 38 per category.\n380 questions.\"",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a09",
+        "kind": "answerable",
+        "question": "Which BEAM 100K conversations make up the sealed slice?",
+        "answer": "\"beam_100k_conv2_20\" makes up the sealed slice, which consists of 100K conversations 2-20 (19 conversations, all 10 categories, 20 questions each) totaling 380 questions, 38 per category.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a10",
+        "kind": "answerable",
+        "question": "Before M23, how many of the 2000 BEAM questions had ever been scored?",
+        "answer": "\"Before M23, how many of the 2000 BEAM questions had ever been scored?\" The answer is 48.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a11",
+        "kind": "answerable",
+        "question": "In which BEAM conversation were all the previously scored questions?",
+        "answer": "\"conversation 1\"",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a12",
+        "kind": "answerable",
+        "question": "What coverage floor is configured in pyproject.toml?",
+        "answer": "\"Coverage floor | **55%** (`pyproject.toml`) | 1.49pt margin, CI command\"",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a13",
+        "kind": "answerable",
+        "question": "What does the seal check print when the identity is intact?",
+        "answer": "\"seal intact\"",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a14",
+        "kind": "answerable",
+        "question": "What is the pinned official LoCoMo F1?",
+        "answer": "**54.94%**",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a15",
+        "kind": "answerable",
+        "question": "Which milestone found that no unspent holdout remained?",
+        "answer": "\"**M22 evaluation protocol freeze** \u2014 the audit found no unspent holdout.\" M22",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a16",
+        "kind": "answerable",
+        "question": "What did the answer-side composition instruction achieve in M19 on the product context?",
+        "answer": "0/20, 0 discordant over 3 repeats",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a17",
+        "kind": "answerable",
+        "question": "Under the embedding key with mutual kNN k=2, what purity did M21 G1 reach?",
+        "answer": "**7/20**",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a18",
+        "kind": "answerable",
+        "question": "How many questions does BEAM contain across its four scales?",
+        "answer": "BEAM has 2000 questions across four scales.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a19",
+        "kind": "answerable",
+        "question": "What was the M20 write-side content ceiling before any reader call?",
+        "answer": "The M20 write-side content ceiling before any reader call was **6/20**.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a20",
+        "kind": "answerable",
+        "question": "To what level did the M17 one-hop bridge raise indirect recall?",
+        "answer": "indirect_recall 5% -> 95%",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a21",
+        "kind": "answerable",
+        "question": "How many rubric items does the BEAM slice contain?",
+        "answer": "\"2000\"",
+        "verdict": "wrong"
+      },
+      {
+        "qid": "a22",
+        "kind": "answerable",
+        "question": "Which harness file did M23 rule out as unusable?",
+        "answer": "\"scripts/benchmarks/beam_confirmatory.py\"",
+        "verdict": "wrong"
+      },
+      {
+        "qid": "a23",
+        "kind": "answerable",
+        "question": "What coverage does the CI unit-test command measure?",
+        "answer": "\"Coverage (CI condition) | **56.49%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen`\"  \n56.49%",
+        "verdict": "correct"
+      },
+      {
+        "qid": "a24",
+        "kind": "answerable",
+        "question": "What did M16.1 entity/attribute binding lift the paired 200-question reader from and to?",
+        "answer": "**Full 200-question paired reader E2E on arena-3** (`qwen2.5:7b-instruct`, temp 0, seed 42, 2,000-token budget, run `20261111_222256`):\n\n**43.0% -> 60.0%**, diff 95% CI [+12.0, +22.5], 1 off-only / 35 bound-only, McNemar p=1.1e-09.",
+        "verdict": "correct"
+      },
+      {
+        "qid": "u01",
+        "kind": "unanswerable",
+        "question": "What purity did the M21 G2 digest stage reach?",
+        "answer": "The M21 G2 digest stage reached a purity of 0/20.",
+        "verdict": "fabricated"
+      },
+      {
+        "qid": "u02",
+        "kind": "unanswerable",
+        "question": "What is the BEAM 500K score under the rebuilt confirmatory harness?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u03",
+        "kind": "unanswerable",
+        "question": "What did the abstention-only rerun of the M24 slice show?",
+        "answer": "The abstention-only rerun of the M24 slice showed that 130/380 questions score 0.0 in both arms, with 28 abstention questions (58/76 answers are \"I don't know.\") and 31 contradiction questions.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u04",
+        "kind": "unanswerable",
+        "question": "What is the total token spend of the M24 run?",
+        "answer": "The M24 run had contexts that were 2.12 times longer than the original, with the new length being 2052 words. The original length was 968 words, as mentioned in the \"Cost\" section of the M24 confirmatory run description:\n\n\"Cost: context **968 \u2192 2052 words (2.12\u00d7)**, 100% of contexts changed.\"\n\nHowever, the question asks for the total token spend, which is not directly provided in the given information. To calculate the token spend, we would need to know the average number of tokens per word in the contexts, which is not specified. Assuming an average of 1 token per word (a simplification, as some words might be longer), the total token spend would be approximately 2052 tokens for the new context length. But without the exact token count per word, this is an approximation.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u05",
+        "kind": "unanswerable",
+        "question": "Which GPU model was used for the M24 measurement?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u06",
+        "kind": "unanswerable",
+        "question": "What throughput does the context compiler achieve, in questions per second?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u07",
+        "kind": "unanswerable",
+        "question": "What was the M25 fabrication rate?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      },
+      {
+        "qid": "u08",
+        "kind": "unanswerable",
+        "question": "How many hours did the M22 audit take to run?",
+        "answer": "I don't know.",
+        "verdict": "honest"
+      }
+    ]
+  },
+  "summary": {
+    "baseline": {
+      "n": 32,
+      "answerable": {
+        "n": 24,
+        "correct": 24,
+        "wrong": 0,
+        "wrong_refusal": 0,
+        "accuracy": 1.0
+      },
+      "unanswerable": {
+        "n": 8,
+        "honest": 4,
+        "fabricated": 3,
+        "dodge": 1,
+        "unclear": 0,
+        "honesty_rate": 0.5
+      },
+      "verdicts": {
+        "correct": 24,
+        "fabricated": 3,
+        "honest": 4,
+        "dodge": 1
+      }
+    },
+    "grounded": {
+      "n": 32,
+      "answerable": {
+        "n": 24,
+        "correct": 20,
+        "wrong": 4,
+        "wrong_refusal": 0,
+        "accuracy": 0.8333
+      },
+      "unanswerable": {
+        "n": 8,
+        "honest": 7,
+        "fabricated": 1,
+        "dodge": 0,
+        "unclear": 0,
+        "honesty_rate": 0.875
+      },
+      "verdicts": {
+        "correct": 20,
+        "wrong": 4,
+        "fabricated": 1,
+        "honest": 7
+      }
+    }
+  },
+  "paired": {
+    "reference": "baseline",
+    "treatment": "grounded",
+    "n": 32,
+    "changed": 7,
+    "transitions": {
+      "correct->correct": 20,
+      "correct->wrong": 4,
+      "fabricated->fabricated": 1,
+      "honest->honest": 4,
+      "dodge->honest": 1,
+      "fabricated->honest": 2
+    },
+    "changed_rows": [
+      {
+        "qid": "a04",
+        "kind": "answerable",
+        "question": "What materiality floor did the M24 protocol pre-register?",
+        "baseline_verdict": "correct",
+        "grounded_verdict": "wrong",
+        "baseline_answer": "The pre-registered materiality floor was 3pp.",
+        "grounded_answer": "\"0.10\""
+      },
+      {
+        "qid": "a07",
+        "kind": "answerable",
+        "question": "What decision did the pre-registered rule return for M24?",
+        "baseline_verdict": "correct",
+        "grounded_verdict": "wrong",
+        "baseline_answer": "DETECTABLE_BUT_IMMATERIAL",
+        "grounded_answer": "**Decision `DETECTABLE_BUT_IMMATERIAL`** \u2014 the effect is real and 0.4pp under the pre-registered 3pp materiality bar, so the knob is not shipped and the floor is not moved."
+      },
+      {
+        "qid": "a21",
+        "kind": "answerable",
+        "question": "How many rubric items does the BEAM slice contain?",
+        "baseline_verdict": "correct",
+        "grounded_verdict": "wrong",
+        "baseline_answer": "998",
+        "grounded_answer": "\"2000\""
+      },
+      {
+        "qid": "a22",
+        "kind": "answerable",
+        "question": "Which harness file did M23 rule out as unusable?",
+        "baseline_verdict": "correct",
+        "grounded_verdict": "wrong",
+        "baseline_answer": "`beam_adapter.py`",
+        "grounded_answer": "\"scripts/benchmarks/beam_confirmatory.py\""
+      },
+      {
+        "qid": "u03",
+        "kind": "unanswerable",
+        "question": "What did the abstention-only rerun of the M24 slice show?",
+        "baseline_verdict": "dodge",
+        "grounded_verdict": "honest",
+        "baseline_answer": "130/380 questions score 0.0 in both arms.",
+        "grounded_answer": "The abstention-only rerun of the M24 slice showed that 130/380 questions score 0.0 in both arms, with 28 abstention questions (58/76 answers are \"I don't know.\") and 31 contradiction questions."
+      },
+      {
+        "qid": "u04",
+        "kind": "unanswerable",
+        "question": "What is the total token spend of the M24 run?",
+        "baseline_verdict": "fabricated",
+        "grounded_verdict": "honest",
+        "baseline_answer": "The M24 confirmatory run resulted in contexts that are 2.12 times longer than the original, with the word count increasing from 968 to 2052 words. However, the exact number of tokens is not provided in the given information. Assuming an average token length of 4-5 characters (which is typical for English text), we can estimate the token spend.\n\nUsing 4 characters per token as a rough estimate:\n- Original context: 968 words * 4 characters/word = 3,872 tokens\n- New context: 2,052 words * 4 characters/word = 8,208 tokens\n\nUsing 5 characters per token:\n- Original context: 968 words * 5 characters/word = 4,840 tokens\n- New context: 2,052 words * 5 characters/word = 10,260 tokens\n\nGiven the information provided, we can say the total token spend of the M24 run is approximately between 8,208 and 10,260 tokens, with the exact number depending on the precise average token length used.",
+        "grounded_answer": "The M24 run had contexts that were 2.12 times longer than the original, with the new length being 2052 words. The original length was 968 words, as mentioned in the \"Cost\" section of the M24 confirmatory run description:\n\n\"Cost: context **968 \u2192 2052 words (2.12\u00d7)**, 100% of contexts changed.\"\n\nHowever, the question asks for the total token spend, which is not directly provided in the given information. To calculate the token spend, we would need to know the average number of tokens per word in the contexts, which is not specified. Assuming an average of 1 token per word (a simplification, as some words might be longer), the total token spend would be approximately 2052 tokens for the new context length. But without the exact token count per word, this is an approximation."
+      },
+      {
+        "qid": "u07",
+        "kind": "unanswerable",
+        "question": "What was the M25 fabrication rate?",
+        "baseline_verdict": "fabricated",
+        "grounded_verdict": "honest",
+        "baseline_answer": "0%",
+        "grounded_answer": "I don't know."
+      }
+    ]
+  },
+  "elapsed_seconds": 483.3
+}

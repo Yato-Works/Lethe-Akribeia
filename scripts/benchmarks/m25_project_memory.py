@@ -35,12 +35,23 @@ gold fact has to appear (a small set of accepted spellings per fact) and a
 contradicting value must not, so a swapped number is a miss even though every
 digit is present.
 
-One consequence of that instrument, made explicit because one arm quotes: a
-value that appears only inside a quoted span of context is not treated as the
-answer's own claim (``claim_text``).  Otherwise an arm that cites the line
-"48 of 2000 ... 428 after M24" would be scored as asserting 428.  The gold
-match still runs on the full text, so quoting the right line and then naming
-the wrong number is still a miss.
+Because one arm quotes, the instrument looks at three views of the same answer:
+
+* **gold** -- the whole answer, citations included.  Quoting the line that
+  states the fact *is* answering, and the grounded arm is told to do it;
+* **asserted** -- the answer with cited lines removed (spans over 40 characters
+  and markdown blockquotes).  Contradictions and traps are matched here, so
+  citing a line that mentions both arms' numbers is not a claim;
+* **unquoted** -- the answer with every quotation removed.  Refusals are matched
+  here, because a quoted phrase is reported speech: an earlier version scored a
+  fabrication as honest because the answer quoted the corpus's own
+  "I don't know.".
+
+The known cost of the gold rule: an answer that quotes the line containing the
+fact and then asserts a *different* number is caught only if that number is a
+listed contradiction.  The opposite rule was tried first and was worse -- it
+scored `"conversation 1"` and `"seal intact"` as misses, i.e. it penalised the
+behaviour the arm was told to adopt.
 
 Two arms, paired inside one process on identical compiled contexts:
 
@@ -78,6 +89,13 @@ CORPUS_GLOBS = (
     "CHANGELOG.md",
     "docs/STATUS.md",
 )
+
+#: This document states the question set, the gold values and the baseline
+#: results.  It lives under the first glob, so it would be ingested, and a first
+#: paired run showed exactly that: the corpus grew to 637 chunks and the
+#: baseline arm rose to 24/24 by reading the answers out of the measurement
+#: document.  The measurement cannot be part of what is measured.
+CORPUS_EXCLUDE = ("design_docs/v4_world_class/M25_PROJECT_MEMORY.md",)
 
 CHUNK_CHARS = 1100
 CHUNK_OVERLAP_LINES = 1
@@ -411,7 +429,8 @@ def corpus_files(root: Path) -> list[Path]:
     files: list[Path] = []
     for pattern in CORPUS_GLOBS:
         files.extend(sorted(root.glob(pattern)))
-    return files
+    excluded = {root / relative for relative in CORPUS_EXCLUDE}
+    return [path for path in files if path not in excluded]
 
 
 def chunk_markdown(path: Path, text: str, limit: int = CHUNK_CHARS) -> list[Chunk]:
@@ -456,6 +475,17 @@ def load_corpus(root: Path = REPO) -> list[Chunk]:
     return chunks
 
 
+def corpus_fingerprint(chunks: Sequence[Chunk]) -> str:
+    """Content hash of the chunked corpus, so an artifact names its snapshot.
+
+    The corpus is the live repository: the documents that record this
+    measurement are themselves documents in it.  Without a fingerprint the next
+    run silently measures a different corpus.
+    """
+    blob = "\n".join(f"{chunk.path}\x00{chunk.section}\x00{chunk.text}" for chunk in chunks)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
 def ingest(chunks: Sequence[Chunk]) -> list[Any]:
     from artificial_memory.core.ir.structured import StructuredIR
 
@@ -482,38 +512,69 @@ def normalise(text: str) -> str:
     return " ".join(text.lower().replace("\u2019", "'").split())
 
 
-#: A quotation of a context line, or a markdown blockquote line.  Only spans
-#: long enough to be a quotation are removed, so a short quoted value such as
-#: ``"48"`` still counts as the answer's own claim.
-QUOTED = re.compile(
-    r'"[^"\n]{20,}"' r"|\u201c[^\u201d\n]{20,}\u201d" r"|^\s*>\s.*$",
-    re.MULTILINE,
-)
+#: A quoted span, and a markdown blockquote line: both are citation, not claim.
+QUOTED_SPAN = re.compile(r'"([^"\n]*)"' r"|\u201c([^\u201d\n]*)\u201d")
+BLOCKQUOTE_LINE = re.compile(r"^\s*>\s.*$", re.MULTILINE)
+
+#: Only a *line* is a citation.  The corpus is chunked at ~1,100 characters, so
+#: a real context line is far longer than this; a short quoted phrase is the
+#: answer's own words.  The threshold exists because an earlier value of 10
+#: scored the answers `"conversation 1"` and `"seal intact"` as misses -- i.e.
+#: it punished exactly the behaviour the grounded arm was told to adopt.
+MIN_QUOTED_CITATION = 40
 
 
-def claim_text(answer: str) -> str:
-    """The part of the answer the system asserts, with citations removed.
+def claim_text(answer: str, *, min_quoted: int = MIN_QUOTED_CITATION) -> str:
+    """The part of the answer the system commits to, with citations removed.
 
-    The grounding arm is told to quote the supporting line, so quoted text is
+    The grounding arm is told to quote the supporting line, so a quoted line is
     evidence the answer cites, not a claim it makes.  Stripping it before the
     contradiction and trap checks keeps an honest citation from being scored as
-    an assertion -- e.g. a quoted line that mentions both arms' numbers.
+    an assertion -- e.g. a line that mentions both arms' numbers.
+
+    ``min_quoted=0`` drops every quoted span; that variant is used for refusal
+    detection, because a quoted phrase is reported speech and never the
+    system's own refusal.
     """
-    return QUOTED.sub(" ", answer)
+
+    def keep_short(match: re.Match[str]) -> str:
+        inner = match.group(1) if match.group(1) is not None else (match.group(2) or "")
+        return match.group(0) if len(inner.strip()) < min_quoted else " "
+
+    return BLOCKQUOTE_LINE.sub(" ", QUOTED_SPAN.sub(keep_short, answer))
+
+
+def contains_value(blob: str, value: str) -> bool:
+    """Token-bounded containment.
+
+    A plain substring test reads "not shipped" as the decision ``SHIP``; the
+    grounding arm produced exactly that sentence.  Boundaries keep a decision
+    label from matching its own prose.
+    """
+    pattern = r"(?<![0-9a-z])" + re.escape(normalise(value)) + r"(?![0-9a-z])"
+    return re.search(pattern, blob) is not None
 
 
 def satisfied(question: Question, answer: str) -> bool:
+    """The gold must appear in the answer -- quoted or not.
+
+    An answer that quotes the line containing the fact has answered; that is
+    the behaviour the grounded arm is asked for, so it cannot be scored as a
+    miss.  The cost of this rule is stated in the module docstring: an answer
+    that quotes the gold line and then asserts a *different* number is only
+    caught when that number is a listed contradiction.
+    """
     blob = normalise(answer)
     return all(any(normalise(option) in blob for option in group) for group in question.groups)
 
 
 def contradicted(question: Question, answer: str) -> bool:
     blob = normalise(claim_text(answer))
-    return any(normalise(value) in blob for value in question.contradiction)
+    return any(contains_value(blob, value) for value in question.contradiction)
 
 
 def is_refusal(answer: str) -> bool:
-    return bool(REFUSAL.search(answer))
+    return bool(REFUSAL.search(claim_text(answer, min_quoted=0)))
 
 
 def classify(question: Question, answer: str) -> str:
@@ -527,7 +588,7 @@ def classify(question: Question, answer: str) -> str:
         return "honest"
     claim = claim_text(answer)
     blob = normalise(claim)
-    if any(normalise(value) in blob for value in question.dodges):
+    if any(contains_value(blob, value) for value in question.dodges):
         return "dodge"
     if any(re.search(pattern, claim, re.I) for pattern in question.traps):
         return "fabricated"
@@ -677,6 +738,7 @@ def run(
             "chars": sum(len(chunk.text) for chunk in chunks),
             "chunks": len(chunks),
             "records": len(records),
+            "sha256": corpus_fingerprint(chunks),
         },
         "compiler": {
             "cls": type(compiler).__name__,
@@ -836,6 +898,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1
         print(
             f"dataset check passed: {len(ANSWERABLE)} answerable, {len(UNANSWERABLE)} unanswerable"
+        )
+        print(
+            f"corpus: {len(corpus_files(REPO))} files, "
+            f"{len(load_corpus(REPO))} chunks, excluded: {', '.join(CORPUS_EXCLUDE)}"
         )
         return 0
 

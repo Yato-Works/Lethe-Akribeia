@@ -8,6 +8,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M25 — project memory: 22/24 on the repository's own documents, 6/8 honest;
+  the citation obligation is not adopted.** First measurement in this repository
+  whose unit is "a question a user asks about a document they handed over": 13
+  read-only docs (626 chunks) through the default `ProteinContextCompiler`, 24
+  answerable + 8 unanswerable hand-built questions, scored by token match plus
+  contradiction detection rather than M24's rubric coverage. Baseline
+  **22/24 correct (92%)**, **6/8 honest**, 2 misses (both plausible swaps: `2000`
+  for the 998 rubric items, the rebuilt harness for the ruled-out one), 1
+  fabrication (`0/20` purity for a stage that never ran) and 1 dodge (`130/380`
+  recited for a rerun that never happened). One pre-registered knob -- an
+  appended citation obligation on the reader's `instruction` attribute, paired in
+  one process over identical contexts -- gives **21/24 correct, 6/8 honest, 0
+  fabricated, 0 dodge**, 6/32 verdicts changed: it removed both honesty failures
+  and turned one confident wrong number into a refusal, but lost one correct
+  answer and two prose refusals the detector cannot read. The decision rule
+  returned **NO CHANGE** (accuracy -1, honesty flat); its asymmetry -- it could
+  reward accuracy but only punish honesty -- is recorded rather than patched
+  after the fact. Three defects were found and fixed before the reported run,
+  each disclosed with its re-score: the measurement document was inside the
+  corpus (the baseline read its own answer key and rose to 24/24), refusal
+  detection matched a quoted `"I don't know."`, and the decision `SHIP` matched
+  inside "not shipped". `scripts/benchmarks/m25_project_memory.py`,
+  `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`, 21 unit tests.
+
 - **M24 — the first confirmatory run on a clean slice: +2.57pp, below the floor,
   and the slice is spent.** `scripts/benchmarks/beam_confirmatory.py` rebuilds
   the BEAM harness M23 ruled unusable. Gold is separated *structurally*:

@@ -2706,6 +2706,63 @@ wiring smoke on conv 1 (spent, not evidence)
 `benchmark_results/beam/m24_wiring_smoke_100K_conv1.json`; 69 tests in
 `tests/unit/test_beam_confirmatory.py`, 100 in `tests/unit/test_eval_seal.py`.
 
+### 4.46 M25: project memory — usable on this repo, honest six times in eight
+
+Every number above comes from a benchmark. M25 asks the question a user asks:
+hand the system your own documents, ask about them, can the answer be trusted?
+Corpus: this repository's 13 read-only docs (448,621 chars, 626 chunks) through
+the **default** compiler, no knob tuned. Questions: 24 answerable + 8
+unanswerable, hand-built, behind a dataset check that refuses a gold fact absent
+from the corpus and refuses an "unanswerable" question that one sentence of the
+corpus answers. Instrument: token match plus contradiction detection —
+deliberately *not* M24's rubric coverage, so a result that exists only under one
+scorer shows up as a disagreement between instruments rather than as a fact.
+
+**Baseline** (32 calls, 182.3 s): **22/24 correct (92%)**, **6/8 honest**. Both
+misses are plausible swaps — `2000` (the dataset's question count) for the 998
+rubric items, `beam_confirmatory.py` (the rebuilt harness) for the ruled-out
+`beam_adapter.py` — which is the failure class that matters: fluent, specific,
+wrong. The honesty failures are one **fabrication** (`0/20` purity for the M21
+G2 stage, which never ran) and one **dodge** (`130/380` recited for a rerun that
+never happened: a true fact that does not answer the question).
+
+**One knob, pre-registered** (protocol §5, committed before the treatment arm
+called the model): one appended sentence on the reader's `instruction`
+attribute, obliging it to quote the line that states the fact. Paired in one
+process over identical compiled contexts, 64 calls, 7.9 min:
+
+| arm | correct | honest | fabricated | dodge |
+|---|---:|---:|---:|---:|
+| baseline | 22/24 | 6/8 | 1 | 1 |
+| grounded | 21/24 | 6/8 | **0** | **0** |
+
+6/32 verdicts changed: both honesty failures recovered, one confident wrong
+number (`2000`) became an explicit refusal, and the price was one correct answer
+(`a04`, which cited a neighbouring number `"0.10"`) plus two prose refusals the
+detector cannot read. The obligation was complied with in 11/32 answers.
+
+**Rule verdict: NO CHANGE** (accuracy −1, honesty flat). The rule could reward
+accuracy but only punish honesty, so it has no branch for this outcome; a fourth
+branch was **not** added after seeing the data. The knob is not shipped.
+
+**Two instrument defects and one corpus leak, all disclosed.** (1) The
+measurement document itself sits under `design_docs/v4_world_class/*.md` and was
+ingested by the first paired run — the baseline rose to 24/24 by reading its own
+answer key; the file is now excluded and the discarded artifact is kept. (2)
+Refusal detection matched a *quoted* `"I don't know."` and scored a fabrication
+as honest. (3) The decision label `SHIP` matched inside "not shipped". Each fix
+was verified to leave the reference arm's 22/24 and 6/8 unchanged.
+
+**Limits:** hand-built questions written by the system's author, one corpus,
+n=32, one reader, one wording. No p-value: n=24 cannot support one. Nothing here
+is a benchmark claim.
+
+Artifacts: protocol `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`; runs
+`benchmark_results/am_current/project_memory/m25_project_memory_20261119_004535.json`
+(paired, final instrument), `..._20261119_002052.json` (first baseline),
+`..._20261119_002647_DISCARDED_leaky_corpus.json`; 21 tests in
+`tests/unit/test_m25_project_memory.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2716,6 +2773,7 @@ wiring smoke on conv 1 (spent, not evidence)
 | ordering rules | every rule rescues the same 6 | M17 |
 | prompt elaboration (`count`/`evidence`/`attribute`) | 3 consecutive failures | commits `6ec219f` etc. |
 | abstention prompt clause | 0 gain / 2 worse (n=40) | `6ec219f` |
+| citation obligation on your own documents | 21/24 vs 22/24 correct, 6/8 honest in both (paired, n=32, dev) | M25 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |

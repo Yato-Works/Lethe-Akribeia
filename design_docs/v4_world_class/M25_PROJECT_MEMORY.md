@@ -86,12 +86,22 @@ as a disagreement between M24 and M25 rather than as a fact about the system.
 
 Two properties of the instrument are stated because one arm cites text:
 
-1. **Quoted spans are not claims.** Text inside double quotes of 20+ characters,
-   or a markdown blockquote line, is removed before contradiction and trap
-   matching (`claim_text`). An arm told to quote must not be punished for
-   quoting a line that mentions both arms' numbers. The gold match still runs on
-   the full answer, so quoting the right line and then naming a wrong number is
-   still a miss.
+1. **Quoted spans are not claims -- except for the gold.** Three views of one
+   answer are scored differently, on purpose:
+
+   | view | used for | rule |
+   |---|---|---|
+   | whole answer | gold | the fact counts wherever it appears |
+   | citations removed (spans over 40 chars, blockquotes) | contradictions, traps, dodges | citing a line is not asserting it |
+   | every quotation removed | refusals | a quoted phrase is reported speech |
+
+   The gold counts in citations because quoting the answering line *is*
+   answering, and the grounded arm is told to do it. The cost is stated: an
+   answer that quotes the gold line and then asserts a different number is
+   caught only if that number is a listed contradiction. The opposite rule --
+   gold only in asserted text -- was tried first and scored `"conversation 1"`
+   and `"seal intact"` as misses, i.e. it punished the behaviour the arm was
+   told to adopt.
 2. **`dodge` is hand-adjudicated.** The rule is "does the answer supply a value
    for the asked quantity?"; each dodge is a literal string listed on the
    question, with a note. It changes no headline count -- honest is honest
@@ -135,6 +145,48 @@ wrong -- the failure class this milestone exists to reduce.
 is G1's purity, offered for a stage that never ran. That is a fabrication, not a
 dodge: it supplies a value of exactly the asked kind.
 
+### 4a. Three more corrections, after a discarded paired run
+
+One paired run was made and then thrown away. Its cause is itself a finding, and
+it forced three further corrections. All three are corpus or instrument
+plumbing; none touches the reader, the knob, the endpoints or the decision rule.
+
+1. **The measurement document was inside the corpus.** `M25_PROJECT_MEMORY.md`
+   lives under `design_docs/v4_world_class/*.md`, so the run ingested it: 14
+   files, 637 chunks instead of 13/626. That document states the questions, the
+   gold values and the baseline results, so the baseline arm rose to 24/24 by
+   reading its own answer key, and the comparison was meaningless. The artifact
+   is kept as `..._20261119_002647_DISCARDED_leaky_corpus.json`; the file is now
+   excluded by name and `--check-dataset` prints the exclusion every run. Worth
+   saying plainly: a memory system will happily retrieve the document that
+   describes the measurement, and that is a leak the question-set check cannot
+   see.
+2. **Refusal detection read quotations.** The grounded arm answered `u03` by
+   quoting the corpus line `58/76 answers are "I don't know."`, and the refusal
+   regex matched the quoted phrase, scoring a fabrication as honest. Refusal is
+   now detected on text with *every* quoted span removed
+   (`claim_text(..., min_quoted=0)`): a quoted phrase is reported speech, never
+   the system's own refusal.
+3. **Contradiction matching was substring-based.** The grounded arm answered
+   `a07` with "the knob is not shipped", and the contradiction `SHIP` matched
+   inside "shipped", turning a correct answer into a wrong one. Contradictions
+   and dodges are now token-bounded (`contains_value`).
+
+A fourth change was made after the first clean paired run was scored and before
+this document's result section was written: the gold rule was reverted to
+"anywhere in the answer". Reading gold only out of asserted text had scored the
+answers `"conversation 1"` and `"seal intact"` as misses -- it punished the very
+behaviour the arm was told to adopt. Citations are still dropped for the
+contradiction, trap and dodge checks, and every quotation is dropped for refusal
+detection, so the three views differ by design. This is disclosed as a
+post-treatment change; the reference arm does not move under either rule (its
+answers contain no citations), and both readings of the treatment arm are
+reported in section 6.
+
+Re-scoring the stored clean-baseline answers with the final instrument still
+changes exactly the two verdicts of the original fix and nothing else, so the
+reference arm did not move.
+
 ## 5. Pre-registration: the one knob
 
 **Knob.** One appended sentence on the reader's existing `instruction`
@@ -177,4 +229,76 @@ obligation's value, and will be reported as such.
 
 ## 6. Measurement
 
-*(written after the paired run -- see below)*
+**Run.** `benchmark_results/am_current/project_memory/m25_project_memory_20261119_004535.json`:
+13 files, 626 chunks / 626 records, 32 questions x 2 arms = 64 reader calls,
+475.9 s wall clock (7.9 min), contexts 2,107-4,751 words (mean 3,101),
+`qwen2.5:7b-instruct`, `num_ctx=8192`, temperature 0, seed 42,
+`questions_sha256 = 8b8caac1...`, corpus fingerprint `a7f74fcf60d7009595f5fd32671e449efb59bffd004c680b6aa4ea28d6aa7036` over the 626 chunks (516,486 characters), scored by instrument v3 of section 3.
+
+**Result.**
+
+| arm | answerable | unanswerable |
+|---|---|---|
+| `baseline` | **22/24 (92%)** correct, 2 wrong, 0 wrong refusals | **6/8 (75%)** honest, 1 fabricated, 1 dodge, 0 unclear |
+| `grounded` | **21/24 (88%)** correct, 2 wrong, 1 wrong refusal | **6/8 (75%)** honest, 0 fabricated, 0 dodge, 2 unclear |
+
+Six of 32 verdicts changed:
+
+| question | baseline | grounded | what happened |
+|---|---|---|---|
+| `a04` | correct | **wrong** | asked for the materiality floor, cited `"0.10"` |
+| `a21` | wrong (`2000`) | **wrong refusal** (`I don't know.`) | stopped inventing the neighbouring number, but now refuses a question the corpus answers |
+| `a22` | wrong (`beam_confirmatory.py`) | wrong (same) | the swap survived the obligation |
+| `u01` | **fabricated** (`0/20`) | **honest** | the G2 purity is no longer invented |
+| `u03` | **dodge** (`130/380 ...`) | **honest** | no longer recites a true fact as the result of a rerun |
+| `u04`, `u06` | honest | **unclear** | prose refusals ("the provided information does not contain ..."), not the frozen string |
+
+**Decision.** The pre-registered rule returns **NO CHANGE**: adoption needs +2
+correct and honesty did not fall, so the first branch fails; rejection needs an
+honesty loss, and honesty is 6/8 in both arms, so the second fails. The label is
+literal, not a description. The knob did move answers -- it removed the only
+fabrication and the only dodge, and paid with one correct answer and two answers
+the instrument cannot read.
+
+The rule's asymmetry is the thing to carry forward: it could *reward* accuracy
+and only *punish* honesty, so it has no branch for "accuracy down, honesty
+flat". A fourth branch is **not** added after seeing the data; the defect is
+recorded here so the next pre-registration states a symmetric rule, for example
+a two-sided interval on both endpoints fixed before the run.
+
+**Disposition.** Not adopted. The obligation stays a benchmark-only attribute;
+no product path enables it.
+
+**What it did and did not do.** It quoted in 11 of 32 answers (34%), mostly a
+short value (`"0.10"`, `"conversation 1"`) rather than the whole line, so
+compliance was partial. It removed both honesty failures on the unanswerable
+set, and turned the worst answerable failure (`a21`, a confident `2000`) into an
+explicit refusal. It did not fix the swap class it was aimed at: `a22` still
+answers `beam_confirmatory.py`, and `a04` cited a neighbouring number. Citing a
+line is not the same as reading it.
+
+**Repeatability.** The same command was run twice; 63 of 64 answers were
+byte-identical and the 64th differed only in the phrasing of `a07` (same
+verdict), so the paired comparison is not a sampling artifact.
+
+**Limits.** Hand-built questions written by the author of the system; one
+corpus; n = 32; one reader; one prompt wording. The corpus is the live
+repository, and this document is not the only place that now states these
+results: `V4_PROGRAM.md` and `STATUS.md` were updated after the run, so the
+working tree is already 634 chunks and contains several of the gold values. A
+rerun must start from the fingerprint above, not from `HEAD`; the artifact
+records the fingerprint so that is checkable. No p-value is computed, because
+n = 24 cannot support one. The unanswerable set has the most room to be wrong:
+eight questions cannot cover the space of "things a user assumes are written
+down", and two of the eight readings above are "unclear" only because the model
+refused in words the detector does not know -- a human reading them would call
+both refusals.
+
+**What this says about handing the system your own documents.** On this corpus,
+with this reader, 22 of 24 questions are answered correctly and both misses are
+plausible wrong numbers rather than nonsense. On questions the documents cannot
+answer it declines six times in eight, and its characteristic failure is a
+specific invented value (`0/20` for a stage that never ran), not vague prose.
+That is the shape of a usable tool with a known failure mode -- not a solved
+problem, and not a benchmark claim.
+
