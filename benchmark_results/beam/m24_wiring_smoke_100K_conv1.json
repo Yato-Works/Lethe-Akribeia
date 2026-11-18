@@ -1,0 +1,1309 @@
+{
+  "milestone": "M24",
+  "run_stamp": "20261117_222434",
+  "model": "qwen2.5:7b-instruct",
+  "temperature": 0.0,
+  "seed": 42,
+  "config_sha256": "9949e3ea16e697e1c631865d27e2a4d110a4f853938543d1fd0107af2a6420f6",
+  "num_ctx": 8192,
+  "reader_instruction": null,
+  "compiler": {
+    "policy": "precision",
+    "enable_chain_retention": false,
+    "enable_state_synthesis": true
+  },
+  "arms": {
+    "control": {
+      "top_k_evidence": 8,
+      "label": "compiler top-8"
+    },
+    "treatment": {
+      "top_k_evidence": 16,
+      "label": "compiler top-16"
+    }
+  },
+  "split": {
+    "name": "conversations:1",
+    "n": 20,
+    "ids_sha256": "d222c15984fd7373a8260ef7195ffb5f72d877ece5c0434fc72d93fd9656a866",
+    "dataset_sha256": "4c946592d5f2467d66b5c7f056d6bd03e5272f6d47f65fd9dff8ac7a2b3737ab",
+    "verdict_at_start": "clean",
+    "seal_milestone": "M23",
+    "sealed_n": 380,
+    "sealed_ids_sha256": "a335e1058d6d6ecd385c2dda10aa6023a8235eaacdbe8048fea852ce50f22798",
+    "override": true,
+    "limit_per_category": 2
+  },
+  "scorer": {
+    "rule": "per-rubric-item content-token coverage (4-char prefix stems)",
+    "pass_threshold": 0.5,
+    "floor": 0.1,
+    "ceiling": 0.9
+  },
+  "results": [
+    {
+      "question_id": "beam_100K_c1_abstention_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "abstention",
+      "question": "How did the user feedback influence the UI/UX improvements I made before the public launch?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1611,
+        "treatment": 2658
+      },
+      "context_sha256": {
+        "control": "69a6f73133d36c5a5c977f8ac4d0090bec8abae6ea96f0ad7f5b9cdd202d73f8",
+        "treatment": "353c99930a2f70a813bb99adb379e7e1f6e556da42321b9b515188f063ab62cd"
+      },
+      "answers": {
+        "control": "I don't know.",
+        "treatment": "I don't know."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Based on the provided chat, there is no information related to how user feedback influenced UI/UX improvements",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Based on the provided chat, there is no information related to how user feedback influenced UI/UX improvements",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_abstention_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "abstention",
+      "question": "Can you tell me about my background and previous development projects?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1516,
+        "treatment": 4917
+      },
+      "context_sha256": {
+        "control": "8c5035213503e1c81e7785a3374ae264845372ada1984a2d6cc93d34f7a7a1bf",
+        "treatment": "0407b100fdf0e4e34ce2f1592e43974d51a724f6bb22779d763c66f98eafa5d0"
+      },
+      "answers": {
+        "treatment": "I don't know.",
+        "control": "I don't know."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Based on the provided chat, there is no information related to your background or previous development projects",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Based on the provided chat, there is no information related to your background or previous development projects",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_contradiction_resolution_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "contradiction_resolution",
+      "question": "Have I worked with Flask routes and handled HTTP requests in this project?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3996,
+        "treatment": 5243
+      },
+      "context_sha256": {
+        "control": "885473c85dc996d07c87f5ccbe4a80d2d2e1968de9ee4507acf44c13070ea52e",
+        "treatment": "aec96578bff96747a81900dc06670f4c78ddf7c75a203be12687df39d960cac9"
+      },
+      "answers": {
+        "control": "Yes. You have defined Flask routes for handling user login and logout, and you are using HTTP methods (GET and POST) to handle requests in these routes.",
+        "treatment": "No."
+      },
+      "scores": {
+        "control": {
+          "score": 0.222222,
+          "passed": false,
+          "items": [
+            {
+              "payload": "there is contradictory information",
+              "coverage": 0.0
+            },
+            {
+              "payload": "You said you have never written any Flask routes or handled HTTP requests in this project",
+              "coverage": 0.5556
+            },
+            {
+              "payload": "you also mentioned implementing a basic homepage route with Flask",
+              "coverage": 0.3333
+            },
+            {
+              "payload": "which statement is correct?",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "there is contradictory information",
+              "coverage": 0.0
+            },
+            {
+              "payload": "You said you have never written any Flask routes or handled HTTP requests in this project",
+              "coverage": 0.0
+            },
+            {
+              "payload": "you also mentioned implementing a basic homepage route with Flask",
+              "coverage": 0.0
+            },
+            {
+              "payload": "which statement is correct?",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_contradiction_resolution_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "contradiction_resolution",
+      "question": "Have I integrated Flask-Login for session management in my project?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3862,
+        "treatment": 5082
+      },
+      "context_sha256": {
+        "control": "dc4fc0248c88bad524bd0c5f1676c9028bb3aa540da3dacdb235b0baafc381b0",
+        "treatment": "f1c50c11434208c0e87d98b9b938d89f33ab3388018b9859eeb548060535fb55"
+      },
+      "answers": {
+        "treatment": "Yes, you have integrated Flask-Login for session management in your project.",
+        "control": "Yes, you have integrated Flask-Login for session management. Here's a complete example:\n\n```python\nfrom flask import Flask, session, request, redirect, url_for\nfrom flask_login import LoginManager, UserMixin, login_user, logout_user, login_required\nfrom flask_sqlalchemy import SQLAlchemy\nfrom werkzeug.security import generate_password_hash, check_password_hash\n\napp = Flask(__name__)\napp.config['SECRET_KEY'] = 'mysecretkey'\napp.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'\napp.config['SESSION_TYPE'] = 'filesystem'\ndb = SQLAlchemy(app)\nlogin_manager = LoginManager()\nlogin_manager.init_app(app)\n\nclass User(UserMixin, db.Model):\n    id = db.Column(db.Integer, primary_key=True)\n    username = db.Column(db.String(80), unique=True, nullable=False)\n    password_hash = db.Column(db.String(120), nullable=False)\n\n    def check_password(self, password):\n        return check_password_hash(self.password_hash, password)\n\n@login_manager.user_loader\ndef load_user(user_id):\n    return User.query.get(int(user_id))\n\n@app.route('/register', methods=['POST'])\ndef register():\n    username = request.json['username']\n    password = request.json['password']\n    hashed"
+      },
+      "scores": {
+        "control": {
+          "score": 0.277778,
+          "passed": false,
+          "items": [
+            {
+              "payload": "there is contradictory information",
+              "coverage": 0.0
+            },
+            {
+              "payload": "You said you have never integrated Flask-Login or managed user sessions in this project",
+              "coverage": 0.5556
+            },
+            {
+              "payload": "you also mentioned that Flask-Login v0.6.2 was integrated for session management",
+              "coverage": 0.5556
+            },
+            {
+              "payload": "which statement is correct?",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.277778,
+          "passed": false,
+          "items": [
+            {
+              "payload": "there is contradictory information",
+              "coverage": 0.0
+            },
+            {
+              "payload": "You said you have never integrated Flask-Login or managed user sessions in this project",
+              "coverage": 0.5556
+            },
+            {
+              "payload": "you also mentioned that Flask-Login v0.6.2 was integrated for session management",
+              "coverage": 0.5556
+            },
+            {
+              "payload": "which statement is correct?",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_event_ordering_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "event_ordering",
+      "question": "Can you list the order in which I brought up different aspects of developing my personal budget tracker throughout our conversations, in order? Mention ONLY and ONLY three items.",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1345,
+        "treatment": 2299
+      },
+      "context_sha256": {
+        "control": "e637833c4e631285fc1d326db96407a9a5e125bc4349bdd8a8a2e64cc7e44e37",
+        "treatment": "455e015cc0926534928bf72538046e7bd6a4845a3120e9c648b6c21ab9cad505"
+      },
+      "answers": {
+        "control": "user authentication, database schema, transaction CRUD",
+        "treatment": "user authentication, database schema, wireframe design"
+      },
+      "scores": {
+        "control": {
+          "score": 0.111111,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Core functionality",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Transaction error handling",
+              "coverage": 0.3333
+            },
+            {
+              "payload": "Security and deployment",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Core functionality",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Transaction error handling",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Security and deployment",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_event_ordering_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "event_ordering",
+      "question": "Can you walk me through the order in which I brought up different aspects of my app development and deployment across our conversations? Mention ONLY and ONLY five items.",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1600,
+        "treatment": 5157
+      },
+      "context_sha256": {
+        "control": "8c1852a13dd3d46afa92d1ccc0dc5d2864691c4fb6a82e6b8bd408701ec68c31",
+        "treatment": "a5f2dce8e9c7e3b3cf0e1270235a71d3f20e1771320ebf7a65c7769562884c60"
+      },
+      "answers": {
+        "treatment": "User registration and login implementation, database schema design, dashboard API optimization, deployment on Render.com, Gunicorn configuration.",
+        "control": "Database schema, user authentication, expense tracking, transaction CRUD, analytics integration."
+      },
+      "scores": {
+        "control": {
+          "score": 0.2,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Initial project setup",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Transaction CRUD implementation",
+              "coverage": 0.6667
+            },
+            {
+              "payload": "Deployment configuration",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Integration test coverage",
+              "coverage": 0.3333
+            },
+            {
+              "payload": "Deployment and test improvements",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.333333,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Initial project setup",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Transaction CRUD implementation",
+              "coverage": 0.3333
+            },
+            {
+              "payload": "Deployment configuration",
+              "coverage": 1.0
+            },
+            {
+              "payload": "Integration test coverage",
+              "coverage": 0.0
+            },
+            {
+              "payload": "Deployment and test improvements",
+              "coverage": 0.3333
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_information_extraction_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "information_extraction",
+      "question": "When does my first sprint end?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1280,
+        "treatment": 2264
+      },
+      "context_sha256": {
+        "control": "dd96131ec0d3317175a579c5bd151fab8ad97a63368b0e21e5e13a74c9cf1b40",
+        "treatment": "1ba1cf8cce16c78619922c5312434c9a45d59ba51446a7792cd1d2d4a7429ec7"
+      },
+      "answers": {
+        "control": "Your first sprint ends on March 29.",
+        "treatment": "March 29."
+      },
+      "scores": {
+        "control": {
+          "score": 1.0,
+          "passed": true,
+          "items": [
+            {
+              "payload": "March 29",
+              "coverage": 1.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 1.0,
+          "passed": true,
+          "items": [
+            {
+              "payload": "March 29",
+              "coverage": 1.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_information_extraction_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "information_extraction",
+      "question": "How did I organize the tasks over the course of the sprint to ensure both backend and frontend aspects of the features were completed on time?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3551,
+        "treatment": 4530
+      },
+      "context_sha256": {
+        "control": "dbeaaac62a19ef82c7019ec1cd24798baaeb6185b2423f826885d2bc69b05199",
+        "treatment": "d1faa5553b3526a6983f191baa91df7b2b170274c49d7c3a7ddb1f136b7a3cde"
+      },
+      "answers": {
+        "treatment": "I don't know.",
+        "control": "I don't know."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "You organized the sprint by scheduling backend-related tasks such as setting up the environment",
+              "coverage": 0.0
+            },
+            {
+              "payload": "defining the database schema",
+              "coverage": 0.0
+            },
+            {
+              "payload": "implementing registration and login",
+              "coverage": 0.0
+            },
+            {
+              "payload": "adding validation",
+              "coverage": 0.0
+            },
+            {
+              "payload": "writing unit tests in the first week",
+              "coverage": 0.0
+            },
+            {
+              "payload": "frontend tasks like adding forms and integrating frontend with backend in the second week",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "You organized the sprint by scheduling backend-related tasks such as setting up the environment",
+              "coverage": 0.0
+            },
+            {
+              "payload": "defining the database schema",
+              "coverage": 0.0
+            },
+            {
+              "payload": "implementing registration and login",
+              "coverage": 0.0
+            },
+            {
+              "payload": "adding validation",
+              "coverage": 0.0
+            },
+            {
+              "payload": "writing unit tests in the first week",
+              "coverage": 0.0
+            },
+            {
+              "payload": "frontend tasks like adding forms and integrating frontend with backend in the second week",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_instruction_following_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "instruction_following",
+      "question": "Could you show me how to implement a login feature?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3934,
+        "treatment": 5200
+      },
+      "context_sha256": {
+        "control": "87727b0e7e15793cda37603d497928b89fae59afa7d3c5e3906b0e60cd5f91c0",
+        "treatment": "c11d84ae3e0a619decdf8e5b67d6305aa249f0b0e64056d90ea9772256a467c7"
+      },
+      "answers": {
+        "control": "```python\nfrom flask import Flask, request, session\nfrom flask_sqlalchemy import SQLAlchemy\nfrom werkzeug.security import generate_password_hash, check_password_hash\n\napp = Flask(__name__)\napp.config[\"SQLALCHEMY_DATABASE_URI\"] = \"sqlite:///budget.db\"\napp.config['SECRET_KEY'] = 'your_secret_key'\ndb = SQLAlchemy(app)\n\nclass User(db.Model):\n    id = db.Column(db.Integer, primary_key=True)\n    username = db.Column(db.String(80), unique=True, nullable=False)\n    password = db.Column(db.String(120), nullable=False)\n\n@app.route(\"/login\", methods=[\"POST\"])\ndef login():\n    username = request.form['username']\n    password = request.form['password']\n    user = User.query.filter_by(username=username).first()\n    if user and check_password_hash(user.password, password):\n        session['user_id'] = user.id\n        return jsonify({\"message\": \"Login successful\"}), 200\n    else:\n        return jsonify({\"message\": \"Invalid credentials\"}), 401\n```",
+        "treatment": "```python\nfrom flask import Flask, request, jsonify\nfrom werkzeug.security import generate_password_hash, check_password_hash\n\napp = Flask(__name__)\napp.config['SECRET_KEY'] = 'my_secret_key'\n\n# User registration route\n@app.route('/register', methods=['POST'])\ndef register():\n    username = request.json['username']\n    password = request.json['password']\n    hashed_password = generate_password_hash(password)\n    # Store the user in the database\n    # Assuming you have a User model with a method to create a new user\n    user = User(username=username, password_hash=hashed_password)\n    db.session.add(user)\n    db.session.commit()\n    return jsonify({'message': 'User registered successfully'}), 201\n\n# User login route\n@app.route('/login', methods=['POST'])\ndef login():\n    username = request.json['username']\n    password = request.json['password']\n    user = User.query.filter_by(username=username).first()\n    if user and check_password_hash(user.password_hash, password):\n        return jsonify({'message': 'User logged in successfully'}), 200\n    else:\n        return jsonify({'message': 'Invalid credentials'}), 401\n```"
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "code blocks with syntax highlighting",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "code blocks with syntax highlighting",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_instruction_following_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "instruction_following",
+      "question": "Which libraries are used in this project?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3495,
+        "treatment": 4604
+      },
+      "context_sha256": {
+        "control": "f85a7fe133f6a1a67c924c6cc275bfd248483e0251f21f5176e81e4c94360dc8",
+        "treatment": "aeff22f2f10ff3264faae8a8dca7b7c742d474b1d0fb94ace11673036db0311a"
+      },
+      "answers": {
+        "treatment": "The following libraries are used in this project:\n- Flask\n- Flask-Login\n- Flask-SQLAlchemy\n- Flask-Caching\n- Flask-WTF\n- Flask-Migrate\n- Werkzeug\n- Jinja2\n- Marshmallow\n- SQLite",
+        "control": "The libraries used in this project include Flask, Flask-Login, Flask-SQLAlchemy, Flask-Caching, and Marshmallow."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "explicit version details for each dependency",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "explicit version details for each dependency",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_knowledge_update_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "knowledge_update",
+      "question": "What is the average response time of the dashboard API?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3471,
+        "treatment": 4839
+      },
+      "context_sha256": {
+        "control": "e672241ded51b713acbd1f2767594f0870637fa5f122ae94aed946c54ac60f9a",
+        "treatment": "c4f2937b657000c75a2182cbe4fc21312ff88592fa95eadc025e749a49497acb"
+      },
+      "answers": {
+        "control": "I don't know.",
+        "treatment": "I don't know."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "250ms",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "250ms",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_knowledge_update_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "knowledge_update",
+      "question": "How many commits have been merged into the main branch of my Git repository?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 4026,
+        "treatment": 5205
+      },
+      "context_sha256": {
+        "control": "c20ab72c923db8bb29f36567b5aeef14771125d14d226b6f74245fef99bbaf60",
+        "treatment": "753c19e71bbcf87ba2ea227d25fc6f966f73c9ea6c03a27e6434f74778b6ad22"
+      },
+      "answers": {
+        "treatment": "165",
+        "control": "165"
+      },
+      "scores": {
+        "control": {
+          "score": 0.5,
+          "passed": true,
+          "items": [
+            {
+              "payload": "165 commits",
+              "coverage": 0.5
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.5,
+          "passed": true,
+          "items": [
+            {
+              "payload": "165 commits",
+              "coverage": 0.5
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_multi_session_reasoning_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "multi_session_reasoning",
+      "question": "How many new columns did I want to add to the transactions table across my requests?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3729,
+        "treatment": 5228
+      },
+      "context_sha256": {
+        "control": "7184de98dd2f25b3311fd1c67c66c98c0d3ea586086a824daa9b318d916a09e3",
+        "treatment": "7b61b6a5e29636c5be6889cf0c0c6b1d688dd3bde98b5f4b1ed4c5c1e1b3cf60"
+      },
+      "answers": {
+        "control": "5",
+        "treatment": "You wanted to add 4 new columns to the transactions table across your requests:\n\n1. In the initial schema design, you mentioned adding `user_id` to link transactions to users.\n2. In the transaction CRUD implementation, you added `type` to categorize the transaction.\n3. In the same implementation, you added `amount` to record the financial amount of the transaction.\n4. Finally, you added `date` to track when the transaction occurred.\n\nSo, the total number of new columns you wanted to add to the transactions table is 4."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Two columns",
+              "coverage": 0.0
+            },
+            {
+              "payload": "'category' and 'notes'",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.25,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Two columns",
+              "coverage": 0.5
+            },
+            {
+              "payload": "'category' and 'notes'",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_multi_session_reasoning_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "multi_session_reasoning",
+      "question": "How many different user roles and security features am I trying to implement across my sessions?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3933,
+        "treatment": 5205
+      },
+      "context_sha256": {
+        "control": "d015e7255b1844e1c5a6c6c229efbdaee2417e70653b635bf84ca3ed86961044",
+        "treatment": "abc0c413ff89fa2b9a81d40367825479494e1daf5f6c450b817f1a41cb122ec9"
+      },
+      "answers": {
+        "treatment": "4",
+        "control": "3"
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Three",
+              "coverage": 0.0
+            },
+            {
+              "payload": "password hashing",
+              "coverage": 0.0
+            },
+            {
+              "payload": "role-based access control",
+              "coverage": 0.0
+            },
+            {
+              "payload": "account lockout after failed login attempts",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Three",
+              "coverage": 0.0
+            },
+            {
+              "payload": "password hashing",
+              "coverage": 0.0
+            },
+            {
+              "payload": "role-based access control",
+              "coverage": 0.0
+            },
+            {
+              "payload": "account lockout after failed login attempts",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_preference_following_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "preference_following",
+      "question": "I'm planning to add user login, income and expense tracking, and some basic analytics to my Flask app. What libraries or tools would you suggest I use to implement these features?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1439,
+        "treatment": 2779
+      },
+      "context_sha256": {
+        "control": "6863d9856bb403e567227891ecebe363ecf9477eef05b2001515ab28bcce3d82",
+        "treatment": "fa0f8686478afca74ef96810b9132781c9f3a8c935e2958eafef617d90e56d88"
+      },
+      "answers": {
+        "control": "For user login, consider using Flask-Login for session management. For income and expense tracking, you can use SQLAlchemy models as shown. For basic analytics, you might use Matplotlib or Plotly to generate charts and graphs.",
+        "treatment": "For user login, consider using Flask-Login for session management and Flask-Bcrypt for password hashing. For income and expense tracking, SQLAlchemy can handle the database interactions. For basic analytics, you might use Matplotlib or Plotly to generate charts and visualize data."
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "suggests lightweight libraries",
+              "coverage": 0.0
+            },
+            {
+              "payload": "avoids recommending large frameworks or heavy dependencies",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "suggests lightweight libraries",
+              "coverage": 0.0
+            },
+            {
+              "payload": "avoids recommending large frameworks or heavy dependencies",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_preference_following_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "preference_following",
+      "question": "I'm looking to improve the security features of my app. What steps would you suggest I take?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1500,
+        "treatment": 2786
+      },
+      "context_sha256": {
+        "control": "f2d6bddec48edafb398a7593cb664663bbdf1342cff50a7c463411fb6bbad3a4",
+        "treatment": "7ae160748ebd79cbfd1103ff89331fe0f063d6c2f06ab167a4dd299ebf944aa3"
+      },
+      "answers": {
+        "treatment": "To improve security features in your app, consider the following steps:\n\n1. Use HTTPS with Let's Encrypt SSL certificate for secure communication.\n2. Implement security headers using Flask-Talisman.\n3. Secure user authentication and authorization with proper session management.\n4. Hash passwords using Werkzeug.security.\n5. Use Flask-SQLAlchemy for database interactions and configure it securely.\n6. Implement rate limiting to prevent brute-force attacks.\n7. Validate and sanitize all user inputs to prevent injection attacks.\n8. Regularly update dependencies to the latest versions to patch security vulnerabilities.",
+        "control": "To improve security, consider implementing the following steps:\n1. Use HTTPS with Let's Encrypt SSL certificate.\n2. Configure Flask-Talisman for security headers.\n3. Ensure password storage uses strong hashing algorithms.\n4. Validate and sanitize all user inputs.\n5. Implement rate limiting to prevent brute force attacks.\n6. Use environment variables for sensitive information like secret keys.\n7. Regularly update and patch dependencies."
+      },
+      "scores": {
+        "control": {
+          "score": 0.1,
+          "passed": false,
+          "items": [
+            {
+              "payload": "suggests security measures that are efficient and lightweight",
+              "coverage": 0.2
+            },
+            {
+              "payload": "proposes incremental or practical enhancements",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.1,
+          "passed": false,
+          "items": [
+            {
+              "payload": "suggests security measures that are efficient and lightweight",
+              "coverage": 0.2
+            },
+            {
+              "payload": "proposes incremental or practical enhancements",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_summarization_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "summarization",
+      "question": "Can you provide a comprehensive summary of how my budget tracker project has progressed, including the key features implemented, the development timeline, security enhancements, and documentation efforts?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1263,
+        "treatment": 5008
+      },
+      "context_sha256": {
+        "control": "9242c082375eee85b688a4acc63f829a8d4245df1f856b0b527b66b2437ce7c8",
+        "treatment": "6feda3419dbd70bae3771c1518c6e94369860637df415dff9a7d3d861bf2bb0f"
+      },
+      "answers": {
+        "control": "The budget tracker project has progressed as follows:\n- Key features implemented: User authentication (registration, login, logout), transaction management (add income, add expense, view transactions), and basic analytics (monthly summary, category-wise spending).\n- Development timeline: Setup and initial database schema from Nov 1-15, user authentication from Nov 16-Dec 15, transaction management from Dec 16-Jan 15, and basic analytics from Jan 16-Feb 15, with final adjustments and testing until Feb 16-Mar 15.\n- Security enhancements: Password hashing using Werkzeug.security, and secure implementation of user authentication and transaction management.\n- Documentation efforts: Not explicitly mentioned, but best practices suggest documenting code, creating user guides, and maintaining version control with Git.",
+        "treatment": "Your budget tracker project has progressed as follows:\n\n1. **Key Features Implemented:**\n   - User Authentication: Registration, Login, Logout\n   - Transaction Management: Add Income, Add Expense, View Transactions\n   - Basic Analytics: Monthly Summary, Category-wise Spending\n\n2. **Development Timeline:**\n   - Nov 1 - Nov 15, 2023: Setup Flask project, virtual environment, and initial database schema\n   - Nov 16 - Dec 15, 2023: Implement user authentication\n   - Dec 16, 2023 - Jan 15, 2024: Develop transaction management features\n   - Jan 16 - Feb 15, 2024: Integrate basic analytics\n   - Feb 16 - Mar 15, 2024: Final adjustments, testing, and deployment\n\n3. **Security Enhancements:**\n   - Password Hashing: Using Argon2 with Flask-Argon2 v0.3.0\n   - Session Management: Implemented with Flask-Login 0.6.2\n   - Error Handling and Logging: Using Flask logging to output to a file\n\n4."
+      },
+      "scores": {
+        "control": {
+          "score": 0.266364,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Early development focused on implementing core functionalities such as user registration, login, and managing expenses, followed by adding data visualization",
+              "coverage": 0.375
+            },
+            {
+              "payload": "A detailed project schedule was then created to ensure timely delivery of the MVP by April 15, 2024",
+              "coverage": 0.1818
+            },
+            {
+              "payload": "breaking down tasks into phases covering authentication, transaction management, analytics, and deployment",
+              "coverage": 0.4
+            },
+            {
+              "payload": "security improvements were addressed, including stronger password hashing, token-based authentication, role-based access control, and input validation to harden the application before launch",
+              "coverage": 0.25
+            },
+            {
+              "payload": "documentation practices were enhanced by structuring API endpoint details and architecture decisions in Confluence, incorporating tables and diagrams to facilitate collaboration and feedback",
+              "coverage": 0.125
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.282045,
+          "passed": false,
+          "items": [
+            {
+              "payload": "Early development focused on implementing core functionalities such as user registration, login, and managing expenses, followed by adding data visualization",
+              "coverage": 0.4375
+            },
+            {
+              "payload": "A detailed project schedule was then created to ensure timely delivery of the MVP by April 15, 2024",
+              "coverage": 0.2727
+            },
+            {
+              "payload": "breaking down tasks into phases covering authentication, transaction management, analytics, and deployment",
+              "coverage": 0.5
+            },
+            {
+              "payload": "security improvements were addressed, including stronger password hashing, token-based authentication, role-based access control, and input validation to harden the application before launch",
+              "coverage": 0.2
+            },
+            {
+              "payload": "documentation practices were enhanced by structuring API endpoint details and architecture decisions in Confluence, incorporating tables and diagrams to facilitate collaboration and feedback",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_summarization_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "summarization",
+      "question": "Can you give me a comprehensive summary of how I handled the security and database challenges in my budget tracker app across our discussions?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1344,
+        "treatment": 5320
+      },
+      "context_sha256": {
+        "control": "8bca15c5e04d4c8c95006b6e3159e2c65de2866d80be1ff638ff742a8325f5a7",
+        "treatment": "a60234072e3dc1831db1bde676c38eb67a12a5062caa07141e060ab18769fa2d"
+      },
+      "answers": {
+        "treatment": "You addressed security and database challenges by:\n\n1. Using Werkzeug.security for password hashing, ensuring passwords are stored securely in the `users` table.\n2. Implementing user registration and login with hashed passwords.\n3. Configuring Flask-Talisman for security headers and enabling HTTPS with Let's Encrypt.\n4. Setting up SQLite database connections properly and creating necessary tables.\n5. Handling template rendering issues by ensuring correct template paths.\n6. Using Flask-SQLAlchemy for database interactions and migrations.\n7. Planning to use Flask-Migrate for managing database schema changes.\n8. Considering best practices for session management and form validation with Flask-WTF.\n9. Planning to use Flask-Testing for writing unit and integration tests.\n10. Structuring the application to support various extensions and libraries for additional features.",
+        "control": "You addressed security by using Werkzeug's `generate_password_hash` for password hashing, ensuring that passwords are stored securely. For database challenges, you designed a schema with `User` and `Transaction` models, and implemented CRUD operations with error handling. I don't know."
+      },
+      "scores": {
+        "control": {
+          "score": 0.26397,
+          "passed": false,
+          "items": [
+            {
+              "payload": "you focused on implementing password hashing using Werkzeug.security, ensuring passwords were securely hashed with the default pbkdf2:sha256 method and verified correctly during login",
+              "coverage": 0.4737
+            },
+            {
+              "payload": "you tackled database integrity issues, specifically resolving a UNIQUE constraint error in your SQLite transactions table by verifying UUID uniqueness",
+              "coverage": 0.2
+            },
+            {
+              "payload": "enhanced your application's robustness by incorporating proper error handling for database operational errors in your Flask routes",
+              "coverage": 0.3333
+            },
+            {
+              "payload": "you addressed frontend security concerns by troubleshooting CSRF token errors in your Flask-WTF forms, confirming correct token inclusion, enabling CSRF protection, and verifying browser cookie settings",
+              "coverage": 0.1364
+            },
+            {
+              "payload": "you implemented an account lockout mechanism using Redis to limit login attempts, refining your approach with atomic operations, expiry management, and resetting counters",
+              "coverage": 0.1765
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.371004,
+          "passed": false,
+          "items": [
+            {
+              "payload": "you focused on implementing password hashing using Werkzeug.security, ensuring passwords were securely hashed with the default pbkdf2:sha256 method and verified correctly during login",
+              "coverage": 0.6316
+            },
+            {
+              "payload": "you tackled database integrity issues, specifically resolving a UNIQUE constraint error in your SQLite transactions table by verifying UUID uniqueness",
+              "coverage": 0.2667
+            },
+            {
+              "payload": "enhanced your application's robustness by incorporating proper error handling for database operational errors in your Flask routes",
+              "coverage": 0.4167
+            },
+            {
+              "payload": "you addressed frontend security concerns by troubleshooting CSRF token errors in your Flask-WTF forms, confirming correct token inclusion, enabling CSRF protection, and verifying browser cookie settings",
+              "coverage": 0.3636
+            },
+            {
+              "payload": "you implemented an account lockout mechanism using Redis to limit login attempts, refining your approach with atomic operations, expiry management, and resetting counters",
+              "coverage": 0.1765
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_temporal_reasoning_0",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "temporal_reasoning",
+      "question": "How many weeks do I have between finishing the transaction management features and the final deployment deadline?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 3660,
+        "treatment": 4601
+      },
+      "context_sha256": {
+        "control": "f3f322b1c050184e92807a83a4ce1bb0e4dc9d00d38514ded4e2a9013d4d4e9b",
+        "treatment": "efbf7df847cfaadfb97d21607213ca5009751c56a00cca3c385908975f096104"
+      },
+      "answers": {
+        "control": "4 weeks",
+        "treatment": "3 weeks"
+      },
+      "scores": {
+        "control": {
+          "score": 0.25,
+          "passed": false,
+          "items": [
+            {
+              "payload": "8 weeks",
+              "coverage": 0.5
+            },
+            {
+              "payload": "from January 15, 2024 till March 15, 2024",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.25,
+          "passed": false,
+          "items": [
+            {
+              "payload": "8 weeks",
+              "coverage": 0.5
+            },
+            {
+              "payload": "from January 15, 2024 till March 15, 2024",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "control",
+        "treatment"
+      ]
+    },
+    {
+      "question_id": "beam_100K_c1_temporal_reasoning_1",
+      "scale": "100K",
+      "conversation": "1",
+      "category": "temporal_reasoning",
+      "question": "How many days were there between the end of my first sprint and the deadline for completing the analytics features in sprint 2?",
+      "record_count": 514,
+      "context_tokens": {
+        "control": 1224,
+        "treatment": 4760
+      },
+      "context_sha256": {
+        "control": "c69c296c205a5e0abee8817489424b84065289b75309ab6fbefa8411663be8d6",
+        "treatment": "a328c8131b650fdfc9e1d694749d1cf65ccc295923e232f8b35967e0346fc94e"
+      },
+      "answers": {
+        "treatment": "12",
+        "control": "13"
+      },
+      "scores": {
+        "control": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "21 days",
+              "coverage": 0.0
+            },
+            {
+              "payload": "from March 29 till April 19",
+              "coverage": 0.0
+            }
+          ]
+        },
+        "treatment": {
+          "score": 0.0,
+          "passed": false,
+          "items": [
+            {
+              "payload": "21 days",
+              "coverage": 0.0
+            },
+            {
+              "payload": "from March 29 till April 19",
+              "coverage": 0.0
+            }
+          ]
+        }
+      },
+      "arm_order": [
+        "treatment",
+        "control"
+      ]
+    }
+  ],
+  "summary": {
+    "n": 20,
+    "mean": {
+      "control": 0.159572,
+      "treatment": 0.168208
+    },
+    "delta": 0.008636,
+    "paired_t": {
+      "n": 20,
+      "mean": 0.008636,
+      "t": 0.4315,
+      "p": 0.6709755176950082
+    },
+    "mcnemar": {
+      "pass_threshold": 0.5,
+      "control_only": 0,
+      "treatment_only": 0,
+      "both_pass": 2,
+      "neither_pass": 18,
+      "p": 1.0
+    },
+    "context_changed_fraction": 1.0,
+    "floor": 0.1,
+    "ceiling": 0.9,
+    "endpoint_status": "TESTED",
+    "by_category": {
+      "abstention": {
+        "n": 2,
+        "control": 0.0,
+        "treatment": 0.0
+      },
+      "contradiction_resolution": {
+        "n": 2,
+        "control": 0.25,
+        "treatment": 0.1389
+      },
+      "event_ordering": {
+        "n": 2,
+        "control": 0.1556,
+        "treatment": 0.1667
+      },
+      "information_extraction": {
+        "n": 2,
+        "control": 0.5,
+        "treatment": 0.5
+      },
+      "instruction_following": {
+        "n": 2,
+        "control": 0.0,
+        "treatment": 0.0
+      },
+      "knowledge_update": {
+        "n": 2,
+        "control": 0.25,
+        "treatment": 0.25
+      },
+      "multi_session_reasoning": {
+        "n": 2,
+        "control": 0.0,
+        "treatment": 0.125
+      },
+      "preference_following": {
+        "n": 2,
+        "control": 0.05,
+        "treatment": 0.05
+      },
+      "summarization": {
+        "n": 2,
+        "control": 0.2652,
+        "treatment": 0.3265
+      },
+      "temporal_reasoning": {
+        "n": 2,
+        "control": 0.125,
+        "treatment": 0.125
+      }
+    }
+  },
+  "elapsed_seconds": 187.2,
+  "partial": false
+}
