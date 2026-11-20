@@ -6,6 +6,7 @@ from pathlib import Path
 
 import click
 from rich.console import Console
+from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 
@@ -42,6 +43,7 @@ from artificial_memory.core.models import (
     Topic,
 )
 from artificial_memory.memory.style import ConversationStyle
+from artificial_memory.recall.answer_audit import audit_answer
 from artificial_memory.runtime import ArtificialMemoryRuntime, RuntimeConfig
 
 console = Console()
@@ -449,14 +451,21 @@ def recall(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str, 
 @click.option('--max-tokens', default=2000, help='Token budget for evidence/context')
 @click.option('--context/--no-context', 'show_context', default=True,
               help='Also print the compiled MSC context an LLM would receive')
+@click.option('--audit', metavar='ANSWER', default=None,
+              help='Audit an answer produced outside Lethe against that context (no LLM call)')
 @click.pass_obj
 def ask(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str,
-        max_tokens: int, show_context: bool):
+        max_tokens: int, show_context: bool, audit: str | None):
     """Retrieve the evidence for a question, without calling an LLM.
 
     This is the read path an agent would use: the memories that matched, their
     provenance, and (optionally) the compiled context. Lethe does not generate
     the answer itself here; the calling agent's model does.
+
+    With ``--audit ANSWER`` the answer the calling model produced is checked
+    against the compiled context instead: is it quoted from the evidence, is it
+    a refusal, or does it commit to a value the context does not contain? The
+    audit is deterministic and also makes no LLM call.
     """
     target = app.resolve_topic(topic)
     if target is None:
@@ -478,10 +487,43 @@ def ask(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str,
         source = f" (conv {mem.source_conversation_id})" if mem.source_conversation_id else ""
         console.print(f"  [{i}] {mem.memory_type.value}/{mem.resolution.name}{source}: {mem.content[:160]}")
 
-    if show_context:
+    context = None
+    if show_context or audit is not None:
         context = app.context_builder.build_context(
             query, topic_id=target.id, max_tokens=max_tokens
         )
+
+    if audit is not None:
+        if not (context or "").strip():
+            console.print(
+                "[yellow]Nothing to audit against: the compiled context is empty.[/yellow]"
+            )
+        result = audit_answer(audit, context or "", question=query)
+        colour = {
+            "grounded": "green",
+            "abstained": "cyan",
+            "uncited": "yellow",
+            "unsupported": "red",
+        }[result.verdict]
+        lines = [
+            f"[bold]{result.verdict.upper()}[/bold] -- {escape(result.summary())}"
+        ]
+        lines.extend(f"  - {escape(reason)}" for reason in result.reasons())
+        if result.citations:
+            lines.append("  cited:")
+            lines.extend(f"    \"{escape(span)}\"" for span in result.citations[:5])
+        if result.uncited_spans:
+            lines.append("  not found in the context:")
+            lines.extend(f"    \"{escape(span)}\"" for span in result.uncited_spans[:5])
+        console.print(Panel(
+            "\n".join(lines),
+            title="Answer audit (deterministic, no LLM call)",
+            border_style=colour,
+        ))
+        if result.verdict == "unsupported":
+            raise click.exceptions.Exit(1)
+
+    if show_context and context is not None:
         console.print(Panel(
             context[:4000] + ("..." if len(context) > 4000 else ""),
             title="Compiled context (no LLM call)",

@@ -293,6 +293,19 @@ provenance, and the compiled MSC context. It does not call an LLM, so it is not 
 generated answer. `recall`/`timeline` no longer require an active conversation; they
 fall back to the most recent topic unless `--topic` is given.
 
+When your own model writes the answer, hand it back for a deterministic check:
+
+```bash
+lethe ask "When is the release scheduled?" \
+  --audit "It is set to September 30, per the team note."
+```
+
+`--audit` reports `grounded` (a quoted span is found in the context the model
+was given), `abstained` (it declines and invents no value), `uncited` (nothing
+traces back to the evidence), or `unsupported` (it commits to a number,
+percentage or ratio the context does not contain; exit code 1). Lethe still
+makes no LLM call: the model writes, Lethe checks.
+
 ---
 
 ## Known limitations

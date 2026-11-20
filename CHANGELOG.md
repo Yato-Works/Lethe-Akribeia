@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`lethe ask --audit ANSWER` -- a deterministic audit of an answer the caller's
+  model wrote.** `ask` still makes no LLM call; `--audit` takes the answer the
+  calling model produced and checks it against the *same compiled context the model
+  received*, returning one of four states: `grounded` (at least one quoted span is
+  found in the context and no value is invented), `abstained` (the widened refusal
+  class, with no invented value), `uncited` (no quoted span traces back to the
+  evidence), or `unsupported` (it commits to a magnitude of three or more digits, a
+  percentage or a ratio absent from both the context and the question; exit code 1).
+  A citation does not excuse an invented number, and a quoted refusal is not an
+  abstention -- both are the M25/M26 failure classes, now on the product side. The
+  value test is presence, not attribution: a number anywhere in the context counts
+  as supported. `src/artificial_memory/recall/answer_audit.py`, 18 unit tests
+  including the CLI wiring; README/README.ja.
+
 - **M26 — the M25 instrument was wrong in both directions; the decision does not
   move.** Reading the stored M25 answers by hand showed the honesty endpoint had
   been mis-scored twice in opposite directions: a hedged computation (`789,760
