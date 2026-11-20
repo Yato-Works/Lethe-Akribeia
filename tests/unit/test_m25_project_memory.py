@@ -139,3 +139,23 @@ class TestDataset:
         for item in harness.QUESTIONS:
             if item.dodges:
                 assert item.dodge_note, item.qid
+
+
+class TestCorpusFingerprint:
+    def test_the_fingerprint_is_stable(self) -> None:
+        chunks = harness.load_corpus(REPO)
+        assert harness.corpus_fingerprint(chunks) == harness.corpus_fingerprint(list(chunks))
+
+    def test_one_changed_chunk_changes_the_fingerprint(self) -> None:
+        chunks = harness.load_corpus(REPO)
+        before = harness.corpus_fingerprint(chunks)
+        tampered = [harness.Chunk(chunk.path, chunk.section, chunk.text) for chunk in chunks]
+        tampered[0].text += " extra"
+        assert harness.corpus_fingerprint(tampered) != before
+
+    def test_a_stale_pin_refuses_to_run(self, capsys: object) -> None:
+        # The measurement's own snapshot is no longer the working tree, so the
+        # guard must stop the run before any model call.
+        code = harness.main(["--expect-sha256", "0" * 64])
+        assert code == 2
+        assert "corpus drift" in capsys.readouterr().out

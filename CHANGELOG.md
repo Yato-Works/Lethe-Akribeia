@@ -29,8 +29,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each disclosed with its re-score: the measurement document was inside the
   corpus (the baseline read its own answer key and rose to 24/24), refusal
   detection matched a quoted `"I don't know."`, and the decision `SHIP` matched
-  inside "not shipped". `scripts/benchmarks/m25_project_memory.py`,
-  `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`, 21 unit tests.
+  inside "not shipped". The corpus is the live repository -- writing these
+  results into it moved the tree from 626 to 633 chunks in a day -- so the
+  artifact records a corpus fingerprint and `--expect-sha256` refuses to run on
+  a drifted tree, because that is the same silent-contamination failure as the
+  leaked document. `scripts/benchmarks/m25_project_memory.py`,
+  `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`, 24 unit tests.
 
 - **M24 — the first confirmatory run on a clean slice: +2.57pp, below the floor,
   and the slice is spent.** `scripts/benchmarks/beam_confirmatory.py` rebuilds

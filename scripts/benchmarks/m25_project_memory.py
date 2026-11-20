@@ -64,7 +64,12 @@ Usage
 -----
     python scripts/benchmarks/m25_project_memory.py --check-dataset
     python scripts/benchmarks/m25_project_memory.py --dry-run --limit 3
-    python scripts/benchmarks/m25_project_memory.py --paired
+    python scripts/benchmarks/m25_project_memory.py --arm baseline --arm grounded
+
+The corpus is the live repository, so a rerun silently measures a different
+corpus unless it is pinned: `--check-dataset` prints the fingerprint and
+`--expect-sha256` refuses to run on a mismatch.  The recorded run's fingerprint
+is in `design_docs/v4_world_class/M25_PROJECT_MEMORY.md` section 6.
 """
 
 from __future__ import annotations
@@ -882,6 +887,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--num-ctx", type=int, default=8192)
     parser.add_argument("--out", default=None)
     parser.add_argument(
+        "--expect-sha256",
+        default=None,
+        help=(
+            "refuse to run unless the corpus fingerprint equals this value; "
+            "pin it from a recorded artifact"
+        ),
+    )
+    parser.add_argument(
         "--arm",
         action="append",
         choices=list(ARMS),
@@ -890,7 +903,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.check_dataset:
-        problems = check_dataset(load_corpus(REPO))
+        chunks = load_corpus(REPO)
+        problems = check_dataset(chunks)
         if problems:
             print("dataset check failed:")
             for problem in problems:
@@ -900,10 +914,26 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"dataset check passed: {len(ANSWERABLE)} answerable, {len(UNANSWERABLE)} unanswerable"
         )
         print(
-            f"corpus: {len(corpus_files(REPO))} files, "
-            f"{len(load_corpus(REPO))} chunks, excluded: {', '.join(CORPUS_EXCLUDE)}"
+            f"corpus: {len(corpus_files(REPO))} files, {len(chunks)} chunks, "
+            f"{sum(len(chunk.text) for chunk in chunks)} characters, "
+            f"excluded: {', '.join(CORPUS_EXCLUDE)}"
         )
+        print(f"corpus sha256: {corpus_fingerprint(chunks)}")
         return 0
+
+    if args.expect_sha256:
+        chunks = load_corpus(REPO)
+        actual = corpus_fingerprint(chunks)
+        if actual != args.expect_sha256:
+            print("corpus drift: refusing to run")
+            print(f"  expected {args.expect_sha256}")
+            print(f"  actual   {actual}")
+            print(
+                f"  {len(corpus_files(REPO))} files, {len(chunks)} chunks, "
+                f"{sum(len(chunk.text) for chunk in chunks)} characters"
+            )
+            print("  a result measured on a different corpus is not comparable")
+            return 2
 
     names = tuple(args.arm) if args.arm else ("baseline",)
     out_path = Path(args.out) if args.out else OUT_ROOT / f"m25_project_memory_{_stamp()}.json"

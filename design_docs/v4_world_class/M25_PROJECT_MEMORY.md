@@ -285,9 +285,12 @@ verdict), so the paired comparison is not a sampling artifact.
 corpus; n = 32; one reader; one prompt wording. The corpus is the live
 repository, and this document is not the only place that now states these
 results: `V4_PROGRAM.md` and `STATUS.md` were updated after the run, so the
-working tree is already 634 chunks and contains several of the gold values. A
-rerun must start from the fingerprint above, not from `HEAD`; the artifact
-records the fingerprint so that is checkable. No p-value is computed, because
+working tree was 633 chunks on 2026-11-20 and contains several of the gold
+values. A rerun must start from the fingerprint above, not from `HEAD`:
+`--expect-sha256 <fingerprint>` refuses to run when the corpus has drifted, and
+`--check-dataset` prints the current fingerprint. The guard exists because a
+drifted corpus is a silent invalid measurement -- the same failure class as the
+leaked document in 4a, just slower. No p-value is computed, because
 n = 24 cannot support one. The unanswerable set has the most room to be wrong:
 eight questions cannot cover the space of "things a user assumes are written
 down", and two of the eight readings above are "unclear" only because the model

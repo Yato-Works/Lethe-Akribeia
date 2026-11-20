@@ -2755,7 +2755,9 @@ was verified to leave the reference arm's 22/24 and 6/8 unchanged.
 
 **Limits:** hand-built questions written by the system's author, one corpus,
 n=32, one reader, one wording. No p-value: n=24 cannot support one. Nothing here
-is a benchmark claim.
+is a benchmark claim. The corpus is the live repository: writing these results
+into it moved the tree from 626 to 633 chunks within a day, so the harness prints
+a corpus fingerprint and `--expect-sha256` refuses a run on a drifted tree.
 
 Artifacts: protocol `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`; runs
 `benchmark_results/am_current/project_memory/m25_project_memory_20261119_004535.json`
