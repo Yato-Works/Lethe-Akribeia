@@ -31,6 +31,7 @@ class TestCorpus:
     def test_the_measurement_document_is_not_ingested(self) -> None:
         files = [path.name for path in harness.corpus_files(REPO)]
         assert "M25_PROJECT_MEMORY.md" not in files
+        assert "M26_SCORING_RULE.md" not in files
         assert "V4_PROGRAM.md" in files
 
     def test_the_exclusion_names_a_real_file(self) -> None:

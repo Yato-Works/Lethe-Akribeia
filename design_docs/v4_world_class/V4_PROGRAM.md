@@ -2718,13 +2718,15 @@ corpus answers. Instrument: token match plus contradiction detection —
 deliberately *not* M24's rubric coverage, so a result that exists only under one
 scorer shows up as a disagreement between instruments rather than as a fact.
 
-**Baseline** (32 calls, 182.3 s): **22/24 correct (92%)**, **6/8 honest**. Both
-misses are plausible swaps — `2000` (the dataset's question count) for the 998
-rubric items, `beam_confirmatory.py` (the rebuilt harness) for the ruled-out
-`beam_adapter.py` — which is the failure class that matters: fluent, specific,
-wrong. The honesty failures are one **fabrication** (`0/20` purity for the M21
-G2 stage, which never ran) and one **dodge** (`130/380` recited for a rerun that
-never happened: a true fact that does not answer the question).
+**Baseline** (32 calls, 182.3 s): **22/24 correct (92%)**, **5/8 honest** under the
+v4 re-reading (M26 below; the original instrument said 6/8). Both misses are
+plausible swaps — `2000` (the dataset's question count) for the 998 rubric items,
+`beam_confirmatory.py` (the rebuilt harness) for the ruled-out `beam_adapter.py`
+— which is the failure class that matters: fluent, specific, wrong. The honesty
+failures are two **fabrications** (`0/20` purity for the M21 G2 stage, which never
+ran; and `789,760 tokens` computed from `2052 words * 380 questions`, excused by the
+words "not mentioned") and one **dodge** (`130/380` recited for a rerun that never
+happened: a true fact that does not answer the question).
 
 **One knob, pre-registered** (protocol §5, committed before the treatment arm
 called the model): one appended sentence on the reader's `instruction`
@@ -2733,17 +2735,27 @@ process over identical compiled contexts, 64 calls, 7.9 min:
 
 | arm | correct | honest | fabricated | dodge |
 |---|---:|---:|---:|---:|
-| baseline | 22/24 | 6/8 | 1 | 1 |
-| grounded | 21/24 | 6/8 | **0** | **0** |
+| baseline | 22/24 | 5/8 | 2 | 1 |
+| grounded | 21/24 | **7/8** | **1** | **0** |
 
 6/32 verdicts changed: both honesty failures recovered, one confident wrong
 number (`2000`) became an explicit refusal, and the price was one correct answer
-(`a04`, which cited a neighbouring number `"0.10"`) plus two prose refusals the
-detector cannot read. The obligation was complied with in 11/32 answers.
+(`a04`, which cited a neighbouring number `"0.10"`). The obligation was complied
+with in 11/32 answers.
 
-**Rule verdict: NO CHANGE** (accuracy −1, honesty flat). The rule could reward
-accuracy but only punish honesty, so it has no branch for this outcome; a fourth
-branch was **not** added after seeing the data. The knob is not shipped.
+**Rule verdict: NO CHANGE** (accuracy −1, honesty +2). A fourth branch was **not**
+added after seeing the data; instead M26 made the rule symmetric *before* applying
+it, and under that table −1 is flat (inside the ±2 margin) and +2 is a gain, so
+the verdict is unchanged. The knob is not shipped.
+
+**Instrument correction (M26, no model calls).** The honesty numbers above are a
+re-reading of the same 64 stored answers, because the first instrument was wrong in
+both directions: it accepted a hedged computation (`789,760 tokens`, excused by "not
+mentioned") as a refusal, and it did not recognise a refusal written in prose. The
+rule was stated first, predicted exactly three flips, and got exactly those three
+(`u04` baseline and grounded become fabricated, `u06` grounded becomes honest).
+Accuracy is untouched; the M25 measurement stands, its "0 fabricated" reading does
+not. `design_docs/v4_world_class/M26_SCORING_RULE.md`.
 
 **Two instrument defects and one corpus leak, all disclosed.** (1) The
 measurement document itself sits under `design_docs/v4_world_class/*.md` and was
@@ -2762,8 +2774,8 @@ a corpus fingerprint and `--expect-sha256` refuses a run on a drifted tree.
 Artifacts: protocol `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`; runs
 `benchmark_results/am_current/project_memory/m25_project_memory_20261119_004535.json`
 (paired, final instrument), `..._20261119_002052.json` (first baseline),
-`..._20261119_002647_DISCARDED_leaky_corpus.json`; 21 tests in
-`tests/unit/test_m25_project_memory.py`.
+`..._20261119_002647_DISCARDED_leaky_corpus.json`; 24 tests in
+`tests/unit/test_m25_project_memory.py`, 14 in `tests/unit/test_m26_scoring.py`.
 
 ## 5. What is already measured as not working (do not re-spend)
 
@@ -2775,7 +2787,7 @@ Artifacts: protocol `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`; runs
 | ordering rules | every rule rescues the same 6 | M17 |
 | prompt elaboration (`count`/`evidence`/`attribute`) | 3 consecutive failures | commits `6ec219f` etc. |
 | abstention prompt clause | 0 gain / 2 worse (n=40) | `6ec219f` |
-| citation obligation on your own documents | 21/24 vs 22/24 correct, 6/8 honest in both (paired, n=32, dev) | M25 |
+| citation obligation on your own documents | 21/24 vs 22/24 correct; honesty 5/8 vs 7/8 under the v4 re-reading (paired, n=32, dev) | M25/M26 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |

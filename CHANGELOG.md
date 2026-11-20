@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M26 — the M25 instrument was wrong in both directions; the decision does not
+  move.** Reading the stored M25 answers by hand showed the honesty endpoint had
+  been mis-scored twice in opposite directions: a hedged computation (`789,760
+  tokens`) was counted as a refusal because the sentence "...is not mentioned"
+  matched the detector, and a refusal written in prose was counted as unclear
+  because it did not use a listed phrasing. A rule (v4) was written down before the
+  re-score: a dodge stays a dodge, a commitment to a trap or to a magnitude of three
+  or more digits (percentage, ratio) absent from the question is a fabrication, a
+  widened refusal class with no new magnitude is honest, everything else unclear.
+  It predicted exactly three flips and produced exactly three, on the same 64 stored
+  answers, with no model calls: baseline **5/8 honest, 2 fabricated, 1 dodge**
+  (was 6/8, 1, 1); grounded **7/8 honest, 1 fabricated, 0 dodge** (was 6/8, 0, 0);
+  accuracy unchanged at 22/24 vs 21/24. The decision rule is now symmetric — every
+  endpoint gets gain/flat/harm floors — and applied unchanged it still returns
+  **NO CHANGE**, because −1 is inside the ±2 margin and +2 is a gain. The M25
+  measurement stands; its "0 fabricated" reading is corrected. `scripts/benchmarks/
+  m26_rescore.py`, `design_docs/v4_world_class/M26_SCORING_RULE.md`, 14 unit tests.
+
 - **M25 — project memory: 22/24 on the repository's own documents, 6/8 honest;
   the citation obligation is not adopted.** First measurement in this repository
   whose unit is "a question a user asks about a document they handed over": 13
@@ -33,8 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   results into it moved the tree from 626 to 633 chunks in a day -- so the
   artifact records a corpus fingerprint and `--expect-sha256` refuses to run on
   a drifted tree, because that is the same silent-contamination failure as the
-  leaked document. `scripts/benchmarks/m25_project_memory.py`,
-  `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`, 24 unit tests.
+  leaked document. The honesty counts quoted here were later corrected by M26 in
+  both directions (baseline 5/8, grounded 7/8); read the M26 entry above and
+  `design_docs/v4_world_class/M26_SCORING_RULE.md`. `scripts/benchmarks/
+  m25_project_memory.py`, `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`, 24
+  unit tests.
 
 - **M24 — the first confirmatory run on a clean slice: +2.57pp, below the floor,
   and the slice is spent.** `scripts/benchmarks/beam_confirmatory.py` rebuilds

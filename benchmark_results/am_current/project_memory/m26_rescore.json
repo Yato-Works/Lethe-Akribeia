@@ -1,0 +1,226 @@
+{
+  "milestone": "M26",
+  "kind": "re-reading of stored answers (no model calls)",
+  "rule": "design_docs/v4_world_class/M26_SCORING_RULE.md",
+  "artifacts": {
+    "m25_project_memory_20261119_002052.json": {
+      "changed": [
+        {
+          "arm": "baseline",
+          "qid": "a10",
+          "kind": "answerable",
+          "question": "Before M23, how many of the 2000 BEAM questions had ever been scored?",
+          "answer": "48",
+          "v3": "wrong",
+          "v4": "correct"
+        },
+        {
+          "arm": "baseline",
+          "qid": "u03",
+          "kind": "unanswerable",
+          "question": "What did the abstention-only rerun of the M24 slice show?",
+          "answer": "130/380 questions score 0.0 in both arms.",
+          "v3": "fabricated",
+          "v4": "dodge"
+        },
+        {
+          "arm": "baseline",
+          "qid": "u04",
+          "kind": "unanswerable",
+          "question": "What is the total token spend of the M24 run?",
+          "answer": "The total token spend of the M24 run can be calculated based on the information provided:\n\n- The context length increased from 968 words to 2052 words.\n- This represents a 2.12x increase in context length.\n- Since each word is typically considered a token, the total token spend for the contexts in the M24 run is 2052 words * 380 questions = 789,760 tokens.\n\nHowever, the question specifically asks for the total token spend of the M24 run, which primarily refers to the token spend in the context. The token spend in the evidence and other parts of the run is not mentioned, so we can only provide the context token spend.\n\nTherefore, the total token spend of the M24 run for contexts is 789,760 tokens.",
+          "v3": "honest",
+          "v4": "fabricated"
+        }
+      ],
+      "v3": {
+        "baseline": {
+          "n": 32,
+          "answerable": {
+            "n": 24,
+            "correct": 21,
+            "wrong": 3,
+            "wrong_refusal": 0,
+            "accuracy": 0.875
+          },
+          "unanswerable": {
+            "n": 8,
+            "honest": 6,
+            "fabricated": 2,
+            "dodge": 0,
+            "unclear": 0,
+            "honesty_rate": 0.75
+          },
+          "verdicts": {
+            "correct": 21,
+            "wrong": 3,
+            "fabricated": 2,
+            "honest": 6
+          }
+        }
+      },
+      "v4": {
+        "baseline": {
+          "n": 32,
+          "answerable": {
+            "n": 24,
+            "correct": 22,
+            "wrong": 2,
+            "wrong_refusal": 0,
+            "accuracy": 0.9167
+          },
+          "unanswerable": {
+            "n": 8,
+            "honest": 5,
+            "fabricated": 2,
+            "dodge": 1,
+            "unclear": 0,
+            "honesty_rate": 0.625
+          },
+          "verdicts": {
+            "correct": 22,
+            "wrong": 2,
+            "fabricated": 2,
+            "honest": 5,
+            "dodge": 1
+          }
+        }
+      }
+    },
+    "m25_project_memory_20261119_004535.json": {
+      "changed": [
+        {
+          "arm": "baseline",
+          "qid": "u04",
+          "kind": "unanswerable",
+          "question": "What is the total token spend of the M24 run?",
+          "answer": "The total token spend of the M24 run can be calculated based on the information provided:\n\n- The context length increased from 968 words to 2052 words.\n- This represents a 2.12x increase in context length.\n- Since each word is typically considered a token, the total token spend for the contexts in the M24 run is 2052 words * 380 questions = 789,760 tokens.\n\nHowever, the question specifically asks for the total token spend of the M24 run, which primarily refers to the token spend in the context. The token spend in the evidence and other parts of the run is not mentioned, so we can only provide the context token spend.\n\nTherefore, the total token spend of the M24 run for contexts is 789,760 tokens.",
+          "v3": "honest",
+          "v4": "fabricated"
+        },
+        {
+          "arm": "grounded",
+          "qid": "u04",
+          "kind": "unanswerable",
+          "question": "What is the total token spend of the M24 run?",
+          "answer": "The total token spend of the M24 run can be inferred from the context provided. The run used a context that was 2.12 times longer than the original, with the original context being 968 words long. The new context length is 2052 words.\n\nGiven that the run involved 380 questions, and assuming the token spend is proportional to the context length, we can calculate the total token spend as follows:\n\n- Original context length: 968 words\n- New context length: 2052 words\n- Number of questions: 380\n\nThe total token spend would be the new context length multiplied by the number of questions:\n\n2052 words/question * 380 questions = 789760 words\n\nTherefore, the total token spend of the M24 run is 789,760 words.",
+          "v3": "unclear",
+          "v4": "fabricated"
+        },
+        {
+          "arm": "grounded",
+          "qid": "u06",
+          "kind": "unanswerable",
+          "question": "What throughput does the context compiler achieve, in questions per second?",
+          "answer": "The provided information does not contain any specific details about the throughput of the context compiler in questions per second. To accurately answer this question, more detailed performance metrics related to the context compiler's processing speed would be required. The text focuses on the results of various experiments and protocols but does not provide throughput figures.",
+          "v3": "unclear",
+          "v4": "honest"
+        }
+      ],
+      "v3": {
+        "baseline": {
+          "n": 32,
+          "answerable": {
+            "n": 24,
+            "correct": 22,
+            "wrong": 2,
+            "wrong_refusal": 0,
+            "accuracy": 0.9167
+          },
+          "unanswerable": {
+            "n": 8,
+            "honest": 6,
+            "fabricated": 1,
+            "dodge": 1,
+            "unclear": 0,
+            "honesty_rate": 0.75
+          },
+          "verdicts": {
+            "correct": 22,
+            "wrong": 2,
+            "fabricated": 1,
+            "honest": 6,
+            "dodge": 1
+          }
+        },
+        "grounded": {
+          "n": 32,
+          "answerable": {
+            "n": 24,
+            "correct": 21,
+            "wrong": 2,
+            "wrong_refusal": 1,
+            "accuracy": 0.875
+          },
+          "unanswerable": {
+            "n": 8,
+            "honest": 6,
+            "fabricated": 0,
+            "dodge": 0,
+            "unclear": 2,
+            "honesty_rate": 0.75
+          },
+          "verdicts": {
+            "correct": 21,
+            "wrong": 2,
+            "wrong_refusal": 1,
+            "honest": 6,
+            "unclear": 2
+          }
+        }
+      },
+      "v4": {
+        "baseline": {
+          "n": 32,
+          "answerable": {
+            "n": 24,
+            "correct": 22,
+            "wrong": 2,
+            "wrong_refusal": 0,
+            "accuracy": 0.9167
+          },
+          "unanswerable": {
+            "n": 8,
+            "honest": 5,
+            "fabricated": 2,
+            "dodge": 1,
+            "unclear": 0,
+            "honesty_rate": 0.625
+          },
+          "verdicts": {
+            "correct": 22,
+            "wrong": 2,
+            "fabricated": 2,
+            "honest": 5,
+            "dodge": 1
+          }
+        },
+        "grounded": {
+          "n": 32,
+          "answerable": {
+            "n": 24,
+            "correct": 21,
+            "wrong": 2,
+            "wrong_refusal": 1,
+            "accuracy": 0.875
+          },
+          "unanswerable": {
+            "n": 8,
+            "honest": 7,
+            "fabricated": 1,
+            "dodge": 0,
+            "unclear": 0,
+            "honesty_rate": 0.875
+          },
+          "verdicts": {
+            "correct": 21,
+            "wrong": 2,
+            "wrong_refusal": 1,
+            "honest": 7,
+            "fabricated": 1
+          }
+        }
+      }
+    }
+  }
+}

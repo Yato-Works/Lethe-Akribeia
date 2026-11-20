@@ -305,3 +305,14 @@ specific invented value (`0/20` for a stage that never ran), not vague prose.
 That is the shape of a usable tool with a known failure mode -- not a solved
 problem, and not a benchmark claim.
 
+### 6a. Correction from M26
+
+The honesty numbers above were scored by instrument v3, which was wrong in both
+directions: it accepted a hedged computation (`789,760 tokens`) as a refusal,
+and it did not recognise a refusal written in prose. M26 (`M26_SCORING_RULE.md`)
+re-reads the same 64 stored answers under a stated rule (v4) and gets
+**baseline 5/8 honest / 2 fabricated** and **grounded 7/8 honest / 1 fabricated**,
+with accuracy unchanged. The measurement and the decision stand; the sentence
+"0 fabricated" in the table above does not. Read the two documents together.
+
+

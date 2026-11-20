@@ -95,12 +95,16 @@ CORPUS_GLOBS = (
     "docs/STATUS.md",
 )
 
-#: This document states the question set, the gold values and the baseline
-#: results.  It lives under the first glob, so it would be ingested, and a first
-#: paired run showed exactly that: the corpus grew to 637 chunks and the
-#: baseline arm rose to 24/24 by reading the answers out of the measurement
-#: document.  The measurement cannot be part of what is measured.
-CORPUS_EXCLUDE = ("design_docs/v4_world_class/M25_PROJECT_MEMORY.md",)
+#: These documents state the question set, the gold values and the answers.
+#: They live under the first glob, so they would be ingested, and a first paired
+#: run showed exactly that: the corpus grew to 637 chunks and the baseline arm
+#: rose to 24/24 by reading the answers out of the measurement document.  The
+#: measurement cannot be part of what is measured -- so every milestone document
+#: that quotes answers is excluded, M26's re-read included.
+CORPUS_EXCLUDE = (
+    "design_docs/v4_world_class/M25_PROJECT_MEMORY.md",
+    "design_docs/v4_world_class/M26_SCORING_RULE.md",
+)
 
 CHUNK_CHARS = 1100
 CHUNK_OVERLAP_LINES = 1
