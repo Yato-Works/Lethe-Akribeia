@@ -22,6 +22,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as supported. `src/artificial_memory/recall/answer_audit.py`, 18 unit tests
   including the CLI wiring; README/README.ja.
 
+- **M27 — the audit's `grounded` means traceable, not correct; a lexical
+  anchor was rejected as attribution.** The product audit had unit tests but no
+  calibration and was designed after reading two of the M25 answers. The 32 M25
+  contexts were rebuilt from the recorded corpus fingerprint (626 chunks) by
+  reverting the three files `2c50ba9` edited, verified **32/32** against the
+  artifact's word counts and sources, and frozen as a fixture -- so the
+  comparison costs **zero model calls**. On the same 64 stored answers the
+  shipped presence rule keeps **12 correct grounded**, has **0 correct
+  unsupported**, endorses **2 wrong** answers, and never ground a fabrication,
+  dodge or honest refusal. A pre-registered variant B required the hit to sit
+  in a local passage carrying every question identifier and the question's
+  rarest content term. It removed both wrong endorsements (`a04` `"0.10"`,
+  `a22` `beam_confirmatory.py`) but kept only **6/12** correct grounded and
+  called **7** correct answers `unsupported` (`a01`, `a08`, `a20`, `a24`), so
+  the `no_correct_unsupported` gate failed: **KEEP_PRESENCE**. The opt-in stays
+  in the code, default off, unwired. `grounded` means traceable, not true;
+  `uncited` means not traceable, not false -- now stated in README/README.ja.
+  `scripts/benchmarks/m27_audit_calibration.py`,
+  `design_docs/v4_world_class/M27_AUDIT_CALIBRATION.md`, 14 unit tests; no
+  threshold was moved after the result.
+
 - **M26 — the M25 instrument was wrong in both directions; the decision does not
   move.** Reading the stored M25 answers by hand showed the honesty endpoint had
   been mis-scored twice in opposite directions: a hedged computation (`789,760

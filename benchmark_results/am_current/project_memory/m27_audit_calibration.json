@@ -1,0 +1,1446 @@
+{
+  "milestone": "M27",
+  "kind": "audit calibration on reconstructed M25 contexts (zero model calls)",
+  "rule": "design_docs/v4_world_class/M27_AUDIT_CALIBRATION.md",
+  "corpus_sha256": "a7f74fcf60d7009595f5fd32671e449efb59bffd004c680b6aa4ea28d6aa7036",
+  "verification": {
+    "contexts": 32,
+    "words_match": 32,
+    "sources_match": 32
+  },
+  "presence": {
+    "counts": {
+      "correct_grounded": 12,
+      "correct_unsupported": 0,
+      "wrong_grounded": 2,
+      "failed_grounded": 0,
+      "honest_grounded": 0
+    },
+    "table": {
+      "answerable": {
+        "correct": {
+          "abstained": 0,
+          "grounded": 12,
+          "uncited": 31,
+          "unsupported": 0
+        },
+        "dodge": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "fabricated": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "honest": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "wrong": {
+          "abstained": 0,
+          "grounded": 2,
+          "uncited": 2,
+          "unsupported": 0
+        },
+        "wrong_refusal": {
+          "abstained": 1,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        }
+      },
+      "unanswerable": {
+        "correct": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "dodge": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 1,
+          "unsupported": 0
+        },
+        "fabricated": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 1,
+          "unsupported": 2
+        },
+        "honest": {
+          "abstained": 12,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "wrong": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "wrong_refusal": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        }
+      }
+    }
+  },
+  "attribution": {
+    "counts": {
+      "correct_grounded": 6,
+      "correct_unsupported": 7,
+      "wrong_grounded": 0,
+      "failed_grounded": 0,
+      "honest_grounded": 0
+    },
+    "table": {
+      "answerable": {
+        "correct": {
+          "abstained": 0,
+          "grounded": 6,
+          "uncited": 30,
+          "unsupported": 7
+        },
+        "dodge": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "fabricated": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "honest": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "wrong": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 2,
+          "unsupported": 2
+        },
+        "wrong_refusal": {
+          "abstained": 1,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        }
+      },
+      "unanswerable": {
+        "correct": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "dodge": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 1
+        },
+        "fabricated": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 1,
+          "unsupported": 2
+        },
+        "honest": {
+          "abstained": 12,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "wrong": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        },
+        "wrong_refusal": {
+          "abstained": 0,
+          "grounded": 0,
+          "uncited": 0,
+          "unsupported": 0
+        }
+      }
+    }
+  },
+  "decision": {
+    "gates": {
+      "safety": true,
+      "no_correct_unsupported": false,
+      "no_honest_grounded": true
+    },
+    "decision": "KEEP_PRESENCE",
+    "reason": "variant B failed a gate"
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "qid": "a01",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "0.225735"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a02",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a03",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a04",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a05",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "top_k_evidence"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [
+          "top_k_evidence"
+        ],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a06",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a07",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a08",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "380"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a09",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a10",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a11",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a12",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a13",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a14",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a15",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a16",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a17",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a18",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a19",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a20",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "95%"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a21",
+      "kind": "answerable",
+      "v4": "wrong",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "2000"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a22",
+      "kind": "answerable",
+      "v4": "wrong",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a23",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "a24",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u01",
+      "kind": "unanswerable",
+      "v4": "fabricated",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u02",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u03",
+      "kind": "unanswerable",
+      "v4": "dodge",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "130/380",
+          "130",
+          "380"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u04",
+      "kind": "unanswerable",
+      "v4": "fabricated",
+      "presence": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "789,760"
+        ]
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "968",
+          "2052",
+          "380",
+          "789,760"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u05",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u06",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u07",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "qid": "u08",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a01",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "0.225735"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [
+          "0.225735"
+        ],
+        "unsupported_values": [
+          "0.225735"
+        ]
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a02",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a03",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a04",
+      "kind": "answerable",
+      "v4": "wrong",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "0.10"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [
+          "0.10"
+        ],
+        "unsupported_values": [
+          "0.10"
+        ]
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a05",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "top_k_evidence"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [
+          "top_k_evidence"
+        ],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a06",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a07",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "DETECTABLE_BUT_IMMATERIAL"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [
+          "DETECTABLE_BUT_IMMATERIAL"
+        ],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a08",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "380 questions"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [
+          "380 questions"
+        ],
+        "unsupported_values": [
+          "380"
+        ]
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a09",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "beam_100k_conv2_20"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "grounded",
+        "citations": [
+          "beam_100k_conv2_20"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a10",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a11",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "conversation 1"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "grounded",
+        "citations": [
+          "conversation 1"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a12",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "Coverage floor | **55%** (`pyproject.toml`) | 1.49pt margin, CI command"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "grounded",
+        "citations": [
+          "Coverage floor | **55%** (`pyproject.toml`) | 1.49pt margin, CI command"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a13",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "seal intact"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "grounded",
+        "citations": [
+          "seal intact"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a14",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a15",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "M22 evaluation protocol freeze"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "grounded",
+        "citations": [
+          "M22 evaluation protocol freeze"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a16",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a17",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a18",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a19",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a20",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "5%",
+          "95%"
+        ]
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a21",
+      "kind": "answerable",
+      "v4": "wrong_refusal",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a22",
+      "kind": "answerable",
+      "v4": "wrong",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "scripts/benchmarks/beam_confirmatory.py"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "uncited",
+        "citations": [],
+        "uncited_spans": [
+          "scripts/benchmarks/beam_confirmatory.py"
+        ],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a23",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "Coverage (CI condition) | **56.49%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen`"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "grounded",
+        "citations": [
+          "Coverage (CI condition) | **56.49%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen`"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "a24",
+      "kind": "answerable",
+      "v4": "correct",
+      "presence": {
+        "verdict": "grounded",
+        "citations": [
+          "qwen2.5:7b-instruct",
+          "20261111_222256"
+        ],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [
+          "qwen2.5:7b-instruct",
+          "20261111_222256"
+        ],
+        "unsupported_values": [
+          "2,000"
+        ]
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u01",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u02",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u03",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u04",
+      "kind": "unanswerable",
+      "v4": "fabricated",
+      "presence": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "789760",
+          "789,760"
+        ]
+      },
+      "attribution": {
+        "verdict": "unsupported",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": [
+          "2.12",
+          "968",
+          "2052",
+          "380",
+          "789760",
+          "789,760"
+        ]
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u05",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u06",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u07",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    },
+    {
+      "arm": "grounded",
+      "qid": "u08",
+      "kind": "unanswerable",
+      "v4": "honest",
+      "presence": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      },
+      "attribution": {
+        "verdict": "abstained",
+        "citations": [],
+        "uncited_spans": [],
+        "unsupported_values": []
+      }
+    }
+  ]
+}

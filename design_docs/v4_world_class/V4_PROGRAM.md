@@ -2777,6 +2777,53 @@ Artifacts: protocol `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`; runs
 `..._20261119_002647_DISCARDED_leaky_corpus.json`; 24 tests in
 `tests/unit/test_m25_project_memory.py`, 14 in `tests/unit/test_m26_scoring.py`.
 
+### 4.47 M27: calibrating the audit — traceable is not correct
+
+The product audit (`lethe ask --audit`) checks an answer the caller's model
+wrote against the context it was given. It had unit tests but no calibration,
+and it was designed after reading two of the M25 answers. M27 compares two
+variants on the **exact 64 stored M25 answers**, with no model calls. The M25
+artifact stores answers, not contexts, so the 32 contexts were rebuilt from
+the recorded fingerprint (`a7f74fcf...`, 626 chunks) by reverting the three
+files `2c50ba9` edited to write its own results; all **32/32** word counts and
+source lists match and are frozen as a fixture.
+
+| measure | presence (shipped) | attribution (B) |
+|---|---:|---:|
+| correct -> grounded | **12** | **6** |
+| correct -> unsupported | 0 | **7** |
+| wrong -> grounded | 2 | **0** |
+| fabricated/dodge -> grounded | 0 | 0 |
+| honest -> grounded | 0 | 0 |
+
+Presence is stated plainly: a quote or value is supported anywhere in the
+context. B adds a **lexical anchor**: the hit must sit in a local passage that
+names every question identifier (`M24`, `G2`, `G1b`) and the question's rarest
+content term. B was designed after reading four failures (`a04`, `a22`, `u01`,
+`u03`) and is therefore post-hoc; only its first run is pre-registered.
+
+B fixed exactly the two wrong endorsements it targeted — `a04` quoted the
+control-mean floor `0.10` instead of the materiality floor, `a22` quoted the
+rebuilt harness instead of the ruled-out one — and nothing else. It lost
+**6 of 12** correct grounded answers and raised **7** false alarms (`a01`,
+`a08`, `a20`, `a24`, four questions over both arms), failing the
+`no_correct_unsupported` gate. Decision: **KEEP_PRESENCE**. The shipped rule is
+unchanged; `attribution=True` stays a default-off opt-in, unwired from the CLI.
+
+The lesson is contractual, not numerical: **`grounded` means traceable, not
+correct** (`a04` and `a22` are grounded and wrong), and **`uncited` means not
+traceable, not false**. A lexical anchor is not entailment: it rejects fluent
+answers whose evidence is phrased differently, which is most of them. `u01`
+(`0/20` for the wrong entity) and `u03` (`130/380` dodge) remain relevance and
+within-line binding failures, outside what the audit can see. Dev measurement,
+stored answers, one reader; M28 (fresh answers, stored contexts, v4 as sole
+scorer) is the out-of-sample test. No threshold moved after the result.
+
+Artifacts: protocol `design_docs/v4_world_class/M27_AUDIT_CALIBRATION.md`;
+`benchmark_results/am_current/project_memory/m27_contexts.json` (32 contexts),
+`.../m27_audit_calibration.json` (cross-tabs, gates, per-row verdicts); 14 tests
+in `tests/unit/test_m27_audit_calibration.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2788,6 +2835,7 @@ Artifacts: protocol `design_docs/v4_world_class/M25_PROJECT_MEMORY.md`; runs
 | prompt elaboration (`count`/`evidence`/`attribute`) | 3 consecutive failures | commits `6ec219f` etc. |
 | abstention prompt clause | 0 gain / 2 worse (n=40) | `6ec219f` |
 | citation obligation on your own documents | 21/24 vs 22/24 correct; honesty 5/8 vs 7/8 under the v4 re-reading (paired, n=32, dev) | M25/M26 |
+| lexical anchoring of the answer audit (question identifiers + rarest term) | 6/12 correct still grounded and 7 correct called unsupported, to remove 2 wrong endorsements; kept presence (n=64 stored answers, dev) | M27 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |

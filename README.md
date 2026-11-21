@@ -306,6 +306,12 @@ traces back to the evidence), or `unsupported` (it commits to a number,
 percentage or ratio the context does not contain; exit code 1). Lethe still
 makes no LLM call: the model writes, Lethe checks.
 
+`grounded` means *traceable*, not *correct*: a quote can be real and still be
+the wrong fact, as M27 measured on two of the stored answers. `uncited` means
+*not traceable*, not *false*: an answer can be right and phrase the evidence
+differently. The audit checks attribution to the context, not truth, relevance
+or completeness.
+
 ---
 
 ## Known limitations

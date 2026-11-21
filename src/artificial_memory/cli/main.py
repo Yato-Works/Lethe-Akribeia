@@ -513,7 +513,7 @@ def ask(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str,
             lines.append("  cited:")
             lines.extend(f"    \"{escape(span)}\"" for span in result.citations[:5])
         if result.uncited_spans:
-            lines.append("  not found in the context:")
+            lines.append("  not usable as a citation:")
             lines.extend(f"    \"{escape(span)}\"" for span in result.uncited_spans[:5])
         console.print(Panel(
             "\n".join(lines),
