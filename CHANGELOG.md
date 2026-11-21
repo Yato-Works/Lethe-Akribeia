@@ -22,6 +22,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as supported. `src/artificial_memory/recall/answer_audit.py`, 18 unit tests
   including the CLI wiring; README/README.ja.
 
+- **M28 — the audit calibration reproduces out of sample; lexical
+  anchoring is still not attribution.** M27's variant B was designed after
+  reading four failures, so its wins were not evidence of generalisation.
+  M28 asked the same 32 questions again with the M25 grounding instruction,
+  **3 repeats each (96 calls, 280.5 s)**, and stored all 32 contexts with
+  their hashes. v4 alone labels the answers: **57 correct, 15 wrong, 9
+  fabricated, 3 dodge, 12 honest**. Shipped presence keeps **21 correct
+  grounded**, has **0 correct unsupported**, and endorses **6 wrong**
+  answers; B keeps **15 correct grounded**, calls **12 correct** answers
+  `unsupported`, and endorses **0 wrong**. The six wrong endorsements are
+  again `a04` (`"0.10"`) and `a22` (`beam_confirmatory.py`), three repeats
+  each; the twelve false alarms are again `a01`, `a08`, `a20`, `a24`, three
+  each. The `no_correct_unsupported` gate fails, so **KEEP_PRESENCE** via the
+  M27 table, imported rather than rewritten. Prediction P1 failed: presence
+  grounds only **21/57** correct answers (36.8%), because many are a bare
+  value with no quote -- `uncited` is not false. A descriptive B win the
+  table did not count: three `u07` answers are v4-fabricated but presence
+  says `abstained` on the words "a stage that never ran"; refusal detection
+  is the next gap, not attribution. Repeats: 30/32 byte-identical answers,
+  `u04`/`u06` varied with the same v4 label. No threshold moved.
+  `scripts/benchmarks/m28_audit_out_of_sample.py`,
+  `design_docs/v4_world_class/M28_OUT_OF_SAMPLE.md`, 11 unit tests.
+
 - **M27 — the audit's `grounded` means traceable, not correct; a lexical
   anchor was rejected as attribution.** The product audit had unit tests but no
   calibration and was designed after reading two of the M25 answers. The 32 M25

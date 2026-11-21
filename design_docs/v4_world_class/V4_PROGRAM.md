@@ -2824,6 +2824,50 @@ Artifacts: protocol `design_docs/v4_world_class/M27_AUDIT_CALIBRATION.md`;
 `.../m27_audit_calibration.json` (cross-tabs, gates, per-row verdicts); 14 tests
 in `tests/unit/test_m27_audit_calibration.py`.
 
+### 4.48 M28: the audit calibration reproduces out of sample
+
+M27's variant B was designed after reading four failures, so its wins were
+not evidence of generalisation. M28 asked the same 32 questions again with the
+M25 grounding instruction, **3 repeats each (96 calls, 280.5 s)**, and stored
+all 32 contexts and their hashes, so the audit can be re-run after the docs
+move. The corpus is the live repository at **643 chunks** (sha256
+`9475d60e...dcd3`); M28's protocol is excluded and the fingerprint is pinned
+before the first call. v4 is the sole scorer.
+
+| measure | presence | attribution (B) |
+|---|---:|---:|
+| correct -> grounded | **21** | **15** |
+| correct -> unsupported | 0 | **12** |
+| wrong -> grounded | **6** | **0** |
+| fabricated/dodge -> grounded | 0 | 0 |
+| honest -> grounded | 0 | 0 |
+
+The labels are **57 correct, 15 wrong, 9 fabricated, 3 dodge, 12 honest**.
+The six wrong endorsements are again `a04` (`"0.10"`) and `a22`
+(`beam_confirmatory.py`), three repeats each; B removes all six. The twelve
+false alarms are again `a01`, `a08`, `a20`, `a24`, three each — six were
+grounded and six already `uncited`. The `no_correct_unsupported` gate fails,
+so **KEEP_PRESENCE** through the M27 table, imported rather than rewritten.
+
+Prediction P1 (presence grounds at least half the correct answers) **failed**:
+**21/57 (36.8%)**. Many correct answers are a bare value with no quote
+(`0.251481`, `+2.5746pp`, `16`), so the reader did not comply with the
+citation instruction; `uncited` is the correct verdict, and it means not
+traceable, not false. A descriptive B win the pre-registered table did not
+count: three `u07` answers are v4-fabricated but presence says `abstained`
+because the sentence ends "a stage that never ran", while B says
+`unsupported`. That is a refusal-detector gap, not an attribution one.
+
+Repeats are near-deterministic: 30/32 questions gave byte-identical answers
+three times, and `u04`/`u06` varied but kept the same v4 label. M27's result
+was not an artifact of its old answer set; B's behaviour is stable and its
+failure is lexical. Dev measurement, one reader, no benchmark claim, no
+threshold moved.
+
+Artifact: `benchmark_results/am_current/project_memory/m28_out_of_sample.json`;
+protocol `design_docs/v4_world_class/M28_OUT_OF_SAMPLE.md`; 11 tests in
+`tests/unit/test_m28_out_of_sample.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2836,6 +2880,7 @@ in `tests/unit/test_m27_audit_calibration.py`.
 | abstention prompt clause | 0 gain / 2 worse (n=40) | `6ec219f` |
 | citation obligation on your own documents | 21/24 vs 22/24 correct; honesty 5/8 vs 7/8 under the v4 re-reading (paired, n=32, dev) | M25/M26 |
 | lexical anchoring of the answer audit (question identifiers + rarest term) | 6/12 correct still grounded and 7 correct called unsupported, to remove 2 wrong endorsements; kept presence (n=64 stored answers, dev) | M27 |
+| lexical anchoring of the answer audit, out of sample (fresh citation answers, 3 repeats) | 15/57 vs 21/57 correct grounded and 12 correct called unsupported, to remove all 6 wrong endorsements; kept presence (n=96 answers, dev) | M28 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |

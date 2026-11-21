@@ -32,6 +32,8 @@ class TestCorpus:
         files = [path.name for path in harness.corpus_files(REPO)]
         assert "M25_PROJECT_MEMORY.md" not in files
         assert "M26_SCORING_RULE.md" not in files
+        assert "M27_AUDIT_CALIBRATION.md" not in files
+        assert "M28_OUT_OF_SAMPLE.md" not in files
         assert "V4_PROGRAM.md" in files
 
     def test_the_exclusion_names_a_real_file(self) -> None:

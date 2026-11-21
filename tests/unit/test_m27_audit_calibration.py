@@ -146,6 +146,7 @@ class TestCorpus:
     def test_the_measurement_documents_are_not_ingested(self) -> None:
         files = {path.name for path in m25.corpus_files(REPO)}
         assert "M27_AUDIT_CALIBRATION.md" not in files
+        assert "M28_OUT_OF_SAMPLE.md" not in files
         assert "M26_SCORING_RULE.md" not in files
         assert "M25_PROJECT_MEMORY.md" not in files
 

@@ -13,7 +13,8 @@ not reimplemented, so it cannot drift.
 
 Usage
 -----
-    # verify the pinned corpus without calling a model
+    # verify the pinned corpus without calling a model (valid at the run commit;
+    # writing the result into STATUS/CHANGELOG moves the live tree afterwards)
     python scripts/benchmarks/m28_audit_out_of_sample.py --check-only
 
     # the run
