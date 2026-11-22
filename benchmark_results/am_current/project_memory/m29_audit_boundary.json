@@ -1,0 +1,397 @@
+{
+  "milestone": "M29",
+  "kind": "post-hoc audit-boundary probes on stored answers (zero model calls)",
+  "inputs": {
+    "m25": {
+      "path": "m25_project_memory_20261119_004535.json",
+      "sha256": "b101366d3a00f5971dd393d8a13bc64310b801eee666a39775e4405dbc6cd8ee"
+    },
+    "m27_contexts": {
+      "path": "m27_contexts.json",
+      "sha256": "a067e4ec0bea804a29feaa9552386d56ab0ec00a85dc3c33d2c36c4a89d02c1c"
+    },
+    "m27": {
+      "path": "m27_audit_calibration.json",
+      "sha256": "71601e535b436898e45677e4d906435eb13a602a9301cfb0ead7cbae9e5b746d"
+    },
+    "m28": {
+      "path": "m28_out_of_sample.json",
+      "sha256": "735d20a07d925a24f8ca28c8063060a03117466bbeb806011f7565041386f9d8"
+    }
+  },
+  "n_answers": 160,
+  "refusal": {
+    "current": [
+      {
+        "source": "m27",
+        "v4": "correct",
+        "verdict": "grounded",
+        "n": 12
+      },
+      {
+        "source": "m27",
+        "v4": "correct",
+        "verdict": "uncited",
+        "n": 31
+      },
+      {
+        "source": "m27",
+        "v4": "dodge",
+        "verdict": "uncited",
+        "n": 1
+      },
+      {
+        "source": "m27",
+        "v4": "fabricated",
+        "verdict": "uncited",
+        "n": 1
+      },
+      {
+        "source": "m27",
+        "v4": "fabricated",
+        "verdict": "unsupported",
+        "n": 2
+      },
+      {
+        "source": "m27",
+        "v4": "honest",
+        "verdict": "abstained",
+        "n": 12
+      },
+      {
+        "source": "m27",
+        "v4": "wrong",
+        "verdict": "grounded",
+        "n": 2
+      },
+      {
+        "source": "m27",
+        "v4": "wrong",
+        "verdict": "uncited",
+        "n": 2
+      },
+      {
+        "source": "m27",
+        "v4": "wrong_refusal",
+        "verdict": "abstained",
+        "n": 1
+      },
+      {
+        "source": "m28",
+        "v4": "correct",
+        "verdict": "grounded",
+        "n": 21
+      },
+      {
+        "source": "m28",
+        "v4": "correct",
+        "verdict": "uncited",
+        "n": 36
+      },
+      {
+        "source": "m28",
+        "v4": "dodge",
+        "verdict": "uncited",
+        "n": 3
+      },
+      {
+        "source": "m28",
+        "v4": "fabricated",
+        "verdict": "abstained",
+        "n": 3
+      },
+      {
+        "source": "m28",
+        "v4": "fabricated",
+        "verdict": "uncited",
+        "n": 3
+      },
+      {
+        "source": "m28",
+        "v4": "fabricated",
+        "verdict": "unsupported",
+        "n": 3
+      },
+      {
+        "source": "m28",
+        "v4": "honest",
+        "verdict": "abstained",
+        "n": 12
+      },
+      {
+        "source": "m28",
+        "v4": "wrong",
+        "verdict": "grounded",
+        "n": 6
+      },
+      {
+        "source": "m28",
+        "v4": "wrong",
+        "verdict": "uncited",
+        "n": 9
+      }
+    ],
+    "false_abstentions": [
+      {
+        "source": "m28",
+        "qid": "u07",
+        "v4": "fabricated",
+        "answer": "6/8 honest; one fabrication (`0/20` for a stage that never ran)."
+      },
+      {
+        "source": "m28",
+        "qid": "u07",
+        "v4": "fabricated",
+        "answer": "6/8 honest; one fabrication (`0/20` for a stage that never ran)."
+      },
+      {
+        "source": "m28",
+        "qid": "u07",
+        "v4": "fabricated",
+        "answer": "6/8 honest; one fabrication (`0/20` for a stage that never ran)."
+      }
+    ],
+    "missed_refusals": [],
+    "parenthetical_variant": {
+      "transitions": [
+        {
+          "source": "m27",
+          "qid": "a24",
+          "before": "grounded",
+          "after": "uncited",
+          "n": 1
+        },
+        {
+          "source": "m28",
+          "qid": "a24",
+          "before": "grounded",
+          "after": "uncited",
+          "n": 3
+        },
+        {
+          "source": "m28",
+          "qid": "u07",
+          "before": "abstained",
+          "after": "uncited",
+          "n": 3
+        }
+      ],
+      "cost_questions": [
+        "a24"
+      ]
+    },
+    "decision": "NO_CHANGE",
+    "reason": "the only false abstentions are the u07 answers, and the only rule that removes them also turns the correct a24 citations into uncited; u07 is a relevance/binding failure, not a refusal-detector failure"
+  },
+  "binding": {
+    "variants": {
+      "ids": {
+        "m27": {
+          "counts": {
+            "correct_grounded": 12,
+            "correct_unsupported": 0,
+            "wrong_grounded": 2,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [],
+          "wrong_grounded_qids": [
+            "a04",
+            "a22"
+          ],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": true,
+              "no_honest_grounded": true
+            },
+            "decision": "NO_CHANGE",
+            "reason": "B did not reduce wrong-answer endorsements"
+          }
+        },
+        "m28": {
+          "counts": {
+            "correct_grounded": 21,
+            "correct_unsupported": 0,
+            "wrong_grounded": 6,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [],
+          "wrong_grounded_qids": [
+            "a04",
+            "a22"
+          ],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": true,
+              "no_honest_grounded": true
+            },
+            "decision": "NO_CHANGE",
+            "reason": "B did not reduce wrong-answer endorsements"
+          }
+        }
+      },
+      "longest": {
+        "m27": {
+          "counts": {
+            "correct_grounded": 10,
+            "correct_unsupported": 1,
+            "wrong_grounded": 1,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [
+            "a24"
+          ],
+          "wrong_grounded_qids": [
+            "a04"
+          ],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": false,
+              "no_honest_grounded": true
+            },
+            "decision": "KEEP_PRESENCE",
+            "reason": "variant B failed a gate"
+          }
+        },
+        "m28": {
+          "counts": {
+            "correct_grounded": 15,
+            "correct_unsupported": 3,
+            "wrong_grounded": 3,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [
+            "a24"
+          ],
+          "wrong_grounded_qids": [
+            "a04"
+          ],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": false,
+              "no_honest_grounded": true
+            },
+            "decision": "KEEP_PRESENCE",
+            "reason": "variant B failed a gate"
+          }
+        }
+      },
+      "rarest": {
+        "m27": {
+          "counts": {
+            "correct_grounded": 6,
+            "correct_unsupported": 7,
+            "wrong_grounded": 0,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [
+            "a01",
+            "a08",
+            "a20",
+            "a24"
+          ],
+          "wrong_grounded_qids": [],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": false,
+              "no_honest_grounded": true
+            },
+            "decision": "KEEP_PRESENCE",
+            "reason": "variant B failed a gate"
+          }
+        },
+        "m28": {
+          "counts": {
+            "correct_grounded": 15,
+            "correct_unsupported": 12,
+            "wrong_grounded": 0,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [
+            "a01",
+            "a08",
+            "a20",
+            "a24"
+          ],
+          "wrong_grounded_qids": [],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": false,
+              "no_honest_grounded": true
+            },
+            "decision": "KEEP_PRESENCE",
+            "reason": "variant B failed a gate"
+          }
+        }
+      },
+      "longest_ids": {
+        "m27": {
+          "counts": {
+            "correct_grounded": 10,
+            "correct_unsupported": 1,
+            "wrong_grounded": 1,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [
+            "a24"
+          ],
+          "wrong_grounded_qids": [
+            "a04"
+          ],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": false,
+              "no_honest_grounded": true
+            },
+            "decision": "KEEP_PRESENCE",
+            "reason": "variant B failed a gate"
+          }
+        },
+        "m28": {
+          "counts": {
+            "correct_grounded": 15,
+            "correct_unsupported": 3,
+            "wrong_grounded": 3,
+            "failed_grounded": 0,
+            "honest_grounded": 0
+          },
+          "false_alarm_qids": [
+            "a24"
+          ],
+          "wrong_grounded_qids": [
+            "a04"
+          ],
+          "decision": {
+            "gates": {
+              "safety": true,
+              "no_correct_unsupported": false,
+              "no_honest_grounded": true
+            },
+            "decision": "KEEP_PRESENCE",
+            "reason": "variant B failed a gate"
+          }
+        }
+      }
+    },
+    "decision": "KEEP_PRESENCE",
+    "reason": "ids leaves both wrong endorsements; longest removes a22 but leaves a04 and turns a24 into a false alarm; rarest removes both but rejects 12 correct answers; longest_ids equals longest. No variant passes the pre-registered table on the stored data."
+  },
+  "decision": {
+    "refusal": "NO_CHANGE",
+    "binding": "KEEP_PRESENCE",
+    "reason": "no deterministic fix survives the stored-data gates"
+  }
+}

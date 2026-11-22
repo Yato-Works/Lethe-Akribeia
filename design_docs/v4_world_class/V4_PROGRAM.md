@@ -2868,6 +2868,36 @@ Artifact: `benchmark_results/am_current/project_memory/m28_out_of_sample.json`;
 protocol `design_docs/v4_world_class/M28_OUT_OF_SAMPLE.md`; 11 tests in
 `tests/unit/test_m28_out_of_sample.py`.
 
+### 4.49 M29: the audit boundary — no safe lexical fix
+
+Two post-hoc probes over the **160 stored answers** from M27 and M28 (zero
+model calls) tested the fixes M28 left open. **Refusal:** the only false
+abstentions are `u07` × 3, where "a stage that never ran" inside a
+parenthetical is read as declining. Ignoring parenthetical refusal cues also
+ignores parenthetical citations, so it fixes those three but turns the four
+correct `a24` answers `uncited`: **NO_CHANGE**. `u07` is a relevance failure.
+
+**Binding:** four deterministic anchors were measured on both answer sets.
+
+| variant | m27 correct grounded / wrong grounded | m28 correct grounded / wrong grounded | correct unsupported (m28) | decision |
+|---|---:|---:|---:|---|
+| identifiers only | 12 / 2 | 21 / 6 | 0 | NO_CHANGE |
+| longest term | 10 / 1 | 15 / 3 | 3 | KEEP_PRESENCE |
+| rarest term (B) | 6 / 0 | 15 / 0 | 12 | KEEP_PRESENCE |
+| longest + identifiers | 10 / 1 | 15 / 3 | 3 | KEEP_PRESENCE |
+
+Identifiers only is free but useless: `a22`'s wrong path appears in the M23
+file table because M23 describes the rebuilt harness M24 used -- the
+identifier is present and the relation is not. Longest term removes `a22`
+but leaves `a04` (its line sits under a heading containing "pre-registered")
+and turns `a24` into a false alarm (it cites a model name and run id, not the
+lift table). Rarest term removes both and rejects 12 correct answers. No
+variant passes the table; **KEEP_PRESENCE**.
+
+Artifact: `benchmark_results/am_current/project_memory/m29_audit_boundary.json`;
+runner `scripts/benchmarks/m29_audit_boundary.py`; 10 tests in
+`tests/unit/test_m29_audit_boundary.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2881,6 +2911,7 @@ protocol `design_docs/v4_world_class/M28_OUT_OF_SAMPLE.md`; 11 tests in
 | citation obligation on your own documents | 21/24 vs 22/24 correct; honesty 5/8 vs 7/8 under the v4 re-reading (paired, n=32, dev) | M25/M26 |
 | lexical anchoring of the answer audit (question identifiers + rarest term) | 6/12 correct still grounded and 7 correct called unsupported, to remove 2 wrong endorsements; kept presence (n=64 stored answers, dev) | M27 |
 | lexical anchoring of the answer audit, out of sample (fresh citation answers, 3 repeats) | 15/57 vs 21/57 correct grounded and 12 correct called unsupported, to remove all 6 wrong endorsements; kept presence (n=96 answers, dev) | M28 |
+| identifiers-only / longest-term / rarest-term binding on the answer audit | none removes both wrong endorsements without a false alarm; identifiers-only removes none, longest leaves `a04` and costs `a24`, rarest rejects 12 correct; kept presence (n=160 stored answers, dev) | M29 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |

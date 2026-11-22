@@ -22,6 +22,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as supported. `src/artificial_memory/recall/answer_audit.py`, 18 unit tests
   including the CLI wiring; README/README.ja.
 
+- **M29 — no safe deterministic fix for refusal or lexical binding.** Two
+  post-hoc probes over **160 stored answers** (64 M27 + 96 M28), zero model
+  calls. The only false abstentions are three `u07` answers, where the phrase
+  "a stage that never ran" inside a parenthetical is read as the answerer
+  declining. Ignoring parenthetical refusal cues also ignores parenthetical
+  citations: it fixes those three and turns the four correct `a24` answers
+  `uncited`, so the refusal change is **NO_CHANGE**. `u07` is a relevance
+  failure, not a refusal-detection failure. For binding, four anchors were
+  measured: identifiers only is free but removes nothing (`a22`'s path appears
+  in the M23 file table as the rebuilt harness, so the identifier is present
+  and the relation is not); longest term removes `a22` but leaves `a04` and
+  turns `a24` into a false alarm; rarest term (B) removes both but rejects 12
+  correct answers; longest + identifiers equals longest. **KEEP_PRESENCE**.
+  The next lever is reader compliance, not another audit rule.
+  `scripts/benchmarks/m29_audit_boundary.py`,
+  `design_docs/v4_world_class/M29_AUDIT_BOUNDARY.md`, 10 unit tests.
+
 - **M28 — the audit calibration reproduces out of sample; lexical
   anchoring is still not attribution.** M27's variant B was designed after
   reading four failures, so its wins were not evidence of generalisation.
