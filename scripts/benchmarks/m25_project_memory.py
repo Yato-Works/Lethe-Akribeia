@@ -107,6 +107,7 @@ CORPUS_EXCLUDE = (
     "design_docs/v4_world_class/M27_AUDIT_CALIBRATION.md",
     "design_docs/v4_world_class/M28_OUT_OF_SAMPLE.md",
     "design_docs/v4_world_class/M29_AUDIT_BOUNDARY.md",
+    "design_docs/v4_world_class/M30_CITATION_COMPLIANCE.md",
 )
 
 CHUNK_CHARS = 1100
