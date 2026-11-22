@@ -22,6 +22,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as supported. `src/artificial_memory/recall/answer_audit.py`, 18 unit tests
   including the CLI wiring; README/README.ja.
 
+- **M30 — a stricter citation instruction makes correct answers traceable,
+  but not safer.** 192 paired answers (32 questions x 3 repeats x 2 arms,
+  636.1 s) on the pinned 654-chunk corpus. The treatment is one
+  verbatim-citation sentence; the control is the M25 grounding sentence. The
+  primary, question-level majority traceable-correct, rises **5/24 -> 13/24
+  (+33.3pp**, exact McNemar 0/8, p=0.0078; bootstrap 95% CI [+16.7, +54.2]pp),
+  and correct-but-`uncited` answers fall **30 -> 13** (no quote at all 27 -> 9);
+  correct grounded rises **15 -> 37**. The pre-registered absolute safety gate
+  fails: the same **6** fabricated answers (`u01`, `u03`, x3 each) are
+  `grounded` in both arms, and wrong grounding stays **18/18** (`a04` leaves,
+  `a21` enters, `a22` persists). The gain is traceability, not correctness:
+  answer-level `claim-correct` falls **45 -> 42** (question-level 15 -> 14),
+  and the two C gains (`a04`, `a24`) are quote-only; `a04` states `"0.10"`
+  while quoting a line containing `3pp`. **KEEP_GROUNDING_INSTRUCTION**:
+  P1/P2/P3/P5 passed, P4 did not, no threshold moved, no runtime default
+  changed. `scripts/benchmarks/m30_citation_compliance.py`,
+  `design_docs/v4_world_class/M30_CITATION_COMPLIANCE.md`, 14 unit tests.
+
 - **M29 — no safe deterministic fix for refusal or lexical binding.** Two
   post-hoc probes over **160 stored answers** (64 M27 + 96 M28), zero model
   calls. The only false abstentions are three `u07` answers, where the phrase

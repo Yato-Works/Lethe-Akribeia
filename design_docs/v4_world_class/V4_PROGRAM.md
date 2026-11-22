@@ -2898,6 +2898,36 @@ Artifact: `benchmark_results/am_current/project_memory/m29_audit_boundary.json`;
 runner `scripts/benchmarks/m29_audit_boundary.py`; 10 tests in
 `tests/unit/test_m29_audit_boundary.py`.
 
+### 4.50 M30: a citation instruction buys traceability, not safety
+
+M29 closed the audit-rule questions; M30 changed the **reader instruction**.
+The control is the M25 grounding sentence; the treatment is one stricter
+sentence: quote a contiguous span verbatim, never paraphrase it, never quote
+only the value, then answer. 32 questions x 3 repeats x 2 arms = **192 calls**,
+interleaved and order-balanced, same contexts, v4 sole scorer, shipped presence
+audit.
+
+| endpoint | control | citation |
+|---|---:|---:|
+| question-level majority traceable-correct / 24 | **5** | **13** |
+| question-level majority correct / 24 | 15 | 17 |
+| question-level majority honest / 8 | 2 | 2 |
+| answer-level correct grounded | 15 | **37** |
+| answer-level correct uncited | 30 | **13** |
+| answer-level claim-correct | 45 | **42** |
+
+Primary delta **+33.3pp** (exact McNemar 0/8, p=0.0078; bootstrap 95% CI
+[+16.7, +54.2]pp). P1/P2/P3/P5 passed. **P4 safety failed**: the same 6
+fabricated answers (`u01`, `u03`, x3 each) are grounded in both arms, and wrong
+grounding is 18 in both (`a04` leaves, `a21` enters, `a22` persists). The
+instruction makes already-correct answers traceable, not more correct:
+`claim-correct` falls 45 -> 42 and the two C gains (`a04`, `a24`) are
+quote-only. **KEEP_GROUNDING_INSTRUCTION**; no threshold moved.
+
+Artifact: `benchmark_results/am_current/project_memory/m30_citation_compliance.json`;
+runner `scripts/benchmarks/m30_citation_compliance.py`; 14 tests in
+`tests/unit/test_m30_citation_compliance.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2912,6 +2942,7 @@ runner `scripts/benchmarks/m29_audit_boundary.py`; 10 tests in
 | lexical anchoring of the answer audit (question identifiers + rarest term) | 6/12 correct still grounded and 7 correct called unsupported, to remove 2 wrong endorsements; kept presence (n=64 stored answers, dev) | M27 |
 | lexical anchoring of the answer audit, out of sample (fresh citation answers, 3 repeats) | 15/57 vs 21/57 correct grounded and 12 correct called unsupported, to remove all 6 wrong endorsements; kept presence (n=96 answers, dev) | M28 |
 | identifiers-only / longest-term / rarest-term binding on the answer audit | none removes both wrong endorsements without a false alarm; identifiers-only removes none, longest leaves `a04` and costs `a24`, rarest rejects 12 correct; kept presence (n=160 stored answers, dev) | M29 |
+| verbatim-citation instruction vs the M25 grounding instruction, paired (fresh answers, 3 repeats) | traceable-correct 5/24 -> 13/24 and correct-uncited 30 -> 13, but 6 fabricated answers stay grounded in both arms and wrong grounding is 18/18; kept the M25 instruction (n=192 answers, dev) | M30 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
