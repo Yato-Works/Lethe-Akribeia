@@ -290,3 +290,28 @@ contiguous span** constraint and a check before pass 2 runs, which is a new
 pre-registration, not a change to these gates. No threshold moved; no runtime
 default changed; the CLI still does not call a model.
 
+## 9. The obvious harness fix, measured before spending calls
+
+The natural follow-up was to expand pass 1's span to its containing line or
+paragraph before pass 2, so that a bare value arrives with its sentence. This
+was measured on the stored M31 outputs, **zero model calls**:
+
+| measure | result |
+|---|---|
+| pass 1 exactly found in the context (expansion applies) | 45/96 |
+| gold already in the raw pass 1, answerable | **51/72** |
+| ... of the 21 short (<=24 char) answerable outputs | **21/21** |
+| gold after expanding to the containing line | 30/72 |
+| gold after expanding to the containing paragraph | 36/72 |
+
+Expansion adds no gold where it is needed -- every short answerable output
+already contains the value -- and loses some elsewhere, because the first
+occurrence of a span can sit in a contradicting row (`a23`: the span says
+`1377 passed` and the paragraph also holds `1790 passed`). The refusal is
+therefore not an evidence-location problem: pass 2 had the value and refused
+because the instruction says a bare value does not "state" the fact. Fixing
+that is a **pass-2 wording** question with its own trade-off (a lenient pass 2
+will also answer on unanswerable questions), not a harness fix, and it was not
+run. Recorded so it is not re-spent.
+
+
