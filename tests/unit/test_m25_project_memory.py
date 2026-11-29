@@ -36,6 +36,7 @@ class TestCorpus:
         assert "M28_OUT_OF_SAMPLE.md" not in files
         assert "M29_AUDIT_BOUNDARY.md" not in files
         assert "M30_CITATION_COMPLIANCE.md" not in files
+        assert "M31_QUOTE_CONTRACT.md" not in files
         assert "V4_PROGRAM.md" in files
 
     def test_the_exclusion_names_a_real_file(self) -> None:
