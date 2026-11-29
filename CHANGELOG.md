@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as supported. `src/artificial_memory/recall/answer_audit.py`, 18 unit tests
   including the CLI wiring; README/README.ja.
 
+- **M31 — a two-pass reader removes grounded failures by refusing, and loses two thirds of the correct answers.** 192 answers / **288 calls** (32 questions × 3 repeats × 2 arms, 690.4 s) on the pinned 658-chunk corpus. Pass 1 quotes one span; pass 2 answers from that span alone, with the full context withheld. Question-level traceable-correct falls **6/24 -> 2/24 (-16.7pp**; McNemar 4/0, p=0.125; bootstrap 95% CI [-33.3, -4.2]pp), correct falls **17 -> 6**, honest rises **3 -> 5**, and failed-grounded falls **3 -> 0**. The safety gain is an artefact: pass 1 emitted a bare value in **18/96** answers (<=24 chars in 27/96), so pass 2 saw only a number and refused; **42/72** answerable answers are `wrong_refusal` and 14 of 24 questions refuse 3/3. `u01` is still `fabricated` in both arms and merely `uncited` in the treatment. G1/G3/G5 pass; G2 (accuracy) and G4 (materiality) fail: **KEEP_SINGLE_PASS**. A zero-call deterministic probe (R1, every claim value must appear in a cited span) is recorded as a negative: out of sample it removed 0 wrong grounding and un-grounded 6 correct answers, because correct table answers cite a short identifier. No threshold moved, no runtime default changed. `scripts/benchmarks/m31_quote_contract.py`, `design_docs/v4_world_class/M31_QUOTE_CONTRACT.md`, 14 unit tests.
+
 - **M30 — a stricter citation instruction makes correct answers traceable,
   but not safer.** 192 paired answers (32 questions x 3 repeats x 2 arms,
   636.1 s) on the pinned 654-chunk corpus. The treatment is one

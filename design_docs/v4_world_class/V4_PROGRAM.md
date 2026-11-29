@@ -2928,6 +2928,22 @@ Artifact: `benchmark_results/am_current/project_memory/m30_citation_compliance.j
 runner `scripts/benchmarks/m30_citation_compliance.py`; 14 tests in
 `tests/unit/test_m30_citation_compliance.py`.
 
+### 4.51 M31: a two-pass reader refuses its way out of the safety failure
+
+M30 failed its absolute safety gate. M31 changed the reader contract: pass 1 quotes one span, pass 2 answers from that span alone, with the full context withheld. The control is the M25 grounding sentence, single pass. 32 questions × 3 repeats × 2 arms = 192 answers and **288 calls**, interleaved and order-balanced, same compiled contexts; v4 is the sole scorer and the shipped audit runs on the final answer against the full context.
+
+| endpoint | control | two-pass |
+|---|---:|---:|
+| question-level majority traceable-correct / 24 | 6 | **2** |
+| question-level majority correct / 24 | 17 | **6** |
+| question-level majority honest / 8 | 3 | 5 |
+| answer-level failed-grounded / 24 | 3 | **0** |
+| answer-level wrong_refusal / 72 answerable | 0 | **42** |
+
+Primary delta **-16.7pp** (McNemar 4/0, p=0.125; bootstrap 95% CI [-33.3, -4.2]pp). G1/G3/G5 pass; **G2 accuracy (6 < 15) and G4 materiality (2 < 8) fail**. **KEEP_SINGLE_PASS.** The safety gain is an artefact: pass 1 emitted a bare value in 18/96 answers, so pass 2 saw only a number and refused; `u01` is still fabricated in both arms and merely uncited in the treatment. A zero-call probe (R1) was also recorded as a negative: value-in-quote removed 0 wrong grounding and un-grounded 6 correct answers out of sample.
+
+Artifact: `benchmark_results/am_current/project_memory/m31_quote_contract.json`; runner `scripts/benchmarks/m31_quote_contract.py`; 14 tests in `tests/unit/test_m31_quote_contract.py`.
+
 ## 5. What is already measured as not working (do not re-spend)
 
 | direction | result | mission |
@@ -2943,6 +2959,7 @@ runner `scripts/benchmarks/m30_citation_compliance.py`; 14 tests in
 | lexical anchoring of the answer audit, out of sample (fresh citation answers, 3 repeats) | 15/57 vs 21/57 correct grounded and 12 correct called unsupported, to remove all 6 wrong endorsements; kept presence (n=96 answers, dev) | M28 |
 | identifiers-only / longest-term / rarest-term binding on the answer audit | none removes both wrong endorsements without a false alarm; identifiers-only removes none, longest leaves `a04` and costs `a24`, rarest rejects 12 correct; kept presence (n=160 stored answers, dev) | M29 |
 | verbatim-citation instruction vs the M25 grounding instruction, paired (fresh answers, 3 repeats) | traceable-correct 5/24 -> 13/24 and correct-uncited 30 -> 13, but 6 fabricated answers stay grounded in both arms and wrong grounding is 18/18; kept the M25 instruction (n=192 answers, dev) | M30 |
+| two-pass reader (quote, then answer from the quote only) vs the M25 single pass, paired (fresh answers, 3 repeats) | failed-grounded 3 -> 0 but correct 17/24 -> 6/24 and 42/72 answerable answers refuse; pass 1 emits a bare value 18/96; kept the single pass (n=192 answers, 288 calls, dev) | M31 |
 | learned listwise re-ranker (`qwen2.5:7b`, local Ollama) | 10 -> 9 correct on 18 dev cases, context -11% | 2026-10-28, `--rerank ollama` |
 | conflict-note placement (end vs line 0) | note present 20/20 both, 0/60 converted at line 0 | M17.1 |
 | answer-side composition instruction (`joint`) on the product context | 0/20, 0 discordant over 3 repeats | M19 |
