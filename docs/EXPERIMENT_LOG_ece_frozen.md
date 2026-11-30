@@ -105,10 +105,15 @@ lists. Two are worth flagging even though they are unreachable from LoCoMo:
    generalised before that module is used for a public score.**
 
 2. `src/artificial_memory/compiler/certificates/temporal_certificate.py`
-   maps keyword -> canned answer strings ("cousin"+"wedding" ->
+   mapped keyword -> canned answer strings ("cousin"+"wedding" ->
    "my cousin's wedding"). Those strings are not LoCoMo gold answers (verified:
-   0 exact and 0 substring matches), and the module is not in the LoCoMo path,
-   but the pattern itself is the cheat shape and should not be extended.
+   0 exact and 0 substring matches), and the module is not in the LoCoMo path.
+   They are LongMemEval dev-250 **gold answers** for three questions, and the
+   R8.1 250/250 artifact contains them as deterministic overrides.
+   **Resolved 2026-11-29:** the date-anchor candidate is now the record's own
+   sentence, and `None` when no single sentence states the fact; two of the
+   three old strings do not occur in the corpus at all. The shrinking allowlist
+   is empty and the guard reports 0 hits.
 
 ## Separate artifact found while triaging cat1 (do not confuse with the above)
 Re-scoring the 1986-question run `locomo_full_20261010_151930.json` with the

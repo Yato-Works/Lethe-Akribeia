@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Release blocker #1 — the date-anchor candidate is now the record's own
+  sentence, not a hardcoded string.** `temporal_certificate.py` used to map
+  `"cousin"+"wedding"`, `"contract"+"client"` and `"sculpting"+"tools"` to three
+  literal answers, so the engine could answer with text no record contained.
+  All three literals are LongMemEval dev-250 **gold answers**
+  (`gpt4_4929293b`, `eac54add`, `6e984302`); the R8.1 250/250 artifact contains
+  them as deterministic overrides, so excluding those rows leaves **247/250**
+  and the fixed system has not been re-measured. They are not LoCoMo gold: two
+  do not occur in `datasets/external/locomo10.json` at all, and the third
+  (`"my cousin's wedding"`) occurs only as a picture caption. A new
+  module-level `sentence_with(text, *needles)` returns the record's own
+  sentence only when one sentence contains every trigger word, and returns
+  `None` otherwise, so the reader decides. The tomato/planted regex path is
+  unchanged. The shrinking allowlist
+  (`tests/unit/hygiene/research_canned_answer_allowlist.yaml`) is now **empty**
+  and the guard reports 0 hits across the package.
+
+  Impact: the official LoCoMo **54.94%** is unaffected — the LoCoMo adapter's
+  import closure (55 modules) does not reach `temporal_certificate` or
+  `coprocessor_engine`. Artifacts produced on the old path
+  (`benchmark_results/gold_ceiling/lme_dev250_coprocessor_*`,
+  `pipeline_v4/lme_dev250_v4_*`, `longmemeval/grand_*`,
+  `_official_scoring/committer_offline_ab_lme.json`) contain the literals and are
+  dev artifacts; they must not be cited without a re-run. 10 new tests in
+  `tests/unit/test_temporal_candidate_provenance.py`; unit **1401**, full
+  **1814**.
+
 ### Added
 - **`lethe ask --audit ANSWER` -- a deterministic audit of an answer the caller's
   model wrote.** `ask` still makes no LLM call; `--audit` takes the answer the

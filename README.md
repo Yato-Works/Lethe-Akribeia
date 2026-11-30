@@ -85,7 +85,15 @@ separate 553-question holdout has not been spent. Source: V4_PROGRAM §4.17.
 **7. The tag `v4-r8.1-perfect-score` is a development-set artifact, not a result.**
 It records 250/250 on LongMemEval dev-250, produced with 56 deterministic
 overrides (22.4% of answers), and it is not part of the V4 measurement log. Dev
-saturation is not held-out accuracy and must not be cited.
+saturation is not held-out accuracy and must not be cited. Three of those
+overrides came from literal strings in `temporal_certificate.py`, and each of
+the three is the LongMemEval dev-250 gold answer for its question
+(`gpt4_4929293b`, `eac54add`, `6e984302`): the stored 250/250 contains **3**
+gold-matching canned answers, excluding those rows leaves **247/250**, and the
+fixed system's score on those questions has not been measured. The 250/250 is
+therefore not reproducible with the current code and is not evidence of
+extraction. The same three strings are not LoCoMo gold (0 matches in
+`locomo10.json`), and the LoCoMo path does not reach this module.
 
 If you only remember one thing: the honest headline is **54.94% official LoCoMo F1**
 with two non-default settings, and **53.0% vs 51.0% for Simple RAG** on one

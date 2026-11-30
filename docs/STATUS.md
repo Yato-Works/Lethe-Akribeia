@@ -4,19 +4,19 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-11-29 (M31 — a two-pass reader that answers only from its own quote removes every grounded failure but destroys accuracy (17 -> 6 correct questions), because pass 1 emits a bare value instead of a span; the single pass is kept; version `0.3.3`).
+Last updated: 2026-11-29 (release blocker #1 closed — date-anchor candidates are now the record's own sentence, and two of the three old strings were not in the corpus at all; the LoCoMo path is unaffected; M31 kept the single pass; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1804 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1391 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
-| Coverage (CI condition) | **57.34%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
-| Full-suite coverage (reported, not gated) | **66.72%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
-| Coverage floor | **55%** (`pyproject.toml`) | 1.49pt margin, CI command |
+| Full test suite | **1814 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1401 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Coverage (CI condition) | **57.58%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
+| Full-suite coverage (reported, not gated) | **66.95%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
+| Coverage floor | **55%** (`pyproject.toml`) | 2.58pt margin, CI command |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
-| mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
+| mypy ratchet | **1065 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
 | Tracked repository size | ~79 MB | `git ls-files` 1757 files; dominated by `benchmark_results/` (756) and `scripts/` (423) |
 
 The 620 ruff findings outside CI come from `scripts/`, which the workflow does
@@ -90,17 +90,26 @@ Verified stable across 5 composition runs and 3 reflection runs; all smoke
 headline numbers unchanged. Regression tests:
 `tests/unit/test_store_ordering_determinism.py`.
 
-## Release blockers
+## Release blockers and resolved debt
 
-1. **Canned answers in `artificial_memory_gen`** — e.g.
-   `compiler/certificates/temporal_certificate.py` hardcodes `"my cousin's
-   wedding"`, `"I signed a contract with my first client."`, and
-   `"I got my own set of sculpting tools."`. Both guards now cover the package:
-   the watched-token leak guard scans `artificial_memory` **and**
-   `artificial_memory_gen` (0 hits), and `test_research_canned_answers.py`
-   enforces a **shrinking allowlist** (`research_canned_answer_allowlist.yaml`)
-   so the debt is visible and must be removed before release. The allowlist
-   entry is the remaining blocker.
+1. **Resolved 2026-11-29 — canned answers in `artificial_memory_gen`.**
+   `compiler/certificates/temporal_certificate.py` no longer maps keyword
+   pairs to literal answers: the date-anchor candidate is the record's own
+   sentence (`sentence_with`), and is `None` when no single sentence states
+   the fact. Two of the three old strings — `"I signed a contract with my
+   first client."` and `"I got my own set of sculpting tools."` — do not
+   occur anywhere in `datasets/external/locomo10.json`; the third,
+   `"my cousin's wedding"`, occurs only as a picture caption. All three are
+   LongMemEval dev-250 **gold answers** (`gpt4_4929293b`, `eac54add`,
+   `6e984302`); the R8.1 250/250 artifact contains them as deterministic
+   overrides, so excluding those rows leaves **247/250** and the fixed system
+   has not been re-measured. The shrinking
+   allowlist is now **empty** and the guard reports 0 hits across the
+   package. The LoCoMo 54.94% path is unaffected (the adapter's import
+   closure does not reach `temporal_certificate` or `coprocessor_engine`);
+   `lme_dev250_coprocessor_*`, `lme_dev250_v4_*`, `longmemeval/grand_*` and
+   `_official_scoring/committer_offline_ab_lme.json` were produced on the
+   old path and are dev artifacts, not citable without a re-run.
 2. **Undocumented `/ui`** — `static/index.html` (35 KB) is served although
    `SPEC.md` says no web UI ships.
 3. **Docker binds `0.0.0.0:8000`** while documentation describes a loopback

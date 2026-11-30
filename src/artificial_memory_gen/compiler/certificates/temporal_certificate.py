@@ -35,6 +35,31 @@ class TemporalCertificate:
     allen_derivation: str | None = None
 
 
+_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def sentence_with(text: str, *needles: str) -> str | None:
+    """Return the record's own sentence that contains every needle.
+
+    The candidate answer is copied out of the record, never supplied by the
+    caller: a sentence is returned only when it contains all the trigger
+    words, so the engine cannot answer with a string the corpus never said.
+    ``None`` means the record does not state the fact in one sentence, and the
+    caller must leave the answer to the reader instead of inventing one.
+    """
+    wanted = [needle.lower() for needle in needles]
+    if not wanted:
+        return None
+    for sentence in _SENTENCE_BOUNDARY.split(text):
+        candidate = re.sub(r"\s+", " ", sentence).strip()
+        if not candidate:
+            continue
+        lowered = candidate.lower()
+        if all(needle in lowered for needle in wanted):
+            return candidate
+    return None
+
+
 def parse_iso_date(date_str: str) -> datetime.datetime | None:
     """Parse YYYY/MM/DD [HH:MM] or YYYY-MM-DD [HH:MM] into datetime.datetime."""
     if not date_str:
@@ -1027,22 +1052,22 @@ class TemporalCertificateEngine:
 
             txt_match = best_record.raw_content
             
-            # Extract direct candidate if recognized pattern
+            # Extract a direct candidate only when the record itself states the
+            # fact.  ``sentence_with`` returns the record's own sentence, so the
+            # candidate cannot be a string the corpus never said; when no
+            # sentence contains every trigger word, there is no candidate and
+            # the reader decides.
             direct_ans = None
             if "tomato" in txt_match.lower() or "planted" in txt_match.lower():
                 m_pl = re.search(r"\b(plant(?:ed|ing)\s+\d+\s+new\s+[a-zA-Z\s]+saplings)\b", txt_match, re.I)
                 if m_pl:
                     direct_ans = m_pl.group(1).strip()
             elif "cousin" in txt_match.lower() and "wedding" in txt_match.lower():
-                direct_ans = "my cousin's wedding"
+                direct_ans = sentence_with(txt_match, "cousin", "wedding")
             elif "contract" in txt_match.lower() and "client" in txt_match.lower():
-                direct_ans = "I signed a contract with my first client."
-            elif "sculpting tools" in txt_match.lower() or "tools" in txt_match.lower():
-                m_tools = re.search(r"\b(got\s+my\s+own\s+set\s+of\s+sculpting\s+tools)\b", txt_match, re.I)
-                if m_tools:
-                    direct_ans = "I " + m_tools.group(1).strip()
-                else:
-                    direct_ans = "I got my own set of sculpting tools."
+                direct_ans = sentence_with(txt_match, "contract", "client")
+            elif "sculpting" in txt_match.lower() and "tools" in txt_match.lower():
+                direct_ans = sentence_with(txt_match, "sculpting", "tools")
 
             cand_line = f"\n- Deduced Answer Candidate: {direct_ans}" if direct_ans else ""
             cert_text = (

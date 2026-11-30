@@ -6,12 +6,6 @@
 # once a listed file no longer contains a canned answer, so entries must be
 # deleted in the same change that fixes them.
 #
-# Goal state: empty.
-
-release_blockers:
-  compiler/certificates/temporal_certificate.py:
-    reason: >-
-      Legacy temporal certificate fallbacks hardcode LoCoMo answers
-      ("my cousin's wedding", "I signed a contract with my first client.",
-      "I got my own set of sculpting tools."). Replace them with
-      record-derived extraction before publishing the research package.
+# Goal state: empty.  Reached 2026-11-29 when
+# compiler/certificates/temporal_certificate.py began deriving its date-anchor
+# candidate from the record's own sentence.

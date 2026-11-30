@@ -75,25 +75,39 @@ path** (import-BFS from the six harness modules does not reach them).
 
 ### A_canned_answer — keyword to canned answer string
 
-`compiler/certificates/temporal_certificate.py` maps keyword pairs to literal
-answers, e.g. `"cousin"+"wedding" -> "my cousin's wedding"`,
+`compiler/certificates/temporal_certificate.py` used to map keyword pairs to
+literal answers, e.g. `"cousin"+"wedding" -> "my cousin's wedding"`,
 `"contract"+"client" -> "I signed a contract with my first client."`.
 
 **Verified those strings are NOT LoCoMo gold answers** (0 exact, 0 substring
 matches), and the engine is not executed by the LoCoMo path — `budgeted_compiler`
 imports only the `CoProcessorBundle` dataclass for a type annotation and never
-instantiates `CoProcessorEngine`. So this is not inflating any reported number.
+instantiates `CoProcessorEngine`. So this is not inflating any LoCoMo number.
 
-**But the shape is catalog surface #3 (Stubbed Implementation) and must not be
-extended.** If these engines are ever wired into an evaluation path they will
-quietly hand the model answers.
+They are, however, **LongMemEval dev-250 gold answers** for `gpt4_4929293b`,
+`eac54add` and `6e984302`, and the R8.1 250/250 artifact contains them as
+deterministic overrides. That artifact is a development artifact, and it is now
+known to be inflated by those three gold matches (247/250 once they are
+excluded; the fixed system has not been re-measured).
+
+**Resolved 2026-11-29.** The date-anchor candidate is now the record's own
+sentence (`sentence_with`), and `None` when no single sentence contains every
+trigger word. A corpus check found that two of the three literals —
+`"I signed a contract with my first client."` and `"I got my own set of
+sculpting tools."` — do not occur in `datasets/external/locomo10.json` at all;
+`"my cousin's wedding"` occurs only as a picture caption. The shrinking
+allowlist is empty and the guard reports 0 hits. Artifacts produced on the old
+path are dev artifacts and are named in `STATUS.md`.
+
+The shape was catalog surface #3 (Stubbed Implementation). It is closed for
+this module and must not be reintroduced.
 
 ## Verdict
 
 - The LoCoMo evaluation path is clean; no finding above affects any number.
-- Two code smells are real and should not survive a public release:
-  benchmark entity names in `proposition_integrity_gate.py`, and canned answers
-  in `temporal_certificate.py`.
+- One code smell remains and should not survive a public release: benchmark
+  entity names in `proposition_integrity_gate.py`. The canned answers in
+  `temporal_certificate.py` were removed on 2026-11-29.
 - Two systemic risks from the research need structural fixes, not code review:
   deterministic hold-out partitioning (#12), and unproven magic constants in
   `_scaled_budget` (#8).
