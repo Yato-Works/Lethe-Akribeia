@@ -4,19 +4,19 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-11-29 (release blocker #1 closed — date-anchor candidates are now the record's own sentence, and two of the three old strings were not in the corpus at all; the LoCoMo path is unaffected; M31 kept the single pass; version `0.3.3`).
+Last updated: 2026-12-01 (release blockers #1 and #2 closed — canned date-anchor answers are now derived from the record, and the undocumented `/ui` dashboard was removed so the shipped surface matches `SPEC.md`; M31 kept the single pass; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1814 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1401 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Full test suite | **1815 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1402 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
 | Coverage (CI condition) | **57.58%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Full-suite coverage (reported, not gated) | **66.95%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Coverage floor | **55%** (`pyproject.toml`) | 2.58pt margin, CI command |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
-| mypy ratchet | **1065 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
+| mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
 | Tracked repository size | ~79 MB | `git ls-files` 1757 files; dominated by `benchmark_results/` (756) and `scripts/` (423) |
 
 The 620 ruff findings outside CI come from `scripts/`, which the workflow does
@@ -110,8 +110,15 @@ headline numbers unchanged. Regression tests:
    `lme_dev250_coprocessor_*`, `lme_dev250_v4_*`, `longmemeval/grand_*` and
    `_official_scoring/committer_offline_ab_lme.json` were produced on the
    old path and are dev artifacts, not citable without a re-run.
-2. **Undocumented `/ui`** — `static/index.html` (35 KB) is served although
-   `SPEC.md` says no web UI ships.
+2. **Resolved 2026-12-01 — the undocumented `/ui` dashboard was removed.**
+   `static/index.html` had not changed since the initial commit, called every
+   data endpoint without credentials (so it 401'd whenever auth was enabled),
+   hardcoded conversation id 1, and was absent from `package-data`/`MANIFEST.in`
+   while the route resolved it relative to the process cwd. `SPEC.md` already
+   said no Web UI ships; the route, the file, the `/ui` public-path exemption and
+   the `/static/` exemption are gone, as are the Dockerfile copy and compose
+   mounts of `static/`, and a test pins `GET /ui` to 404. The JSON API plus
+   `/docs` is the surface.
 3. **Docker binds `0.0.0.0:8000`** while documentation describes a loopback
    default; no worker/load test exists.
 4. **Repository bloat** — benchmark result artifacts and one-off scripts are

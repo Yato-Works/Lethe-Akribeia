@@ -77,7 +77,8 @@ have different maturity levels.
 ```
 
 Not shown because it is **not implemented as a product surface**: a Web UI
-(no `StaticFiles`/template app ships), and a reconciled Kubernetes operator
+(no `StaticFiles`/template app ships, and the former `/ui` route was removed;
+the JSON API plus `/docs` is the surface), and a reconciled Kubernetes operator
 controller (only CRD/Helm scaffolding exists; see *Distributed & Enterprise*).
 
 The repository actually contains **two packages**:

@@ -74,11 +74,26 @@ def test_middleware_configuration_is_coherent() -> None:
 
 
 def test_public_paths_are_exempt_from_auth() -> None:
-    for path in ("/health", "/auth/login", "/docs", "/redoc", "/openapi.json", "/static/app.js"):
+    for path in ("/", "/health", "/auth/login", "/docs", "/redoc", "/openapi.json"):
         assert is_public_path(path), path
 
-    for path in ("/memory", "/recall", "/context", "/ws"):
+    for path in ("/memory", "/recall", "/context", "/ws", "/ui", "/static/app.js"):
         assert not is_public_path(path), path
+
+
+def test_ui_surface_is_not_served(monkeypatch) -> None:
+    """SPEC says no Web UI ships; the former ``/ui`` route is gone for good.
+
+    The route served a cwd-relative ``static/index.html`` that was absent from
+    the wheel and sdist, sent no credentials (so every data call 401'd when auth
+    was on), and hardcoded conversation id 1. Pinning the 404 keeps the
+    documentation and the shipped surface from diverging again.
+    """
+    monkeypatch.setattr(server, "app_state", _fake_state(enable_auth=False))
+    monkeypatch.setattr(server, "rate_limiter", None)
+    client = TestClient(server.app)
+
+    assert client.get("/ui").status_code == 404
 
 
 def test_credentials_accept_session_and_api_key() -> None:

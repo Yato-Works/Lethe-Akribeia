@@ -37,7 +37,6 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 # Copy application code
 COPY --chown=appuser:appuser src/ ./src/
 COPY --chown=appuser:appuser pyproject.toml ./
-COPY --chown=appuser:appuser static/ ./static/
 COPY --chown=appuser:appuser scripts/ ./scripts/
 
 # Create runtime data directories and ensure appuser owns /app

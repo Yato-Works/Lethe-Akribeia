@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- **Release blocker #2 — the undocumented `/ui` dashboard was removed.** The
+  route served a cwd-relative `static/index.html` that was never listed in
+  `[tool.setuptools.package-data]` or `MANIFEST.in`, so an installed wheel or
+  sdist could not serve it. The page sent no credentials (every data call 401'd
+  when auth was enabled), hardcoded conversation id 1, and had not changed since
+  the initial commit; no test covered it. `SPEC.md` already said no Web UI ships.
+  The `/ui` route, `static/index.html`, the `/ui` entry in `PUBLIC_PATHS`, and
+  the `/static/` auth exemption are gone; `GET /ui` and `/static/*` are no longer
+  public, and a test pins `GET /ui` to 404. The Dockerfile and both compose files
+  no longer copy or mount `static/`. The JSON API plus `/docs` is the supported
+  surface. Unit **1402**, full **1815**.
+
 ### Fixed
 - **Release blocker #1 — the date-anchor candidate is now the record's own
   sentence, not a hardcoded string.** `temporal_certificate.py` used to map

@@ -21,7 +21,7 @@ from fastapi import (
     WebSocketDisconnect,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from artificial_memory import __version__ as _PACKAGE_VERSION
@@ -144,12 +144,12 @@ def tls_configuration() -> dict[str, str]:
 
 
 #: Routes that keep working without credentials even when auth is enabled.
-PUBLIC_PATHS = frozenset({"/", "/health", "/ui", "/docs", "/redoc", "/openapi.json"})
+PUBLIC_PATHS = frozenset({"/", "/health", "/docs", "/redoc", "/openapi.json"})
 
 
 def is_public_path(path: str) -> bool:
-    """True for health, docs, login and static assets."""
-    return path in PUBLIC_PATHS or path.startswith(("/auth/", "/static/"))
+    """True for health, docs and the login/registration endpoints."""
+    return path in PUBLIC_PATHS or path.startswith("/auth/")
 
 
 def credentials_valid(
@@ -1779,14 +1779,6 @@ async def chat_stream(
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(stream_response(), media_type="text/event-stream")
-
-
-# Static files and UI
-
-
-@app.get("/ui", response_class=HTMLResponse)
-async def ui():
-    return FileResponse("static/index.html")
 
 
 # CLI integration - allow running CLI commands via API
