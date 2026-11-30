@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   surface. Unit **1402**, full **1815**.
 
 ### Fixed
+- **Release blocker #3 — Docker now publishes the API on host loopback.** The
+  image keeps `--host 0.0.0.0` because a published port requires it, but
+  `docker-compose.yml` and `docker-compose.kind.yml` now map
+  `127.0.0.1:8000:8000` instead of `8000:8000`, so the default no longer exposes
+  the unauthenticated API on every host interface. README, SPEC and SECURITY
+  document the container-internal vs host-published split. Three static tests
+  (`tests/unit/test_docker_surface.py`) pin the non-root user, the container
+  bind and the loopback publish. **Still open:** the image runs a single uvicorn
+  process and has no worker/load test, so it is not a production deployment
+  target. Unit **1405**, full **1818**.
 - **Release blocker #1 — the date-anchor candidate is now the record's own
   sentence, not a hardcoded string.** `temporal_certificate.py` used to map
   `"cousin"+"wedding"`, `"contract"+"client"` and `"sculpting"+"tools"` to three

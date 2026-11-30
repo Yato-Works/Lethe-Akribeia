@@ -53,5 +53,10 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
     CMD python -c "import sys; sys.path.insert(0, 'src'); from artificial_memory.storage.sqlite_store import SQLiteMemoryStore; s = SQLiteMemoryStore('data/memory.db'); exit(0 if s.health_check() else 1)"
 
-# Run the application
+# Run the application.
+# 0.0.0.0 is container-internal: the process must accept traffic from the
+# Docker network. Host exposure is controlled by the compose port mapping,
+# which publishes on 127.0.0.1 by default (see docker-compose.yml). Running
+# `python -m artificial_memory.api.server` outside Docker still defaults to
+# 127.0.0.1.
 CMD ["uvicorn", "artificial_memory.api.server:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -3,7 +3,10 @@ services:
     build: .
     container_name: artificial-memory
     ports:
-      - "8000:8000"
+      # Host-side publish stays on loopback. The container itself must bind
+      # 0.0.0.0 (see the Dockerfile CMD); to expose the API on a LAN, change
+      # this to "8000:8000" only with auth/TLS or a gateway in front.
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/app/data
       - ./memory_files:/app/memory_files

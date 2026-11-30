@@ -33,6 +33,11 @@ within **7 days**.
 - **Transport**: the server serves plain HTTP unless `LETHE_SSL_CERTFILE` and
   `LETHE_SSL_KEYFILE` are both set. Set them (and terminate TLS at a proxy if you
   prefer) before exposing the service.
+- **Containers**: the image's uvicorn binds `0.0.0.0` inside the container, which
+  is required for published ports; the shipped compose files publish only
+  `127.0.0.1:8000`. Do not widen the host mapping (for example `8000:8000`)
+  without auth, TLS, or a gateway in front. The image runs a single process and
+  has no worker/load test.
 - **Rate limiting**: `LETHE_RATE_LIMIT=<requests/minute>` enables a per-process
   sliding window keyed by API key, falling back to client IP. It is not distributed:
   with multiple workers or replicas each process keeps its own budget, so use a

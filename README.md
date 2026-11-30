@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#status-and-roadmap)
-[![Unit tests: 1402 passing](https://img.shields.io/badge/unit%20tests-1402%20passing-brightgreen.svg)](#reproduction)
+[![Unit tests: 1405 passing](https://img.shields.io/badge/unit%20tests-1405%20passing-brightgreen.svg)](#reproduction)
 [![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#reproduction)
 
 > *“Forgetting is not deletion. It is loss of resolution.”*
@@ -111,7 +111,7 @@ the numbers above.
 | `src/artificial_memory/` | The product runtime: SQLite/Postgres store, resolution tiers, MSC context compiler, deterministic co-processors, CLI (`lethe`), MCP server, FastAPI service. | Works; default configuration is conservative (see limitations) |
 | `src/artificial_memory_gen/` | The research compiler (R6/R7/V4): query analyzer, closure engine, operators, P2 arena players. | Research code; **not merged** with the product package |
 | `scripts/benchmarks/` | Scorers, arena, registry verifier, reproduction entry points. | Required a local Ollama + reader model for most runs |
-| `tests/unit/` | The CI gate. | 1402 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
+| `tests/unit/` | The CI gate. | 1405 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
 
 There is no training code and no model weights in this repository. All ingestion is
 deterministic; models are used at answer time and, in some research paths, for
@@ -357,7 +357,11 @@ These are current, measured, and mostly queued for the next milestones.
 - **API defaults are loopback-only, but the service is not a production deployment
   target.** CORS defaults to localhost origins; `LETHE_ALLOW_ORIGINS="*"` is
   accepted only with credentials disabled. `python -m artificial_memory.api.server`
-  binds `127.0.0.1`, and `LETHE_ENABLE_AUTH=1` now actually enforces a session or
+  binds `127.0.0.1`; the Docker image binds `0.0.0.0` only inside the container,
+  and both compose files publish on `127.0.0.1:8000` (change the mapping
+  explicitly to expose a LAN). The image runs a single uvicorn process and has
+  no worker/load test, so it is not a production deployment target.
+  `LETHE_ENABLE_AUTH=1` now actually enforces a session or
   API key on every non-public route (before this change the flag protected
   nothing). `/ws` now enforces the same check on the handshake (headers, or
   `?token=` / `?api_key=` for browsers, which cannot set WebSocket headers).
@@ -449,7 +453,7 @@ untested, not refuted.
 ## Reproduction
 
 ```bash
-# 1. Unit tests (1402 pass, 4 skipped, 2 xfail, 2 xpass)
+# 1. Unit tests (1405 pass, 4 skipped, 2 xfail, 2 xpass)
 pytest tests/unit/
 
 # 2. Coverage (measured 56.08%; CI floor 55%)
@@ -507,7 +511,9 @@ that the arena exposed:
   `[vector]` extra). Vectors are computed per context build and cached by body;
   the threshold defaults to cosine 0.9. It is off by default, and if
   `sentence-transformers` is missing the builder logs a warning and stays lexical;
-- the API is loopback-only by default and `LETHE_ENABLE_AUTH=1` now actually
+- the API is loopback-only by default (the Docker image binds `0.0.0.0` only
+  inside the container; compose publishes `127.0.0.1:8000`) and
+  `LETHE_ENABLE_AUTH=1` now actually
   enforces a session/API key (before this change the flag protected nothing). `/ws`
   enforces the same credential on the handshake, via headers or `?token=` /
   `?api_key=` for browser clients. `LETHE_RATE_LIMIT` and the TLS cert/key variables

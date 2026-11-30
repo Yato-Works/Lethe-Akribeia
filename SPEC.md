@@ -194,6 +194,9 @@ optionally embeddings). CI runs unit tests only and does **not** reproduce the t
 
 - Authentication is **disabled by default** (`enable_auth=False`) for local development.
 - API binds `127.0.0.1` by default and CORS defaults to localhost origins.
+  The Docker image binds `0.0.0.0` only inside the container; both compose files
+  publish on `127.0.0.1:8000`. The image runs a single uvicorn process and no
+  worker/load test exists.
 - **Per-user isolation is enforced for the SQLite auth path.** `projects` and
   `topics` carry an `owner_id` with owner-scoped uniqueness, and authenticated
   requests are scoped to the caller on topic-path routes, direct-id routes

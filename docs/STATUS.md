@@ -4,14 +4,14 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-12-01 (release blockers #1 and #2 closed — canned date-anchor answers are now derived from the record, and the undocumented `/ui` dashboard was removed so the shipped surface matches `SPEC.md`; M31 kept the single pass; version `0.3.3`).
+Last updated: 2026-12-01 (release blockers #1–#3 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the missing worker/load test is kept as explicit debt; M31 kept the single pass; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1815 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1402 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Full test suite | **1818 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1405 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
 | Coverage (CI condition) | **57.58%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Full-suite coverage (reported, not gated) | **66.95%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Coverage floor | **55%** (`pyproject.toml`) | 2.58pt margin, CI command |
@@ -119,11 +119,19 @@ headline numbers unchanged. Regression tests:
    the `/static/` exemption are gone, as are the Dockerfile copy and compose
    mounts of `static/`, and a test pins `GET /ui` to 404. The JSON API plus
    `/docs` is the surface.
-3. **Docker binds `0.0.0.0:8000`** while documentation describes a loopback
-   default; no worker/load test exists.
-4. **Repository bloat** — benchmark result artifacts and one-off scripts are
+3. **Resolved 2026-12-01 — Docker publishes the API on host loopback.**
+   The image still binds `0.0.0.0` inside the container (a published port needs
+   it), but `docker-compose.yml` and `docker-compose.kind.yml` now publish only
+   `127.0.0.1:8000:8000`; widening that mapping is an explicit opt-in. README,
+   SPEC and SECURITY state the container-internal vs host-published split, and
+   `tests/unit/test_docker_surface.py` pins the non-root user, the container
+   bind and the loopback publish.
+4. **No worker/load test** — the image runs a single uvicorn process. No
+   throughput, latency, backpressure or multi-worker test exists, so the image
+   remains not a production deployment target.
+5. **Repository bloat** — benchmark result artifacts and one-off scripts are
    tracked; move results to artifacts or a separate repository.
-5. **Unused dependencies** — `sqlite-utils` and `pydantic-settings` have zero
+6. **Unused dependencies** — `sqlite-utils` and `pydantic-settings` have zero
    imports in `src/`.
 
 ## Known test-environment noise
