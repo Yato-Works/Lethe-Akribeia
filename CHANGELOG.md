@@ -21,6 +21,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   surface. Unit **1402**, full **1815**.
 
 ### Fixed
+- **The proposition integrity gate no longer knows the benchmark.**
+  `PropositionIntegrityGate.check` special-cased a LoCoMo question: if the query
+  said `"sculpture"` and the evidence said `"painting"`, it appended
+  `The correct answer is: None / Not mentioned.` to the compiled context. The
+  branch was live on the LoCoMo path (`msc_compiler.compile` -> gate), and a
+  zero-call probe showed it fires on `lc_conv-26_173` (category 5). A
+  pre-registered paired ablation with the frozen reader (`qwen2.5:7b-instruct`,
+  temp 0, seed 42, 3 repeats/arm) found the note **inert**: both arms answered
+  `I don't know.` and scored 3/3 under the official refusal contract. The same
+  ablation found the kinship note inert on its two firings
+  (`lc_conv-26_160` 3/3 vs 3/3; `lc_conv-48_9` 0/3 vs 0/3). The branch is
+  removed; the gate has no literal-in-question branch, and `qa-173` no longer
+  receives an injected answer. The generic kinship check remains and still
+  emits the refusal wording on its two firings; the same ablation measured that
+  wording inert there as well, and it is left for a separate change. Blast
+  radius: exactly 1 of 1,986 contexts (`qa-173`), 0 score change, so **54.94%
+  is unaffected**. New
+  `tests/unit/test_integrity_gate_scope.py` (3 tests) pins the AST-level "no
+  literal in question" rule and the `qa-173` compile. Artifact
+  `benchmark_results/audit_gate_note/20261202_gate_note_ablation.json`. Unit
+  **1408**, full **1821**.
 - **Release blocker #3 — Docker now publishes the API on host loopback.** The
   image keeps `--host 0.0.0.0` because a published port requires it, but
   `docker-compose.yml` and `docker-compose.kind.yml` now map

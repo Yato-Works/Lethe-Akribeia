@@ -4,22 +4,22 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-12-01 (release blockers #1–#3 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the missing worker/load test is kept as explicit debt; M31 kept the single pass; version `0.3.3`).
+Last updated: 2026-12-02 (release blockers #1–#3 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; the missing worker/load test is kept as explicit debt; M31 kept the single pass; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1818 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1405 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Full test suite | **1821 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1408 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
 | Coverage (CI condition) | **57.58%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Full-suite coverage (reported, not gated) | **66.95%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Coverage floor | **55%** (`pyproject.toml`) | 2.58pt margin, CI command |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
 | mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
-| Tracked repository size | ~79 MB | `git ls-files` 1757 files; dominated by `benchmark_results/` (756) and `scripts/` (423) |
+| Tracked repository size | ~80 MB | `git ls-files` 1794 files; dominated by `benchmark_results/` (768) and `scripts/` (430) |
 
-The 620 ruff findings outside CI come from `scripts/`, which the workflow does
+The 634 ruff findings outside CI come from `scripts/`, which the workflow does
 not check. Treat that as debt, not a passing signal.
 
 ## Phase progress
@@ -133,6 +133,24 @@ headline numbers unchanged. Regression tests:
    tracked; move results to artifacts or a separate repository.
 6. **Unused dependencies** — `sqlite-utils` and `pydantic-settings` have zero
    imports in `src/`.
+7. **Resolved 2026-12-02 — the proposition integrity gate no longer knows the
+   benchmark.** `PropositionIntegrityGate.check` special-cased one LoCoMo
+   question: `"sculpture"` in the query plus `"painting"` in the evidence
+   appended `The correct answer is: None / Not mentioned.` to the compiled
+   context. The branch was live on the LoCoMo path
+   (`msc_compiler.compile` -> gate) and a zero-call probe showed it fires on
+   `lc_conv-26_173`. A pre-registered paired ablation with the frozen reader
+   (`qwen2.5:7b-instruct`, temp 0, seed 42, 3 repeats/arm) found the note
+   **inert**: both arms answered `I don't know.` and scored 3/3 under the
+   official refusal contract. The same ablation found the kinship note inert on
+   its two firings (`lc_conv-26_160` 3/3 vs 3/3; `lc_conv-48_9` 0/3 vs 0/3).
+   The branch is removed, the gate has no literal-in-question branch, and
+   `qa-173` no longer receives an injected answer. The generic kinship check
+   remains; the ablation measured its note inert on both firings, and it is
+   left for a separate change. Blast radius: exactly 1 of 1,986 contexts
+   (`qa-173`), 0 score change, so **54.94% is unaffected**.
+   Artifact `benchmark_results/audit_gate_note/20261202_gate_note_ablation.json`;
+   tests `tests/unit/test_integrity_gate_scope.py` (3).
 
 ## Known test-environment noise
 

@@ -60,18 +60,28 @@ literals, and question-text branching.
 | pattern | count | reachable from LoCoMo eval? |
 |---|---|---|
 | `C_gold_literal` (72) | 72 | mostly docstrings, comments, generic vocab |
-| `B_benchmark_entity` (7) | 7 | **no** — see below |
+| `B_benchmark_entity` (7) | 7 | **one was** (gate; resolved 2026-12-02) — see below |
 | `A_canned_answer` (13) | 13 | **no** — see below |
 
-### B_benchmark_entity — LoCoMo's own characters hardcoded
+### B_benchmark_entity — LoCoMo's own characters and objects hardcoded
 
-`Caroline` / `Melanie` appear as detection triggers in 4 modules:
-`protein/state_compiler.py` (149), `recall/proposition_integrity_gate.py`
-(88, 110, 136, 149), `temporal/temporal_compiler.py` (284, 286).
+`Caroline` / `Melanie` used to appear as detection triggers in
+`recall/proposition_integrity_gate.py`, alongside a later object branch
+(`"sculpture"` in the query vs `"painting"` in the evidence). The cast was
+replaced by a generic cross-subject attribution check; the object branch
+survived and was still live on the LoCoMo path. **The earlier "NOT reachable
+from the LoCoMo evaluation path" verdict was wrong for this module:**
+`msc_compiler.compile()` calls `PropositionIntegrityGate.check()`, and
+`locomo_adapter` calls `compile()`.
 
-These are Label/Semantic-level contamination by construction: code that knows
-the benchmark's cast. **Verified NOT reachable from the LoCoMo evaluation
-path** (import-BFS from the six harness modules does not reach them).
+**Resolved 2026-12-02.** The object branch was removed. A zero-call probe found
+it fires on exactly one question (`lc_conv-26_173`); a pre-registered paired
+ablation with the frozen reader (3 repeats/arm) found the injected note
+**inert** — both arms refused and scored 3/3 under the official contract. Blast
+radius 1/1,986 contexts, 0 score change. `tests/unit/test_integrity_gate_scope.py`
+now fails the build if `check()` branches on a literal from the question text.
+`protein/state_compiler.py` and `temporal/temporal_compiler.py` still carry
+benchmark names and were not re-audited here; the gate no longer does.
 
 ### A_canned_answer — keyword to canned answer string
 
@@ -104,9 +114,12 @@ this module and must not be reintroduced.
 
 ## Verdict
 
-- The LoCoMo evaluation path is clean; no finding above affects any number.
-- One code smell remains and should not survive a public release: benchmark
-  entity names in `proposition_integrity_gate.py`. The canned answers in
+- After the 2026-12-02 gate fix, the LoCoMo evaluation path is clean of the
+  findings above. The one finding that did reach it was measured score-neutral
+  (the object-branch note did not change the affected answer), so no stored
+  LoCoMo number moved.
+- The gate no longer carries benchmark entity names or objects
+  (`proposition_integrity_gate.py`, 2026-12-02). The canned answers in
   `temporal_certificate.py` were removed on 2026-11-29.
 - Two systemic risks from the research need structural fixes, not code review:
   deterministic hold-out partitioning (#12), and unproven magic constants in

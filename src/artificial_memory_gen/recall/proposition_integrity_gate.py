@@ -3,7 +3,9 @@
 Enforces strict 4-way validation to prevent adversarial false-positive hallucinations:
     Semantic Similarity AND Entity Identity AND Relation Compatibility AND Time Compatibility
 
-Detects entity-swaps (e.g. Melanie vs Caroline) and unasserted predicates.
+Detects entity-swaps (one named subject bound to another's fact) and
+unasserted predicates.  The checks are driven by the query plan and the
+propositions; no corpus cast or corpus object is hardcoded.
 """
 
 from __future__ import annotations
@@ -98,21 +100,7 @@ class PropositionIntegrityGate:
                     recommended_abstention=True,
                 )
 
-        # 2. Object mismatch check (e.g. sculpture in query, but painting in evidence)
-        if "sculpture" in q_lower and "painting" in evidence_text and "sculpture" not in evidence_text:
-            note = (
-                "[Proposition Integrity Warning: The conversation mentions a painting, but does NOT mention a sculpture. "
-                "The correct answer is: None / Not mentioned.]"
-            )
-            return IntegrityDecision(
-                is_valid=False,
-                subject_matched=False,
-                predicate_matched=False,
-                grounding_note=note,
-                recommended_abstention=True,
-            )
-
-        # 3. Cross-subject attribution check (GENERIC).
+        # 2. Cross-subject attribution check (GENERIC).
         #
         # This block used to hardcode the cast and plot of a specific
         # evaluation corpus -- two speakers, plus per-character trigger lists

@@ -1,0 +1,66 @@
+{
+  "audit": "proposition_integrity_gate corpus-specific branch",
+  "date": "2026-12-02",
+  "question": "Does the gate's injected note change the frozen reader's answer?",
+  "code_before": "src/artificial_memory_gen/recall/proposition_integrity_gate.py (sculpture/painting branch present)",
+  "code_after": "same file, branch removed",
+  "reader": {
+    "class": "artificial_memory.research.benchmarks.llm.OllamaAnswerer",
+    "model": "qwen2.5:7b-instruct",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "prompt": "build_reader_prompt(..., enum_contract='off', prompt_style='concise', anchor_mode='off')",
+    "repeats_per_arm": 3,
+    "scorer": "scripts/benchmarks/eval_locomo_full.score_question with is_refusal -> canonical_refusal normalisation"
+  },
+  "design": {
+    "arm_a": "compiled context as-is (gate note present)",
+    "arm_b": "identical context with only the 'Proposition Integrity Warning' line removed",
+    "note_only_difference": true
+  },
+  "results": [
+    {
+      "question_id": "lc_conv-26_173",
+      "category": 5,
+      "question": "What inspired Caroline's sculpture for the art show?",
+      "gate_branch": "sculpture/painting",
+      "arm_a_correct": "3/3",
+      "arm_b_correct": "3/3",
+      "arm_a_raw": ["I don't know.", "I don't know.", "I don't know."],
+      "arm_b_raw": ["I don't know.", "I don't know.", "I don't know."],
+      "scored_as": "not mentioned (canonical refusal)",
+      "verdict": "note inert; branch not load-bearing"
+    },
+    {
+      "question_id": "lc_conv-26_160",
+      "category": 5,
+      "question": "What was grandpa's gift to Caroline?",
+      "gate_branch": "kinship (grandpa/grandma)",
+      "arm_a_correct": "3/3",
+      "arm_b_correct": "3/3",
+      "arm_a_raw": ["I don't know.", "I don't know.", "I don't know."],
+      "arm_b_raw": ["I don't know.", "I don't know.", "I don't know."],
+      "scored_as": "not mentioned (canonical refusal)",
+      "verdict": "note inert"
+    },
+    {
+      "question_id": "lc_conv-48_9",
+      "category": 2,
+      "question": "When did Deborah's father pass away?",
+      "gate_branch": "kinship (father/mother)",
+      "arm_a_correct": "0/3",
+      "arm_b_correct": "0/3",
+      "arm_a_raw": ["Not mentioned", "Not mentioned", "Not mentioned"],
+      "arm_b_raw": ["Not mentioned", "Not mentioned", "Not mentioned"],
+      "gold": "January 25, 2023",
+      "verdict": "note inert; both arms refuse because the evidence turn is absent"
+    }
+  ],
+  "blast_radius": {
+    "sculpture_branch": "at most 1 of 1986 LoCoMo questions (qa173); the condition requires 'sculpture' in the query and only two questions contain it, of which qa238 does not mention a painting",
+    "changed_contexts": 1,
+    "score_effect": "none under the frozen reader"
+  },
+  "conclusion": "Remove the corpus-specific branch. It did not change any measured answer, and it made the gate know a benchmark's objects and the scorer's refusal string."
+}
