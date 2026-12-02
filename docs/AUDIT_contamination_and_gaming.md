@@ -83,6 +83,30 @@ now fails the build if `check()` branches on a literal from the question text.
 `protein/state_compiler.py` and `temporal/temporal_compiler.py` still carry
 benchmark names and were not re-audited here; the gate no longer does.
 
+**Full-census follow-up (same day).** The object branch was not the whole
+story: the generic cross-subject attribution check and the kinship check were
+never censused. A zero-call pass over all 1,986 adapter questions found the
+remaining note fires **111 times (5.6%)** — attribution **109** (cat1 17,
+cat2 11, cat3 4, cat4 43, cat5 34) and kinship **2** (cat2 1, cat5 1). A paired
+ablation of all 111 firings (2 arms × 3 repeats, frozen reader) removed only
+the warning line: **26/111 raw answers changed** and **10/111 majority outcomes
+flipped** (7 no-note-favoured / 3 note-favoured; per-repeat 8 vs 21, exact
+McNemar **p=0.02412**). Five flips are genuine no-note wins
+(`conv-43-qa-096`, `conv-43-qa-179`, `conv-44-qa-107`, `conv-47-qa-114`,
+`conv-50-qa-126`), two are genuine note wins (`conv-41-qa-093`,
+`conv-48-qa-230`), and three are scorer artefacts or debatable
+(`conv-48-qa-117` credits a shared stopword, `conv-26-qa-033` credits a shared
+first number, `conv-50-qa-061` differs on quantity). The note is therefore
+**not inert**, but **no stored LoCoMo number moves**: the official harness
+(`eval_locomo_full.py`) uses `BudgetedCognitiveCompiler`, which never calls
+the gate; the effect is confined to `locomo_adapter ->
+MinimumSufficientContextCompiler.compile`. Two mechanisms point at the fix:
+the note ends with the scorer's refusal string, and the attribution check
+fires on non-person subjects (`movie`, `tokyo`) — 2 of the 5 genuine no-note
+wins. A fix needs its own pre-registered A/B. Artifacts
+`benchmark_results/audit_gate_note/20261202_note_census.json`,
+`20261202_note_ablation_all.json`, `20261202_note_ablation_summary.json`.
+
 ### A_canned_answer — keyword to canned answer string
 
 `compiler/certificates/temporal_certificate.py` used to map keyword pairs to
@@ -117,7 +141,11 @@ this module and must not be reintroduced.
 - After the 2026-12-02 gate fix, the LoCoMo evaluation path is clean of the
   findings above. The one finding that did reach it was measured score-neutral
   (the object-branch note did not change the affected answer), so no stored
-  LoCoMo number moved.
+  LoCoMo number moved. A same-day full census then showed that the *remaining*
+  generic note still fires on **111/1,986** adapter questions and is **not
+  inert** there (10 majority flips, net 5 genuine no-note wins vs 2 note wins),
+  but the official harness never calls the gate, so **54.94% is unaffected**;
+  this is recorded as an open adapter-path defect, not a benchmark finding.
 - The gate no longer carries benchmark entity names or objects
   (`proposition_integrity_gate.py`, 2026-12-02). The canned answers in
   `temporal_certificate.py` were removed on 2026-11-29.

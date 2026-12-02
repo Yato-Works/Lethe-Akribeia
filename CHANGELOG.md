@@ -42,6 +42,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   literal in question" rule and the `qa-173` compile. Artifact
   `benchmark_results/audit_gate_note/20261202_gate_note_ablation.json`. Unit
   **1408**, full **1821**.
+- **Full-census follow-up — the remaining gate note is not inert on the
+  adapter path.** The earlier ablation measured only the removed object branch
+  and the two kinship firings; the generic cross-subject attribution check was
+  never censused. A zero-call census of all 1,986 adapter questions found the
+  remaining note fires **111 times (5.6%)** — attribution **109** (cat1 17,
+  cat2 11, cat3 4, cat4 43, cat5 34) and kinship **2** (cat2 1, cat5 1). A
+  paired ablation of all 111 firings (2 arms × 3 repeats, same frozen reader)
+  removed only the warning line: **26/111 raw answers changed** and **10/111
+  majority outcomes flipped** (7 no-note-favoured, 3 note-favoured; per-repeat
+  8 note-only vs 21 no-note-only, exact McNemar **p=0.02412**). Inspecting the
+  ten, **5 are genuine no-note wins** (`conv-43-qa-096`, `conv-43-qa-179`,
+  `conv-44-qa-107`, `conv-47-qa-114`, `conv-50-qa-126`), **2 are genuine note
+  wins** (`conv-41-qa-093`, `conv-48-qa-230`), and 3 are scorer artefacts or
+  debatable (`conv-48-qa-117` credits a shared stopword, `conv-26-qa-033`
+  credits a shared first number, `conv-50-qa-061` differs on quantity). Two
+  mechanisms: the note ends with the scorer's refusal string (`The correct
+  answer is: None / Not mentioned.`), and the attribution check fires on
+  non-person subjects (`movie`, `tokyo`) — 2 of the 5 genuine no-note wins.
+  **54.94% is unaffected**: the official harness (`eval_locomo_full.py`) uses
+  `BudgetedCognitiveCompiler`, which never calls the gate, so this measurement
+  covers only `locomo_adapter -> MinimumSufficientContextCompiler.compile`.
+  No behaviour changed in this entry; a fix needs its own pre-registered A/B.
+  Artifacts `benchmark_results/audit_gate_note/20261202_note_census.json`,
+  `20261202_note_ablation_all.json`, `20261202_note_ablation_summary.json`.
 - **Release blocker #3 — Docker now publishes the API on host loopback.** The
   image keeps `--host 0.0.0.0` because a published port requires it, but
   `docker-compose.yml` and `docker-compose.kind.yml` now map

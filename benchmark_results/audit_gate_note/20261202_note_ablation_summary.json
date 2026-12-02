@@ -1,0 +1,61 @@
+{
+  "audit": "remaining Proposition Integrity Warning note: full-census ablation summary",
+  "date": "2026-12-02",
+  "source": "20261202_note_census.json + 20261202_note_ablation_all.json",
+  "population": {
+    "questions": 1986,
+    "fired": 111,
+    "fired_by_kind_category": {
+      "attribution": {"1": 17, "2": 11, "3": 4, "4": 43, "5": 34},
+      "kinship": {"5": 1, "2": 1}
+    }
+  },
+  "design": {
+    "arm_a": "compiled context as-is (note present)",
+    "arm_b": "identical context with only the warning line removed",
+    "reader": "qwen2.5:7b-instruct, temp 0, seed 42, num_ctx 8192",
+    "repeats_per_arm": 3,
+    "scoring": "eval_locomo_full.score_question after is_refusal -> canonical_refusal"
+  },
+  "headline": {
+    "measured": 111,
+    "errors": 0,
+    "raw_answer_changed": 26,
+    "majority_correctness_discordant": 10,
+    "b_favoured": 7,
+    "a_favoured": 3,
+    "per_repeat_paired": {
+      "both_correct": 112,
+      "a_only": 8,
+      "b_only": 21,
+      "neither": 192,
+      "mcnemar_exact_two_sided_p": 0.02412
+    }
+  },
+  "discordant_detail": [
+    {"question_id": "conv-26-qa-033", "category": 2, "note_kind": "attribution", "A": "correct", "B": "wrong", "classification": "scorer artifact", "reason": "A '3 July 2023, 14 August 2023' is credited by first-number equality against gold 'The week before 3 July 2023'; the human reading is not a clean match."},
+    {"question_id": "conv-41-qa-093", "category": 4, "note_kind": "attribution", "A": "correct", "B": "wrong", "classification": "genuine A win", "reason": "B drops 'energy' in 2/3 repeats."},
+    {"question_id": "conv-43-qa-096", "category": 4, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "genuine B win", "reason": "Query subject is 'movie' (not a person); the note fires and the reader gives the short title. B gives the full title."},
+    {"question_id": "conv-43-qa-179", "category": 5, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "genuine B win", "reason": "A answers 'shooting guard'; B refuses, which is the official cat5 contract."},
+    {"question_id": "conv-44-qa-107", "category": 4, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "genuine B win", "reason": "B names 'confused'; A names an unrelated reaction."},
+    {"question_id": "conv-47-qa-114", "category": 4, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "genuine B win", "reason": "B gives gold 'call her'; A refuses."},
+    {"question_id": "conv-48-qa-117", "category": 4, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "scorer artifact", "reason": "B 'a photo ... with a surfboard' has no content overlap with gold 'a yellow coffee cup ...'; the fuzzy branch credits the shared stopword 'with'."},
+    {"question_id": "conv-48-qa-230", "category": 5, "note_kind": "attribution", "A": "correct", "B": "wrong", "classification": "genuine A win", "reason": "A refuses (official cat5 contract); B answers 'Nintendo'."},
+    {"question_id": "conv-50-qa-061", "category": 2, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "debatable", "reason": "Gold 'nearly two months' vs B 'a few months'; the scorer credits it, but the quantities differ."},
+    {"question_id": "conv-50-qa-126", "category": 4, "note_kind": "attribution", "A": "wrong", "B": "correct", "classification": "genuine B win", "reason": "Query subject is 'tokyo' (not a person); the note fires and A gives 'crowded streets'. B gives 'Shibuya Crossing'."}
+  ],
+  "genuine_tally": {
+    "b_wins": 5,
+    "a_wins": 2,
+    "scorer_artifact_or_debatable": 3,
+    "net_b_minus_a": 3
+  },
+  "mechanism": [
+    "The note ends with 'The correct answer is: None / Not mentioned.', so it can turn an answerable question into a refusal.",
+    "The cross-subject attribution check also fires when the query subject is not a person ('movie', 'tokyo'), because the planner's target entity is not gated on personhood.",
+    "When the note does not force a refusal it can still change which fact the reader picks (e.g. 'sunset beach' instead of the gold cup), so raw answers move even where correctness does not."
+  ],
+  "official_path": "eval_locomo_full.py uses BudgetedCognitiveCompiler, which never calls PropositionIntegrityGate. The 54.94% headline is therefore unaffected by this note; this measurement covers the locomo_adapter -> MinimumSufficientContextCompiler path.",
+  "scorer_caveat": "The in-house scorer credits a shared stopword via its fuzzy branch (conv-48-qa-117) and a shared first number (conv-26-qa-033). Those two flips are not evidence about the note. Excluding them, the note is still net harmful on this path (5 genuine B wins vs 2 genuine A wins).",
+  "conclusion": "The remaining note is not inert: it changes 26/111 raw answers and flips 10/111 majority outcomes, with the no-note arm ahead both at the repeat level (8 vs 21, p=0.024) and after removing scorer artifacts (5 vs 2). A fix should (a) gate the attribution check on a person subject and (b) stop handing the scorer's refusal string to the reader; either change needs its own pre-registered A/B."
+}

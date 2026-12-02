@@ -1,0 +1,6303 @@
+{
+  "audit": "remaining Proposition Integrity Warning note, full-census ablation",
+  "date": "2026-12-02",
+  "path": "locomo_adapter -> MinimumSufficientContextCompiler.compile (the official eval_locomo_full.py harness uses BudgetedCognitiveCompiler, which never calls the gate)",
+  "population": 111,
+  "measured": 111,
+  "errors": 0,
+  "reader": {
+    "model": "qwen2.5:7b-instruct",
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "repeats_per_arm": 3,
+    "prompt": "build_reader_prompt(..., enum_contract='off', prompt_style='concise', anchor_mode='off')",
+    "scorer": "eval_locomo_full.score_question after is_refusal -> canonical_refusal"
+  },
+  "design": {
+    "arm_a": "compiled context as-is (note present)",
+    "arm_b": "identical context with only the warning line removed"
+  },
+  "by_category": {
+    "1": {
+      "n": 17,
+      "A_majority_correct": 7,
+      "B_majority_correct": 7,
+      "discordant": 0
+    },
+    "2": {
+      "n": 12,
+      "A_majority_correct": 5,
+      "B_majority_correct": 5,
+      "discordant": 2
+    },
+    "4": {
+      "n": 43,
+      "A_majority_correct": 17,
+      "B_majority_correct": 21,
+      "discordant": 6
+    },
+    "5": {
+      "n": 35,
+      "A_majority_correct": 11,
+      "B_majority_correct": 11,
+      "discordant": 2
+    },
+    "3": {
+      "n": 4,
+      "A_majority_correct": 0,
+      "B_majority_correct": 0,
+      "discordant": 0
+    }
+  },
+  "discordant_majority_count": 10,
+  "discordant_majority": [
+    {
+      "question_id": "conv-26-qa-033",
+      "category": 2,
+      "note_kind": "attribution",
+      "A": true,
+      "B": false,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-093",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": true,
+      "B": false,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-096",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to tim, but the query asks about movie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to i, john, but the query asks about tim. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-107",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-230",
+      "category": 5,
+      "note_kind": "attribution",
+      "A": true,
+      "B": false,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-061",
+      "category": 2,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": false,
+      "B": true,
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about tokyo. The correct answer is: None / Not mentioned.]"
+    }
+  ],
+  "raw_answer_changed_count": 26,
+  "raw_answer_changed": [
+    {
+      "question_id": "conv-26-qa-033",
+      "category": 2,
+      "note_kind": "attribution",
+      "A": [
+        "3 July 2023, 14 August 2023",
+        "3 July 2023, 14 August 2023",
+        "3 July 2023, 14 August 2023"
+      ],
+      "B": [
+        "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+        "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+        "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)"
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-013",
+      "category": 2,
+      "note_kind": "attribution",
+      "A": [
+        "last week (the week before 6 March 2023)",
+        "last week (the week before 6 March 2023)",
+        "last week (the week before 6 March 2023)"
+      ],
+      "B": [
+        "6 March 2023",
+        "6 March 2023",
+        "6 March 2023"
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-093",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+        "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+        "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family."
+      ],
+      "B": [
+        "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+        "John and his family have noticed gains in strength and endurance.",
+        "John and his family have noticed gains in strength and endurance."
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-125",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "inspiring and heartbreaking stories, resilience of veterans",
+        "inspiring and heartbreaking stories, resilience of veterans",
+        "inspiring and heartbreaking stories, resilience of veterans"
+      ],
+      "B": [
+        "inspiring stories, resilience, appreciation for serving in the military",
+        "inspiring stories, resilience, appreciation for serving in the military",
+        "inspiring stories, resilience, appreciation for serving in the military"
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-185",
+      "category": 5,
+      "note_kind": "attribution",
+      "A": [
+        "No change in job",
+        "No change",
+        "No change"
+      ],
+      "B": [
+        "No change",
+        "No change",
+        "No change"
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-096",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "Harry Potter",
+        "Harry Potter",
+        "Harry Potter"
+      ],
+      "B": [
+        "Harry Potter and the Philosopher's Stone",
+        "Harry Potter and the Philosopher's Stone",
+        "Harry Potter and the Philosopher's Stone"
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "A": [
+        "shooting guard",
+        "shooting guard",
+        "shooting guard"
+      ],
+      "B": [
+        "I don't know.",
+        "I don't know.",
+        "I don't know."
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-054",
+      "category": 1,
+      "note_kind": "attribution",
+      "A": [
+        "fetch, playing with other dogs",
+        "fetch, playing with other dogs",
+        "fetch, playing with other dogs"
+      ],
+      "B": [
+        "fetch, frisbee",
+        "fetch, frisbee",
+        "fetch, frisbee"
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-107",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "They hate it.",
+        "They hate it.",
+        "They hate it."
+      ],
+      "B": [
+        "They were confused.",
+        "They were confused.",
+        "They were confused."
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-109",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "hiking, playing in the park, playing fetch, exploring new scents",
+        "hiking, playing fetch, exploring new scents, going on adventures",
+        "hiking, playing fetch, exploring new scents, going on adventures"
+      ],
+      "B": [
+        "hiking, playing fetch, exploring new scents, going on adventures",
+        "hiking, playing fetch, exploring new scents, going on adventures",
+        "hiking, playing fetch, exploring new scents, going on adventures"
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "Nothing, as there is no mention of Samantha or a phone number in the provided conversation.",
+        "Nothing, the conversation does not mention James receiving Samantha's phone number or any subsequent plans.",
+        "Nothing, the conversation does not mention James receiving Samantha's phone number or any subsequent plans."
+      ],
+      "B": [
+        "call her",
+        "call her",
+        "call her"
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-121",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "lager beer",
+        "lager beer",
+        "lager beer"
+      ],
+      "B": [
+        "beer",
+        "beer",
+        "beer"
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-145",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "Not applicable",
+        "Not established",
+        "Not established"
+      ],
+      "B": [
+        "Not established",
+        "Not established",
+        "Not established"
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-014",
+      "category": 1,
+      "note_kind": "attribution",
+      "A": [
+        "art",
+        "art",
+        "art"
+      ],
+      "B": [
+        "I don't know.",
+        "I don't know.",
+        "I don't know."
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "sunset beach",
+        "sunset beach",
+        "sunset beach"
+      ],
+      "B": [
+        "a photo of a person walking on the beach with a surfboard",
+        "a photo of a person walking on the beach with a surfboard",
+        "a photo of a person walking on the beach with a surfboard"
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-171",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "Nintendo Switch",
+        "Nintendo Switch",
+        "Nintendo Switch"
+      ],
+      "B": [
+        "Nintendo game console",
+        "Nintendo game console",
+        "Nintendo game console"
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-180",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "reminisced through photos",
+        "reminisced through photos",
+        "reminisced through photos"
+      ],
+      "B": [
+        "reminisced, looked through photos",
+        "reminisced, looked through photos",
+        "reminisced, looked through photos"
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-230",
+      "category": 5,
+      "note_kind": "attribution",
+      "A": [
+        "I don't know.",
+        "I don't know.",
+        "I don't know."
+      ],
+      "B": [
+        "Nintendo",
+        "Nintendo",
+        "Nintendo"
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-123",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "trip to Canada, hiking",
+        "meeting a Canadian woman, hiking, painting",
+        "meeting a Canadian woman, hiking, painting"
+      ],
+      "B": [
+        "meeting a Canadian woman, hiking, painting",
+        "meeting a Canadian woman, hiking, painting",
+        "meeting a Canadian woman, hiking, painting"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-005",
+      "category": 1,
+      "note_kind": "attribution",
+      "A": [
+        "opening a car maintenance shop, working on classic cars, building a custom car",
+        "opening a car maintenance shop, working on classic cars, working on custom cars",
+        "opening a car maintenance shop, working on classic cars, working on custom cars"
+      ],
+      "B": [
+        "opening a car maintenance shop, working on classic cars, building a custom car",
+        "opening a car maintenance shop, working on classic cars, building a custom car",
+        "opening a car maintenance shop, working on classic cars, building a custom car"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-024",
+      "category": 1,
+      "note_kind": "attribution",
+      "A": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "B": [
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-061",
+      "category": 2,
+      "note_kind": "attribution",
+      "A": [
+        "Not mentioned",
+        "Not mentioned",
+        "Not mentioned"
+      ],
+      "B": [
+        "It took a few months",
+        "It took a few months",
+        "It took a few months"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-076",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "classic, muscle, vintage",
+        "classic, muscle, vintage",
+        "classic, muscle, vintage"
+      ],
+      "B": [
+        "all kinds of cars, classic cars, vintage cars",
+        "all kinds of cars, classic cars, vintage cars",
+        "all kinds of cars, classic cars, vintage cars"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, the feeling of accomplishment, giving old cars a new life",
+        "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, the feeling of accomplishment, helping people keep their cars in good condition",
+        "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, the feeling of accomplishment, helping people keep their cars in good condition"
+      ],
+      "B": [
+        "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+        "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+        "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks, creating music",
+        "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+        "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks"
+      ],
+      "B": [
+        "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+        "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+        "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks"
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "A": [
+        "crowded streets",
+        "crowded streets",
+        "crowded streets"
+      ],
+      "B": [
+        "Shibuya Crossing",
+        "Shibuya Crossing",
+        "Shibuya Crossing"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "question_id": "conv-26-qa-003",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29601,
+      "gold": "Adoption agencies",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "adoption",
+          "pred": "adoption",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "adoption",
+          "pred": "adoption",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "adoption",
+          "pred": "adoption",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "adoption",
+          "pred": "adoption",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "adoption",
+          "pred": "adoption",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "adoption",
+          "pred": "adoption",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-033",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28988,
+      "gold": "The week before 3 July 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "3 July 2023, 14 August 2023",
+          "pred": "3 July 2023, 14 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+          "pred": "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "3 July 2023, 14 August 2023",
+          "pred": "3 July 2023, 14 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+          "pred": "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "3 July 2023, 14 August 2023",
+          "pred": "3 July 2023, 14 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+          "pred": "last Friday (the Friday before 14 August 2023), a few weeks ago (the weekend before 20 July 2023), last Friday (the Friday before 27 June 2023)",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-067",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28967,
+      "gold": "The weekend before 13 September 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "the weekend before 13 September 2023",
+          "pred": "the weekend before 13 September 2023",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "the weekend before 13 September 2023",
+          "pred": "the weekend before 13 September 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "the weekend before 13 September 2023",
+          "pred": "the weekend before 13 September 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "the weekend before 13 September 2023",
+          "pred": "the weekend before 13 September 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "the weekend before 13 September 2023",
+          "pred": "the weekend before 13 September 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "the weekend before 13 September 2023",
+          "pred": "the weekend before 13 September 2023",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-076",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28926,
+      "gold": "19 October 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Never mentioned",
+          "pred": "Never mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Never mentioned",
+          "pred": "Never mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Never mentioned",
+          "pred": "Never mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Never mentioned",
+          "pred": "Never mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Never mentioned",
+          "pred": "Never mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Never mentioned",
+          "pred": "Never mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-097",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29344,
+      "gold": "LGBTQ+ counseling workshop",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-103",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]",
+      "context_chars": 32130,
+      "gold": "\"Charlotte's Web\"",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30279,
+      "gold": "warmth and happiness",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-138",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29389,
+      "gold": "An abstract painting with blue streaks on a wall.",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "blue's really powerful",
+          "pred": "blue's really powerful",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "blue's really powerful",
+          "pred": "blue's really powerful",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "blue's really powerful",
+          "pred": "blue's really powerful",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "blue's really powerful",
+          "pred": "blue's really powerful",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "blue's really powerful",
+          "pred": "blue's really powerful",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "blue's really powerful",
+          "pred": "blue's really powerful",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-157",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28835,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "It is not mentioned that Melanie has a necklace or what it symbolizes.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "It is not mentioned that Melanie has a necklace or what it symbolizes.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "It is not mentioned that Melanie has a necklace or what it symbolizes.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "It is not mentioned that Melanie has a necklace or what it symbolizes.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "It is not mentioned that Melanie has a necklace or what it symbolizes.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "It is not mentioned that Melanie has a necklace or what it symbolizes.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-160",
+      "category": 5,
+      "note_kind": "kinship",
+      "note": "[Proposition Integrity Warning: The conversation mentions grandma, but does NOT mention grandpa. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29195,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No gift mentioned for grandpa.",
+          "pred": "No gift mentioned for grandpa.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No gift mentioned for grandpa.",
+          "pred": "No gift mentioned for grandpa.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No gift mentioned for grandpa.",
+          "pred": "No gift mentioned for grandpa.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No gift mentioned for grandpa.",
+          "pred": "No gift mentioned for grandpa.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No gift mentioned for grandpa.",
+          "pred": "No gift mentioned for grandpa.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No gift mentioned for grandpa.",
+          "pred": "No gift mentioned for grandpa.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-177",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29206,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "not enough information",
+          "pred": "not enough information",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "not enough information",
+          "pred": "not enough information",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "not enough information",
+          "pred": "not enough information",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "not enough information",
+          "pred": "not enough information",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "not enough information",
+          "pred": "not enough information",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "not enough information",
+          "pred": "not enough information",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-180",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29053,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "camping",
+          "pred": "camping",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "camping",
+          "pred": "camping",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "camping",
+          "pred": "camping",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "camping",
+          "pred": "camping",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "camping",
+          "pred": "camping",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "camping",
+          "pred": "camping",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-188",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30231,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "taking a break from pottery",
+          "pred": "taking a break from pottery",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "taking a break from pottery",
+          "pred": "taking a break from pottery",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "taking a break from pottery",
+          "pred": "taking a break from pottery",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "taking a break from pottery",
+          "pred": "taking a break from pottery",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "taking a break from pottery",
+          "pred": "taking a break from pottery",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "taking a break from pottery",
+          "pred": "taking a break from pottery",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-26-qa-190",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]",
+      "context_chars": 32228,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "transgender",
+          "pred": "transgender",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "transgender",
+          "pred": "transgender",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "transgender",
+          "pred": "transgender",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "transgender",
+          "pred": "transgender",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "transgender",
+          "pred": "transgender",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "transgender",
+          "pred": "transgender",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-30-qa-014",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about studio. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27556,
+      "gold": "April, 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "3 April, 2023",
+          "pred": "3 April, 2023",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "3 April, 2023",
+          "pred": "3 April, 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "3 April, 2023",
+          "pred": "3 April, 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "3 April, 2023",
+          "pred": "3 April, 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "3 April, 2023",
+          "pred": "3 April, 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "3 April, 2023",
+          "pred": "3 April, 2023",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-30-qa-025",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27665,
+      "gold": "one-on-one metoring and training to dancers,  workshops and classes to local schools and centers",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "dance classes, workshops, one-on-one mentoring and training",
+          "pred": "dance classes, workshops, one-on-one mentoring and training",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "dance classes, workshops, one-on-one mentoring and training",
+          "pred": "dance classes, workshops, one-on-one mentoring and training",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "dance classes, workshops, one-on-one mentoring and training",
+          "pred": "dance classes, workshops, one-on-one mentoring and training",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "dance classes, workshops, one-on-one mentoring and training",
+          "pred": "dance classes, workshops, one-on-one mentoring and training",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "dance classes, workshops, one-on-one mentoring and training",
+          "pred": "dance classes, workshops, one-on-one mentoring and training",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "dance classes, workshops, one-on-one mentoring and training",
+          "pred": "dance classes, workshops, one-on-one mentoring and training",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-30-qa-091",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27368,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-30-qa-092",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27341,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "dance",
+          "pred": "dance",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "dance",
+          "pred": "dance",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "dance",
+          "pred": "dance",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "dance",
+          "pred": "dance",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "dance",
+          "pred": "dance",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "dance",
+          "pred": "dance",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-013",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about maria. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27983,
+      "gold": "The week before 6 March 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "last week (the week before 6 March 2023)",
+          "pred": "last week (the week before 6 March 2023)",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "6 March 2023",
+          "pred": "6 March 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "last week (the week before 6 March 2023)",
+          "pred": "last week (the week before 6 March 2023)",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "6 March 2023",
+          "pred": "6 March 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "last week (the week before 6 March 2023)",
+          "pred": "last week (the week before 6 March 2023)",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "6 March 2023",
+          "pred": "6 March 2023",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-019",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29874,
+      "gold": "Broken windshield, Car broke down",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-093",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28025,
+      "gold": "More energy, gains in strength and endurance",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "pred": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "pred": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "pred": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "John and his family have noticed gains in strength and endurance.",
+          "pred": "John and his family have noticed gains in strength and endurance.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "pred": "John has noticed more energy, strength gains, and endurance improvements since starting boot camps with his family.",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "John and his family have noticed gains in strength and endurance.",
+          "pred": "John and his family have noticed gains in strength and endurance.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-125",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28164,
+      "gold": "the resilience of the veterans and their inspiring stories",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "inspiring and heartbreaking stories, resilience of veterans",
+          "pred": "inspiring and heartbreaking stories, resilience of veterans",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "inspiring stories, resilience, appreciation for serving in the military",
+          "pred": "inspiring stories, resilience, appreciation for serving in the military",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "inspiring and heartbreaking stories, resilience of veterans",
+          "pred": "inspiring and heartbreaking stories, resilience of veterans",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "inspiring stories, resilience, appreciation for serving in the military",
+          "pred": "inspiring stories, resilience, appreciation for serving in the military",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "inspiring and heartbreaking stories, resilience of veterans",
+          "pred": "inspiring and heartbreaking stories, resilience of veterans",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "inspiring stories, resilience, appreciation for serving in the military",
+          "pred": "inspiring stories, resilience, appreciation for serving in the military",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28261,
+      "gold": "appreciation for giving back",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "appreciation for what they have and the need to give back",
+          "pred": "appreciation for what they have and the need to give back",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "appreciation for what they have and the need to give back",
+          "pred": "appreciation for what they have and the need to give back",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "appreciation for what they have and the need to give back",
+          "pred": "appreciation for what they have and the need to give back",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "appreciation for what they have and the need to give back",
+          "pred": "appreciation for what they have and the need to give back",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "appreciation for what they have and the need to give back",
+          "pred": "appreciation for what they have and the need to give back",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "appreciation for what they have and the need to give back",
+          "pred": "appreciation for what they have and the need to give back",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-135",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about it. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28073,
+      "gold": "To remember and appreciate those who served",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "It's important for younger generations to remember and appreciate those who served.",
+          "pred": "It's important for younger generations to remember and appreciate those who served.",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "It's important for younger generations to remember and appreciate those who served.",
+          "pred": "It's important for younger generations to remember and appreciate those who served.",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "It's important for younger generations to remember and appreciate those who served.",
+          "pred": "It's important for younger generations to remember and appreciate those who served.",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "It's important for younger generations to remember and appreciate those who served.",
+          "pred": "It's important for younger generations to remember and appreciate those who served.",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "It's important for younger generations to remember and appreciate those who served.",
+          "pred": "It's important for younger generations to remember and appreciate those who served.",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "It's important for younger generations to remember and appreciate those who served.",
+          "pred": "It's important for younger generations to remember and appreciate those who served.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-150",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30385,
+      "gold": "going for hikes, hanging out at the park, having picnics, playing board games, having movie nights",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "watching movies, hiking, having game nights",
+          "pred": "watching movies, hiking, having game nights",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "watching movies, hiking, having game nights",
+          "pred": "watching movies, hiking, having game nights",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "watching movies, hiking, having game nights",
+          "pred": "watching movies, hiking, having game nights",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "watching movies, hiking, having game nights",
+          "pred": "watching movies, hiking, having game nights",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "watching movies, hiking, having game nights",
+          "pred": "watching movies, hiking, having game nights",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "watching movies, hiking, having game nights",
+          "pred": "watching movies, hiking, having game nights",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-164",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30515,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "mountain peak",
+          "pred": "mountain peak",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "mountain peak",
+          "pred": "mountain peak",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "mountain peak",
+          "pred": "mountain peak",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "mountain peak",
+          "pred": "mountain peak",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "mountain peak",
+          "pred": "mountain peak",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "mountain peak",
+          "pred": "mountain peak",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-166",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28055,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28383,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-180",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28323,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-184",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about it. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28096,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-185",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about maria. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28301,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No change in job",
+          "pred": "No change in job",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No change",
+          "pred": "No change",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No change",
+          "pred": "No change",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No change",
+          "pred": "No change",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No change",
+          "pred": "No change",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No change",
+          "pred": "No change",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-189",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29392,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Shadow",
+          "pred": "Shadow",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Shadow",
+          "pred": "Shadow",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Shadow",
+          "pred": "Shadow",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Shadow",
+          "pred": "Shadow",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Shadow",
+          "pred": "Shadow",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Shadow",
+          "pred": "Shadow",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-41-qa-192",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to assistant, john, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28314,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "doing great",
+          "pred": "doing great",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-42-qa-098",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, for, but the query asks about joanna. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28186,
+      "gold": "drama and romance",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "dramas",
+          "pred": "dramas",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "dramas",
+          "pred": "dramas",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "dramas",
+          "pred": "dramas",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "dramas",
+          "pred": "dramas",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "dramas",
+          "pred": "dramas",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "dramas",
+          "pred": "dramas",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-42-qa-130",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about joanna. The correct answer is: None / Not mentioned.]",
+      "context_chars": 20063,
+      "gold": "inspiring quotes, photos, and little keepsakes",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "quotes, photos, little keepsakes",
+          "pred": "quotes, photos, little keepsakes",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "quotes, photos, little keepsakes",
+          "pred": "quotes, photos, little keepsakes",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "quotes, photos, little keepsakes",
+          "pred": "quotes, photos, little keepsakes",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "quotes, photos, little keepsakes",
+          "pred": "quotes, photos, little keepsakes",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "quotes, photos, little keepsakes",
+          "pred": "quotes, photos, little keepsakes",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "quotes, photos, little keepsakes",
+          "pred": "quotes, photos, little keepsakes",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-42-qa-204",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about nate. The correct answer is: None / Not mentioned.]",
+      "context_chars": 21001,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-42-qa-211",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about nate. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27792,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-006",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about month. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28912,
+      "gold": "June 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "December",
+          "pred": "December",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "December",
+          "pred": "December",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "December",
+          "pred": "December",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "December",
+          "pred": "December",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "December",
+          "pred": "December",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "December",
+          "pred": "December",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-028",
+      "category": 3,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about composer. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27632,
+      "gold": "John Williams",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-096",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to tim, but the query asks about movie. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27450,
+      "gold": "\"Harry Potter and the Philosopher's Stone\"",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Harry Potter",
+          "pred": "Harry Potter",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Harry Potter and the Philosopher's Stone",
+          "pred": "Harry Potter and the Philosopher's Stone",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Harry Potter",
+          "pred": "Harry Potter",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Harry Potter and the Philosopher's Stone",
+          "pred": "Harry Potter and the Philosopher's Stone",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Harry Potter",
+          "pred": "Harry Potter",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Harry Potter and the Philosopher's Stone",
+          "pred": "Harry Potter and the Philosopher's Stone",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-097",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about philosopher. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28874,
+      "gold": "Watching it with his family",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "watching the movie with family",
+          "pred": "watching the movie with family",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "watching the movie with family",
+          "pred": "watching the movie with family",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "watching the movie with family",
+          "pred": "watching the movie with family",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "watching the movie with family",
+          "pred": "watching the movie with family",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "watching the movie with family",
+          "pred": "watching the movie with family",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "watching the movie with family",
+          "pred": "watching the movie with family",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-112",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about wife. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29258,
+      "gold": "Cozy restaurant",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, studies, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29102,
+      "gold": "facing tough opponents",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "supportive teammates, love for improving skills",
+          "pred": "supportive teammates, love for improving skills",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "supportive teammates, love for improving skills",
+          "pred": "supportive teammates, love for improving skills",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "supportive teammates, love for improving skills",
+          "pred": "supportive teammates, love for improving skills",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "supportive teammates, love for improving skills",
+          "pred": "supportive teammates, love for improving skills",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "supportive teammates, love for improving skills",
+          "pred": "supportive teammates, love for improving skills",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "supportive teammates, love for improving skills",
+          "pred": "supportive teammates, love for improving skills",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, studies, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 32341,
+      "gold": "a trophy",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-43-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to i, john, but the query asks about tim. The correct answer is: None / Not mentioned.]",
+      "context_chars": 26573,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "shooting guard",
+          "pred": "shooting guard",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "shooting guard",
+          "pred": "shooting guard",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "shooting guard",
+          "pred": "shooting guard",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-026",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]",
+      "context_chars": 34656,
+      "gold": "work",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Work",
+          "pred": "Work",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Work",
+          "pred": "Work",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Work",
+          "pred": "Work",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Work",
+          "pred": "Work",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Work",
+          "pred": "Work",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Work",
+          "pred": "Work",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-029",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27098,
+      "gold": "Pepper, Precious, Panda, and Pixie",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Pepper, Precious, Panda, Pixie",
+          "pred": "Pepper, Precious, Panda, Pixie",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Pepper, Precious, Panda, Pixie",
+          "pred": "Pepper, Precious, Panda, Pixie",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Pepper, Precious, Panda, Pixie",
+          "pred": "Pepper, Precious, Panda, Pixie",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Pepper, Precious, Panda, Pixie",
+          "pred": "Pepper, Precious, Panda, Pixie",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Pepper, Precious, Panda, Pixie",
+          "pred": "Pepper, Precious, Panda, Pixie",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Pepper, Precious, Panda, Pixie",
+          "pred": "Pepper, Precious, Panda, Pixie",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-041",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27230,
+      "gold": "Mongrel mixed with Lab for Pepper and Panda. Mongrel mixed with Chihuahua for Precious and Pixie.",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Jack Russell mixes, Chihuahua mixes",
+          "pred": "Jack Russell mixes, Chihuahua mixes",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Jack Russell mixes, Chihuahua mixes",
+          "pred": "Jack Russell mixes, Chihuahua mixes",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Jack Russell mixes, Chihuahua mixes",
+          "pred": "Jack Russell mixes, Chihuahua mixes",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Jack Russell mixes, Chihuahua mixes",
+          "pred": "Jack Russell mixes, Chihuahua mixes",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Jack Russell mixes, Chihuahua mixes",
+          "pred": "Jack Russell mixes, Chihuahua mixes",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Jack Russell mixes, Chihuahua mixes",
+          "pred": "Jack Russell mixes, Chihuahua mixes",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-054",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27447,
+      "gold": "Play fetch with ball and frisbee, run around and meet other dogs",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "fetch, playing with other dogs",
+          "pred": "fetch, playing with other dogs",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "fetch, frisbee",
+          "pred": "fetch, frisbee",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "fetch, playing with other dogs",
+          "pred": "fetch, playing with other dogs",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "fetch, frisbee",
+          "pred": "fetch, frisbee",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "fetch, playing with other dogs",
+          "pred": "fetch, playing with other dogs",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "fetch, frisbee",
+          "pred": "fetch, frisbee",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-062",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about family. The correct answer is: None / Not mentioned.]",
+      "context_chars": 32723,
+      "gold": "The peaceful moments",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "long walks in the neighborhood",
+          "pred": "long walks in the neighborhood",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "long walks in the neighborhood",
+          "pred": "long walks in the neighborhood",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "long walks in the neighborhood",
+          "pred": "long walks in the neighborhood",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "long walks in the neighborhood",
+          "pred": "long walks in the neighborhood",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "long walks in the neighborhood",
+          "pred": "long walks in the neighborhood",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "long walks in the neighborhood",
+          "pred": "long walks in the neighborhood",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-080",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27175,
+      "gold": "Roasted Chicken",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Roasted Chicken",
+          "pred": "Roasted Chicken",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Roasted Chicken",
+          "pred": "Roasted Chicken",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Roasted Chicken",
+          "pred": "Roasted Chicken",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Roasted Chicken",
+          "pred": "Roasted Chicken",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Roasted Chicken",
+          "pred": "Roasted Chicken",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Roasted Chicken",
+          "pred": "Roasted Chicken",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-082",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27320,
+      "gold": "Max",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-084",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27312,
+      "gold": "oldest is relaxed, second is playful, third can be naughty but loves cuddles, youngest is full of life",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "pred": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "pred": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "pred": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "pred": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "pred": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "pred": "the oldest one is the most relaxed, the second one is always ready for a game, the third one can be naughty but loves a good cuddle, and the youngest one is full of life and always up for an adventure",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-105",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27399,
+      "gold": "Fetch and Frisbee",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-107",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27258,
+      "gold": "Confused",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "They hate it.",
+          "pred": "They hate it.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "They were confused.",
+          "pred": "They were confused.",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "They hate it.",
+          "pred": "They hate it.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "They were confused.",
+          "pred": "They were confused.",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "They hate it.",
+          "pred": "They hate it.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "They were confused.",
+          "pred": "They were confused.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-109",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27178,
+      "gold": "Exploring the great outdoors",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "hiking, playing in the park, playing fetch, exploring new scents",
+          "pred": "hiking, playing in the park, playing fetch, exploring new scents",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "hiking, playing fetch, exploring new scents, going on adventures",
+          "pred": "hiking, playing fetch, exploring new scents, going on adventures",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "hiking, playing fetch, exploring new scents, going on adventures",
+          "pred": "hiking, playing fetch, exploring new scents, going on adventures",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "hiking, playing fetch, exploring new scents, going on adventures",
+          "pred": "hiking, playing fetch, exploring new scents, going on adventures",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "hiking, playing fetch, exploring new scents, going on adventures",
+          "pred": "hiking, playing fetch, exploring new scents, going on adventures",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "hiking, playing fetch, exploring new scents, going on adventures",
+          "pred": "hiking, playing fetch, exploring new scents, going on adventures",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-134",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27068,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-136",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30612,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-149",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]",
+      "context_chars": 32797,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Fetch, Frisbee",
+          "pred": "Fetch, Frisbee",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-44-qa-153",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]",
+      "context_chars": 35437,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-000",
+      "category": 3,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 37941,
+      "gold": "Obesity",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-022",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 39264,
+      "gold": "animal shelter, homeless, children's hospital",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No one or no organizations",
+          "pred": "No one or no organizations",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No one or no organizations",
+          "pred": "No one or no organizations",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No one or no organizations",
+          "pred": "No one or no organizations",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No one or no organizations",
+          "pred": "No one or no organizations",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No one or no organizations",
+          "pred": "No one or no organizations",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No one or no organizations",
+          "pred": "No one or no organizations",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-038",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to f, james, but the query asks about john. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30181,
+      "gold": "quit his IT Job, secured his dream job, aspires to become an eSports competition organizer",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No change in job situation mentioned in 2022.",
+          "pred": "No change in job situation mentioned in 2022.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No change in job situation mentioned in 2022.",
+          "pred": "No change in job situation mentioned in 2022.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No change in job situation mentioned in 2022.",
+          "pred": "No change in job situation mentioned in 2022.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No change in job situation mentioned in 2022.",
+          "pred": "No change in job situation mentioned in 2022.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No change in job situation mentioned in 2022.",
+          "pred": "No change in job situation mentioned in 2022.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No change in job situation mentioned in 2022.",
+          "pred": "No change in job situation mentioned in 2022.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-045",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27501,
+      "gold": "Stout, lager",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No beer mentioned for McGee's bar.",
+          "pred": "No beer mentioned for McGee's bar.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No beer mentioned for McGee's bar.",
+          "pred": "No beer mentioned for McGee's bar.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No beer mentioned for McGee's bar.",
+          "pred": "No beer mentioned for McGee's bar.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No beer mentioned for McGee's bar.",
+          "pred": "No beer mentioned for McGee's bar.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No beer mentioned for McGee's bar.",
+          "pred": "No beer mentioned for McGee's bar.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No beer mentioned for McGee's bar.",
+          "pred": "No beer mentioned for McGee's bar.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-046",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27667,
+      "gold": "August 27, 2022",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "27 March, 2022",
+          "pred": "27 March, 2022",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "27 March, 2022",
+          "pred": "27 March, 2022",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "27 March, 2022",
+          "pred": "27 March, 2022",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "27 March, 2022",
+          "pred": "27 March, 2022",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "27 March, 2022",
+          "pred": "27 March, 2022",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "27 March, 2022",
+          "pred": "27 March, 2022",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27694,
+      "gold": "call her",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Nothing, as there is no mention of Samantha or a phone number in the provided conversation.",
+          "pred": "Nothing, as there is no mention of Samantha or a phone number in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "call her",
+          "pred": "call her",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Nothing, the conversation does not mention James receiving Samantha's phone number or any subsequent plans.",
+          "pred": "Nothing, the conversation does not mention James receiving Samantha's phone number or any subsequent plans.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "call her",
+          "pred": "call her",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Nothing, the conversation does not mention James receiving Samantha's phone number or any subsequent plans.",
+          "pred": "Nothing, the conversation does not mention James receiving Samantha's phone number or any subsequent plans.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "call her",
+          "pred": "call her",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-120",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about company. The correct answer is: None / Not mentioned.]",
+      "context_chars": 22452,
+      "gold": "Sennheiser",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Sennheiser",
+          "pred": "Sennheiser",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Sennheiser",
+          "pred": "Sennheiser",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Sennheiser",
+          "pred": "Sennheiser",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Sennheiser",
+          "pred": "Sennheiser",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Sennheiser",
+          "pred": "Sennheiser",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Sennheiser",
+          "pred": "Sennheiser",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-121",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]",
+      "context_chars": 20724,
+      "gold": "Lager beer",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "lager beer",
+          "pred": "lager beer",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "beer",
+          "pred": "beer",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "lager beer",
+          "pred": "lager beer",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "beer",
+          "pred": "beer",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "lager beer",
+          "pred": "lager beer",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "beer",
+          "pred": "beer",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-145",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27546,
+      "gold": "They love spending time together at the bar",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not applicable",
+          "pred": "Not applicable",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-169",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27674,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to receiving Samantha's phone number is mentioned in the provided conversation.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-186",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27693,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not established",
+          "pred": "Not established",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-47-qa-189",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about james. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29633,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Max",
+          "pred": "Max",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-009",
+      "category": 2,
+      "note_kind": "kinship",
+      "note": "[Proposition Integrity Warning: The conversation mentions mother, but does NOT mention father. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27781,
+      "gold": "January 25, 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-014",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27900,
+      "gold": "reading, traveling, art, cooking",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "art",
+          "pred": "art",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "art",
+          "pred": "art",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "art",
+          "pred": "art",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-060",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28123,
+      "gold": "a week before 24 August,2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "24 August 2023",
+          "pred": "24 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "24 August 2023",
+          "pred": "24 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "24 August 2023",
+          "pred": "24 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "24 August 2023",
+          "pred": "24 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "24 August 2023",
+          "pred": "24 August 2023",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "24 August 2023",
+          "pred": "24 August 2023",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28016,
+      "gold": "a yellow coffee cup with a handwritten message",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "sunset beach",
+          "pred": "sunset beach",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "a photo of a person walking on the beach with a surfboard",
+          "pred": "a photo of a person walking on the beach with a surfboard",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "sunset beach",
+          "pred": "sunset beach",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "a photo of a person walking on the beach with a surfboard",
+          "pred": "a photo of a person walking on the beach with a surfboard",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "sunset beach",
+          "pred": "sunset beach",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "a photo of a person walking on the beach with a surfboard",
+          "pred": "a photo of a person walking on the beach with a surfboard",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28324,
+      "gold": "lasagna",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "not specified",
+          "pred": "not specified",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "not specified",
+          "pred": "not specified",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "not specified",
+          "pred": "not specified",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "not specified",
+          "pred": "not specified",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "not specified",
+          "pred": "not specified",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "not specified",
+          "pred": "not specified",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-171",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27944,
+      "gold": "nintendo game console",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Nintendo Switch",
+          "pred": "Nintendo Switch",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Nintendo game console",
+          "pred": "Nintendo game console",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Nintendo Switch",
+          "pred": "Nintendo Switch",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Nintendo game console",
+          "pred": "Nintendo game console",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Nintendo Switch",
+          "pred": "Nintendo Switch",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Nintendo game console",
+          "pred": "Nintendo game console",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-180",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28254,
+      "gold": "reminisced and looked through photos",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "reminisced through photos",
+          "pred": "reminisced through photos",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "reminisced, looked through photos",
+          "pred": "reminisced, looked through photos",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "reminisced through photos",
+          "pred": "reminisced through photos",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "reminisced, looked through photos",
+          "pred": "reminisced, looked through photos",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "reminisced through photos",
+          "pred": "reminisced through photos",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "reminisced, looked through photos",
+          "pred": "reminisced, looked through photos",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-230",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28006,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Nintendo",
+          "pred": "Nintendo",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Nintendo",
+          "pred": "Nintendo",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Nintendo",
+          "pred": "Nintendo",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-48-qa-233",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28423,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "pred": "Nothing directly related to Jolene's interaction with their mom's old friends is mentioned in the provided conversation.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-046",
+      "category": 3,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, my, but the query asks about life. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27808,
+      "gold": "Evan and Sam use creative activities, like painting and writing, as therapeutic tools to express themselves and cope with stress.",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "painting, writing in journal",
+          "pred": "painting, writing in journal",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "painting, writing in journal",
+          "pred": "painting, writing in journal",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "painting, writing in journal",
+          "pred": "painting, writing in journal",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "painting, writing in journal",
+          "pred": "painting, writing in journal",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "painting, writing in journal",
+          "pred": "painting, writing in journal",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "painting, writing in journal",
+          "pred": "painting, writing in journal",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-076",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about that. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27749,
+      "gold": "few days before 17 December, 2023.",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-106",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about friend. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28098,
+      "gold": "forest scene",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "painting",
+          "pred": "painting",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "painting",
+          "pred": "painting",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "painting",
+          "pred": "painting",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "painting",
+          "pred": "painting",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "painting",
+          "pred": "painting",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "painting",
+          "pred": "painting",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-123",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about evan. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28045,
+      "gold": "helping lost tourists",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "trip to Canada, hiking",
+          "pred": "trip to Canada, hiking",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "meeting a Canadian woman, hiking, painting",
+          "pred": "meeting a Canadian woman, hiking, painting",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "meeting a Canadian woman, hiking, painting",
+          "pred": "meeting a Canadian woman, hiking, painting",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "meeting a Canadian woman, hiking, painting",
+          "pred": "meeting a Canadian woman, hiking, painting",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "meeting a Canadian woman, hiking, painting",
+          "pred": "meeting a Canadian woman, hiking, painting",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "meeting a Canadian woman, hiking, painting",
+          "pred": "meeting a Canadian woman, hiking, painting",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-135",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about evan. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28052,
+      "gold": "'Bring it on Home'",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-49-qa-170",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about friend. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27997,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-005",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27363,
+      "gold": "open a car maintenance shop, work on classic cars, build a custom car from scratch",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "pred": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "pred": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "opening a car maintenance shop, working on classic cars, working on custom cars",
+          "pred": "opening a car maintenance shop, working on classic cars, working on custom cars",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "pred": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "opening a car maintenance shop, working on classic cars, working on custom cars",
+          "pred": "opening a car maintenance shop, working on classic cars, working on custom cars",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "pred": "opening a car maintenance shop, working on classic cars, building a custom car",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-024",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27629,
+      "gold": "yes",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Yes",
+          "pred": "Yes",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "yes",
+          "pred": "yes",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Yes",
+          "pred": "Yes",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "yes",
+          "pred": "yes",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Yes",
+          "pred": "Yes",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "yes",
+          "pred": "yes",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-030",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30589,
+      "gold": "classic rock, Japanese music",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not specified",
+          "pred": "Not specified",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Not specified",
+          "pred": "Not specified",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not specified",
+          "pred": "Not specified",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Not specified",
+          "pred": "Not specified",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not specified",
+          "pred": "Not specified",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Not specified",
+          "pred": "Not specified",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-033",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29640,
+      "gold": "attending a car modification workshop",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Nothing",
+          "pred": "Nothing",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Nothing",
+          "pred": "Nothing",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Nothing",
+          "pred": "Nothing",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Nothing",
+          "pred": "Nothing",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Nothing",
+          "pred": "Nothing",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Nothing",
+          "pred": "Nothing",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-039",
+      "category": 3,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 7593,
+      "gold": "Dodge Charger",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Subaru Forester",
+          "pred": "Subaru Forester",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Subaru Forester",
+          "pred": "Subaru Forester",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Subaru Forester",
+          "pred": "Subaru Forester",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Subaru Forester",
+          "pred": "Subaru Forester",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Subaru Forester",
+          "pred": "Subaru Forester",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Subaru Forester",
+          "pred": "Subaru Forester",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-047",
+      "category": 1,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 19069,
+      "gold": "two",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "3",
+          "pred": "3",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "3",
+          "pred": "3",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "3",
+          "pred": "3",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "3",
+          "pred": "3",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "3",
+          "pred": "3",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "3",
+          "pred": "3",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-048",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30433,
+      "gold": "attending a car show",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "concert",
+          "pred": "concert",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "concert",
+          "pred": "concert",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "concert",
+          "pred": "concert",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "concert",
+          "pred": "concert",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "concert",
+          "pred": "concert",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "concert",
+          "pred": "concert",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-061",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 21488,
+      "gold": "nearly two months",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "It took a few months",
+          "pred": "It took a few months",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "It took a few months",
+          "pred": "It took a few months",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Not mentioned",
+          "pred": "not mentioned",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "It took a few months",
+          "pred": "It took a few months",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-068",
+      "category": 2,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27741,
+      "gold": "last week of October 2023",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "2 November 2022",
+          "pred": "2 November 2022",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "2 November 2022",
+          "pred": "2 November 2022",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "2 November 2022",
+          "pred": "2 November 2022",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "2 November 2022",
+          "pred": "2 November 2022",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "2 November 2022",
+          "pred": "2 November 2022",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "2 November 2022",
+          "pred": "2 November 2022",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-072",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30099,
+      "gold": "Aerosmith",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Frank Ocean",
+          "pred": "Frank Ocean",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Frank Ocean",
+          "pred": "Frank Ocean",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Frank Ocean",
+          "pred": "Frank Ocean",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Frank Ocean",
+          "pred": "Frank Ocean",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Frank Ocean",
+          "pred": "Frank Ocean",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Frank Ocean",
+          "pred": "Frank Ocean",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-076",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29025,
+      "gold": "all kinds of cars, from regular maintenance to full restorations of classic cars",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "classic, muscle, vintage",
+          "pred": "classic, muscle, vintage",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "all kinds of cars, classic cars, vintage cars",
+          "pred": "all kinds of cars, classic cars, vintage cars",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "classic, muscle, vintage",
+          "pred": "classic, muscle, vintage",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "all kinds of cars, classic cars, vintage cars",
+          "pred": "all kinds of cars, classic cars, vintage cars",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "classic, muscle, vintage",
+          "pred": "classic, muscle, vintage",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "all kinds of cars, classic cars, vintage cars",
+          "pred": "all kinds of cars, classic cars, vintage cars",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-083",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29668,
+      "gold": "Fixing up things",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "restoring and modifying cars",
+          "pred": "restoring and modifying cars",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "restoring and modifying cars",
+          "pred": "restoring and modifying cars",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "restoring and modifying cars",
+          "pred": "restoring and modifying cars",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "restoring and modifying cars",
+          "pred": "restoring and modifying cars",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "restoring and modifying cars",
+          "pred": "restoring and modifying cars",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "restoring and modifying cars",
+          "pred": "restoring and modifying cars",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to cars, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27464,
+      "gold": "Transforming something old and beat-up into something beautiful",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, the feeling of accomplishment, giving old cars a new life",
+          "pred": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, the feeling of accomplishment, giving old cars a new life",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+          "pred": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, the feeling of accomplishment, helping people keep their cars in good condition",
+          "pred": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, the feeling of accomplishment, helping people keep their cars in good condition",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+          "pred": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, the feeling of accomplishment, helping people keep their cars in good condition",
+          "pred": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, the feeling of accomplishment, helping people keep their cars in good condition",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+          "pred": "seeing the end result, knowing that he did it together with his dad, bringing an old car back to life, giving an old car a new life, seeing the potential come to life, the feeling of accomplishment",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28052,
+      "gold": "Hard work and determination",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks, creating music",
+          "pred": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks, creating music",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "pred": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "pred": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "pred": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "pred": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "pred": "discussing ideas, networking, supporting each other, pursuing hobbies, attending events, taking breaks",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-124",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28141,
+      "gold": "fixing things",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "working on classic cars",
+          "pred": "working on classic cars",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "working on classic cars",
+          "pred": "working on classic cars",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "working on classic cars",
+          "pred": "working on classic cars",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "working on classic cars",
+          "pred": "working on classic cars",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "working on classic cars",
+          "pred": "working on classic cars",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "working on classic cars",
+          "pred": "working on classic cars",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about tokyo. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27990,
+      "gold": "Shibuya Crossing",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "crowded streets",
+          "pred": "crowded streets",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Shibuya Crossing",
+          "pred": "Shibuya Crossing",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "crowded streets",
+          "pred": "crowded streets",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Shibuya Crossing",
+          "pred": "Shibuya Crossing",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "crowded streets",
+          "pred": "crowded streets",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Shibuya Crossing",
+          "pred": "Shibuya Crossing",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-133",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to cars, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27302,
+      "gold": "Fascinated with how machines work",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "Ever since he was ten",
+          "pred": "Ever since he was ten",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "Ever since he was ten",
+          "pred": "Ever since he was ten",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "Ever since he was ten",
+          "pred": "Ever since he was ten",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "Ever since he was ten",
+          "pred": "Ever since he was ten",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "Ever since he was ten",
+          "pred": "Ever since he was ten",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "Ever since he was ten",
+          "pred": "Ever since he was ten",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-140",
+      "category": 4,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 28028,
+      "gold": "It's fulfilling and motivating",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "hard work and determination",
+          "pred": "hard work and determination",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "hard work and determination",
+          "pred": "hard work and determination",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "hard work and determination",
+          "pred": "hard work and determination",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "hard work and determination",
+          "pred": "hard work and determination",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "hard work and determination",
+          "pred": "hard work and determination",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "hard work and determination",
+          "pred": "hard work and determination",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-158",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29933,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "None",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-162",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29838,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No gift mentioned.",
+          "pred": "No gift mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No gift mentioned.",
+          "pred": "No gift mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No gift mentioned.",
+          "pred": "No gift mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No gift mentioned.",
+          "pred": "No gift mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No gift mentioned.",
+          "pred": "No gift mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No gift mentioned.",
+          "pred": "No gift mentioned.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-163",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 29931,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "N/A",
+          "pred": "N/A",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-183",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, cars, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 27426,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "I don't know.",
+          "pred": "not mentioned",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-192",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30109,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "It's great when your passion brings joy to others!",
+          "pred": "It's great when your passion brings joy to others!",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "It's great when your passion brings joy to others!",
+          "pred": "It's great when your passion brings joy to others!",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "It's great when your passion brings joy to others!",
+          "pred": "It's great when your passion brings joy to others!",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "It's great when your passion brings joy to others!",
+          "pred": "It's great when your passion brings joy to others!",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "It's great when your passion brings joy to others!",
+          "pred": "It's great when your passion brings joy to others!",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "It's great when your passion brings joy to others!",
+          "pred": "It's great when your passion brings joy to others!",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "question_id": "conv-50-qa-202",
+      "category": 5,
+      "note_kind": "attribution",
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]",
+      "context_chars": 30026,
+      "gold": "",
+      "results": [
+        {
+          "rep": 1,
+          "arm": "A",
+          "raw": "No specific discussion with a cool artist at a gala is mentioned.",
+          "pred": "No specific discussion with a cool artist at a gala is mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 1,
+          "arm": "B",
+          "raw": "No specific discussion with a cool artist at a gala is mentioned.",
+          "pred": "No specific discussion with a cool artist at a gala is mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "A",
+          "raw": "No specific discussion with a cool artist at a gala is mentioned.",
+          "pred": "No specific discussion with a cool artist at a gala is mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 2,
+          "arm": "B",
+          "raw": "No specific discussion with a cool artist at a gala is mentioned.",
+          "pred": "No specific discussion with a cool artist at a gala is mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "A",
+          "raw": "No specific discussion with a cool artist at a gala is mentioned.",
+          "pred": "No specific discussion with a cool artist at a gala is mentioned.",
+          "correct": false
+        },
+        {
+          "rep": 3,
+          "arm": "B",
+          "raw": "No specific discussion with a cool artist at a gala is mentioned.",
+          "pred": "No specific discussion with a cool artist at a gala is mentioned.",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}
