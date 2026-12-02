@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#ステータスとロードマップ)
-[![Unit tests: 1408 passing](https://img.shields.io/badge/unit%20tests-1408%20passing-brightgreen.svg)](#再現手順)
+[![Unit tests: 1410 passing](https://img.shields.io/badge/unit%20tests-1410%20passing-brightgreen.svg)](#再現手順)
 [![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#再現手順)
 
 > *“忘却とは削除ではない。解像度の低下である。”*
@@ -97,7 +97,7 @@ Python パッケージ2つ、CLI、MCP サーバー、そして上記の数値�
 | `src/artificial_memory/` | 製品ランタイム: SQLite/Postgres ストア、解像度階層、MSC コンテキストコンパイラ、決定論的コプロセッサ、CLI（`lethe`）、MCP サーバー、FastAPI サービス | 動作する。既定設定は保守的（制限事項を参照） |
 | `src/artificial_memory_gen/` | 研究用コンパイラ（R6/R7/V4）: クエリアナライザ、closure エンジン、オペレータ、P2 アリーナのプレイヤー | 研究コード。**製品パッケージとは未統合** |
 | `scripts/benchmarks/` | 採点器、アリーナ、レジストリ検証、再現用エントリポイント | 多くのランはローカル Ollama + Reader モデルが必要 |
-| `tests/unit/` | CI のゲート | 1408 pass、4 skipped（任意の `[vector]` extra / faiss 不在、DSN 未設定時のライブ PostgreSQL）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
+| `tests/unit/` | CI のゲート | 1410 pass、4 skipped（任意の `[vector]` extra / faiss 不在、DSN 未設定時のライブ PostgreSQL）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
 
 学習コードもモデル重みもありません。取り込みはすべて決定論的で、モデルは回答時
 （および一部の研究用検索経路）にのみ使います。
@@ -424,7 +424,7 @@ cross-encoder はこの開発機では一度も計測できていません（PyP
 ## 再現手順
 
 ```bash
-# 1. ユニットテスト（1408 pass, 4 skipped, 2 xfail, 2 xpass）
+# 1. ユニットテスト（1410 pass, 4 skipped, 2 xfail, 2 xpass）
 pytest tests/unit/
 
 # 2. カバレッジ（2026-11-07 計測で 55.76%。CI は 53% を下限として強制）

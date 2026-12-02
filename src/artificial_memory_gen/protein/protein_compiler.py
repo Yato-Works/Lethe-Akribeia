@@ -41,6 +41,7 @@ from artificial_memory_gen.protein.state_synthesizer import StateSynthesizer
 from artificial_memory_gen.protein.state_trigger import StateTrigger
 from artificial_memory_gen.protein.temporal_supersession_protein import TemporalSupersessionProtein
 from artificial_memory_gen.recall.proposition_graph import UnifiedPropositionGraph
+from artificial_memory_gen.recall.proposition_integrity_gate import PropositionIntegrityGate
 from artificial_memory_gen.steroid.adaptive_graph_expander import AdaptiveGraphExpander
 from artificial_memory_gen.steroid.wide_slicer import WideSlicer
 
@@ -73,6 +74,9 @@ class ProteinContextCompiler(MinimumSufficientContextCompiler):
         enable_state_synthesis: bool = False,
     ) -> None:
         super().__init__()
+        # The base MSC compiler no longer calls the gate (measured harmful on
+        # the LoCoMo path); this subclass still owns and uses it.
+        self.integrity_gate = PropositionIntegrityGate()
         # Steroid Layer
         self.wide_slicer = WideSlicer(per_channel_budget=per_channel_budget)
         self.graph_expander = AdaptiveGraphExpander(max_hops=max_hops)

@@ -1,4 +1,10 @@
-"""Does the integrity gate flag adversarial (no-answer) questions? Probe only."""
+"""Does the integrity gate flag adversarial (no-answer) questions? Probe only.
+
+Historical note: the gate was removed from the MSC compiler on 2026-12-03 after
+the full-census A/B/C measurement (see
+``design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md``), so this probe now
+reports a zero flag rate.  The safe getattr keeps it runnable.
+"""
 import sys
 from collections import Counter
 
@@ -19,7 +25,7 @@ for conv in (0, 1, 2):
             continue
         pcc = adapter.compiler.compile(q.question, ir_records, weights=weights)
         integrity = getattr(pcc, "certificate", None)
-        gate = getattr(adapter.compiler.integrity_gate, "last_result", None)
+        gate = getattr(getattr(adapter.compiler, "integrity_gate", None), "last_result", None)
         flagged = "Proposition Integrity Warning" in pcc.context_text
         stats[("cat", q.category, "flagged" if flagged else "clean")] += 1
         if q.category == 5:

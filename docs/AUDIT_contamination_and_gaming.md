@@ -103,9 +103,20 @@ the gate; the effect is confined to `locomo_adapter ->
 MinimumSufficientContextCompiler.compile`. Two mechanisms point at the fix:
 the note ends with the scorer's refusal string, and the attribution check
 fires on non-person subjects (`movie`, `tokyo`) — 2 of the 5 genuine no-note
-wins. A fix needs its own pre-registered A/B. Artifacts
+wins. Artifacts
 `benchmark_results/audit_gate_note/20261202_note_census.json`,
 `20261202_note_ablation_all.json`, `20261202_note_ablation_summary.json`.
+
+**Resolved 2026-12-03.** The pre-registered 3-arm follow-up (A current note,
+B no note, C neutral + subject-gated) scored **A 40 / B 44 / C 44**
+majority-correct. C beat A (15 vs 4 discordant repeats, p=0.019) but not B
+(5 vs 7, p=0.774); the declared tie-break selected **B**. The MSC compiler no
+longer calls the gate or injects a note, and recompiling all 111 former firings
+yields **0 warnings**. The gate class remains for the protein/steroid
+subclasses, which are not on the LoCoMo path and are recorded as unmeasured
+debt. Artifacts `20261203_gate_note_fix_ab.json`,
+`20261203_gate_note_fix_summary.json`; protocol
+`design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md`.
 
 ### A_canned_answer — keyword to canned answer string
 
@@ -145,7 +156,8 @@ this module and must not be reintroduced.
   generic note still fires on **111/1,986** adapter questions and is **not
   inert** there (10 majority flips, net 5 genuine no-note wins vs 2 note wins),
   but the official harness never calls the gate, so **54.94% is unaffected**;
-  this is recorded as an open adapter-path defect, not a benchmark finding.
+  the adapter-path defect was then fixed by removing the gate from the MSC
+  compiler (B won a pre-registered 3-arm A/B), not a benchmark finding.
 - The gate no longer carries benchmark entity names or objects
   (`proposition_integrity_gate.py`, 2026-12-02). The canned answers in
   `temporal_certificate.py` were removed on 2026-11-29.

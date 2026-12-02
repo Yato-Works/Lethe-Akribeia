@@ -8,13 +8,19 @@ found by reading the code, not by a test.
 
 Measured before removal: the frozen reader answered the affected question
 identically with and without the note (3/3 refusals in both arms), so the
-shortcut bought nothing.  These tests pin the two properties that keep this
-class of bug out:
+shortcut bought nothing.  A later full census found the *remaining* generic note
+fires on 111/1,986 adapter questions, and a 3-arm ablation selected the no-note
+arm (40 vs 44 vs 44 majority-correct; see
+``design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md``).  The MSC compiler
+therefore no longer calls the gate.  These tests pin the properties that keep
+this class of bug out:
 
 1. No question-content branch: ``check()`` may not compare a string literal
    against the question text.  Checks driven by the query plan are fine; a
    literal phrase lifted from a question is a benchmark fingerprint.
 2. The affected LoCoMo question compiles without an injected answer.
+3. A generic attribution firing compiles without a warning.
+4. ``MinimumSufficientContextCompiler`` does not instantiate the gate.
 """
 
 from __future__ import annotations
@@ -107,3 +113,36 @@ def test_locomo_compile_does_not_inject_integrity_answer() -> None:
     text = adapter.compiler.compile(question.question, records).context_text
     assert "Proposition Integrity Warning" not in text
     assert "None / Not mentioned" not in text
+
+
+@pytest.mark.skipif(not DATASET.exists(), reason="LoCoMo dataset not present")
+def test_generic_attribution_question_gets_no_warning() -> None:
+    """A question the generic note used to fire on must compile clean.
+
+    ``conv-26-qa-033`` is a category-2 question where the old attribution
+    branch fired on every census compile.  The MSC compiler no longer calls the
+    gate, so the warning cannot appear regardless of retrieval drift.
+    """
+    from artificial_memory.research.benchmarks.external.locomo_adapter import (
+        LoCoMoAdapter,
+    )
+
+    adapter = LoCoMoAdapter()
+    _, questions, records = adapter.load_conversation(0)
+    question = next(
+        q for q in questions if q.question_id.endswith("qa-033")
+    )
+
+    text = adapter.compiler.compile(question.question, records).context_text
+    assert "Proposition Integrity Warning" not in text
+    assert "None / Not mentioned" not in text
+
+
+def test_msc_compiler_does_not_instantiate_the_gate() -> None:
+    """The measured fix removes the gate from the MSC compiler, not just its note."""
+    from artificial_memory_gen.context.msc_compiler import (
+        MinimumSufficientContextCompiler,
+    )
+
+    compiler = MinimumSufficientContextCompiler()
+    assert not hasattr(compiler, "integrity_gate")

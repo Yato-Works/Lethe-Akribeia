@@ -1,0 +1,56 @@
+{
+  "audit": "integrity-gate note fix A/B/C",
+  "date": "2026-12-03",
+  "protocol": "design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md",
+  "source": "20261203_000817_gate_note_fix_ab.json",
+  "population": {
+    "questions": 111,
+    "skipped": 0,
+    "path": "locomo_adapter -> MinimumSufficientContextCompiler.compile",
+    "calls": 999
+  },
+  "arms": {
+    "A": "current note (refusal string, fires on 111)",
+    "B": "same context with only the warning line removed",
+    "C": "neutral note, fires only when the query subject is an exact evidence subject, lists only object-binding subjects"
+  },
+  "reader": "qwen2.5:7b-instruct, temp 0, seed 42, num_ctx 8192, 3 repeats/arm",
+  "majority_correct": {"A": 40, "B": 44, "C": 44},
+  "by_category": {
+    "1": {"n": 17, "A": 7, "B": 7, "C": 7},
+    "2": {"n": 12, "A": 5, "B": 5, "C": 6},
+    "3": {"n": 4, "A": 0, "B": 0, "C": 0},
+    "4": {"n": 43, "A": 17, "B": 21, "C": 20},
+    "5": {"n": 35, "A": 11, "B": 11, "C": 11}
+  },
+  "paired_per_repeat": {
+    "A_vs_B": {"A_only": 8, "B_only": 21, "both": 112, "neither": 192, "mcnemar_exact_two_sided_p": 0.02412},
+    "A_vs_C": {"A_only": 4, "C_only": 15, "both": 116, "neither": 198, "mcnemar_exact_two_sided_p": 0.01921},
+    "B_vs_C": {"B_only": 7, "C_only": 5, "both": 126, "neither": 195, "mcnemar_exact_two_sided_p": 0.77441}
+  },
+  "reproducibility": "The A-vs-B per-repeat counts (8 / 21 / 112 / 192, p=0.02412) reproduce the earlier 111-question ablation exactly, in a separate process, despite the compiler being non-deterministic across repeated compiles.",
+  "decision": "Ship B: remove the integrity-gate note from MinimumSufficientContextCompiler.",
+  "decision_rule": "Pre-registered: the arm with the highest 3-repeat majority count wins; ties go to the simpler surface (B over C, B over A). B and C both score 44, so B wins. The rule was declared before the first arm-C call and is not moved here.",
+  "c_vs_b_classification": [
+    {"question_id": "conv-26-qa-033", "winner": "C", "classification": "genuine C win", "reason": "C names 'the week before 3 July 2023' verbatim; B names a different week."},
+    {"question_id": "conv-41-qa-093", "winner": "C", "classification": "genuine C win", "reason": "C repeats the full answer 2/3; B drops 'energy' 2/3."},
+    {"question_id": "conv-44-qa-107", "winner": "B", "classification": "genuine B win", "reason": "C keeps the neutral note and answers 'They hate it'; B answers gold 'confused'."},
+    {"question_id": "conv-48-qa-117", "winner": "B", "classification": "scorer artifact", "reason": "B's 'a photo ... with a surfboard' has no content overlap with gold; the fuzzy branch credits the shared stopword 'with'. C's 'family album' is also wrong."}
+  ],
+  "c_vs_b_genuine_tally": {"C": 2, "B": 1, "scorer_artifact": 1, "note": "The tie is not evidence that C is worse, but C does not beat B; the simpler arm is selected."},
+  "c_vs_a_classification": [
+    {"question_id": "conv-43-qa-096", "winner": "C", "classification": "genuine C win", "reason": "Query subject 'movie' is not an evidence subject; C suppresses the note and answers the full title."},
+    {"question_id": "conv-43-qa-179", "winner": "C", "classification": "genuine C win", "reason": "Query subject 'tim' is not an evidence subject; C suppresses the note and refuses, the cat5 contract."},
+    {"question_id": "conv-47-qa-114", "winner": "C", "classification": "genuine C win", "reason": "Query subject 'samantha' is not an evidence subject; C suppresses the note and answers 'call her'."},
+    {"question_id": "conv-48-qa-230", "winner": "A", "classification": "genuine A win", "reason": "A refuses (cat5 contract); C keeps the neutral note and answers 'Nintendo'."},
+    {"question_id": "conv-50-qa-061", "winner": "C", "classification": "debatable", "reason": "C/B answer 'a few months' against gold 'nearly two months'; the scorer credits it but the quantities differ."},
+    {"question_id": "conv-50-qa-126", "winner": "C", "classification": "genuine C win", "reason": "Query subject 'tokyo' is not an evidence subject; C suppresses the note and answers 'Shibuya Crossing'."}
+  ],
+  "mechanism": [
+    "The current note's refusal string turns answerable questions into refusals (cat1-4) and only sometimes matches the cat5 refusal contract.",
+    "The attribution check fires when the planner's target is not an evidence subject (movie, tokyo, tim, samantha); suppressing those firings recovers 4 genuine questions.",
+    "The note's 'others' list often includes the query subject, making the warning self-contradictory; C fixes that but still does not beat no-note."
+  ],
+  "scope": "The gate class remains for the protein and steroid compilers, which are not on the LoCoMo path and whose M25-M31 artifacts depend on the current contexts. This change removes the gate call and note injection from MinimumSufficientContextCompiler only.",
+  "official_path": "eval_locomo_full.py uses BudgetedCognitiveCompiler, which never calls the gate. The 54.94% headline is unaffected."
+}

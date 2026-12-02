@@ -21,6 +21,7 @@ from artificial_memory.core.ir.structured import StructuredIR
 from artificial_memory.core.tokens import word_tokens
 from artificial_memory_gen.context.msc_compiler import MinimumSufficientContextCompiler
 from artificial_memory_gen.recall.proposition_graph import UnifiedPropositionGraph
+from artificial_memory_gen.recall.proposition_integrity_gate import PropositionIntegrityGate
 from artificial_memory_gen.steroid.adaptive_graph_expander import AdaptiveGraphExpander
 from artificial_memory_gen.steroid.wide_slicer import WideSlicer
 
@@ -30,6 +31,9 @@ class SteroidContextCompiler(MinimumSufficientContextCompiler):
 
     def __init__(self, per_channel_budget: int = 40, max_hops: int = 3) -> None:
         super().__init__()
+        # The base MSC compiler no longer calls the gate (measured harmful on
+        # the LoCoMo path); this subclass still owns and uses it.
+        self.integrity_gate = PropositionIntegrityGate()
         self.wide_slicer = WideSlicer(per_channel_budget=per_channel_budget)
         self.graph_expander = AdaptiveGraphExpander(max_hops=max_hops)
 

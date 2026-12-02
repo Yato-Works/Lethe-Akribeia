@@ -1,6 +1,6 @@
 # Proposition-integrity note fix — protocol
 
-**Status:** pre-registered; reader run pending.
+**Status:** complete — **B selected; the note is removed from the MSC compiler.**
 **Owner:** release-blocker #7 follow-up (adapter/MSC path only).
 **Harness:** `scripts/benchmarks/gate_note_fix_ab.py`.
 **Motivating measurement:**
@@ -127,5 +127,45 @@ Declared before the first arm-C reader call.
 
 ## 7. Result
 
-To be filled after the run. Artifact:
-`benchmark_results/audit_gate_note/<stamp>_gate_note_fix_ab.json`.
+**Run:** `benchmark_results/audit_gate_note/20261203_000817_gate_note_fix_ab.json`
+(111 questions, 999 calls, 1,336.5 s, 0 skipped). Summary:
+`20261203_gate_note_fix_summary.json`.
+
+| arm | 3-repeat majority correct /111 |
+|---|---:|
+| A (current note) | **40** |
+| B (no note) | **44** |
+| C (neutral, subject-gated) | **44** |
+
+Per-repeat paired exact McNemar:
+
+| pair | first only | second only | p (two-sided) |
+|---|---:|---:|---:|
+| A vs B | 8 (A) | 21 (B) | **0.02412** |
+| A vs C | 4 (A) | 15 (C) | **0.01921** |
+| B vs C | 7 (B) | 5 (C) | 0.77441 |
+
+**Decision: B.** The pre-registered rule selects the highest majority count and
+breaks ties toward the simpler surface. B and C tie at 44, so the note is
+removed from the MSC compiler. C is not worse than B (5 vs 7 per repeat,
+p=0.774) but does not beat it; a warning that does not measurably help is not
+kept.
+
+The A-vs-B counts reproduce the earlier 111-question ablation **exactly**
+(8 / 21 / 112 / 192, p=0.02412) in a separate process, even though the compiler
+is not deterministic across repeated compiles. Contexts in this run are derived
+from one compile per question, so the three arms differ only in the note line.
+
+Descriptive detail (not used to move the rule): of the four B-vs-C majority
+flips, two are genuine C wins (`conv-26-qa-033`, `conv-41-qa-093`), one is a
+genuine B win (`conv-44-qa-107`), and one is the known stopword scorer artefact
+(`conv-48-qa-117`). Of the six A-vs-C flips, five favour C (four genuine, one
+debatable quantity match) and one favours A (`conv-48-qa-230`, the cat-5 refusal
+contract). The note is not inert, but its net effect is not positive.
+
+**Scope.** The gate class remains for `protein_compiler` and
+`steroid_compiler`, which are not on the LoCoMo path and whose M25–M31
+artifacts depend on the current contexts. The measured change removes the gate
+call and note injection from `MinimumSufficientContextCompiler` only; the other
+paths are recorded as unmeasured debt.
+

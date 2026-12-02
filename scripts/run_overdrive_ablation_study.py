@@ -119,15 +119,7 @@ def main():
         locomo_turns, locomo_qs, locomo_ir, longmem_items
     )
 
-    # 4. - Proposition Gate
-    compiler_no_gate = MinimumSufficientContextCompiler()
-    compiler_no_gate.integrity_gate.check = lambda plan, props: type("Obj", (), {"is_valid": True, "subject_matched": True, "predicate_matched": True, "grounding_note": None, "recommended_abstention": False})()
-    ablation_results["- Proposition Gate"] = run_ablation_eval(
-        "- Proposition Gate", compiler_no_gate, locomo_adapter, longmem_adapter, answerer,
-        locomo_turns, locomo_qs, locomo_ir, longmem_items
-    )
-
-    # 5. - State Supersession
+    # 4. - State Supersession
     compiler_no_state = MinimumSufficientContextCompiler()
     compiler_no_state.state_engine.resolve = lambda *args, **kwargs: None
     ablation_results["- State Supersession"] = run_ablation_eval(
@@ -135,7 +127,7 @@ def main():
         locomo_turns, locomo_qs, locomo_ir, longmem_items
     )
 
-    # 6. - Answer Verifier
+    # 5. - Answer Verifier
     compiler_no_verif = MinimumSufficientContextCompiler()
     def mock_verify(*args, **kwargs):
         ans = kwargs.get("predicted_answer")
