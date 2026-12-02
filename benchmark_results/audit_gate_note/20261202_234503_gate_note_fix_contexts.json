@@ -1,0 +1,899 @@
+{
+  "protocol": "design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md",
+  "population": 111,
+  "measured": 111,
+  "skipped": 0,
+  "c_fires": 80,
+  "c_suppressed": 31,
+  "rows": [
+    {
+      "question_id": "conv-26-qa-003",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-033",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-067",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-076",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to caroline, but the query asks about melanie.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-097",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-103",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to caroline, but the query asks about melanie.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-138",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-157",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to caroline, but the query asks about melanie.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-160",
+      "category": 5,
+      "note_kind": "kinship",
+      "note_a": "[Proposition Integrity Warning: The conversation mentions grandma, but does NOT mention grandpa. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The conversation mentions grandma, but does NOT mention grandpa.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-177",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-180",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to caroline, but the query asks about melanie.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-188",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to melanie, but the query asks about caroline.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-26-qa-190",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to caroline, but the query asks about melanie.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-30-qa-014",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about studio. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-30-qa-025",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to gina, but the query asks about jon.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-30-qa-091",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to gina, but the query asks about jon.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-30-qa-092",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to gina, but the query asks about jon.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-013",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about maria. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to john, but the query asks about maria.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-019",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-093",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-125",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-41-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-41-qa-135",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about it. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-41-qa-150",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-164",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-166",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-180",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-41-qa-184",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about it. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-41-qa-185",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about maria. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to john, but the query asks about maria.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-189",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to maria, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-41-qa-192",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to assistant, john, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to assistant, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-42-qa-098",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to a, for, but the query asks about joanna. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to a, for, but the query asks about joanna.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-42-qa-130",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about joanna. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to nate, but the query asks about joanna.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-42-qa-204",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about nate. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to joanna, but the query asks about nate.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-42-qa-211",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about nate. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to joanna, but the query asks about nate.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-43-qa-006",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about month. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-43-qa-028",
+      "category": 3,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about composer. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-43-qa-096",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to tim, but the query asks about movie. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-43-qa-097",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about philosopher. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-43-qa-112",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about wife. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-43-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, studies, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to studies, tim, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-43-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to john, studies, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to studies, tim, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-43-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to i, john, but the query asks about tim. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-44-qa-026",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to audrey, but the query asks about andrew.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-029",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-041",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-054",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-062",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about family. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-44-qa-080",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-082",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-084",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-105",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-107",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-109",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-134",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to audrey, but the query asks about andrew.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-136",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to audrey, but the query asks about andrew.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-149",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to audrey, but the query asks about andrew.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-44-qa-153",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to andrew, but the query asks about audrey.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-47-qa-000",
+      "category": 3,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to james, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-47-qa-022",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to james, but the query asks about john.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-47-qa-038",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to f, james, but the query asks about john. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-045",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-046",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-120",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about company. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-121",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-145",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-169",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-186",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-47-qa-189",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about james. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to john, but the query asks about james.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-009",
+      "category": 2,
+      "note_kind": "kinship",
+      "note_a": "[Proposition Integrity Warning: The conversation mentions mother, but does NOT mention father. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The conversation mentions mother, but does NOT mention father.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-014",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to jolene, but the query asks about deborah.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-060",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-48-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to deborah, but the query asks about jolene.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to deborah, but the query asks about jolene.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-171",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to deborah, but the query asks about jolene.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-180",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-48-qa-230",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to jolene, but the query asks about deborah.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-48-qa-233",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-49-qa-046",
+      "category": 3,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to evan, my, but the query asks about life. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-49-qa-076",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about that. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-49-qa-106",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about friend. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-49-qa-123",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about evan. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to sam, but the query asks about evan.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-49-qa-135",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about evan. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to sam, but the query asks about evan.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-49-qa-170",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about friend. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-50-qa-005",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-024",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-030",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-033",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-039",
+      "category": 3,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-047",
+      "category": 1,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-048",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-061",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-068",
+      "category": 2,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-072",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-076",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-083",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to cars, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to cars, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-124",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-50-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about tokyo. The correct answer is: None / Not mentioned.]\n",
+      "note_c": null,
+      "c_fires": false
+    },
+    {
+      "question_id": "conv-50-qa-133",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to cars, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to cars, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-140",
+      "category": 4,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-158",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-162",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-163",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-183",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to a, cars, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to a, cars, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-192",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    },
+    {
+      "question_id": "conv-50-qa-202",
+      "category": 5,
+      "note_kind": "attribution",
+      "note_a": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]\n",
+      "note_c": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave.]\n",
+      "c_fires": true
+    }
+  ],
+  "skipped_rows": []
+}
