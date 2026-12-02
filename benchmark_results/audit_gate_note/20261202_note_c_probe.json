@@ -1,0 +1,2011 @@
+{
+  "rows": [
+    {
+      "question_id": "conv-26-qa-003",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What did Caroline research?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-033",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Caroline go to a pride parade during the summer?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-067",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Caroline go biking with friends?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-076",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "When did Melanie go on a hike after the roadtrip?",
+      "query_subject": "melanie",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "melanie"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-097",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What workshop did Caroline attend recently?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-103",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What was Melanie's favorite book from her childhood?",
+      "query_subject": "melanie",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "melanie"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What do sunflowers represent according to Caroline?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-138",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What kind of painting did Caroline share with Melanie on October 13, 2023?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline",
+        "melanie"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-157",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What does Melanie's necklace symbolize?",
+      "query_subject": "melanie",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "melanie"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-160",
+      "category": 5,
+      "note_kind": "kinship",
+      "question": "What was grandpa's gift to Caroline?",
+      "query_subject": null,
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "caroline",
+        "grandpa"
+      ],
+      "evidence_subjects": [
+        "caroline"
+      ],
+      "note": "[Proposition Integrity Warning: The conversation mentions grandma, but does NOT mention grandpa. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-177",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "Why did Caroline choose to use colors and patterns in her pottery project?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-180",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What activity did Melanie used to do with her dad?",
+      "query_subject": "melanie",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "melanie"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-188",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What setback did Caroline face recently?",
+      "query_subject": "caroline",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "caroline"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about caroline. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-26-qa-190",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What was the poetry reading that Melanie attended about?",
+      "query_subject": "melanie",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "melanie"
+      ],
+      "evidence_subjects": [
+        "caroline",
+        "melanie"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to caroline, melanie, but the query asks about melanie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-30-qa-014",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Jon start expanding his studio's social media presence?",
+      "query_subject": "studio",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "studio"
+      ],
+      "evidence_subjects": [
+        "gina",
+        "jon"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about studio. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-30-qa-025",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What does Jon's dance studio offer?",
+      "query_subject": "jon",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "jon"
+      ],
+      "evidence_subjects": [
+        "gina",
+        "jon"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-30-qa-091",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "How is Jon's store doing?",
+      "query_subject": "jon",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "jon"
+      ],
+      "evidence_subjects": [
+        "gina",
+        "jon"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-30-qa-092",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What does Jon's tattoo symbolize?",
+      "query_subject": "jon",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "jon"
+      ],
+      "evidence_subjects": [
+        "gina",
+        "jon"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to gina, jon, but the query asks about jon. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-013",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Maria's grandmother pass away?",
+      "query_subject": "maria",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "maria"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about maria. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-019",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What damages have happened to John's car?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-093",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "How has John's fitness improved since starting boot camps with his family?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-125",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What does John appreciate about the veteran's hospital visit?",
+      "query_subject": "veteran",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "veteran"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did John take away from visiting the veteran's hospital?",
+      "query_subject": "veteran",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "veteran"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-135",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Why does Maria think it's important for younger generations to visit military memorials?",
+      "query_subject": "it",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "it"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about it. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-150",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What activities does John's family enjoy doing together?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-164",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What was the focus of John's recent travel and photography blog?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-166",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "How has John's artistic skills improved since starting boot camps with his family?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "How did the drought impact the homes in John's old area?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-180",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What does John criticize about the veteran's hospital visit?",
+      "query_subject": "veteran",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "veteran"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about veteran. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-184",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "Why does Maria think it's important for younger generations to visit art galleries?",
+      "query_subject": "it",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "it"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about it. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-185",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What happened to Maria's job in August 2023?",
+      "query_subject": "maria",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "maria"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about maria. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-189",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What is the name of John's puppy he got two weeks before August 11, 2023?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "maria"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, maria, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-41-qa-192",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "How is John's new puppy adjusting to its new home?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "assistant",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to assistant, john, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-42-qa-098",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What genre is Joanna's first screenplay?",
+      "query_subject": "joanna",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "joanna"
+      ],
+      "evidence_subjects": [
+        "a",
+        "for",
+        "joanna"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, for, but the query asks about joanna. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-42-qa-130",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What is displayed on Joanna's cork board for motivation and creativity?",
+      "query_subject": "joanna",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "joanna"
+      ],
+      "evidence_subjects": [
+        "joanna",
+        "nate"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about joanna. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-42-qa-204",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What is Nate's third screenplay about?",
+      "query_subject": "nate",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "nate"
+      ],
+      "evidence_subjects": [
+        "joanna",
+        "nate"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about nate. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-42-qa-211",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What was Nate's audition for?",
+      "query_subject": "nate",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "nate"
+      ],
+      "evidence_subjects": [
+        "joanna",
+        "nate"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to joanna, nate, but the query asks about nate. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-006",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "In which month's game did John achieve a career-high score in points?",
+      "query_subject": "month",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "month"
+      ],
+      "evidence_subjects": [
+        "john",
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about month. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-028",
+      "category": 3,
+      "note_kind": "attribution",
+      "question": "Which popular music composer's tunes does Tim enjoy playing on the piano?",
+      "query_subject": "composer",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "composer"
+      ],
+      "evidence_subjects": [
+        "john",
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about composer. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-096",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Which movie's theme is Tim's favorite to play on the piano?",
+      "query_subject": "movie",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "movie",
+        "tim"
+      ],
+      "evidence_subjects": [
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to tim, but the query asks about movie. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-097",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What special memory does \"Harry Potter and the Philosopher's Stone\" bring to Tim?",
+      "query_subject": "philosopher",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "philosopher"
+      ],
+      "evidence_subjects": [
+        "john",
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about philosopher. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-112",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What was the setting for John and his wife's first dance?",
+      "query_subject": "wife",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "wife"
+      ],
+      "evidence_subjects": [
+        "john",
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, tim, but the query asks about wife. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What motivates John's team to get better, according to John?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "studies",
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, studies, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did John's team win at the end of the season?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "john",
+        "studies",
+        "tim"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to john, studies, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-43-qa-179",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What is Tim's position on the team he signed with?",
+      "query_subject": "tim",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "tim"
+      ],
+      "evidence_subjects": [
+        "i",
+        "john",
+        "studies"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to i, john, but the query asks about tim. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-026",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What is the biggest stressor in Andrew's life besides not being able to hike frequently?",
+      "query_subject": "andrew",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "andrew"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-029",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What are the names of Audrey's dogs?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-041",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What are the breeds of Audrey's dogs?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-054",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What activity do Audrey's dogs like to do in the dog park?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-062",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did Andrew express missing about exploring nature trails with his family's dog?",
+      "query_subject": "family",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "family"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about family. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-080",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What dish is one of Audrey's favorite dishes that includes garlic and is shared with Andrew on 3 July, 2023?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-082",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What is the name of Audrey's childhood dog?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-084",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What are some of the personalities of Audrey's four fur babies?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-105",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What type of games do Audrey's dogs like to play at the park?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-107",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "How do Audrey's dogs react to snow?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-109",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What kind of experiences are Audrey's dogs the best companions for?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-134",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What is the name of Andrew's childhood dog?",
+      "query_subject": "andrew",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "andrew"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-136",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What are some of the personalities of Andrew's four fur babies?",
+      "query_subject": "andrew",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "andrew"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-149",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What type of games do Andrew's dogs like to play at the park?",
+      "query_subject": "andrew",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "andrew"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about andrew. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-44-qa-153",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What kind of experiences are Audrey's cats the best companions for?",
+      "query_subject": "audrey",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "audrey"
+      ],
+      "evidence_subjects": [
+        "andrew",
+        "audrey"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to andrew, audrey, but the query asks about audrey. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-000",
+      "category": 3,
+      "note_kind": "attribution",
+      "question": "What are John's suspected health problems?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-022",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "Who or which organizations have been the beneficiaries of John's charity tournaments?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-038",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What happened to John's job situation in 2022?",
+      "query_subject": "john",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "john"
+      ],
+      "evidence_subjects": [
+        "f",
+        "james"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to f, james, but the query asks about john. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-045",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What kind of beer does McGee's bar serve?",
+      "query_subject": "mcgee",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mcgee"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-046",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did John and James meet at McGee's bar?",
+      "query_subject": "mcgee",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mcgee"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-114",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What is James planning to do after receiving Samantha's phone number?",
+      "query_subject": "samantha",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "samantha"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-120",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Which company's headphones did John choose for gaming?",
+      "query_subject": "company",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "company"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about company. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-121",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did James and Samantha discover they both enjoy at McGee's bar?",
+      "query_subject": "mcgee",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mcgee"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-145",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Why did James and Samantha choose an apartment near McGee's bar?",
+      "query_subject": "mcgee",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mcgee"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-169",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What is John planning to do after receiving Samantha's phone number?",
+      "query_subject": "samantha",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "samantha"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about samantha. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-186",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "Why did John and Samantha choose an apartment near McGee's bar?",
+      "query_subject": "mcgee",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mcgee"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about mcgee. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-47-qa-189",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What is the name of James's cousin's dog?",
+      "query_subject": "james",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "james",
+        "cousin"
+      ],
+      "evidence_subjects": [
+        "james",
+        "john"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to james, john, but the query asks about james. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-009",
+      "category": 2,
+      "note_kind": "kinship",
+      "question": "When did Deborah's father pass away?",
+      "query_subject": null,
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "deborah"
+      ],
+      "evidence_subjects": [
+        "deborah"
+      ],
+      "note": "[Proposition Integrity Warning: The conversation mentions mother, but does NOT mention father. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-014",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What were Deborah's mother's hobbies?",
+      "query_subject": "deborah",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "deborah",
+        "mother"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-060",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Deborah go to a yoga retreat near her mom's place?",
+      "query_subject": "mom",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mom"
+      ],
+      "evidence_subjects": [
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did Deb share a photo of, which brought a smile to Jolene's face?",
+      "query_subject": "jolene",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "jolene"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What is one of Jolene's favorite dishes?",
+      "query_subject": "jolene",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "jolene"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-171",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What was the video game console that Jolene's parents got her at age 10?",
+      "query_subject": "jolene",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "jolene"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about jolene. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-180",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did Deborah do with their mom's old friends?",
+      "query_subject": "mom",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mom"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-230",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What was the video game console that Deborah's parents got her at age 10?",
+      "query_subject": "deborah",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "deborah"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about deborah. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-48-qa-233",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What did Jolene do with their mom's old friends?",
+      "query_subject": "mom",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "mom"
+      ],
+      "evidence_subjects": [
+        "deborah",
+        "jolene"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to deborah, jolene, but the query asks about mom. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-49-qa-046",
+      "category": 3,
+      "note_kind": "attribution",
+      "question": "How do Evan and Sam use creative outlets to cope with life's challenges?",
+      "query_subject": "life",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "life"
+      ],
+      "evidence_subjects": [
+        "evan",
+        "my",
+        "sam"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, my, but the query asks about life. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-49-qa-076",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Evan finish the painting that's hanging in the exhibit?",
+      "query_subject": "that",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "that"
+      ],
+      "evidence_subjects": [
+        "evan",
+        "sam"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about that. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-49-qa-106",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What did Evan start painting years ago due to being inspired by a friend's gift?",
+      "query_subject": "friend",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "friend"
+      ],
+      "evidence_subjects": [
+        "evan",
+        "sam"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about friend. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-49-qa-123",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What adventurous theme is emerging in Evan's life as mentioned by Sam?",
+      "query_subject": "evan",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "evan"
+      ],
+      "evidence_subjects": [
+        "evan",
+        "sam"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about evan. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-49-qa-135",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What is the motto of Evan's family?",
+      "query_subject": "evan",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "evan"
+      ],
+      "evidence_subjects": [
+        "evan",
+        "sam"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about evan. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-49-qa-170",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What did Evan start sculpting years ago due to being inspired by a friend's gift?",
+      "query_subject": "friend",
+      "subject_capitalized_in_query": true,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "friend"
+      ],
+      "evidence_subjects": [
+        "evan",
+        "sam"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to evan, sam, but the query asks about friend. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-005",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What are Dave's dreams?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-024",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "Can Dave work with engines?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-030",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What kind of music does Dave listen to?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-033",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "What was Dave doing in San Francisco?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-039",
+      "category": 3,
+      "note_kind": "attribution",
+      "question": "Would Dave prefer working on a Dodge Charger or a Subaru Forester?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "a",
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-047",
+      "category": 1,
+      "note_kind": "attribution",
+      "question": "How many car shows has Dave attended?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-048",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "What was Dave doing in the first weekend of October 2023?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-061",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "How long did Dave's work on the Ford Mustang take?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-068",
+      "category": 2,
+      "note_kind": "attribution",
+      "question": "When did Dave find the car he repaired and started sharing in his blog?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-072",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Which band was Dave's favorite at the music festival in April 2023?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-076",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What type of cars does Dave work on at his shop?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-083",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What gives Dave a sense of achievement and purpose?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-117",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What does Dave find satisfying about restoring old cars?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "cars",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to cars, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-118",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What do Calvin and Dave use to reach their goals?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-124",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What activity does Dave find fulfilling, similar to Calvin's passion for music festivals?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "dave",
+        "calvin"
+      ],
+      "evidence_subjects": [
+        "calvin"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-126",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Which part of Tokyo is described as Tokyo's Times Square by Calvin?",
+      "query_subject": "tokyo",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": false,
+      "subject_exact_evidence_subject": false,
+      "target_entities": [
+        "tokyo"
+      ],
+      "evidence_subjects": [
+        "a",
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, calvin, but the query asks about tokyo. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-133",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "Why did Dave start working on cars?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "cars",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to cars, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-140",
+      "category": 4,
+      "note_kind": "attribution",
+      "question": "What do Dave and Calvin agree on regarding their pursuits?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-158",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "Which DJ was Dave's favorite at the music festival in April 2023?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-162",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What did Dave receive as a gift from another artist?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-163",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What was the necklace Dave received meant to remind him of?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-183",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What does Dave find satisfying about destroying old cars?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "a",
+        "cars",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to a, cars, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-192",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What realization did the nightclub experience bring to Dave?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    },
+    {
+      "question_id": "conv-50-qa-202",
+      "category": 5,
+      "note_kind": "attribution",
+      "question": "What did Dave discuss with the cool artist he met at the gala?",
+      "query_subject": "dave",
+      "subject_capitalized_in_query": false,
+      "subject_in_evidence_subjects": true,
+      "subject_exact_evidence_subject": true,
+      "target_entities": [
+        "dave"
+      ],
+      "evidence_subjects": [
+        "calvin",
+        "dave"
+      ],
+      "note": "[Proposition Integrity Warning: The evidence attributes this to calvin, dave, but the query asks about dave. The correct answer is: None / Not mentioned.]"
+    }
+  ]
+}
