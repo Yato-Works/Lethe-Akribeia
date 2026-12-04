@@ -4,20 +4,20 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-12-04 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions and a pre-registered 3-arm ablation selected no-note, so `MinimumSufficientContextCompiler` no longer calls the gate (A 40 / B 44 / C 44; B and C tied, tie-break to B); the official 54.94% path never calls the gate; the worker/load test is measured on the application process (a pre-registered v2 run passed calibration, G1/G1b scaling and G2 backpressure; the container image stays unmeasured); M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; version `0.3.3`).
+Last updated: 2026-12-04 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions and a pre-registered 3-arm ablation selected no-note, so `MinimumSufficientContextCompiler` no longer calls the gate (A 40 / B 44 / C 44; B and C tied, tie-break to B); the official 54.94% path never calls the gate; the worker/load test is measured on the application process (a pre-registered v2 run passed calibration, G1/G1b scaling and G2 backpressure; the container image stays unmeasured); M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; #5 bounds the tracked tree with a pre-registered budget and removes only byte-identical duplicates (1,802 files / 79.76 MiB); version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1834 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1421 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Full test suite | **1840 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1427 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
 | Coverage (CI condition) | **57.60%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Full-suite coverage (reported, not gated) | **66.95%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Coverage floor | **55%** (`pyproject.toml`) | 2.58pt margin, CI command |
 | Ruff (CI scope) | **clean** | `ruff check src/ tests/` |
 | mypy ratchet | **1064 errors ≤ 1079 allowed** | `python scripts/check_mypy_ratchet.py` |
-| Tracked repository size | ~80 MB | `git ls-files` 1794 files; dominated by `benchmark_results/` (768) and `scripts/` (430) |
+| Tracked repository size | **79.76 MiB** | `python scripts/check_repo_bloat.py --check`; 1,802 files; dominated by `benchmark_results/` (766) and `scripts/` (433) |
 
 The 634 ruff findings outside CI come from `scripts/`, which the workflow does
 not check. Treat that as debt, not a passing signal.
@@ -146,8 +146,20 @@ headline numbers unchanged. Regression tests:
    `benchmark_results/load_test/20261204_133137_api_load_v2.json`. The image is
    still **not a production deployment target**: container throughput/memory is
    unmeasured and host numbers do not transfer to it.
-5. **Repository bloat** — benchmark result artifacts and one-off scripts are
-   tracked; move results to artifacts or a separate repository.
+5. **Resolved 2026-12-04 — repository size is bounded by a pre-registered
+   budget and CI guard.** The tracked tree was measured at **1,809 files /
+   80.96 MiB**, dominated by `benchmark_results/` (777 files, 67.38 MiB) and
+   `scripts/` (432 files, 3.37 MiB). The artifacts are evidence, so the fix
+   bounds future growth instead of deleting history: `benchmark_config/repo_budget.json`
+   caps the tree at **1,815 files / 86,000,000 bytes / 3 MiB per file**, and
+   `scripts/check_repo_bloat.py --check` (run by
+   `tests/unit/test_repo_bloat.py`) fails CI on growth and on any
+   `RESULTS_REGISTRY.json` artifact that stops being tracked. Byte-identical
+   duplicates were removed (**11 files / 1.21 MiB**), leaving **1,802 files /
+   79.76 MiB**. Policy and externalization procedure:
+   `design_docs/v4_world_class/REPO_BLOAT_POLICY.md`. Non-duplicate historical
+   artifacts are retained deliberately; one-off scripts that reproduce nothing
+   are measured as candidates but not deleted here.
 6. **Resolved 2026-12-04 — unused dependencies removed.** `sqlite-utils` and
    `pydantic-settings` had zero imports anywhere in the repository (`src/`,
    `tests/`, `scripts/`); the only tracked references were the two

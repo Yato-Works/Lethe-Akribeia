@@ -8,6 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Release blocker #5 — repository size is bounded by a pre-registered budget
+  and CI guard.** The tracked tree measured **1,809 files / 80.96 MiB**
+  (`benchmark_results/` 777 files / 67.38 MiB, `scripts/` 432 / 3.37 MiB). The
+  artifacts are evidence, so the fix bounds future growth instead of deleting
+  history: `benchmark_config/repo_budget.json` caps the tree at **1,815 files /
+  86,000,000 bytes / 3 MiB per file**, and `scripts/check_repo_bloat.py --check`
+  (run by `tests/unit/test_repo_bloat.py`, 6 tests) fails CI on growth and on
+  any `RESULTS_REGISTRY.json` artifact that stops being tracked. Policy and
+  externalization procedure:
+  `design_docs/v4_world_class/REPO_BLOAT_POLICY.md`. After removing byte-identical
+  duplicates, the tree is **1,802 files / 79.76 MiB**. Non-duplicate historical
+  artifacts are retained deliberately; one-off scripts that reproduce nothing
+  are measured as candidates but not deleted here. Unit **1427**, full **1840**.
 - **Release blocker #4 — the application process is now load-tested.** A
   pre-registered protocol (`design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md`)
   drives the real ASGI app under uvicorn with a raw keep-alive client and a
@@ -29,6 +42,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **1421**, full **1834**.
 
 ### Removed
+- **Release blocker #5 — byte-identical duplicate artifacts removed.** Eleven
+  tracked files (1.21 MiB) had a SHA-256-identical twin that stays tracked; none
+  was a registry artifact and none was cited by path. The removed copies were
+  checkpoints/aliases or subdirectory copies of a canonical top-level run. Pairs
+  where both copies are cited, and identical outputs that encode distinct run
+  provenance, were left in place. Full list in
+  `design_docs/v4_world_class/REPO_BLOAT_POLICY.md` §4.
 - **Release blocker #6 — unused dependencies removed.** `sqlite-utils` and
   `pydantic-settings` were declared in `[project] dependencies` but had zero
   imports anywhere in the repository (`src/`, `tests/`, `scripts/`); the only

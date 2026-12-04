@@ -77,8 +77,9 @@ SHA-256 stays tracked. No cited or registry artifact is removed.
 | `audit_74pct_baseline/locomo_full_20261011_014224.json` | `locomo_full_20261011_014224.json` | 13.6 KiB |
 | `locomo_full_20261010_214017.json` | `locomo_full_20261010_213648.json` | 5.3 KiB |
 
-Total removed: **11 files / 1.21 MiB**. Projected tree: **1,798 files / 79.74
-MiB**, leaving ~2.3 MiB of headroom under the byte ceiling.
+Total removed: **11 files / 1.21 MiB**. Measured after cleanup, including this
+policy's four files: **1,802 files / 79.76 MiB**, leaving **~2.3 MiB** of
+headroom under the byte ceiling.
 
 Duplicates where **both** copies are cited (for example
 `lme_dev250_v4_R8_ckpt.json` and `lme_dev250_v4_R8.json`) are left in place: a

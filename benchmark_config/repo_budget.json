@@ -6,7 +6,7 @@
         "files": 6
       },
       ".gitignore": {
-        "bytes": 4852,
+        "bytes": 4955,
         "files": 1
       },
       ".pre-commit-config.yaml": {
@@ -62,12 +62,12 @@
         "files": 2
       },
       "benchmark_config": {
-        "bytes": 27244,
-        "files": 12
+        "bytes": 30500,
+        "files": 13
       },
       "benchmark_results": {
-        "bytes": 70648501,
-        "files": 777
+        "bytes": 69377304,
+        "files": 766
       },
       "competitors": {
         "bytes": 35064,
@@ -86,8 +86,8 @@
         "files": 1
       },
       "design_docs": {
-        "bytes": 596040,
-        "files": 34
+        "bytes": 601815,
+        "files": 35
       },
       "docker-compose.kind.yml": {
         "bytes": 3639,
@@ -122,16 +122,16 @@
         "files": 7
       },
       "scripts": {
-        "bytes": 3530681,
-        "files": 432
+        "bytes": 3537707,
+        "files": 433
       },
       "src": {
         "bytes": 3252808,
         "files": 292
       },
       "tests": {
-        "bytes": 1208082,
-        "files": 171
+        "bytes": 1211063,
+        "files": 172
       },
       "tools": {
         "bytes": 13854,
@@ -146,9 +146,9 @@
       "bytes": 2805274,
       "path": "datasets/external/locomo10.json"
     },
-    "measured_utc": "2026-12-04T14:30:00Z",
-    "tracked_bytes": 84889217,
-    "tracked_files": 1809
+    "measured_utc": "2026-12-04T14:32:08Z",
+    "tracked_bytes": 83637161,
+    "tracked_files": 1802
   },
   "limits": {
     "max_file_bytes": 3145728,
