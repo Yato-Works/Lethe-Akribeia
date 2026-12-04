@@ -1,0 +1,160 @@
+{
+  "baseline": {
+    "by_top_dir": {
+      ".github": {
+        "bytes": 14238,
+        "files": 6
+      },
+      ".gitignore": {
+        "bytes": 4852,
+        "files": 1
+      },
+      ".pre-commit-config.yaml": {
+        "bytes": 885,
+        "files": 1
+      },
+      "CHANGELOG.md": {
+        "bytes": 142004,
+        "files": 1
+      },
+      "CODE_OF_CONDUCT.md": {
+        "bytes": 2585,
+        "files": 1
+      },
+      "CONTRIBUTING.md": {
+        "bytes": 3998,
+        "files": 1
+      },
+      "Dockerfile": {
+        "bytes": 2138,
+        "files": 1
+      },
+      "LICENSE": {
+        "bytes": 1103,
+        "files": 1
+      },
+      "MANIFEST.in": {
+        "bytes": 1549,
+        "files": 1
+      },
+      "README.ja.md": {
+        "bytes": 33821,
+        "files": 1
+      },
+      "README.md": {
+        "bytes": 29519,
+        "files": 1
+      },
+      "SECURITY.md": {
+        "bytes": 3840,
+        "files": 1
+      },
+      "SHOWCASE.md": {
+        "bytes": 1721,
+        "files": 1
+      },
+      "SPEC.md": {
+        "bytes": 25700,
+        "files": 1
+      },
+      "benchmark": {
+        "bytes": 236312,
+        "files": 2
+      },
+      "benchmark_config": {
+        "bytes": 27244,
+        "files": 12
+      },
+      "benchmark_results": {
+        "bytes": 70648501,
+        "files": 777
+      },
+      "competitors": {
+        "bytes": 35064,
+        "files": 10
+      },
+      "dataset_hidden": {
+        "bytes": 133929,
+        "files": 2
+      },
+      "dataset_public": {
+        "bytes": 3511,
+        "files": 2
+      },
+      "datasets": {
+        "bytes": 2805274,
+        "files": 1
+      },
+      "design_docs": {
+        "bytes": 596040,
+        "files": 34
+      },
+      "docker-compose.kind.yml": {
+        "bytes": 3639,
+        "files": 1
+      },
+      "docker-compose.yml": {
+        "bytes": 2213,
+        "files": 1
+      },
+      "docs": {
+        "bytes": 1037673,
+        "files": 13
+      },
+      "k8s": {
+        "bytes": 110660,
+        "files": 27
+      },
+      "mypy_baseline.json": {
+        "bytes": 121,
+        "files": 1
+      },
+      "pyproject.toml": {
+        "bytes": 4919,
+        "files": 1
+      },
+      "references": {
+        "bytes": 1527,
+        "files": 1
+      },
+      "research": {
+        "bytes": 65330,
+        "files": 7
+      },
+      "scripts": {
+        "bytes": 3530681,
+        "files": 432
+      },
+      "src": {
+        "bytes": 3252808,
+        "files": 292
+      },
+      "tests": {
+        "bytes": 1208082,
+        "files": 171
+      },
+      "tools": {
+        "bytes": 13854,
+        "files": 2
+      },
+      "uv.lock": {
+        "bytes": 903882,
+        "files": 1
+      }
+    },
+    "max_file": {
+      "bytes": 2805274,
+      "path": "datasets/external/locomo10.json"
+    },
+    "measured_utc": "2026-12-04T14:30:00Z",
+    "tracked_bytes": 84889217,
+    "tracked_files": 1809
+  },
+  "limits": {
+    "max_file_bytes": 3145728,
+    "tracked_bytes": 86000000,
+    "tracked_files": 1815
+  },
+  "policy": "design_docs/v4_world_class/REPO_BLOAT_POLICY.md",
+  "schema": "lethe-repo-budget/1"
+}
