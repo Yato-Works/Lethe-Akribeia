@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Removed
+- **Release blocker #6 — unused dependencies removed.** `sqlite-utils` and
+  `pydantic-settings` were declared in `[project] dependencies` but had zero
+  imports anywhere in the repository (`src/`, `tests/`, `scripts/`); the only
+  tracked references were the two `pyproject.toml` lines and `docs/STATUS.md`.
+  Both entries are gone, and `uv lock` dropped `sqlite-utils` plus its
+  now-orphaned transitive packages (`click-default-group`, `pip`, `sqlite-fts4`,
+  `tabulate`). `pydantic-settings` remains in `uv.lock` only as a transitive
+  dependency of the optional `mcp` extra. No test or runtime import changed, so
+  the test counts are unchanged. The regeneration also brought the stale `all`
+  extra in line with `pyproject.toml` (`kopf`, `kubernetes`, `mcp`) and bumped
+  the lock revision 3 -> 5.
 - **Release blocker #2 — the undocumented `/ui` dashboard was removed.** The
   route served a cwd-relative `static/index.html` that was never listed in
   `[tool.setuptools.package-data]` or `MANIFEST.in`, so an installed wheel or

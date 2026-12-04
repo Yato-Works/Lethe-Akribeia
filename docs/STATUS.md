@@ -4,7 +4,7 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-12-03 (release blockers #1–#3 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions and a pre-registered 3-arm ablation selected no-note, so `MinimumSufficientContextCompiler` no longer calls the gate (A 40 / B 44 / C 44; B and C tied, tie-break to B); the official 54.94% path never calls the gate; the missing worker/load test is kept as explicit debt; M31 kept the single pass; version `0.3.3`).
+Last updated: 2026-12-04 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions and a pre-registered 3-arm ablation selected no-note, so `MinimumSufficientContextCompiler` no longer calls the gate (A 40 / B 44 / C 44; B and C tied, tie-break to B); the official 54.94% path never calls the gate; the missing worker/load test is kept as explicit debt; M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; version `0.3.3`).
 
 ## Measured baseline
 
@@ -132,8 +132,15 @@ headline numbers unchanged. Regression tests:
    remains not a production deployment target.
 5. **Repository bloat** — benchmark result artifacts and one-off scripts are
    tracked; move results to artifacts or a separate repository.
-6. **Unused dependencies** — `sqlite-utils` and `pydantic-settings` have zero
-   imports in `src/`.
+6. **Resolved 2026-12-04 — unused dependencies removed.** `sqlite-utils` and
+   `pydantic-settings` had zero imports anywhere in the repository (`src/`,
+   `tests/`, `scripts/`); the only tracked references were the two
+   `pyproject.toml` entries and this list. Both are gone from
+   `[project] dependencies`, and `uv lock` dropped `sqlite-utils` plus its
+   now-orphaned transitive packages (`click-default-group`, `pip`, `sqlite-fts4`,
+   `tabulate`). `pydantic-settings` stays in `uv.lock` only as a transitive
+   dependency of the optional `mcp` extra; it is no longer a project dependency.
+   No test or runtime import changed.
 7. **Resolved 2026-12-02 — the proposition integrity gate no longer knows the
    benchmark.** `PropositionIntegrityGate.check` special-cased one LoCoMo
    question: `"sculpture"` in the query plus `"painting"` in the evidence

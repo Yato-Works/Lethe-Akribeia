@@ -34,13 +34,11 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "sqlite-utils>=3.37",
     "tiktoken>=0.7",
     "pyyaml>=6.0",
     "click>=8.1",
     "rich>=13.7",
     "pydantic>=2.7",
-    "pydantic-settings>=2.3",
     "numpy>=1.24",
 ]
 urls = {Homepage = "https://github.com/Yato-Works/Lethe-Akribeia", Repository = "https://github.com/Yato-Works/Lethe-Akribeia", Issues = "https://github.com/Yato-Works/Lethe-Akribeia/issues", Documentation = "https://github.com/Yato-Works/Lethe-Akribeia#readme"}
