@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Release blocker #4 — the application process is now load-tested.** A
+  pre-registered protocol (`design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md`)
+  drives the real ASGI app under uvicorn with a raw keep-alive client and a
+  calibration gate C0. The v2 run passed C0 (trivial ASGI app, median **8,715
+  RPS** vs a 4,000 floor), G3 validity, G1 at C=64 (median paired RPS ratio
+  **1.88**, p99 ratio **0.71**), G1b at C=16 (ratio **1.68**, p99 ratio
+  **0.88**) and G2 backpressure at C=128 (success **1.000**, p99 **146 ms**).
+  One worker reached **1,490 RPS at C=16** and **1,391 RPS at C=64**; a second
+  worker is documented as an **opt-in capacity lever**, and the default command
+  stays single-process with no runtime default changed. The v1 `httpx` run is
+  kept only as a pilot: its single-process client saturated at ~83 RPS at C=16
+  while the raw client reached 1,453, so its G1 fail is not server evidence.
+  **The container image remains unmeasured** (Docker is unavailable here) and
+  the image is still not a production deployment target. Harness
+  `scripts/benchmarks/load_test_api.py`; tests
+  `tests/unit/test_load_test_harness.py` (11); artifacts
+  `benchmark_results/load_test/20261204_130818_api_load.json` (v1 pilot) and
+  `benchmark_results/load_test/20261204_133137_api_load_v2.json` (v2). Unit
+  **1421**, full **1834**.
+
 ### Removed
 - **Release blocker #6 — unused dependencies removed.** `sqlite-utils` and
   `pydantic-settings` were declared in `[project] dependencies` but had zero

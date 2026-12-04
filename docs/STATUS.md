@@ -4,14 +4,14 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-12-04 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions and a pre-registered 3-arm ablation selected no-note, so `MinimumSufficientContextCompiler` no longer calls the gate (A 40 / B 44 / C 44; B and C tied, tie-break to B); the official 54.94% path never calls the gate; the missing worker/load test is kept as explicit debt; M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; version `0.3.3`).
+Last updated: 2026-12-04 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions and a pre-registered 3-arm ablation selected no-note, so `MinimumSufficientContextCompiler` no longer calls the gate (A 40 / B 44 / C 44; B and C tied, tie-break to B); the official 54.94% path never calls the gate; the worker/load test is measured on the application process (a pre-registered v2 run passed calibration, G1/G1b scaling and G2 backpressure; the container image stays unmeasured); M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; version `0.3.3`).
 
 ## Measured baseline
 
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1823 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
-| Unit suite (CI scope) | **1410 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
+| Full test suite | **1834 passed, 20 skipped, 2 xfailed, 2 xpassed** | `pytest -q` |
+| Unit suite (CI scope) | **1421 passed, 4 skipped, 2 xfailed, 2 xpassed** | `pytest tests/unit -q` |
 | Coverage (CI condition) | **57.60%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Full-suite coverage (reported, not gated) | **66.95%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Coverage floor | **55%** (`pyproject.toml`) | 2.58pt margin, CI command |
@@ -127,9 +127,25 @@ headline numbers unchanged. Regression tests:
    SPEC and SECURITY state the container-internal vs host-published split, and
    `tests/unit/test_docker_surface.py` pins the non-root user, the container
    bind and the loopback publish.
-4. **No worker/load test** — the image runs a single uvicorn process. No
-   throughput, latency, backpressure or multi-worker test exists, so the image
-   remains not a production deployment target.
+4. **Resolved 2026-12-04 — the application process is load-tested; the
+   container image remains unmeasured.** Docker is unavailable in this
+   environment (no CLI, no daemon, no Docker Desktop install), so the image
+   cannot be exercised. A pre-registered protocol
+   (`design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md`) therefore measures the
+   real ASGI app under uvicorn on WSL2 Ubuntu 22.04. v1 used a single-process
+   `httpx` client and is kept only as a pilot: a post-run diagnostic showed the
+   client saturated at ~83 RPS at C=16 while a raw-socket client reached 1,453
+   RPS, so v1's G1 fail is not server evidence. v2 adds a raw keep-alive client
+   and a calibration gate C0 (trivial ASGI app, median ≥ 4,000 RPS). The v2 run
+   passed C0 (median **8,715 RPS**), G3 validity (100% success), G1 at C=64
+   (median paired RPS ratio **1.88**, p99 ratio **0.71**), G1b at C=16 (ratio
+   **1.68**, p99 ratio **0.88**) and G2 backpressure at C=128 (success
+   **1.000**, p99 **146 ms**). One worker: 1,490 RPS at C=16, 1,391 at C=64. Two
+   workers are therefore documented as an **opt-in capacity lever**; the default
+   command stays single-process and no runtime default changed. Artifact
+   `benchmark_results/load_test/20261204_133137_api_load_v2.json`. The image is
+   still **not a production deployment target**: container throughput/memory is
+   unmeasured and host numbers do not transfer to it.
 5. **Repository bloat** — benchmark result artifacts and one-off scripts are
    tracked; move results to artifacts or a separate repository.
 6. **Resolved 2026-12-04 — unused dependencies removed.** `sqlite-utils` and
