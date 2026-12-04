@@ -125,6 +125,8 @@ scripts/debug_*.py
 scripts/test_*.py
 scripts/inspect_*.py
 scripts/check_*.py
+# ...except the committed repository-budget guard (release blocker #5).
+!scripts/check_repo_bloat.py
 scripts/ab_*.py
 scripts/benchmarks/test_*.py
 scripts/benchmarks/inspect_*.py
