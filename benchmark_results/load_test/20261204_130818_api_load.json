@@ -1,0 +1,636 @@
+{
+  "cells": [
+    {
+      "attempts": 1705,
+      "concurrency": 1,
+      "elapsed_seconds": 10.006,
+      "errors": 0,
+      "latency_ms": {
+        "count": 1705,
+        "max_ms": 13.779,
+        "mean_ms": 5.855,
+        "p50_ms": 5.987,
+        "p95_ms": 6.892,
+        "p99_ms": 7.2
+      },
+      "port": 55877,
+      "repeat": 1,
+      "rps": 170.39890115619147,
+      "startup_seconds": 4.257,
+      "status_codes": {
+        "200": 1705
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 1956,
+      "concurrency": 1,
+      "elapsed_seconds": 10.003,
+      "errors": 0,
+      "latency_ms": {
+        "count": 1956,
+        "max_ms": 12.513,
+        "mean_ms": 5.101,
+        "p50_ms": 4.946,
+        "p95_ms": 6.29,
+        "p99_ms": 7.279
+      },
+      "port": 39679,
+      "repeat": 1,
+      "rps": 195.54174437950215,
+      "startup_seconds": 1.817,
+      "status_codes": {
+        "200": 1956
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 800,
+      "concurrency": 16,
+      "elapsed_seconds": 10.117,
+      "errors": 0,
+      "latency_ms": {
+        "count": 800,
+        "max_ms": 1697.503,
+        "mean_ms": 201.117,
+        "p50_ms": 96.827,
+        "p95_ms": 645.594,
+        "p99_ms": 1057.338
+      },
+      "port": 54525,
+      "repeat": 1,
+      "rps": 79.07826805683442,
+      "startup_seconds": 2.234,
+      "status_codes": {
+        "200": 800
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 863,
+      "concurrency": 16,
+      "elapsed_seconds": 10.128,
+      "errors": 0,
+      "latency_ms": {
+        "count": 863,
+        "max_ms": 1856.992,
+        "mean_ms": 186.443,
+        "p50_ms": 107.302,
+        "p95_ms": 559.367,
+        "p99_ms": 875.843
+      },
+      "port": 46681,
+      "repeat": 1,
+      "rps": 85.21294955687782,
+      "startup_seconds": 2.043,
+      "status_codes": {
+        "200": 863
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 766,
+      "concurrency": 64,
+      "elapsed_seconds": 10.615,
+      "errors": 0,
+      "latency_ms": {
+        "count": 766,
+        "max_ms": 6382.28,
+        "mean_ms": 855.75,
+        "p50_ms": 611.528,
+        "p95_ms": 2419.671,
+        "p99_ms": 3470.381
+      },
+      "port": 33561,
+      "repeat": 1,
+      "rps": 72.1630282043822,
+      "startup_seconds": 2.122,
+      "status_codes": {
+        "200": 766
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 746,
+      "concurrency": 64,
+      "elapsed_seconds": 10.626,
+      "errors": 0,
+      "latency_ms": {
+        "count": 746,
+        "max_ms": 4585.686,
+        "mean_ms": 880.235,
+        "p50_ms": 660.707,
+        "p95_ms": 2483.356,
+        "p99_ms": 3423.085
+      },
+      "port": 57391,
+      "repeat": 1,
+      "rps": 70.20511786372661,
+      "startup_seconds": 1.827,
+      "status_codes": {
+        "200": 746
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 768,
+      "concurrency": 128,
+      "elapsed_seconds": 11.349,
+      "errors": 0,
+      "latency_ms": {
+        "count": 768,
+        "max_ms": 9092.786,
+        "mean_ms": 1768.755,
+        "p50_ms": 1411.893,
+        "p95_ms": 4926.788,
+        "p99_ms": 6918.818
+      },
+      "port": 55989,
+      "repeat": 1,
+      "rps": 67.67004914300031,
+      "startup_seconds": 2.128,
+      "status_codes": {
+        "200": 768
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 1742,
+      "concurrency": 1,
+      "elapsed_seconds": 10.004,
+      "errors": 0,
+      "latency_ms": {
+        "count": 1742,
+        "max_ms": 18.443,
+        "mean_ms": 5.729,
+        "p50_ms": 5.604,
+        "p95_ms": 6.876,
+        "p99_ms": 7.227
+      },
+      "port": 53183,
+      "repeat": 2,
+      "rps": 174.12574477264465,
+      "startup_seconds": 2.123,
+      "status_codes": {
+        "200": 1742
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 1910,
+      "concurrency": 1,
+      "elapsed_seconds": 10.005,
+      "errors": 0,
+      "latency_ms": {
+        "count": 1910,
+        "max_ms": 10.391,
+        "mean_ms": 5.224,
+        "p50_ms": 5.125,
+        "p95_ms": 6.208,
+        "p99_ms": 6.81
+      },
+      "port": 49345,
+      "repeat": 2,
+      "rps": 190.91169364337583,
+      "startup_seconds": 1.82,
+      "status_codes": {
+        "200": 1910
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 810,
+      "concurrency": 16,
+      "elapsed_seconds": 10.111,
+      "errors": 0,
+      "latency_ms": {
+        "count": 810,
+        "max_ms": 1759.595,
+        "mean_ms": 198.551,
+        "p50_ms": 109.839,
+        "p95_ms": 581.931,
+        "p99_ms": 950.619
+      },
+      "port": 38925,
+      "repeat": 2,
+      "rps": 80.10720593485324,
+      "startup_seconds": 2.125,
+      "status_codes": {
+        "200": 810
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 804,
+      "concurrency": 16,
+      "elapsed_seconds": 10.098,
+      "errors": 0,
+      "latency_ms": {
+        "count": 804,
+        "max_ms": 1256.81,
+        "mean_ms": 199.623,
+        "p50_ms": 118.117,
+        "p95_ms": 621.535,
+        "p99_ms": 938.465
+      },
+      "port": 36559,
+      "repeat": 2,
+      "rps": 79.61767941297474,
+      "startup_seconds": 2.045,
+      "status_codes": {
+        "200": 804
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 771,
+      "concurrency": 64,
+      "elapsed_seconds": 10.594,
+      "errors": 0,
+      "latency_ms": {
+        "count": 771,
+        "max_ms": 6620.279,
+        "mean_ms": 849.599,
+        "p50_ms": 624.327,
+        "p95_ms": 2220.744,
+        "p99_ms": 3850.889
+      },
+      "port": 58313,
+      "repeat": 2,
+      "rps": 72.77763645811322,
+      "startup_seconds": 2.128,
+      "status_codes": {
+        "200": 771
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 788,
+      "concurrency": 64,
+      "elapsed_seconds": 10.547,
+      "errors": 0,
+      "latency_ms": {
+        "count": 788,
+        "max_ms": 6264.037,
+        "mean_ms": 829.855,
+        "p50_ms": 639.102,
+        "p95_ms": 2160.616,
+        "p99_ms": 3466.158
+      },
+      "port": 49501,
+      "repeat": 2,
+      "rps": 74.71137928265993,
+      "startup_seconds": 1.834,
+      "status_codes": {
+        "200": 788
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 814,
+      "concurrency": 128,
+      "elapsed_seconds": 11.376,
+      "errors": 0,
+      "latency_ms": {
+        "count": 814,
+        "max_ms": 8253.572,
+        "mean_ms": 1674.253,
+        "p50_ms": 1350.582,
+        "p95_ms": 4662.425,
+        "p99_ms": 6540.319
+      },
+      "port": 43765,
+      "repeat": 2,
+      "rps": 71.55263251089191,
+      "startup_seconds": 2.129,
+      "status_codes": {
+        "200": 814
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 1953,
+      "concurrency": 1,
+      "elapsed_seconds": 10.002,
+      "errors": 0,
+      "latency_ms": {
+        "count": 1953,
+        "max_ms": 16.715,
+        "mean_ms": 5.108,
+        "p50_ms": 4.965,
+        "p95_ms": 6.245,
+        "p99_ms": 6.997
+      },
+      "port": 43003,
+      "repeat": 3,
+      "rps": 195.26654609567706,
+      "startup_seconds": 2.23,
+      "status_codes": {
+        "200": 1953
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 1873,
+      "concurrency": 1,
+      "elapsed_seconds": 10.005,
+      "errors": 0,
+      "latency_ms": {
+        "count": 1873,
+        "max_ms": 8.262,
+        "mean_ms": 5.328,
+        "p50_ms": 5.218,
+        "p95_ms": 6.315,
+        "p99_ms": 7.025
+      },
+      "port": 32855,
+      "repeat": 3,
+      "rps": 187.21308583814564,
+      "startup_seconds": 1.824,
+      "status_codes": {
+        "200": 1873
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 781,
+      "concurrency": 16,
+      "elapsed_seconds": 10.107,
+      "errors": 0,
+      "latency_ms": {
+        "count": 781,
+        "max_ms": 1388.157,
+        "mean_ms": 205.593,
+        "p50_ms": 109.506,
+        "p95_ms": 631.015,
+        "p99_ms": 996.052
+      },
+      "port": 55261,
+      "repeat": 3,
+      "rps": 77.26961337611434,
+      "startup_seconds": 2.129,
+      "status_codes": {
+        "200": 781
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 784,
+      "concurrency": 16,
+      "elapsed_seconds": 10.11,
+      "errors": 0,
+      "latency_ms": {
+        "count": 784,
+        "max_ms": 1635.507,
+        "mean_ms": 205.076,
+        "p50_ms": 120.527,
+        "p95_ms": 642.264,
+        "p99_ms": 927.505
+      },
+      "port": 33739,
+      "repeat": 3,
+      "rps": 77.54583858230946,
+      "startup_seconds": 2.062,
+      "status_codes": {
+        "200": 784
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 706,
+      "concurrency": 64,
+      "elapsed_seconds": 10.659,
+      "errors": 0,
+      "latency_ms": {
+        "count": 706,
+        "max_ms": 4923.079,
+        "mean_ms": 930.07,
+        "p50_ms": 716.323,
+        "p95_ms": 2523.651,
+        "p99_ms": 3360.07
+      },
+      "port": 43829,
+      "repeat": 3,
+      "rps": 66.23785047227425,
+      "startup_seconds": 2.552,
+      "status_codes": {
+        "200": 706
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    },
+    {
+      "attempts": 745,
+      "concurrency": 64,
+      "elapsed_seconds": 10.596,
+      "errors": 0,
+      "latency_ms": {
+        "count": 745,
+        "max_ms": 5890.64,
+        "mean_ms": 880.277,
+        "p50_ms": 654.869,
+        "p95_ms": 2447.817,
+        "p99_ms": 3295.062
+      },
+      "port": 56273,
+      "repeat": 3,
+      "rps": 70.30891725045446,
+      "startup_seconds": 1.829,
+      "status_codes": {
+        "200": 745
+      },
+      "success_rate": 1.0,
+      "workers": 2
+    },
+    {
+      "attempts": 757,
+      "concurrency": 128,
+      "elapsed_seconds": 11.462,
+      "errors": 0,
+      "latency_ms": {
+        "count": 757,
+        "max_ms": 8823.425,
+        "mean_ms": 1798.638,
+        "p50_ms": 1434.366,
+        "p95_ms": 5054.373,
+        "p99_ms": 6800.632
+      },
+      "port": 57757,
+      "repeat": 3,
+      "rps": 66.0435263770856,
+      "startup_seconds": 2.236,
+      "status_codes": {
+        "200": 757
+      },
+      "success_rate": 1.0,
+      "workers": 1
+    }
+  ],
+  "environment": {
+    "cpu_count": 6,
+    "endpoint": "/health",
+    "host": "127.0.0.1",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "python": "3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]",
+    "python_executable": "/home/eli/.local/share/lethe-load-venv/bin/python"
+  },
+  "finished_utc": "2026-12-04T13:14:12Z",
+  "gates": {
+    "G1_scaling": {
+      "concurrency": 64,
+      "p99_ratio_median": 0.9807,
+      "pass": false,
+      "rps_ratio_median": 1.0266,
+      "rps_ratio_values": [
+        0.9729,
+        1.0266,
+        1.0615
+      ]
+    },
+    "G2_backpressure": {
+      "concurrency": 128,
+      "p99_ms_median": 6800.632,
+      "pass": true,
+      "success_rate_median": 1.0
+    },
+    "G3_validity": {
+      "invalid_cells": [],
+      "pass": true
+    }
+  },
+  "git_commit": "ef6105b88623a55371aed783ad83244236a1e492",
+  "label": "wsl2-ubuntu22.04-python3.11",
+  "matrix": {
+    "backpressure_concurrency": 128,
+    "concurrency": [
+      1,
+      16,
+      64
+    ],
+    "duration_seconds": 10.0,
+    "repeats": 3,
+    "scaling_concurrency": 64,
+    "warmup_seconds": 3.0,
+    "workers": [
+      1,
+      2
+    ]
+  },
+  "protocol": "design_docs/v4_world_class/LOAD_TEST_PROTOCOL.md",
+  "protocol_sha256": "6e5730a76704b2a3869a1060cd1bb6442681bf70781174b10bf1db7f6efc6fcc",
+  "schema": "lethe-api-load-test/1",
+  "started_utc": "2026-12-04T13:08:18Z",
+  "summary": {
+    "workers=1,concurrency=1": {
+      "p50_ms_median": 5.604,
+      "p99_ms_median": 7.2,
+      "repeats": 3,
+      "rps_median": 174.126,
+      "rps_values": [
+        170.399,
+        174.126,
+        195.267
+      ],
+      "startup_seconds_median": 2.23,
+      "success_rate_median": 1.0
+    },
+    "workers=1,concurrency=128": {
+      "p50_ms_median": 1411.893,
+      "p99_ms_median": 6800.632,
+      "repeats": 3,
+      "rps_median": 67.67,
+      "rps_values": [
+        67.67,
+        71.553,
+        66.044
+      ],
+      "startup_seconds_median": 2.129,
+      "success_rate_median": 1.0
+    },
+    "workers=1,concurrency=16": {
+      "p50_ms_median": 109.506,
+      "p99_ms_median": 996.052,
+      "repeats": 3,
+      "rps_median": 79.078,
+      "rps_values": [
+        79.078,
+        80.107,
+        77.27
+      ],
+      "startup_seconds_median": 2.129,
+      "success_rate_median": 1.0
+    },
+    "workers=1,concurrency=64": {
+      "p50_ms_median": 624.327,
+      "p99_ms_median": 3470.381,
+      "repeats": 3,
+      "rps_median": 72.163,
+      "rps_values": [
+        72.163,
+        72.778,
+        66.238
+      ],
+      "startup_seconds_median": 2.128,
+      "success_rate_median": 1.0
+    },
+    "workers=2,concurrency=1": {
+      "p50_ms_median": 5.125,
+      "p99_ms_median": 7.025,
+      "repeats": 3,
+      "rps_median": 190.912,
+      "rps_values": [
+        195.542,
+        190.912,
+        187.213
+      ],
+      "startup_seconds_median": 1.82,
+      "success_rate_median": 1.0
+    },
+    "workers=2,concurrency=16": {
+      "p50_ms_median": 118.117,
+      "p99_ms_median": 927.505,
+      "repeats": 3,
+      "rps_median": 79.618,
+      "rps_values": [
+        85.213,
+        79.618,
+        77.546
+      ],
+      "startup_seconds_median": 2.045,
+      "success_rate_median": 1.0
+    },
+    "workers=2,concurrency=64": {
+      "p50_ms_median": 654.869,
+      "p99_ms_median": 3423.085,
+      "repeats": 3,
+      "rps_median": 70.309,
+      "rps_values": [
+        70.205,
+        74.711,
+        70.309
+      ],
+      "startup_seconds_median": 1.829,
+      "success_rate_median": 1.0
+    }
+  },
+  "wall_seconds": 354.221
+}

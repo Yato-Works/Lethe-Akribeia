@@ -51,6 +51,13 @@ def test_parse_int_csv_rejects_zero() -> None:
         module.parse_int_csv("0")
 
 
+def test_content_length_parses_http_header() -> None:
+    module = _load_script()
+    header = b"HTTP/1.1 200 OK\r\nContent-Length: 27\r\n\r\n"
+    assert module.content_length(header) == 27
+    assert module.content_length(b"HTTP/1.1 200 OK\r\n\r\n") == 0
+
+
 def test_percentile_endpoints_and_interpolation() -> None:
     module = _load_script()
     values = [1.0, 2.0, 3.0, 4.0, 5.0]
@@ -102,6 +109,20 @@ def test_gate_g1_is_invalidated_by_a_failed_response() -> None:
     gates = module.evaluate_gates(cells, scaling_concurrency=64, backpressure_concurrency=None)
     assert gates["G3_validity"]["pass"] is False
     assert gates["G1_scaling"]["pass"] is False
+
+
+def test_gate_g1b_is_computed_at_concurrency_16() -> None:
+    module = _load_script()
+    cells = []
+    for repeat in (1, 2, 3):
+        cells.append(_cell(1, 16, repeat, rps=100.0, p99=10.0))
+        cells.append(_cell(2, 16, repeat, rps=140.0, p99=12.0))
+        cells.append(_cell(1, 64, repeat, rps=100.0, p99=10.0))
+        cells.append(_cell(2, 64, repeat, rps=110.0, p99=11.0))
+    gates = module.evaluate_gates(cells, scaling_concurrency=64, backpressure_concurrency=None)
+    assert gates["G1_scaling"]["pass"] is False
+    assert gates["G1b_scaling"]["concurrency"] == 16
+    assert gates["G1b_scaling"]["pass"] is True
 
 
 def test_gate_g2_passes_when_the_server_queues() -> None:

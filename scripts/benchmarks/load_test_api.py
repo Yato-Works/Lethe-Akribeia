@@ -7,14 +7,18 @@ percentiles and errors, repeats each cell, and writes one JSON artifact.
 
 It is deliberately *not* a benchmark of the container image: it runs the
 application process on the host. See
-``design_docs/v4_world_class/LOAD_TEST_PROTOCOL.md`` for the pre-registered
+``design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md`` for the pre-registered
 matrix, gates and the container caveat.
+
+The default ``--client raw`` writes a fixed HTTP/1.1 request over keep-alive
+sockets. ``--client httpx`` reproduces the v1 pilot, whose single-process httpx
+client saturated below the app's capacity (see the v2 protocol).
 
 Usage::
 
     python scripts/benchmarks/load_test_api.py \
         --workers 1,2 --concurrency 1,16,64 --backpressure-concurrency 128 \
-        --duration 10 --warmup 3 --repeats 3
+        --duration 10 --warmup 3 --repeats 3 --client raw
 
     # quick wiring smoke (not evidence)
     python scripts/benchmarks/load_test_api.py \
@@ -45,7 +49,7 @@ from typing import Any
 import httpx
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOCOL = ROOT / "design_docs" / "v4_world_class" / "LOAD_TEST_PROTOCOL.md"
+DEFAULT_PROTOCOL = "design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md"
 DEFAULT_OUT_DIR = ROOT / "benchmark_results" / "load_test"
 
 HOST = "127.0.0.1"
@@ -187,6 +191,9 @@ def start_server(
     workers: int,
     workdir: Path,
     env: dict[str, str],
+    app: str = "artificial_memory.api.server:app",
+    app_dir: Path | None = None,
+    cwd: Path = ROOT,
 ) -> tuple[subprocess.Popen[bytes], Any]:
     log_path = workdir / "server.log"
     log = open(log_path, "wb")
@@ -194,7 +201,7 @@ def start_server(
         python,
         "-m",
         "uvicorn",
-        "artificial_memory.api.server:app",
+        app,
         "--host",
         HOST,
         "--port",
@@ -204,7 +211,9 @@ def start_server(
         "--log-level",
         "warning",
     ]
-    kwargs: dict[str, Any] = {"cwd": str(ROOT), "env": env, "stdout": log, "stderr": subprocess.STDOUT}
+    if app_dir is not None:
+        cmd += ["--app-dir", str(app_dir)]
+    kwargs: dict[str, Any] = {"cwd": str(cwd), "env": env, "stdout": log, "stderr": subprocess.STDOUT}
     if os.name == "nt":
         kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
     else:
@@ -323,7 +332,7 @@ async def _drive(
     return out
 
 
-async def measure(
+async def measure_httpx(
     url: str,
     concurrency: int,
     duration: float,
@@ -363,6 +372,121 @@ async def measure(
     }
 
 
+# --------------------------------------------------------------------------- #
+# Raw keep-alive client
+#
+# The httpx client is convenient but its per-request overhead saturates a
+# single Python process at a few hundred RPS, which is below the app's own
+# capacity and hides worker scaling. The raw client writes a fixed HTTP/1.1
+# request and reads the fixed response, so it can drive thousands of RPS.
+# --------------------------------------------------------------------------- #
+RAW_REQUEST = (
+    b"GET /health HTTP/1.1\r\n"
+    b"Host: 127.0.0.1\r\n"
+    b"Connection: keep-alive\r\n"
+    b"\r\n"
+)
+
+
+def content_length(header: bytes) -> int:
+    """Return the ``Content-Length`` value in an HTTP header block (0 if absent)."""
+    for line in header.split(b"\r\n"):
+        if line.lower().startswith(b"content-length:"):
+            return int(line.split(b":", 1)[1].strip())
+    return 0
+
+
+async def _raw_connection(
+    host: str,
+    port: int,
+    deadline: float,
+    out: list[tuple[list[float], int, int]],
+) -> None:
+    latencies: list[float] = []
+    errors = 0
+    attempts = 0
+    while time.monotonic() < deadline:
+        try:
+            reader, writer = await asyncio.open_connection(host, port, limit=2**20)
+        except Exception:
+            await asyncio.sleep(0.01)
+            continue
+        try:
+            while time.monotonic() < deadline:
+                attempts += 1
+                started = time.perf_counter()
+                writer.write(RAW_REQUEST)
+                await writer.drain()
+                header = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 30)
+                length = content_length(header)
+                body = (
+                    await asyncio.wait_for(reader.readexactly(length), 30)
+                    if length
+                    else b""
+                )
+                latencies.append((time.perf_counter() - started) * 1000.0)
+                if not header.startswith(b"HTTP/1.1 200") or b'"db":true' not in body:
+                    errors += 1
+        except (
+            TimeoutError,
+            asyncio.IncompleteReadError,
+            ConnectionResetError,
+            BrokenPipeError,
+        ):
+            continue
+        finally:
+            writer.close()
+            try:
+                await writer.wait_closed()
+            except Exception:
+                pass
+    out.append((latencies, errors, attempts))
+
+
+async def _raw_drive(
+    host: str,
+    port: int,
+    concurrency: int,
+    seconds: float,
+) -> list[tuple[list[float], int, int]]:
+    deadline = time.monotonic() + seconds
+    out: list[tuple[list[float], int, int]] = []
+    await asyncio.gather(
+        *[_raw_connection(host, port, deadline, out) for _ in range(concurrency)]
+    )
+    return out
+
+
+async def measure_raw(
+    host: str,
+    port: int,
+    concurrency: int,
+    duration: float,
+    warmup: float,
+) -> dict[str, Any]:
+    if warmup > 0:
+        await _raw_drive(host, port, concurrency, warmup)
+    started = time.monotonic()
+    results = await _raw_drive(host, port, concurrency, duration)
+    elapsed = time.monotonic() - started
+    latencies: list[float] = []
+    errors = 0
+    attempts = 0
+    for local, local_errors, local_attempts in results:
+        latencies.extend(local)
+        errors += local_errors
+        attempts += local_attempts
+    return {
+        "attempts": attempts,
+        "errors": errors,
+        "success_rate": (attempts - errors) / attempts if attempts else 0.0,
+        "rps": attempts / elapsed if elapsed > 0 else 0.0,
+        "elapsed_seconds": round(elapsed, 3),
+        "latency_ms": summarize_latencies(latencies),
+        "status_codes": {"200": attempts - errors} if attempts else {},
+    }
+
+
 def run_cell(
     python: str,
     workers: int,
@@ -371,6 +495,7 @@ def run_cell(
     duration: float,
     warmup: float,
     startup_timeout: float,
+    client: str = "raw",
 ) -> dict[str, Any]:
     workdir = Path(tempfile.mkdtemp(prefix="lethe-load-"))
     log_path = workdir / "server.log"
@@ -383,7 +508,12 @@ def run_cell(
         url = f"http://{HOST}:{port}{HEALTH_PATH}"
         proc, log = start_server(python, port, workers, workdir, env)
         startup_seconds = wait_ready(proc, url, startup_timeout, log_path)
-        result = asyncio.run(measure(url, concurrency, duration, warmup))
+        if client == "raw":
+            result = asyncio.run(measure_raw(HOST, port, concurrency, duration, warmup))
+        elif client == "httpx":
+            result = asyncio.run(measure_httpx(url, concurrency, duration, warmup))
+        else:
+            raise ValueError(f"unknown client {client!r}")
         result.update(
             {
                 "workers": workers,
@@ -391,11 +521,82 @@ def run_cell(
                 "repeat": repeat,
                 "startup_seconds": round(startup_seconds, 3),
                 "port": port,
+                "client": client,
             }
         )
         return result
     except Exception as exc:
         raise RuntimeError(f"{exc}\n--- server log tail ---\n{log_tail(log_path)}") from exc
+    finally:
+        if proc is not None:
+            stop_server(proc, log)
+        shutil.rmtree(workdir, ignore_errors=True)
+
+
+CALIBRATION_APP = '''\
+BODY = b'{"status":"healthy","db":true}'
+
+
+async def app(scope, receive, send):
+    if scope["type"] != "http":
+        return
+    await send(
+        {
+            "type": "http.response.start",
+            "status": 200,
+            "headers": [
+                (b"content-type", b"application/json"),
+                (b"content-length", str(len(BODY)).encode()),
+            ],
+        }
+    )
+    await send({"type": "http.response.body", "body": BODY})
+'''
+
+
+def calibrate(
+    python: str,
+    repeats: int,
+    duration: float,
+    warmup: float,
+    startup_timeout: float,
+    threshold: float,
+) -> dict[str, Any]:
+    """Drive a trivial ASGI app to prove the load generator is not the bottleneck."""
+    workdir = Path(tempfile.mkdtemp(prefix="lethe-cal-"))
+    log_path = workdir / "server.log"
+    proc: subprocess.Popen[bytes] | None = None
+    log: Any = None
+    try:
+        (workdir / "calibration_app.py").write_text(CALIBRATION_APP, encoding="utf-8")
+        port = free_port()
+        url = f"http://{HOST}:{port}{HEALTH_PATH}"
+        proc, log = start_server(
+            python,
+            port,
+            1,
+            workdir,
+            dict(os.environ),
+            app="calibration_app:app",
+            app_dir=workdir,
+            cwd=workdir,
+        )
+        wait_ready(proc, url, startup_timeout, log_path)
+        values = [
+            asyncio.run(measure_raw(HOST, port, 16, duration, warmup))["rps"]
+            for _ in range(repeats)
+        ]
+        value = median(values)
+        return {
+            "repeats": repeats,
+            "concurrency": 16,
+            "rps_values": [round(item, 3) for item in values],
+            "rps_median": round(value, 3),
+            "threshold": threshold,
+            "pass": value >= threshold,
+        }
+    except Exception as exc:
+        raise RuntimeError(f"calibration failed: {exc}\n{log_tail(log_path)}") from exc
     finally:
         if proc is not None:
             stop_server(proc, log)
@@ -431,6 +632,38 @@ def summarize_cells(cells: list[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def _scaling_gate(
+    index: dict[tuple[int, int, int], dict[str, Any]],
+    repeats: list[int],
+    concurrency: int,
+    invalid: list[dict[str, Any]],
+) -> dict[str, Any]:
+    ratios: list[float] = []
+    p99_ratios: list[float] = []
+    for repeat in repeats:
+        one = index.get((1, concurrency, repeat))
+        two = index.get((2, concurrency, repeat))
+        if one is None or two is None:
+            continue
+        if one["rps"] > 0:
+            ratios.append(two["rps"] / one["rps"])
+        if one["latency_ms"]["p99_ms"] > 0:
+            p99_ratios.append(two["latency_ms"]["p99_ms"] / one["latency_ms"]["p99_ms"])
+    if not ratios:
+        return {"pass": None, "reason": "workers 1 and 2 were not both run"}
+    return {
+        "concurrency": concurrency,
+        "rps_ratio_median": round(median(ratios), 4),
+        "rps_ratio_values": [round(value, 4) for value in ratios],
+        "p99_ratio_median": round(median(p99_ratios), 4) if p99_ratios else None,
+        "pass": (
+            median(ratios) >= 1.30
+            and (not p99_ratios or median(p99_ratios) <= 2.00)
+            and not invalid
+        ),
+    }
+
+
 def evaluate_gates(
     cells: list[dict[str, Any]],
     scaling_concurrency: int,
@@ -440,7 +673,9 @@ def evaluate_gates(
     repeats = sorted({cell["repeat"] for cell in cells})
     gates: dict[str, Any] = {}
 
-    scaling_cells = [cell for cell in cells if cell["concurrency"] in (1, 16, 64)]
+    scaling_cells = [
+        cell for cell in cells if cell["concurrency"] != backpressure_concurrency
+    ]
     invalid = [
         {
             "workers": cell["workers"],
@@ -454,31 +689,10 @@ def evaluate_gates(
     ]
     gates["G3_validity"] = {"pass": not invalid, "invalid_cells": invalid}
 
-    ratios: list[float] = []
-    p99_ratios: list[float] = []
-    for repeat in repeats:
-        one = index.get((1, scaling_concurrency, repeat))
-        two = index.get((2, scaling_concurrency, repeat))
-        if one is None or two is None:
-            continue
-        if one["rps"] > 0:
-            ratios.append(two["rps"] / one["rps"])
-        if one["latency_ms"]["p99_ms"] > 0:
-            p99_ratios.append(two["latency_ms"]["p99_ms"] / one["latency_ms"]["p99_ms"])
-    if ratios:
-        gates["G1_scaling"] = {
-            "concurrency": scaling_concurrency,
-            "rps_ratio_median": round(median(ratios), 4),
-            "rps_ratio_values": [round(value, 4) for value in ratios],
-            "p99_ratio_median": round(median(p99_ratios), 4) if p99_ratios else None,
-            "pass": (
-                median(ratios) >= 1.30
-                and (not p99_ratios or median(p99_ratios) <= 2.00)
-                and not invalid
-            ),
-        }
-    else:
-        gates["G1_scaling"] = {"pass": None, "reason": "workers 1 and 2 were not both run"}
+    gates["G1_scaling"] = _scaling_gate(index, repeats, scaling_concurrency, invalid)
+
+    if scaling_concurrency != 16 and any(cell["concurrency"] == 16 for cell in cells):
+        gates["G1b_scaling"] = _scaling_gate(index, repeats, 16, invalid)
 
     if backpressure_concurrency is None:
         gates["G2_backpressure"] = {"pass": None, "reason": "backpressure cell disabled"}
@@ -525,6 +739,12 @@ def print_summary(summary: dict[str, Any], gates: dict[str, Any]) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--python", default=sys.executable, help="interpreter used to run uvicorn")
+    parser.add_argument(
+        "--client",
+        choices=["raw", "httpx"],
+        default="raw",
+        help="load generator: raw keep-alive sockets (default) or httpx",
+    )
     parser.add_argument("--workers", default="1,2", help="comma-separated worker counts")
     parser.add_argument(
         "--concurrency", default="1,16,64", help="comma-separated concurrency levels"
@@ -548,10 +768,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--label", default="", help="free-form label stored in the artifact")
     parser.add_argument(
+        "--protocol",
+        type=Path,
+        default=ROOT / DEFAULT_PROTOCOL,
+        help="pre-registered protocol recorded (with its SHA-256) in the artifact",
+    )
+    parser.add_argument(
+        "--calibration-repeats",
+        type=int,
+        default=3,
+        help="repeats of the trivial-app calibration (0 skips it)",
+    )
+    parser.add_argument(
+        "--calibration-threshold",
+        type=float,
+        default=4000.0,
+        help="minimum median RPS for the calibration to pass",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=None,
-        help="artifact path (default benchmark_results/load_test/<timestamp>_api_load.json)",
+        help="artifact path (default benchmark_results/load_test/<timestamp>_api_load_v2.json)",
     )
     parser.add_argument(
         "--scaling-concurrency",
@@ -568,11 +806,26 @@ def main(argv: list[str] | None = None) -> int:
     concurrency = parse_int_csv(args.concurrency)
     backpressure = None if args.no_backpressure else (args.backpressure_concurrency or None)
 
-    out_path = args.out or (DEFAULT_OUT_DIR / f"{stamp()}_api_load.json")
+    out_path = args.out or (DEFAULT_OUT_DIR / f"{stamp()}_api_load_v2.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     started_utc = utc_now()
     started = time.monotonic()
+    calibration: dict[str, Any] = {"skipped": True}
+    if args.calibration_repeats > 0:
+        print(
+            f"[calibration] trivial app, {args.calibration_repeats} repeats ...",
+            flush=True,
+        )
+        calibration = calibrate(
+            args.python,
+            args.calibration_repeats,
+            args.duration,
+            args.warmup,
+            args.startup_timeout,
+            args.calibration_threshold,
+        )
+        print(f"[calibration] {json.dumps(calibration, sort_keys=True)}", flush=True)
     cells: list[dict[str, Any]] = []
     for repeat in range(1, args.repeats + 1):
         for level in concurrency:
@@ -591,6 +844,7 @@ def main(argv: list[str] | None = None) -> int:
                         args.duration,
                         args.warmup,
                         args.startup_timeout,
+                        args.client,
                     )
                 )
         if backpressure is not None and 1 in workers:
@@ -608,6 +862,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.duration,
                     args.warmup,
                     args.startup_timeout,
+                    args.client,
                 )
             )
 
@@ -628,8 +883,8 @@ def main(argv: list[str] | None = None) -> int:
         "finished_utc": utc_now(),
         "wall_seconds": round(time.monotonic() - started, 3),
         "git_commit": git_commit,
-        "protocol": str(PROTOCOL.relative_to(ROOT)),
-        "protocol_sha256": sha256_file(PROTOCOL),
+        "protocol": str(args.protocol.relative_to(ROOT)),
+        "protocol_sha256": sha256_file(args.protocol),
         "environment": {
             "platform": platform.platform(),
             "python": sys.version,
@@ -640,6 +895,7 @@ def main(argv: list[str] | None = None) -> int:
             "endpoint": HEALTH_PATH,
         },
         "matrix": {
+            "client": args.client,
             "workers": workers,
             "concurrency": concurrency,
             "backpressure_concurrency": backpressure,
@@ -650,7 +906,9 @@ def main(argv: list[str] | None = None) -> int:
         },
         "cells": cells,
         "summary": summary,
+        "calibration": calibration,
         "gates": gates,
+        "valid": bool(calibration.get("pass", True)) and bool(gates["G3_validity"]["pass"]),
     }
     out_path.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
