@@ -149,5 +149,43 @@ Declared before the first confirmatory score. No threshold moves after the run.
 
 ## 6. Result
 
-_(filled after the confirmatory run; the rules above are frozen at the protocol
-commit)_
+**Run:** `python scripts/benchmarks/rescore_offset_broad.py --old-ref 5775147`
+(65 stored runs / 26,010 pairs / 4,854 unique; gate-note 111 rows / 999 pairs).
+**Artifact:** `benchmark_results/scorer_audit/20261205_offset_broad_rescore.json`.
+
+| gate | verdict | evidence |
+|---|---|---|
+| **G1** no new credits | **PASS** | 0 wrong→correct across the de-duplicated population |
+| **G2** all flips are anchor echoes | **PASS** | 6 flips (3 unique stored + 3 gate-note repeats), all satisfy `_offset_relation_missing`, all contain the anchor, none keeps a relation word |
+| **G3** relation-keeping answers survive | **PASS** | 72 pairs contain the anchor and keep a relation word; **0** change verdict |
+| **G4** headline | **PASS** | neither `score_locomo_official.py` nor `locomo_scorer.py` imports `eval_locomo_full`; the upstream F1 path cannot move |
+
+- **Stored unique pairs:** **2,072 → 2,069** binary correct (3 removed false
+  credits, 0 added). The three removed credits are all anchor echoes with extra
+  dates or a period mismatch:
+
+  | prediction | gold | anchor |
+  |---|---|---|
+  | `22 November, 2023` | `few days before November 2023` | `november 2023` |
+  | `Last week on 9 June, 2023` | `The week before 9 June 2023` | `9 june 2023` |
+  | `25 January 2023` | `a few years before 2023` | `2023` |
+
+- **Per-run binary deltas:** 12 stored runs move, by −1 or −2 each; the remaining
+  53 are unchanged. The newest full run
+  (`locomo_full_20261023_010055.json`, n=1,986) moves **962 → 961 (−1)**.
+- **Motivating case:** the gate-note arm-A answer
+  `3 July 2023, 14 August 2023` against `The week before 3 July 2023` is now
+  **wrong** in all 3 repeats. This is the anchor plus unrelated dates with the
+  relation dropped; the exact-anchor F2 guard missed it.
+- **Gate-note consequence (G5, reported not used):** the A/B/C majorities move
+  from **A 40 / B 41 / C 42** to **A 39 / B 41 / C 42**. Only
+  `conv-26-qa-033` changes (A true→false); B and C are untouched because their
+  answers keep the relation. Under the pre-registered gate-note rule, **C
+  remains selected**; the paired B-vs-C counts are unchanged (1 vs 2, p=1.0).
+  This is a consequence of the guard, not evidence for it.
+
+F3 passes all four shipping gates and is **shipped**. No stored run, stored
+`is_correct` flag, or registry artifact was rewritten: the artifact is the
+re-score. The pinned **54.94% F1 is unchanged** because it is the upstream token
+F1 path, not `score()`; only the binary `is_correct` numbers that this matcher
+produces move, and they are reported per run above.

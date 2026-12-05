@@ -358,28 +358,58 @@ _OFFSET_SPLIT = re.compile(
 )
 
 
-def _offset_anchor_echo(p: str, g: str) -> bool:
-    """True when gold is '<relation> <date>' and pred is exactly '<date>'.
+def _offset_anchor(g: str) -> str | None:
+    """Return the date anchor after an offset relation, or None.
 
-    FIFTH defect of the guard family, and the only one that is not a value
-    disagreement.  Gold 'The week before 3 July 2023' states that the answer is
-    the week BEFORE the anchor; a prediction of '3 July 2023' repeats the anchor
-    and drops the relation.  Three independent credit rules accept it (reverse
-    containment, first-number equality, and the either-direction 50% rule), so
-    disabling any one is not enough -- the guard must run before all of them.
-
-    Narrow by construction: it fires only when the text after the relation word
-    contains a digit AND the prediction is exactly that anchor.  A prediction
-    that keeps the relation ('The week before 3 July 2023') or resolves it to a
-    different date is left to the ordinary rules.
+    Gold 'The week before 3 July 2023' has anchor '3 july 2023' (normalised).
+    The anchor must contain a digit: a relation word used in a non-temporal
+    sense ('after a dog she had') is not an offset clause.
     """
     m = _OFFSET_SPLIT.search(g)
     if not m:
-        return False
+        return None
     anchor = g[m.end():].strip(" .,;:!?")
-    if not re.search(r"\d", anchor):
+    return anchor if re.search(r"\d", anchor) else None
+
+
+def _offset_relation_missing(p: str, g: str) -> bool:
+    """True when gold is '<relation> <date>' and pred echoes the anchor
+    without keeping the relation.
+
+    Broadens the F2 exact-anchor guard (`_offset_anchor_echo`) to the
+    anchor-plus-extra-dates form.  Gold 'The week before 3 July 2023' says the
+    answer is the week BEFORE the anchor; a prediction of
+    '3 July 2023, 14 August 2023' repeats the anchor, adds unrelated dates and
+    drops the relation.  The first-number rule and the either-direction 50%
+    rule both credit it, so the guard must run before all credit rules.
+
+    Narrow by construction:
+      * the gold must have an offset relation followed by a digit-bearing
+        anchor;
+      * the prediction must contain that anchor as a whole token sequence
+        (so '3 july 2023' does not match inside '13 july 2023');
+      * the prediction must state no offset relation at all.  A prediction
+        that keeps the relation ('The week before 3 July 2023') or resolves it
+        to a different date is left to the ordinary rules.
+    """
+    anchor = _offset_anchor(g)
+    if anchor is None:
         return False
-    return p.strip(" .,;:!?") == anchor
+    if not re.search(rf"(?<!\d){re.escape(anchor)}(?!\d)", p):
+        return False
+    return _OFFSET_SPLIT.search(p) is None
+
+
+def _offset_anchor_echo(p: str, g: str) -> bool:
+    """True when gold is '<relation> <date>' and pred is exactly '<date>'.
+
+    The shipped F2 predicate, retained unchanged as the historical narrow form
+    used by ``rescore_scorer_defects.py`` and its tests.  F3
+    (``_offset_relation_missing``) strictly subsumes it and is what ``score()``
+    now calls.
+    """
+    anchor = _offset_anchor(g)
+    return anchor is not None and p.strip(" .,;:!?") == anchor
 
 
 def score(pred: str, gold: str) -> bool:
@@ -399,15 +429,16 @@ def score(pred: str, gold: str) -> bool:
     if not g:
         return False
 
-    # OFFSET-ANCHOR-ECHO GUARD -- first, because three later credit rules each
-    # accept the same wrong answer on their own.
+    # OFFSET-RELATION-MISSING GUARD -- first, because three later credit rules
+    # each accept the same wrong answer on their own.
     #
     # Gold 'The week before 3 July 2023' says the answer is the week BEFORE the
     # anchor.  A prediction of exactly '3 July 2023' repeats the anchor and drops
     # the relation; reverse containment, first-number equality and the 50%
-    # shorter-side rule all credit it independently.  Measured on all stored runs:
-    # the guard removes only anchor echoes (see SCORER_DEFECT_PROTOCOL.md).
-    if _offset_anchor_echo(p, g):
+    # shorter-side rule all credit it independently.  The same defect appears as
+    # the anchor plus other dates ('3 July 2023, 14 August 2023'), which the
+    # exact-anchor F2 guard missed (SCORER_OFFSET_BROAD_PROTOCOL.md §1).
+    if _offset_relation_missing(p, g):
         return False
 
     # DATE CONTRADICTION GUARD -- placed FIRST, before every credit rule.

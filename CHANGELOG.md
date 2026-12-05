@@ -58,6 +58,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `scripts/benchmarks/rescore_scorer_defects.py`; artifact
   `benchmark_results/scorer_audit/20261204_scorer_defect_rescore.json`; tests
   `tests/unit/test_locomo_eval_scorer.py` (6 new).
+- **Binary scorer — the offset guard now catches anchor-plus-extra-dates.** The
+  F2 guard only rejected a prediction that was *exactly* the anchor date, so
+  `conv-26-qa-033` arm A (`3 July 2023, 14 August 2023` against `The week before
+  3 July 2023`) stayed credited. A pre-registered follow-up
+  (`design_docs/v4_world_class/SCORER_OFFSET_BROAD_PROTOCOL.md`) broadens the
+  guard to "the prediction contains the anchor and states no offset relation",
+  with the anchor matched as a whole token sequence. Confirmatory re-score over
+  65 stored runs / 4,854 unique pairs plus the 111-question gate-note rows:
+  **3 stored false credits removed, 0 wrong→correct**, all three anchor echoes
+  (`22 November, 2023` / `few days before November 2023`, `Last week on 9 June,
+  2023` / `The week before 9 June 2023`, `25 January 2023` / `a few years before
+  2023`); the gate-note arm-A answer is now wrong in all 3 repeats. The newest
+  full run moves **962 → 961** binary correct (−1). Gate-note majorities move
+  **A 40 / B 41 / C 42 → A 39 / B 41 / C 42**, so the pre-registered rule still
+  selects **C**; the paired B-vs-C counts are unchanged. The pinned **54.94% F1
+  is unchanged** (upstream token-F1 path, no `score()` import); no stored run or
+  registry artifact was rewritten. Harness
+  `scripts/benchmarks/rescore_offset_broad.py`; artifact
+  `benchmark_results/scorer_audit/20261205_offset_broad_rescore.json`; tests
+  `tests/unit/test_locomo_eval_scorer.py` (6 new).
 
 ### Removed
 - **Release blocker #5 — byte-identical duplicate artifacts removed.** Eleven

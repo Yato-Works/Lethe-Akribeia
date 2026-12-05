@@ -182,7 +182,11 @@ plus other dates (`3 July 2023, 14 August 2023`), so the prediction is not
 *exactly* the anchor and the narrow guard leaves it to the ordinary
 first-number rule. That is a known limitation of the pre-registered guard
 (exact-anchor echoes only), not a new regression; broadening it would need a new
-pre-registration and re-score, and is not done here. The gate-note re-score is
+pre-registration and re-score, and is not done here. **Follow-up (2026-12-05):**
+the broadened F3 guard now rejects the anchor-plus-extra-dates form; see
+`SCORER_OFFSET_BROAD_PROTOCOL.md` (all gates passed, `conv-26-qa-033` arm A now
+wrong, gate-note majorities A 39 / B 41 / C 42 with C still selected). The
+gate-note re-score is
 the one that moves: `conv-41-qa-013`, `conv-48-qa-060` and `conv-48-qa-117`.
 
 **Gate-note consequence.** Re-scoring the stored A/B/C answers with the fixed

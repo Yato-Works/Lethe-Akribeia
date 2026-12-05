@@ -116,7 +116,7 @@ independently, so the fix is an **offset-anchor-echo guard** placed before all
 credit rules. The guard is narrow by construction: it fires only when the
 prediction is *exactly* the anchor, so `conv-26-qa-033` itself does **not** flip
 (its stored answer is `3 July 2023, 14 August 2023`, the anchor plus other
-dates); that remains a known limitation, not a new regression. The "shared
+dates); that was a known limitation of F2, not a new regression. The "shared
 stopword" case is the fuzzy rule matching a stopword at ratio 1.0, so the fuzzy
 rule now excludes `_NON_CONTENT`. The confirmatory
 re-score (65 runs / 4,854 unique pairs) removed **51 false credits, all
@@ -124,6 +124,17 @@ correct→wrong, 0 wrong→correct** (12 fuzzy, 39 offset); the newest full run 
 **967 → 962** binary correct (−5), and every flip is a clearly wrong answer. The
 pinned **54.94% F1 is unchanged** (upstream token-F1 path, no `score()` import).
 Artifact `benchmark_results/scorer_audit/20261204_scorer_defect_rescore.json`.
+
+**Broadened 2026-12-05.** A pre-registered follow-up
+(`design_docs/v4_world_class/SCORER_OFFSET_BROAD_PROTOCOL.md`) removes the
+limitation: the guard now rejects a prediction that contains the gold's date
+anchor and states no offset relation, matching the anchor as a whole token
+sequence. Re-score over the same 65 stored runs plus the 111-question gate-note
+rows: **3 stored false credits removed, 0 wrong→correct**; `conv-26-qa-033` arm A
+is now wrong in all 3 repeats; the newest full run moves **962 → 961**. Gate-note
+majorities move **A 40 / B 41 / C 42 → A 39 / B 41 / C 42**, so C is still
+selected; paired B-vs-C is unchanged. Artifact
+`benchmark_results/scorer_audit/20261205_offset_broad_rescore.json`.
 
 **Re-scored 2026-12-05.** The pre-registered 3-arm follow-up (A current note,
 B no note, C neutral + subject-gated) originally scored **A 40 / B 44 / C 44**

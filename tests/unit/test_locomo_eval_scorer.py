@@ -22,6 +22,7 @@ from eval_locomo_full import (
     _has_content_overlap,
     _month_contradiction,
     _offset_anchor_echo,
+    _offset_relation_missing,
     score,
 )
 
@@ -211,3 +212,46 @@ class TestOffsetAnchorEcho:
         assert _offset_anchor_echo("the meeting", "before the meeting") is False
         # No relation word: the guard is silent.
         assert _offset_anchor_echo("3 july 2023", "3 july 2023") is False
+
+
+class TestOffsetRelationMissing:
+    """F3: the anchor echoed with extra dates is still not the answer."""
+
+    def test_anchor_plus_extra_dates_is_rejected(self):
+        # The gate-note case: gold asks for the week before 3 July 2023; the
+        # prediction repeats the anchor and adds unrelated dates.
+        assert score(
+            "3 July 2023, 14 August 2023", "The week before 3 July 2023"
+        ) is False
+        assert score("Last week on 9 June, 2023", "The week before 9 June 2023") is False
+        assert score("22 November, 2023", "few days before November 2023") is False
+        assert score("25 January 2023", "a few years before 2023") is False
+
+    def test_relation_kept_with_extra_dates_is_credited(self):
+        # The gold relation is present, so the prediction is answering it.
+        assert score(
+            "The week before 3 July 2023, The Friday before 14 August 2023",
+            "The week before 3 July 2023",
+        ) is True
+
+    def test_resolved_date_is_left_to_the_ordinary_rules(self):
+        # No anchor in the prediction: F3 is silent.  (The 50% rule may still
+        # credit a genuinely resolved date; that is not this guard's business.)
+        assert _offset_relation_missing(
+            "26 june 2023", "the week before 3 july 2023"
+        ) is False
+
+    def test_anchor_must_be_a_whole_token_sequence(self):
+        # '3 july 2023' must not match inside '13 july 2023'.
+        assert _offset_relation_missing(
+            "13 july 2023", "the week before 3 july 2023"
+        ) is False
+
+    def test_predicate_is_silent_without_a_relation(self):
+        assert _offset_relation_missing("3 july 2023", "3 july 2023") is False
+        assert _offset_relation_missing("the meeting", "before the meeting") is False
+
+    def test_exact_anchor_is_still_caught(self):
+        assert _offset_relation_missing(
+            "3 july 2023", "the week before 3 july 2023"
+        ) is True
