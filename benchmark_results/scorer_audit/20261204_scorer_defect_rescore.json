@@ -1,0 +1,3964 @@
+{
+  "label": "scorer-defect-rescore",
+  "protocol": "design_docs/v4_world_class/SCORER_DEFECT_PROTOCOL.md",
+  "old_ref": "7753162",
+  "new_source": "working tree",
+  "population": {
+    "runs": 65,
+    "pairs": 26010,
+    "unique_pairs": 4854
+  },
+  "gates": {
+    "G1_fuzzy": {
+      "guard": "fuzzy_stopword",
+      "flips": 12,
+      "correct_to_wrong": 12,
+      "without_content_overlap": 12,
+      "all_flips_are_correct_to_wrong": true,
+      "rule": true,
+      "pass": true,
+      "wrong_to_correct": 0
+    },
+    "G2_offset": {
+      "guard": "offset_anchor_echo",
+      "flips": 39,
+      "correct_to_wrong": 39,
+      "without_content_overlap": 0,
+      "all_flips_are_correct_to_wrong": true,
+      "rule": true,
+      "pass": true,
+      "wrong_to_correct": 0
+    },
+    "G3_headline": {
+      "official_scorers": {
+        "score_locomo_official.py": false,
+        "locomo_scorer.py": false
+      },
+      "official_path_imports_score": false,
+      "pass": true
+    }
+  },
+  "unique_pair_summary": {
+    "old_correct": 2123,
+    "new_correct": 2072,
+    "flips": 51
+  },
+  "newest_full_run": {
+    "run": "locomo_full_20261023_010055.json",
+    "n": 1986,
+    "old_correct": 967,
+    "new_correct": 962,
+    "delta": -5,
+    "flips": 5
+  },
+  "runs": [
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "n": 1986,
+      "old_correct": 960,
+      "new_correct": 933,
+      "delta": -27,
+      "flips": 27
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "n": 1986,
+      "old_correct": 1042,
+      "new_correct": 1020,
+      "delta": -22,
+      "flips": 22
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "n": 1986,
+      "old_correct": 1042,
+      "new_correct": 1020,
+      "delta": -22,
+      "flips": 22
+    },
+    {
+      "run": "locomo_full_20261010_162014.json",
+      "n": 30,
+      "old_correct": 24,
+      "new_correct": 20,
+      "delta": -4,
+      "flips": 4
+    },
+    {
+      "run": "locomo_full_20261010_202220.json",
+      "n": 30,
+      "old_correct": 8,
+      "new_correct": 8,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_204335.json",
+      "n": 40,
+      "old_correct": 16,
+      "new_correct": 16,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_205342.json",
+      "n": 40,
+      "old_correct": 17,
+      "new_correct": 17,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_205707.json",
+      "n": 40,
+      "old_correct": 20,
+      "new_correct": 20,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_210359.json",
+      "n": 40,
+      "old_correct": 19,
+      "new_correct": 19,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_210908.json",
+      "n": 40,
+      "old_correct": 21,
+      "new_correct": 21,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_211405.json",
+      "n": 40,
+      "old_correct": 22,
+      "new_correct": 22,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_211741.json",
+      "n": 60,
+      "old_correct": 34,
+      "new_correct": 30,
+      "delta": -4,
+      "flips": 4
+    },
+    {
+      "run": "locomo_full_20261010_212459.json",
+      "n": 20,
+      "old_correct": 14,
+      "new_correct": 14,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_212936.json",
+      "n": 20,
+      "old_correct": 13,
+      "new_correct": 13,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_213252.json",
+      "n": 20,
+      "old_correct": 15,
+      "new_correct": 15,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_213648.json",
+      "n": 20,
+      "old_correct": 16,
+      "new_correct": 16,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_214206.json",
+      "n": 20,
+      "old_correct": 18,
+      "new_correct": 18,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_221604.json",
+      "n": 50,
+      "old_correct": 32,
+      "new_correct": 32,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_222039.json",
+      "n": 50,
+      "old_correct": 33,
+      "new_correct": 32,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261010_224311.json",
+      "n": 50,
+      "old_correct": 32,
+      "new_correct": 32,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_231221.json",
+      "n": 50,
+      "old_correct": 32,
+      "new_correct": 32,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_232312.json",
+      "n": 50,
+      "old_correct": 29,
+      "new_correct": 28,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261010_233046.json",
+      "n": 50,
+      "old_correct": 30,
+      "new_correct": 29,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261010_233720.json",
+      "n": 50,
+      "old_correct": 28,
+      "new_correct": 28,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261010_235215.json",
+      "n": 50,
+      "old_correct": 38,
+      "new_correct": 37,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261010_235807.json",
+      "n": 50,
+      "old_correct": 37,
+      "new_correct": 37,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261011_000319.json",
+      "n": 50,
+      "old_correct": 39,
+      "new_correct": 39,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261011_000910.json",
+      "n": 50,
+      "old_correct": 41,
+      "new_correct": 41,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261011_005421.json",
+      "n": 50,
+      "old_correct": 17,
+      "new_correct": 12,
+      "delta": -5,
+      "flips": 5
+    },
+    {
+      "run": "locomo_full_20261011_014224.json",
+      "n": 50,
+      "old_correct": 25,
+      "new_correct": 25,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261011_103518.json",
+      "n": 50,
+      "old_correct": 34,
+      "new_correct": 30,
+      "delta": -4,
+      "flips": 4
+    },
+    {
+      "run": "locomo_full_20261011_152628.json",
+      "n": 50,
+      "old_correct": 33,
+      "new_correct": 30,
+      "delta": -3,
+      "flips": 3
+    },
+    {
+      "run": "locomo_full_20261011_155359.json",
+      "n": 50,
+      "old_correct": 32,
+      "new_correct": 29,
+      "delta": -3,
+      "flips": 3
+    },
+    {
+      "run": "locomo_full_20261011_162026.json",
+      "n": 50,
+      "old_correct": 34,
+      "new_correct": 30,
+      "delta": -4,
+      "flips": 4
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "n": 1986,
+      "old_correct": 952,
+      "new_correct": 942,
+      "delta": -10,
+      "flips": 10
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "n": 1986,
+      "old_correct": 962,
+      "new_correct": 951,
+      "delta": -11,
+      "flips": 11
+    },
+    {
+      "run": "locomo_full_20261011_235353.json",
+      "n": 150,
+      "old_correct": 96,
+      "new_correct": 92,
+      "delta": -4,
+      "flips": 4
+    },
+    {
+      "run": "locomo_full_20261012_000117.json",
+      "n": 150,
+      "old_correct": 94,
+      "new_correct": 89,
+      "delta": -5,
+      "flips": 5
+    },
+    {
+      "run": "locomo_full_20261012_001914.json",
+      "n": 4,
+      "old_correct": 3,
+      "new_correct": 3,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261012_002801.json",
+      "n": 2,
+      "old_correct": 2,
+      "new_correct": 2,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "n": 1986,
+      "old_correct": 952,
+      "new_correct": 942,
+      "delta": -10,
+      "flips": 10
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "n": 1986,
+      "old_correct": 952,
+      "new_correct": 942,
+      "delta": -10,
+      "flips": 10
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "n": 1986,
+      "old_correct": 974,
+      "new_correct": 964,
+      "delta": -10,
+      "flips": 10
+    },
+    {
+      "run": "locomo_full_20261012_224621.json",
+      "n": 40,
+      "old_correct": 27,
+      "new_correct": 25,
+      "delta": -2,
+      "flips": 2
+    },
+    {
+      "run": "locomo_full_20261012_224900.json",
+      "n": 40,
+      "old_correct": 24,
+      "new_correct": 22,
+      "delta": -2,
+      "flips": 2
+    },
+    {
+      "run": "locomo_full_20261022_160749.json",
+      "n": 3,
+      "old_correct": 2,
+      "new_correct": 2,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_162333.json",
+      "n": 100,
+      "old_correct": 68,
+      "new_correct": 67,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_194804.json",
+      "n": 30,
+      "old_correct": 24,
+      "new_correct": 24,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_195004.json",
+      "n": 30,
+      "old_correct": 23,
+      "new_correct": 23,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_195807.json",
+      "n": 100,
+      "old_correct": 69,
+      "new_correct": 68,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_200810.json",
+      "n": 100,
+      "old_correct": 64,
+      "new_correct": 63,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_202149.json",
+      "n": 30,
+      "old_correct": 23,
+      "new_correct": 23,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_202351.json",
+      "n": 30,
+      "old_correct": 24,
+      "new_correct": 24,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_204144.json",
+      "n": 30,
+      "old_correct": 24,
+      "new_correct": 24,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_204945.json",
+      "n": 100,
+      "old_correct": 69,
+      "new_correct": 68,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_213916.json",
+      "n": 30,
+      "old_correct": 24,
+      "new_correct": 24,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261022_214717.json",
+      "n": 100,
+      "old_correct": 67,
+      "new_correct": 66,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "n": 1986,
+      "old_correct": 963,
+      "new_correct": 957,
+      "delta": -6,
+      "flips": 6
+    },
+    {
+      "run": "locomo_full_20261022_224539.json",
+      "n": 397,
+      "old_correct": 170,
+      "new_correct": 169,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_234427.json",
+      "n": 397,
+      "old_correct": 177,
+      "new_correct": 176,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261022_234550.json",
+      "n": 1986,
+      "old_correct": 963,
+      "new_correct": 958,
+      "delta": -5,
+      "flips": 5
+    },
+    {
+      "run": "locomo_full_20261023_002455.json",
+      "n": 397,
+      "old_correct": 171,
+      "new_correct": 170,
+      "delta": -1,
+      "flips": 1
+    },
+    {
+      "run": "locomo_full_20261023_010055.json",
+      "n": 1986,
+      "old_correct": 967,
+      "new_correct": 962,
+      "delta": -5,
+      "flips": 5
+    },
+    {
+      "run": "locomo_full_20261024_223838.json",
+      "n": 282,
+      "old_correct": 86,
+      "new_correct": 86,
+      "delta": 0,
+      "flips": 0
+    },
+    {
+      "run": "locomo_full_20261025_100928.json",
+      "n": 312,
+      "old_correct": 184,
+      "new_correct": 179,
+      "delta": -5,
+      "flips": 5
+    }
+  ],
+  "unique_pair_flips": [
+    {
+      "pred": "13 March, 2023",
+      "gold": "Friday before 13 March, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "9 August 2023",
+      "gold": "The week before 9 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "john wanted something that made a difference",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "23 August, 2023",
+      "gold": "The week before 23 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "17 July, 2023",
+      "gold": "two weekends before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "1 January, 2023",
+      "gold": "The week before 1 January 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "january"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "22 October 2023",
+      "gold": "The Friday before 22 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "27 July 2023",
+      "gold": "Friday before 27 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "22 October, 2023",
+      "gold": "The Friday before 22 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "6 March, 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "They hate it.",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "20 May 2023",
+      "gold": "The Friday before 20 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "2 April, 2023",
+      "gold": "The week before 2 April 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "april"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "A decision to do something that makes a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "The evidence does not mention when Jolene's parents gave her her first console. I don't know.",
+      "gold": "when she was 10",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "15 July 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "2 May, 2022",
+      "gold": "The week before 2 May, 2022.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "25 May, 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "15 July, 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "work being tough and stressful",
+      "gold": "Not being able to find pet friendly spots.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "they bring her peace in the craziness of life",
+      "gold": "They make her feel calm and don't require much looking after",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "7 July, 2023",
+      "gold": "The week before 7 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "16 June, 2023",
+      "gold": "The week before 16 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "13 August, 2023",
+      "gold": "The week before 13 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "7 July 2023",
+      "gold": "The week before 7 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "17 July 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "the last photo with Karlie",
+      "gold": "a yellow coffee cup with a handwritten message",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "15 July 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "John wanted to do something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "24 August, 2023",
+      "gold": "a week before 24 August,2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "9 February, 2023",
+      "gold": "Wednesday before 9 February, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "february"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "15 July, 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "9 June, 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "using social media channels, working with influencers",
+      "gold": "worked with an artist to make unique fashion pieces, made limited-edition sweatshirts, got some new offers and promotions for online store, developed a video presentation showing how to style her pieces",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "20 October, 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "6 March 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "11 August, 2023",
+      "gold": "Two weeks before 11 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "john wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "pred_equals_anchor": false
+    },
+    {
+      "pred": "2 March 2023",
+      "gold": "Sunday before 2 March, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "pred_equals_anchor": true
+    },
+    {
+      "pred": "3 July 2023",
+      "gold": "The week before 3 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "pred_equals_anchor": true
+    }
+  ],
+  "flips": [
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May, 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June, 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_28",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_33",
+      "category": 2,
+      "pred": "3 July 2023",
+      "gold": "The week before 3 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "3 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_35",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "two weekends before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_41",
+      "category": 2,
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "20 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October, 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-26_79",
+      "category": 2,
+      "pred": "22 October, 2023",
+      "gold": "The Friday before 22 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "22 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-41_4",
+      "category": 2,
+      "pred": "1 January, 2023",
+      "gold": "The week before 1 January 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "january"
+      ],
+      "anchor": "1 january 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-41_16",
+      "category": 2,
+      "pred": "2 April, 2023",
+      "gold": "The week before 2 April 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "april"
+      ],
+      "anchor": "2 april 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-41_27",
+      "category": 2,
+      "pred": "20 May 2023",
+      "gold": "The Friday before 20 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "20 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-41_34",
+      "category": 2,
+      "pred": "16 June, 2023",
+      "gold": "The week before 16 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "16 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-41_43",
+      "category": 2,
+      "pred": "7 July, 2023",
+      "gold": "The week before 7 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "7 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-41_61",
+      "category": 2,
+      "pred": "13 August, 2023",
+      "gold": "The week before 13 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "13 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-42_77",
+      "category": 2,
+      "pred": "2 May, 2022",
+      "gold": "The week before 2 May, 2022.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "2 may 2022",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-44_152",
+      "category": 5,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted to do something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "A decision to do something that makes a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-48_29",
+      "category": 2,
+      "pred": "9 February, 2023",
+      "gold": "Wednesday before 9 February, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "february"
+      ],
+      "anchor": "9 february 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-48_37",
+      "category": 2,
+      "pred": "2 March 2023",
+      "gold": "Sunday before 2 March, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "2 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-48_38",
+      "category": 2,
+      "pred": "13 March, 2023",
+      "gold": "Friday before 13 March, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "13 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-48_60",
+      "category": 2,
+      "pred": "24 August, 2023",
+      "gold": "a week before 24 August,2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "24 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-48_117",
+      "category": 4,
+      "pred": "the last photo with Karlie",
+      "gold": "a yellow coffee cup with a handwritten message",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_115839.json",
+      "question_id": "lc_conv-50_10",
+      "category": 2,
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May, 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_9",
+      "category": 2,
+      "pred": "9 June, 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_28",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_41",
+      "category": 2,
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "20 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_54",
+      "category": 2,
+      "pred": "23 August, 2023",
+      "gold": "The week before 23 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "23 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October, 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March, 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-41_34",
+      "category": 2,
+      "pred": "16 June, 2023",
+      "gold": "The week before 16 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "16 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-41_43",
+      "category": 2,
+      "pred": "7 July 2023",
+      "gold": "The week before 7 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "7 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-41_58",
+      "category": 2,
+      "pred": "11 August, 2023",
+      "gold": "Two weeks before 11 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "11 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-42_77",
+      "category": 2,
+      "pred": "2 May, 2022",
+      "gold": "The week before 2 May, 2022.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "2 may 2022",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-42_259",
+      "category": 5,
+      "pred": "they bring her peace in the craziness of life",
+      "gold": "They make her feel calm and don't require much looking after",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-44_15",
+      "category": 1,
+      "pred": "work being tough and stressful",
+      "gold": "Not being able to find pet friendly spots.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-44_152",
+      "category": 5,
+      "pred": "They hate it.",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-48_38",
+      "category": 2,
+      "pred": "13 March, 2023",
+      "gold": "Friday before 13 March, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "13 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-48_72",
+      "category": 4,
+      "pred": "The evidence does not mention when Jolene's parents gave her her first console. I don't know.",
+      "gold": "when she was 10",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-48_98",
+      "category": 4,
+      "pred": "The evidence does not mention when Jolene's parents gave her her first console. I don't know.",
+      "gold": "when she was 10",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-49_17",
+      "category": 2,
+      "pred": "27 July 2023",
+      "gold": "Friday before 27 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "27 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_133824.json",
+      "question_id": "lc_conv-50_10",
+      "category": 2,
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May, 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_9",
+      "category": 2,
+      "pred": "9 June, 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_28",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_41",
+      "category": 2,
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "20 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_54",
+      "category": 2,
+      "pred": "23 August, 2023",
+      "gold": "The week before 23 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "23 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October, 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March, 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-41_34",
+      "category": 2,
+      "pred": "16 June, 2023",
+      "gold": "The week before 16 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "16 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-41_43",
+      "category": 2,
+      "pred": "7 July 2023",
+      "gold": "The week before 7 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "7 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-41_58",
+      "category": 2,
+      "pred": "11 August, 2023",
+      "gold": "Two weeks before 11 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "11 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-42_77",
+      "category": 2,
+      "pred": "2 May, 2022",
+      "gold": "The week before 2 May, 2022.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "2 may 2022",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-42_259",
+      "category": 5,
+      "pred": "they bring her peace in the craziness of life",
+      "gold": "They make her feel calm and don't require much looking after",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-44_15",
+      "category": 1,
+      "pred": "work being tough and stressful",
+      "gold": "Not being able to find pet friendly spots.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-44_152",
+      "category": 5,
+      "pred": "They hate it.",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-48_38",
+      "category": 2,
+      "pred": "13 March, 2023",
+      "gold": "Friday before 13 March, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "13 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-48_72",
+      "category": 4,
+      "pred": "The evidence does not mention when Jolene's parents gave her her first console. I don't know.",
+      "gold": "when she was 10",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-48_98",
+      "category": 4,
+      "pred": "The evidence does not mention when Jolene's parents gave her her first console. I don't know.",
+      "gold": "when she was 10",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-49_17",
+      "category": 2,
+      "pred": "27 July 2023",
+      "gold": "Friday before 27 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "27 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_151930.json",
+      "question_id": "lc_conv-50_10",
+      "category": 2,
+      "pred": "16 May, 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_162014.json",
+      "question_id": "lc_conv-26_28",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_162014.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_162014.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_162014.json",
+      "question_id": "lc_conv-26_41",
+      "category": 2,
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "20 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_211741.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June, 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_211741.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_211741.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_211741.json",
+      "question_id": "lc_conv-26_41",
+      "category": 2,
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "20 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_222039.json",
+      "question_id": "lc_conv-26_41",
+      "category": 2,
+      "pred": "20 July, 2023",
+      "gold": "The Tuesday before 20 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "20 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_232312.json",
+      "question_id": "lc_conv-26_28",
+      "category": 2,
+      "pred": "15 July 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_233046.json",
+      "question_id": "lc_conv-26_28",
+      "category": 2,
+      "pred": "15 July 2023",
+      "gold": "The friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261010_235215.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_005421.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May, 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_005421.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June, 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_005421.json",
+      "question_id": "lc_conv-26_9",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_005421.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July, 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_005421.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July, 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_103518.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_103518.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_103518.json",
+      "question_id": "lc_conv-26_29",
+      "category": 2,
+      "pred": "15 July 2023",
+      "gold": "The Friday before 15 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "15 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_103518.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_152628.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_152628.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_152628.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_155359.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_155359.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_155359.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_162026.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_162026.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_162026.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_162026.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "john wanted something that made a difference",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_195837.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-30_23",
+      "category": 1,
+      "pred": "using social media channels, working with influencers",
+      "gold": "worked with an artist to make unique fashion pieces, made limited-edition sweatshirts, got some new offers and promotions for online store, developed a video presentation showing how to style her pieces",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-41_55",
+      "category": 2,
+      "pred": "9 August 2023",
+      "gold": "The week before 9 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "9 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "john wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261011_230313.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_235353.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_235353.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_235353.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261011_235353.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_000117.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_000117.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_000117.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_000117.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_000117.json",
+      "question_id": "lc_conv-26_79",
+      "category": 2,
+      "pred": "22 October 2023",
+      "gold": "The Friday before 22 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "22 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "john wanted something that made a difference",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_014752.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "john wanted something that made a difference",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_193230.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-41_13",
+      "category": 2,
+      "pred": "6 March 2023",
+      "gold": "The week before 6 March 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "march"
+      ],
+      "anchor": "6 march 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "john wanted something that made a difference",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_211601.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_224621.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_224621.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_224900.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261012_224900.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_162333.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_195807.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_200810.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_204945.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_214717.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "question_id": "lc_conv-47_165",
+      "category": 5,
+      "pred": "john wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_221217.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_224539.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_234427.json",
+      "question_id": "lc_conv-30_23",
+      "category": 1,
+      "pred": "using social media channels, working with influencers",
+      "gold": "worked with an artist to make unique fashion pieces, made limited-edition sweatshirts, got some new offers and promotions for online store, developed a video presentation showing how to style her pieces",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261022_234550.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_234550.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261022_234550.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261022_234550.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261022_234550.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261023_002455.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261023_010055.json",
+      "question_id": "lc_conv-26_74",
+      "category": 2,
+      "pred": "20 October 2023",
+      "gold": "The weekend before 20 October 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "october"
+      ],
+      "anchor": "20 october 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261023_010055.json",
+      "question_id": "lc_conv-44_108",
+      "category": 4,
+      "pred": "They were so confused!",
+      "gold": "They definitely prefer nice, sunny days in the grass.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261023_010055.json",
+      "question_id": "lc_conv-47_107",
+      "category": 4,
+      "pred": "John wanted something that made a difference.",
+      "gold": "to focus on things that align with his values and passions",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "fuzzy_stopword",
+      "content_overlap": [],
+      "anchor": null,
+      "pred_equals_anchor": false
+    },
+    {
+      "run": "locomo_full_20261023_010055.json",
+      "question_id": "lc_conv-49_53",
+      "category": 2,
+      "pred": "11 September, 2023",
+      "gold": "Saturday after 11 September, 2023.",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "september"
+      ],
+      "anchor": "11 september 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261023_010055.json",
+      "question_id": "lc_conv-50_9",
+      "category": 2,
+      "pred": "16 May 2023",
+      "gold": "On a week before 16 May, 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "16 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261025_100928.json",
+      "question_id": "lc_conv-26_5",
+      "category": 2,
+      "pred": "25 May 2023",
+      "gold": "The sunday before 25 May 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "may"
+      ],
+      "anchor": "25 may 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261025_100928.json",
+      "question_id": "lc_conv-26_8",
+      "category": 2,
+      "pred": "9 June 2023",
+      "gold": "The week before 9 June 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "june"
+      ],
+      "anchor": "9 june 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261025_100928.json",
+      "question_id": "lc_conv-26_36",
+      "category": 2,
+      "pred": "17 July 2023",
+      "gold": "The weekend before 17 July 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "july"
+      ],
+      "anchor": "17 july 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261025_100928.json",
+      "question_id": "lc_conv-26_45",
+      "category": 2,
+      "pred": "14 August 2023",
+      "gold": "The Friday before 14 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "14 august 2023",
+      "pred_equals_anchor": true
+    },
+    {
+      "run": "locomo_full_20261025_100928.json",
+      "question_id": "lc_conv-41_55",
+      "category": 2,
+      "pred": "9 August 2023",
+      "gold": "The week before 9 August 2023",
+      "old": "correct",
+      "new": "wrong",
+      "guard": "offset_anchor_echo",
+      "content_overlap": [
+        "august"
+      ],
+      "anchor": "9 august 2023",
+      "pred_equals_anchor": true
+    }
+  ]
+}

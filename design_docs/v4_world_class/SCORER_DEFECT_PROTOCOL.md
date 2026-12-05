@@ -144,4 +144,37 @@ Declared before the first confirmatory score.
 
 ## 6. Result
 
-_(filled in after the confirmatory run)_
+**Run:** `scripts/benchmarks/rescore_scorer_defects.py --old-ref 7753162`
+(65 stored runs / 26,010 pairs / 4,854 unique pairs).
+**Artifact:** `benchmark_results/scorer_audit/20261204_scorer_defect_rescore.json`.
+
+| gate | verdict | evidence |
+|---|---|---|
+| **G1** fuzzy | **PASS** | 12 flips, all correct→wrong; all 12 share **zero** content words; 0 wrong→correct |
+| **G2** offset | **PASS** | 39 flips, all correct→wrong; all 39 are `pred == anchor`; 0 wrong→correct |
+| **G3** headline | **PASS** | neither `score_locomo_official.py` nor `locomo_scorer.py` imports `eval_locomo_full`; both read stored answers, so the upstream F1 path cannot move |
+
+- De-duplicated unique pairs: **2,123 correct → 2,072 correct** (51 removed
+  false credits, 0 added).
+- Per-run deltas are in the artifact. The largest are −27, −22, −22 on the three
+  oldest full runs; the smallest are 0.
+- **Newest full run** (`locomo_full_20261023_010055.json`, n=1,986):
+  **967 → 962 binary correct (−5)**, all five clearly wrong answers:
+
+  | question | guard | prediction | gold |
+  |---|---|---|---|
+  | `lc_conv-26_74` | offset | `20 October 2023` | `The weekend before 20 October 2023` |
+  | `lc_conv-44_108` | fuzzy | `They were so confused!` | `They definitely prefer nice, sunny days in the grass.` |
+  | `lc_conv-47_107` | fuzzy | `John wanted something that made a difference.` | `to focus on things that align with his values and passions` |
+  | `lc_conv-49_53` | offset | `11 September, 2023` | `Saturday after 11 September, 2023.` |
+  | `lc_conv-50_9` | offset | `16 May 2023` | `On a week before 16 May, 2023` |
+
+Both fixes pass their gates and are **shipped**. No stored run, stored
+`is_correct` flag, or registry artifact was rewritten: the artifact is the
+re-score. The pinned **54.94% F1 is unchanged** because it is the upstream token
+F1 path, not `score()`; the binary `is_correct` numbers that this matcher
+produces are the ones that move, and they are reported per run above.
+
+The two gate-note pairs that motivated this work are now scored wrong:
+`lc_conv-48_117` (fuzzy stopword) and `lc_conv-26_033` (offset anchor echo).
+

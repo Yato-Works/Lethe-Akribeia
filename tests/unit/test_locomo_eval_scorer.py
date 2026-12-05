@@ -18,7 +18,12 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "benchmarks"))
 
-from eval_locomo_full import _has_content_overlap, _month_contradiction, score
+from eval_locomo_full import (
+    _has_content_overlap,
+    _month_contradiction,
+    _offset_anchor_echo,
+    score,
+)
 
 
 class TestListOrderEquivalence:
@@ -160,3 +165,49 @@ class TestBaselineSanity:
 
     def test_shared_year_prediction_may_be_more_precise(self):
         assert score("22 August, 2023", "August 2023") is True
+
+
+class TestFuzzyStopwordDefect:
+    """The fuzzy rule must not credit a pair on a shared non-content word."""
+
+    def test_shared_stopword_is_not_a_credit(self):
+        # Measured defect: the only shared token is 'with', matched at ratio 1.0.
+        assert score(
+            "the last photo with Karlie",
+            "a yellow coffee cup with a handwritten message",
+        ) is False
+
+    def test_other_stopwords_are_not_credits(self):
+        assert score("They hate it.", "They definitely prefer sunny days.") is False
+        assert score("john wanted something that made a difference",
+                     "to focus on things that align with his values") is False
+
+    def test_spelling_variant_still_credits(self):
+        # The rule's purpose is a proper-noun spelling variant, not a stopword.
+        assert score("Xeonoblade", "Xenoblade") is True
+
+
+class TestOffsetAnchorEcho:
+    """Gold '<relation> <date>' is not answered by repeating '<date>'."""
+
+    def test_anchor_echo_is_rejected(self):
+        # Measured defect: reverse containment, first-number equality and the
+        # 50% rule each credit this pair independently.
+        assert score("3 July 2023", "The week before 3 July 2023") is False
+        assert score("20 May 2023", "The Friday before 20 May 2023") is False
+        assert score("24 August, 2023", "a week before 24 August, 2023") is False
+
+    def test_relation_kept_is_credited(self):
+        assert score("The week before 3 July 2023",
+                     "The week before 3 July 2023") is True
+        assert score("Friday before 20 May 2023",
+                     "The Friday before 20 May 2023") is True
+
+    def test_guard_only_fires_on_the_exact_anchor(self):
+        assert _offset_anchor_echo("3 july 2023", "the week before 3 july 2023") is True
+        # A resolved date is not the anchor; the guard leaves it alone.
+        assert _offset_anchor_echo("26 june 2023", "the week before 3 july 2023") is False
+        # A relation without a date anchor is not this defect.
+        assert _offset_anchor_echo("the meeting", "before the meeting") is False
+        # No relation word: the guard is silent.
+        assert _offset_anchor_echo("3 july 2023", "3 july 2023") is False

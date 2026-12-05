@@ -107,6 +107,20 @@ wins. Artifacts
 `benchmark_results/audit_gate_note/20261202_note_census.json`,
 `20261202_note_ablation_all.json`, `20261202_note_ablation_summary.json`.
 
+**Scorer follow-up (2026-12-04).** The two scorer artefacts named above were
+reproduced and fixed in the binary matcher, with a pre-registered protocol
+(`design_docs/v4_world_class/SCORER_DEFECT_PROTOCOL.md`). The so-called
+"first number" case is not a one-rule bug: `conv-26-qa-033` is credited by
+reverse containment, first-number equality and the 50% shorter-side rule
+independently, so the fix is an **offset-anchor-echo guard** placed before all
+credit rules. The "shared stopword" case is the fuzzy rule matching a stopword at
+ratio 1.0, so the fuzzy rule now excludes `_NON_CONTENT`. The confirmatory
+re-score (65 runs / 4,854 unique pairs) removed **51 false credits, all
+correct→wrong, 0 wrong→correct** (12 fuzzy, 39 offset); the newest full run moves
+**967 → 962** binary correct (−5), and every flip is a clearly wrong answer. The
+pinned **54.94% F1 is unchanged** (upstream token-F1 path, no `score()` import).
+Artifact `benchmark_results/scorer_audit/20261204_scorer_defect_rescore.json`.
+
 **Resolved 2026-12-03.** The pre-registered 3-arm follow-up (A current note,
 B no note, C neutral + subject-gated) scored **A 40 / B 44 / C 44**
 majority-correct. C beat A (15 vs 4 discordant repeats, p=0.019) but not B

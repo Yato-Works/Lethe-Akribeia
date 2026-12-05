@@ -41,6 +41,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `benchmark_results/load_test/20261204_133137_api_load_v2.json` (v2). Unit
   **1421**, full **1834**.
 
+### Fixed
+- **Binary scorer — two false-credit channels removed.** A pre-registered
+  protocol (`design_docs/v4_world_class/SCORER_DEFECT_PROTOCOL.md`) fixed the two
+  gate-note scorer artefacts. (1) The fuzzy token rule matched non-content words
+  (`with`, `that`, `from`, …) at ratio 1.0; both sides now exclude
+  `_NON_CONTENT`. (2) A gold of the form "the week before <date>" was credited by
+  repeating `<date>`; an **offset-anchor-echo guard** now runs before all credit
+  rules, because reverse containment, first-number equality and the 50%
+  shorter-side rule each accepted it independently. Confirmatory re-score over
+  65 stored runs / 4,854 unique pairs: **51 false credits removed, all
+  correct→wrong, 0 wrong→correct** (12 fuzzy, 39 offset); the newest full run
+  moves **967 → 962** binary correct (−5), and all five flips are clearly wrong
+  answers. The pinned **54.94% F1 is unchanged** (upstream token-F1 path, no
+  `score()` import); no stored run or registry artifact was rewritten. Harness
+  `scripts/benchmarks/rescore_scorer_defects.py`; artifact
+  `benchmark_results/scorer_audit/20261204_scorer_defect_rescore.json`; tests
+  `tests/unit/test_locomo_eval_scorer.py` (6 new).
+
 ### Removed
 - **Release blocker #5 — byte-identical duplicate artifacts removed.** Eleven
   tracked files (1.21 MiB) had a SHA-256-identical twin that stays tracked; none

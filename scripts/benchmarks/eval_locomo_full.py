@@ -350,6 +350,38 @@ def _has_content_overlap(p: str, g: str) -> bool:
     return bool(pc & gc)
 
 
+#: Relation words that can turn a date into an offset ("the week *before* 3 July
+#: 2023").  Deliberately general English, not benchmark vocabulary: the guard
+#: only needs to find where the offset clause ends and the anchor date begins.
+_OFFSET_SPLIT = re.compile(
+    r"\b(?:before|after|prior\s+to|following|earlier\s+than|later\s+than|preceding)\b"
+)
+
+
+def _offset_anchor_echo(p: str, g: str) -> bool:
+    """True when gold is '<relation> <date>' and pred is exactly '<date>'.
+
+    FIFTH defect of the guard family, and the only one that is not a value
+    disagreement.  Gold 'The week before 3 July 2023' states that the answer is
+    the week BEFORE the anchor; a prediction of '3 July 2023' repeats the anchor
+    and drops the relation.  Three independent credit rules accept it (reverse
+    containment, first-number equality, and the either-direction 50% rule), so
+    disabling any one is not enough -- the guard must run before all of them.
+
+    Narrow by construction: it fires only when the text after the relation word
+    contains a digit AND the prediction is exactly that anchor.  A prediction
+    that keeps the relation ('The week before 3 July 2023') or resolves it to a
+    different date is left to the ordinary rules.
+    """
+    m = _OFFSET_SPLIT.search(g)
+    if not m:
+        return False
+    anchor = g[m.end():].strip(" .,;:!?")
+    if not re.search(r"\d", anchor):
+        return False
+    return p.strip(" .,;:!?") == anchor
+
+
 def score(pred: str, gold: str) -> bool:
     """Deterministic containment scorer.
 
@@ -365,6 +397,17 @@ def score(pred: str, gold: str) -> bool:
 
     p, g = norm(pred), norm(gold)
     if not g:
+        return False
+
+    # OFFSET-ANCHOR-ECHO GUARD -- first, because three later credit rules each
+    # accept the same wrong answer on their own.
+    #
+    # Gold 'The week before 3 July 2023' says the answer is the week BEFORE the
+    # anchor.  A prediction of exactly '3 July 2023' repeats the anchor and drops
+    # the relation; reverse containment, first-number equality and the 50%
+    # shorter-side rule all credit it independently.  Measured on all stored runs:
+    # the guard removes only anchor echoes (see SCORER_DEFECT_PROTOCOL.md).
+    if _offset_anchor_echo(p, g):
         return False
 
     # DATE CONTRADICTION GUARD -- placed FIRST, before every credit rule.
@@ -526,11 +569,18 @@ def score(pred: str, gold: str) -> bool:
     # FUZZY TOKEN MATCH: tolerate the model's spelling of a proper noun
     # ('Xeonoblade' vs 'Xenoblade').  Also excluded for list golds for the same
     # reason as above.
+    #
+    # Both sides exclude _NON_CONTENT.  A fuzzy rule that keeps stopwords matches
+    # a shared 'with' / 'that' / 'from' at ratio 1.0 and credits the pair with no
+    # content overlap at all -- measured as the stopword artefact on
+    # lc_conv-48_117 and 11 other stored pairs (SCORER_DEFECT_PROTOCOL.md §1.1).
+    # Proper-noun spelling variants are content words, so the exclusion is
+    # lossless for the rule's purpose.
     if gt and not _is_list:
         import difflib
-        pt = set(w for w in p.split() if len(w) > 3)
+        pt = set(w for w in p.split() if len(w) > 3 and w not in _NON_CONTENT)
         for gw in gt:
-            if len(gw) < 4:
+            if len(gw) < 4 or gw in _NON_CONTENT:
                 continue
             for pw in pt:
                 if difflib.SequenceMatcher(None, gw, pw).ratio() >= 0.85:
