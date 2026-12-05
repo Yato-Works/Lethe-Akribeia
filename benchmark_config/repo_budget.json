@@ -14,7 +14,7 @@
         "files": 1
       },
       "CHANGELOG.md": {
-        "bytes": 144734,
+        "bytes": 144919,
         "files": 1
       },
       "CODE_OF_CONDUCT.md": {
@@ -66,8 +66,8 @@
         "files": 13
       },
       "benchmark_results": {
-        "bytes": 69485795,
-        "files": 767
+        "bytes": 69487931,
+        "files": 768
       },
       "competitors": {
         "bytes": 35064,
@@ -86,7 +86,7 @@
         "files": 1
       },
       "design_docs": {
-        "bytes": 610389,
+        "bytes": 614427,
         "files": 36
       },
       "docker-compose.kind.yml": {
@@ -98,7 +98,7 @@
         "files": 1
       },
       "docs": {
-        "bytes": 1040905,
+        "bytes": 1042675,
         "files": 13
       },
       "k8s": {
@@ -122,15 +122,15 @@
         "files": 7
       },
       "scripts": {
-        "bytes": 3549549,
-        "files": 434
+        "bytes": 3554340,
+        "files": 435
       },
       "src": {
-        "bytes": 3252808,
+        "bytes": 3258888,
         "files": 292
       },
       "tests": {
-        "bytes": 1213388,
+        "bytes": 1216927,
         "files": 172
       },
       "tools": {
@@ -146,9 +146,9 @@
       "bytes": 2805274,
       "path": "datasets/external/locomo10.json"
     },
-    "measured_utc": "2026-12-05T12:54:49Z",
-    "tracked_bytes": 83774355,
-    "tracked_files": 1805
+    "measured_utc": "2026-12-05T13:18:53Z",
+    "tracked_bytes": 83796894,
+    "tracked_files": 1807
   },
   "limits": {
     "max_file_bytes": 3145728,

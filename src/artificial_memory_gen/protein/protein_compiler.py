@@ -74,8 +74,9 @@ class ProteinContextCompiler(MinimumSufficientContextCompiler):
         enable_state_synthesis: bool = False,
     ) -> None:
         super().__init__()
-        # The base MSC compiler no longer calls the gate (measured harmful on
-        # the LoCoMo path); this subclass still owns and uses it.
+        # The base MSC compiler uses the neutral, subject-gated note.  This
+        # subclass keeps the historical refusal-style gate; it is not on the
+        # measured LoCoMo path and remains unmeasured debt.
         self.integrity_gate = PropositionIntegrityGate()
         # Steroid Layer
         self.wide_slicer = WideSlicer(per_channel_budget=per_channel_budget)

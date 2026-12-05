@@ -1,9 +1,10 @@
 """Does the integrity gate flag adversarial (no-answer) questions? Probe only.
 
-Historical note: the gate was removed from the MSC compiler on 2026-12-03 after
-the full-census A/B/C measurement (see
-``design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md``), so this probe now
-reports a zero flag rate.  The safe getattr keeps it runnable.
+The gate is back in the MSC compiler as a neutral, subject-gated note
+(2026-12-05, arm C after the binary-scorer fix; see
+``design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md``).  It never emits the
+refusal string, so ``flagged`` below means a neutral warning, not an injected
+answer.
 """
 import sys
 from collections import Counter

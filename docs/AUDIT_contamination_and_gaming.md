@@ -113,23 +113,32 @@ reproduced and fixed in the binary matcher, with a pre-registered protocol
 "first number" case is not a one-rule bug: `conv-26-qa-033` is credited by
 reverse containment, first-number equality and the 50% shorter-side rule
 independently, so the fix is an **offset-anchor-echo guard** placed before all
-credit rules. The "shared stopword" case is the fuzzy rule matching a stopword at
-ratio 1.0, so the fuzzy rule now excludes `_NON_CONTENT`. The confirmatory
+credit rules. The guard is narrow by construction: it fires only when the
+prediction is *exactly* the anchor, so `conv-26-qa-033` itself does **not** flip
+(its stored answer is `3 July 2023, 14 August 2023`, the anchor plus other
+dates); that remains a known limitation, not a new regression. The "shared
+stopword" case is the fuzzy rule matching a stopword at ratio 1.0, so the fuzzy
+rule now excludes `_NON_CONTENT`. The confirmatory
 re-score (65 runs / 4,854 unique pairs) removed **51 false credits, all
 correct→wrong, 0 wrong→correct** (12 fuzzy, 39 offset); the newest full run moves
 **967 → 962** binary correct (−5), and every flip is a clearly wrong answer. The
 pinned **54.94% F1 is unchanged** (upstream token-F1 path, no `score()` import).
 Artifact `benchmark_results/scorer_audit/20261204_scorer_defect_rescore.json`.
 
-**Resolved 2026-12-03.** The pre-registered 3-arm follow-up (A current note,
-B no note, C neutral + subject-gated) scored **A 40 / B 44 / C 44**
-majority-correct. C beat A (15 vs 4 discordant repeats, p=0.019) but not B
-(5 vs 7, p=0.774); the declared tie-break selected **B**. The MSC compiler no
-longer calls the gate or injects a note, and recompiling all 111 former firings
-yields **0 warnings**. The gate class remains for the protein/steroid
-subclasses, which are not on the LoCoMo path and are recorded as unmeasured
-debt. Artifacts `20261203_gate_note_fix_ab.json`,
-`20261203_gate_note_fix_summary.json`; protocol
+**Re-scored 2026-12-05.** The pre-registered 3-arm follow-up (A current note,
+B no note, C neutral + subject-gated) originally scored **A 40 / B 44 / C 44**
+majority-correct; C beat A (15 vs 4 discordant repeats, p=0.019) but not B
+(5 vs 7, p=0.774), and the declared tie-break selected **B**. After the
+binary-scorer fix the same stored answers re-score **A 40 / B 41 / C 42**: the
+B/C tie was the `conv-48-qa-117` stopword credit, so the pre-registered rule now
+selects **C**. The margin is one question (paired 1 vs 2, p=1.0): a
+rule-following selection, not a superiority claim.
+`MinimumSufficientContextCompiler` calls the gate with `note_style="neutral"`;
+the protein/steroid subclasses keep the refusal style and are recorded as
+unmeasured debt. A recompile of all 111 questions reproduces the measured C note
+on **80 firings, 0 mismatches**. Artifacts `20261203_gate_note_fix_ab.json`,
+`20261203_gate_note_fix_summary.json`,
+`20261205_gate_note_rescore_fixed_scorer.json`; protocol
 `design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md`.
 
 ### A_canned_answer — keyword to canned answer string

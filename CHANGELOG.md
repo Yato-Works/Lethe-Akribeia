@@ -136,27 +136,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   No behaviour changed in this entry; a fix needs its own pre-registered A/B.
   Artifacts `benchmark_results/audit_gate_note/20261202_note_census.json`,
   `20261202_note_ablation_all.json`, `20261202_note_ablation_summary.json`.
-- **The remaining integrity-gate note is removed from the MSC compiler
-  (pre-registered 3-arm A/B).** The full-census follow-up left the fix open. A
-  protocol was committed before the run
+- **The remaining integrity-gate note is replaced by a neutral, subject-gated
+  note in the MSC compiler (pre-registered 3-arm A/B/C, re-scored after the
+  binary-scorer fix).** The full-census follow-up left the fix open. A protocol
+  was committed before the run
   (`design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md`) with three arms on
   the same 111 firing questions: **A** the current note, **B** the same context
   with only the warning line removed, **C** a neutral note that fires only when
   the query subject is an exact evidence subject and lists only the subjects
   that bind the queried object. The reader was the frozen
   `qwen2.5:7b-instruct` (temp 0, seed 42, `num_ctx` 8192, 3 repeats/arm; 999
-  calls, 1,336.5 s). Majority-correct: **A 40 / B 44 / C 44**. C beats A
-  (15 vs 4 discordant repeats, exact McNemar p=0.0192) but not B (5 vs 7,
-  p=0.7744). The pre-registered rule picks the highest count and breaks ties
-  toward the simpler surface, so **B wins**; the A-vs-B counts reproduce the
-  earlier ablation exactly (8 vs 21, p=0.02412). `MinimumSufficientContextCompiler`
-  no longer calls the gate or injects a note, and recompiling all 111 former
-  firings yields **0 warnings**. The gate class remains for the
-  protein/steroid subclasses, which are not on the LoCoMo path and are recorded
-  as unmeasured debt. **54.94% is unaffected** (`BudgetedCognitiveCompiler`
-  never called the gate). Artifacts
-  `benchmark_results/audit_gate_note/20261203_gate_note_fix_ab.json`,
-  `20261203_gate_note_fix_summary.json`. Unit **1410**, full **1823**.
+  calls, 1,336.5 s). The original scoring gave **A 40 / B 44 / C 44** and
+  selected B on the pre-registered tie-break. After the binary-scorer fix the
+  same stored answers re-score **A 40 / B 41 / C 42**: the B/C tie was the
+  `conv-48-qa-117` stopword credit, so the pre-registered rule selects **C**.
+  The margin is one question (paired 1 vs 2, p=1.0): a rule-following
+  selection, not a superiority claim. `MinimumSufficientContextCompiler` calls
+  the gate with `note_style="neutral"`; the protein/steroid subclasses keep the
+  refusal style and are recorded as unmeasured debt. A recompile of all 111
+  questions reproduces the measured C note on **80 firings, 0 mismatches**.
+  **54.94% is unaffected** (`BudgetedCognitiveCompiler` never called the gate).
+  Artifacts `benchmark_results/audit_gate_note/20261203_gate_note_fix_ab.json`,
+  `20261203_gate_note_fix_summary.json`,
+  `20261205_gate_note_rescore_fixed_scorer.json`. Unit **1438**, full **1851**.
 - **Release blocker #3 — Docker now publishes the API on host loopback.** The
   image keeps `--host 0.0.0.0` because a published port requires it, but
   `docker-compose.yml` and `docker-compose.kind.yml` now map

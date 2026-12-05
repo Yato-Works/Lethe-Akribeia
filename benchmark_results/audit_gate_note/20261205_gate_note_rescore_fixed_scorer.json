@@ -1,0 +1,104 @@
+{
+  "label": "gate-note A/B/C re-scored with the fixed binary scorer",
+  "source_artifact": "benchmark_results\\audit_gate_note\\20261203_000817_gate_note_fix_ab.json",
+  "protocol": "design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md",
+  "scorer_fix_protocol": "design_docs/v4_world_class/SCORER_DEFECT_PROTOCOL.md",
+  "population": 111,
+  "per_repeat_verdict_changes": 15,
+  "stored_majority_correct": {
+    "A": 40,
+    "B": 44,
+    "C": 44
+  },
+  "old_majority_correct": {
+    "A": 40,
+    "B": 44,
+    "C": 44
+  },
+  "new_majority_correct": {
+    "A": 40,
+    "B": 41,
+    "C": 42
+  },
+  "changed_questions": [
+    {
+      "question_id": "conv-41-qa-013",
+      "category": 2,
+      "old": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "new": {
+        "A": true,
+        "B": false,
+        "C": false
+      },
+      "gold": "The week before 6 March 2023"
+    },
+    {
+      "question_id": "conv-48-qa-060",
+      "category": 2,
+      "old": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "new": {
+        "A": true,
+        "B": false,
+        "C": false
+      },
+      "gold": "a week before 24 August,2023"
+    },
+    {
+      "question_id": "conv-48-qa-117",
+      "category": 4,
+      "old": {
+        "A": false,
+        "B": true,
+        "C": false
+      },
+      "new": {
+        "A": false,
+        "B": false,
+        "C": false
+      },
+      "gold": "a yellow coffee cup with a handwritten message"
+    }
+  ],
+  "paired_old": {
+    "A_vs_B": {
+      "a_only": 3,
+      "b_only": 7,
+      "p_exact": 0.34375
+    },
+    "A_vs_C": {
+      "a_only": 1,
+      "b_only": 5,
+      "p_exact": 0.21875
+    },
+    "B_vs_C": {
+      "a_only": 2,
+      "b_only": 2,
+      "p_exact": 1.0
+    }
+  },
+  "paired_new": {
+    "A_vs_B": {
+      "a_only": 5,
+      "b_only": 6,
+      "p_exact": 1.0
+    },
+    "A_vs_C": {
+      "a_only": 3,
+      "b_only": 5,
+      "p_exact": 0.72656
+    },
+    "B_vs_C": {
+      "a_only": 1,
+      "b_only": 2,
+      "p_exact": 1.0
+    }
+  }
+}

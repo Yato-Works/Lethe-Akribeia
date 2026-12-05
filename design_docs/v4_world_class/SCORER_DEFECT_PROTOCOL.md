@@ -175,6 +175,24 @@ re-score. The pinned **54.94% F1 is unchanged** because it is the upstream token
 F1 path, not `score()`; the binary `is_correct` numbers that this matcher
 produces are the ones that move, and they are reported per run above.
 
-The two gate-note pairs that motivated this work are now scored wrong:
-`lc_conv-48_117` (fuzzy stopword) and `lc_conv-26_033` (offset anchor echo).
+The two gate-note pairs that motivated this work do **not** both flip.
+`lc_conv-48_117` (the stopword credit) is now scored wrong. The
+"first-number" case does **not** flip: its stored answers include the anchor date
+plus other dates (`3 July 2023, 14 August 2023`), so the prediction is not
+*exactly* the anchor and the narrow guard leaves it to the ordinary
+first-number rule. That is a known limitation of the pre-registered guard
+(exact-anchor echoes only), not a new regression; broadening it would need a new
+pre-registration and re-score, and is not done here. The gate-note re-score is
+the one that moves: `conv-41-qa-013`, `conv-48-qa-060` and `conv-48-qa-117`.
+
+**Gate-note consequence.** Re-scoring the stored A/B/C answers with the fixed
+scorer changes the 3-repeat majorities from **A 40 / B 44 / C 44** to
+**A 40 / B 41 / C 42**. Under the decision rule pre-registered in
+`GATE_NOTE_FIX_PROTOCOL.md`, there is no longer a tie, so **C (neutral,
+subject-gated) is selected over B**; the B/C tie that shipped B was produced by
+the `conv-48-qa-117` stopword credit. The B-vs-C difference is genuine (C wins
+`conv-26-qa-033` and `conv-41-qa-093`, loses `conv-44-qa-107`), but the margin
+is one question (paired 1 vs 2, p=1.0) and is reported as a rule-following
+selection, not a superiority claim. Artifact:
+`benchmark_results/audit_gate_note/20261205_gate_note_rescore_fixed_scorer.json`.
 

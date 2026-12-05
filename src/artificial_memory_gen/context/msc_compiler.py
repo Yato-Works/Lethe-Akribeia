@@ -36,6 +36,7 @@ from artificial_memory_gen.recall.adaptive_search import AdaptiveEvidenceSearche
 from artificial_memory_gen.recall.answer_verifier import AnswerVerifier
 from artificial_memory_gen.recall.ppr_graph import PPREvidenceGraph
 from artificial_memory_gen.recall.proposition_graph import UnifiedPropositionGraph
+from artificial_memory_gen.recall.proposition_integrity_gate import PropositionIntegrityGate
 from artificial_memory_gen.recall.query_planner import QueryPlanner
 from artificial_memory_gen.recall.state_reconstructor import StateReconstructor
 from artificial_memory_gen.recall.state_supersession_engine import StateSupersessionEngine
@@ -186,6 +187,9 @@ class MinimumSufficientContextCompiler:
         self.persona_store = PersonaStore()
         self.planner = QueryPlanner()
         self.adaptive_searcher = AdaptiveEvidenceSearcher()
+        # Neutral, subject-gated integrity warning (arm C of the pre-registered
+        # A/B/C measurement).  The historical refusal-style note is not used here.
+        self.integrity_gate = PropositionIntegrityGate(note_style="neutral")
         self.state_engine = StateSupersessionEngine()
         self.state_timeline_engine = StateTimelineEngine()
         self.answer_verifier = AnswerVerifier()
@@ -434,6 +438,9 @@ class MinimumSufficientContextCompiler:
 
         # Overdrive Core: Adaptive Bounded Evidence Search (Potion 1)
         search_res = self.adaptive_searcher.search(plan, graph, candidate_units)
+
+        # Overdrive Core: Proposition Integrity Gate (Potion 4), neutral style.
+        integrity = self.integrity_gate.check(plan, search_res.selected_propositions)
 
         if not candidate_units and not temporal_grounding and not persona_grounding and not state_resolution:
             cert = CoverageCertificate(is_sufficient=False)
@@ -708,6 +715,8 @@ class MinimumSufficientContextCompiler:
 
         # 4. Format Context with Clean Provenance & Overdrive Grounding
         lines: list[str] = []
+        if integrity.recommended_abstention and integrity.grounding_note:
+            lines.append(integrity.grounding_note)
         if temporal_grounding:
             lines.append(temporal_grounding.grounding_text)
         if persona_grounding:

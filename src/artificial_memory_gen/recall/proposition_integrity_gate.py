@@ -40,6 +40,33 @@ class PropositionIntegrityGate:
         "september", "october", "november", "december", "christmas",
     })
 
+    #: Kinship pairs where mentioning the second but not the first is a
+    #: mismatch.  Shared by both note styles.
+    _KINSHIP_PAIRS = (
+        ("grandpa", "grandma"),
+        ("brother", "sister"),
+        ("father", "mother"),
+        ("husband", "wife"),
+    )
+
+    def __init__(self, *, note_style: str = "refusal") -> None:
+        """Create a gate.
+
+        ``note_style="refusal"`` is the historical behaviour (the note ends with
+        the scorer's refusal string); it is kept for the protein/steroid
+        subclasses, which are not on the measured path.
+
+        ``note_style="neutral"`` is the subject-gated warning selected by the
+        pre-registered A/B/C measurement (see
+        ``design_docs/v4_world_class/GATE_NOTE_FIX_PROTOCOL.md``): it fires only
+        when the queried subject is literally an evidence subject, names only the
+        subjects that bind the queried object, and never hands over a refusal
+        string.
+        """
+        if note_style not in {"refusal", "neutral"}:
+            raise ValueError(f"unknown note_style: {note_style!r}")
+        self.note_style = note_style
+
     def _named_people(self, text: str) -> set[str]:
         """Extract capitalised tokens that plausibly name a person.
 
@@ -65,6 +92,16 @@ class PropositionIntegrityGate:
         propositions: Sequence[UnifiedProposition],
     ) -> IntegrityDecision:
         """Evaluate proposition integrity against query plan."""
+        if self.note_style == "neutral":
+            return self._check_neutral(plan, propositions)
+        return self._check_refusal(plan, propositions)
+
+    def _check_refusal(
+        self,
+        plan: QueryPlan,
+        propositions: Sequence[UnifiedProposition],
+    ) -> IntegrityDecision:
+        """Historical note: names all evidence subjects and appends a refusal."""
         q_lower = plan.raw_query.lower()
 
         # If no target entities were identified, default to valid
@@ -85,8 +122,7 @@ class PropositionIntegrityGate:
             subject_matched = query_subject in evidence_text
 
         # 1. Kinship mismatch check (e.g. grandpa in query, but grandma in evidence)
-        kinship_pairs = [("grandpa", "grandma"), ("brother", "sister"), ("father", "mother"), ("husband", "wife")]
-        for k1, k2 in kinship_pairs:
+        for k1, k2 in self._KINSHIP_PAIRS:
             if k1 in q_lower and k2 in evidence_text and k1 not in evidence_text:
                 note = (
                     f"[Proposition Integrity Warning: The conversation mentions {k2}, but does NOT mention {k1}. "
@@ -145,5 +181,97 @@ class PropositionIntegrityGate:
         return IntegrityDecision(
             is_valid=True,
             subject_matched=subject_matched,
+            predicate_matched=True,
+        )
+
+    def _check_neutral(
+        self,
+        plan: QueryPlan,
+        propositions: Sequence[UnifiedProposition],
+    ) -> IntegrityDecision:
+        """Subject-gated note (arm C of the pre-registered measurement).
+
+        Fires only when the queried subject is literally one of the evidence
+        subjects; names only the subjects that bind the queried object, never
+        the query subject; and never appends a refusal string.
+        """
+        q_lower = plan.raw_query.lower()
+
+        # If no target entities were identified, default to valid.
+        if not plan.target_entities:
+            return IntegrityDecision(
+                is_valid=True,
+                subject_matched=True,
+                predicate_matched=True,
+            )
+
+        query_subject = plan.target_entities[0]
+        evidence_text = " ".join(p.raw_text for p in propositions).lower()
+
+        # 1. Kinship mismatch, neutralised (no refusal string).
+        for k1, k2 in self._KINSHIP_PAIRS:
+            if k1 in q_lower and k2 in evidence_text and k1 not in evidence_text:
+                note = (
+                    f"[Proposition Integrity Warning: The conversation mentions {k2}, "
+                    f"but does NOT mention {k1}.]"
+                )
+                return IntegrityDecision(
+                    is_valid=False,
+                    subject_matched=False,
+                    predicate_matched=False,
+                    grounding_note=note,
+                    recommended_abstention=True,
+                )
+
+        # 2. Cross-subject attribution, subject-gated.
+        if query_subject and propositions:
+            subject_is_evidence_subject = any(
+                query_subject.strip().lower() == p.subject.strip().lower()
+                for p in propositions
+                if p.subject.strip()
+            )
+            if subject_is_evidence_subject:
+                q_words = set(re.findall(r"[a-z]{4,}", q_lower))
+                obj_terms = {
+                    w
+                    for p in propositions
+                    for w in re.findall(r"[a-z]{4,}", str(p.object).lower())
+                    if w in q_words
+                }
+                if obj_terms:
+                    binders = [
+                        p
+                        for p in propositions
+                        if any(w in str(p.object).lower() for w in obj_terms)
+                    ]
+                    affirms_subject = any(
+                        query_subject in p.subject.lower() for p in binders
+                    )
+                    if not affirms_subject:
+                        others = sorted(
+                            {
+                                p.subject.strip()
+                                for p in binders
+                                if p.subject.strip()
+                                and query_subject not in p.subject.lower()
+                            }
+                        )
+                        if others:
+                            note = (
+                                "[Proposition Integrity Warning: The evidence attributes "
+                                f"this to {', '.join(others[:2])}, but the query asks about "
+                                f"{query_subject}.]"
+                            )
+                            return IntegrityDecision(
+                                is_valid=False,
+                                subject_matched=False,
+                                predicate_matched=False,
+                                grounding_note=note,
+                                recommended_abstention=True,
+                            )
+
+        return IntegrityDecision(
+            is_valid=True,
+            subject_matched=True,
             predicate_matched=True,
         )

@@ -1,6 +1,7 @@
 # Proposition-integrity note fix — protocol
 
-**Status:** complete — **B selected; the note is removed from the MSC compiler.**
+**Status:** complete — **C selected** after the binary-scorer fix (§7.1); the
+neutral, subject-gated note ships in the MSC compiler.
 **Owner:** release-blocker #7 follow-up (adapter/MSC path only).
 **Harness:** `scripts/benchmarks/gate_note_fix_ab.py`.
 **Motivating measurement:**
@@ -145,11 +146,11 @@ Per-repeat paired exact McNemar:
 | A vs C | 4 (A) | 15 (C) | **0.01921** |
 | B vs C | 7 (B) | 5 (C) | 0.77441 |
 
-**Decision: B.** The pre-registered rule selects the highest majority count and
-breaks ties toward the simpler surface. B and C tie at 44, so the note is
-removed from the MSC compiler. C is not worse than B (5 vs 7 per repeat,
-p=0.774) but does not beat it; a warning that does not measurably help is not
-kept.
+**Original decision (pre-fix scoring): B.** The pre-registered rule selects the
+highest majority count and breaks ties toward the simpler surface. B and C tied
+at 44 under the then-shipped scorer, so the note was removed from the MSC
+compiler. That tie was produced by one false credit (`conv-48-qa-117`); §7.1
+re-derives the same rule after the scorer fix.
 
 The A-vs-B counts reproduce the earlier 111-question ablation **exactly**
 (8 / 21 / 112 / 192, p=0.02412) in a separate process, even though the compiler
@@ -161,11 +162,67 @@ flips, two are genuine C wins (`conv-26-qa-033`, `conv-41-qa-093`), one is a
 genuine B win (`conv-44-qa-107`), and one is the known stopword scorer artefact
 (`conv-48-qa-117`). Of the six A-vs-C flips, five favour C (four genuine, one
 debatable quantity match) and one favours A (`conv-48-qa-230`, the cat-5 refusal
-contract). The note is not inert, but its net effect is not positive.
+contract). The note is not inert, but its net effect was not positive under the
+pre-fix scorer.
 
-**Scope.** The gate class remains for `protein_compiler` and
+## 7.1 Correction after the binary-scorer fix
+
+**Why this section exists.** The scorer used for §7 credited two provably false
+answer overlaps. They were removed under a separate pre-registered protocol
+(`design_docs/v4_world_class/SCORER_DEFECT_PROTOCOL.md`), and the stored A/B/C
+answers were re-scored with the corrected `score_question`. No reader call was
+made; no stored answer was changed.
+
+**Run:** `scripts/benchmarks/rescore_gate_note_fixed_scorer.py`.
+**Artifact:** `benchmark_results/audit_gate_note/20261205_gate_note_rescore_fixed_scorer.json`.
+
+| arm | 3-repeat majority correct /111 (corrected) |
+|---|---:|
+| A (current note) | **40** |
+| B (no note) | **41** |
+| C (neutral, subject-gated) | **42** |
+
+Per-repeat verdict changes: **15**, all correct→wrong. Three questions move:
+
+| question | change | cause |
+|---|---|---|
+| `conv-41-qa-013` | B, C correct → wrong | offset-anchor echo |
+| `conv-48-qa-060` | B, C correct → wrong | offset-anchor echo |
+| `conv-48-qa-117` | B correct → wrong | stopword fuzzy credit |
+
+Per-question paired exact McNemar under the corrected scorer:
+
+| pair | first only | second only | p (two-sided) |
+|---|---:|---:|---:|
+| A vs B | 5 (A) | 6 (B) | 1.0 |
+| A vs C | 3 (A) | 5 (C) | 0.72656 |
+| B vs C | 1 (B) | 2 (C) | 1.0 |
+
+**Decision: C.** The pre-registered rule is mechanical: ship the arm with the
+highest majority count, and break ties toward the simpler surface. There is no
+tie now, so **C (42) beats B (41) and A (40)** and the neutral, subject-gated
+note ships. The B/C tie that selected B in §7 was an artefact of the
+`conv-48-qa-117` false credit; with it removed, C is ahead.
+
+The B-vs-C differences are genuine, not new artefacts: C wins
+`conv-26-qa-033` (its hedged answer contains the gold "the week before 3 July
+2023") and `conv-41-qa-093` (2/3 repeats contain "more energy, strength gains,
+and endurance"), and loses `conv-44-qa-107` (B "They were confused." vs C "They
+hate it."). That is C +1 on the genuine pairs, exactly as the descriptive detail
+in §7 reported before the artefact was removed.
+
+**Caveat, stated so it is not over-read.** The margin is **one question**, and
+the paired B-vs-C test is 1 vs 2 (p=1.0). C is selected by the declared rule,
+not by demonstrated superiority; this is a development measurement on the same
+111 firing questions that generated the hypothesis, not a confirmatory or
+benchmark result. The rule is followed rather than re-negotiated after seeing
+the data.
+
+**Scope.** `MinimumSufficientContextCompiler` now calls the gate with
+`note_style="neutral"` and injects the neutral note when it fires. The gate's
+default `note_style="refusal"` is retained for `protein_compiler` and
 `steroid_compiler`, which are not on the LoCoMo path and whose M25–M31
-artifacts depend on the current contexts. The measured change removes the gate
-call and note injection from `MinimumSufficientContextCompiler` only; the other
-paths are recorded as unmeasured debt.
+artifacts depend on the current contexts; those paths are recorded as unmeasured
+debt. The official LoCoMo **54.94%** is unaffected: `eval_locomo_full.py` uses
+`BudgetedCognitiveCompiler`, which does not call this gate.
 
