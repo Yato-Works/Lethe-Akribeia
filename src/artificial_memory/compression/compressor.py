@@ -3,8 +3,7 @@ from __future__ import annotations
 import re
 import time
 from dataclasses import dataclass
-
-import tiktoken
+from typing import Any
 
 from artificial_memory.compression.markers import (
     has_decision,
@@ -33,7 +32,8 @@ class RuleBasedCompressor:
     """Rule-based compressor for MVP - no LLM calls."""
 
     def __init__(self, encoding_name: str = "cl100k_base"):
-        self.encoding = tiktoken.get_encoding(encoding_name)
+        self.encoding_name = encoding_name
+        self._encoding: Any = None
 
         # Patterns for filler words and redundancy
         self.filler_patterns = [
@@ -56,6 +56,15 @@ class RuleBasedCompressor:
             r'(比較|検討|比較検討|トレードオフ)',
             r'(アーキテクチャ|設計|設計方針|方針)',
         ]
+
+    @property
+    def encoding(self) -> Any:
+        """The tiktoken encoding, created on first explicit access."""
+        if self._encoding is None:
+            from artificial_memory.core.tokens import get_encoding
+
+            self._encoding = get_encoding(self.encoding_name)
+        return self._encoding
 
     def count_tokens(self, text: str) -> int:
         # Token counts are canonical (core.tokens: bpe_tokens).

@@ -38,8 +38,24 @@ src/artificial_memory/
 ├── mcp/           # MCP interface (priority: MCP -> SDK -> REST)
 ├── ontology/      # Versioned YAML knowledge tables (runtime data)
 └── ...
-src/artificial_memory_gen/   # Research compiler, not merged with the product package
+src/artificial_memory_gen/   # Frozen research compiler (see Package Boundary)
 ```
+
+## Package Boundary
+
+`artificial_memory` is the product package; `artificial_memory_gen` is a
+**frozen research compiler** kept so the published measurements stay
+reproducible. The dependency is one-way and enforced by
+`tests/unit/hygiene/test_package_boundary.py`:
+
+- **The product runtime must not import `artificial_memory_gen`.** Only
+  `artificial_memory/research/**` and `artificial_memory/compiler/eval/**`
+  may, because they are benchmark/evaluation code.
+- **`artificial_memory_gen` may import only the product kernel**:
+  `core.ir`, `core.tokens`, `ontology`, `recall.temporal_resolver`,
+  `recall.hierarchical_evidence_index`, and `temporal.temporal_compiler`.
+- **New product capabilities belong in `artificial_memory/compiler/stages`**,
+  not in the research package. Do not add a new product dependency on gen.
 
 ## Ground Rules
 

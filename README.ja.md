@@ -11,8 +11,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#ステータスとロードマップ)
-[![Unit tests: 1421 passing](https://img.shields.io/badge/unit%20tests-1421%20passing-brightgreen.svg)](#再現手順)
-[![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#再現手順)
+[![Unit tests: 1502 passing](https://img.shields.io/badge/unit%20tests-1502%20passing-brightgreen.svg)](#再現手順)
+[![Coverage: 57%](https://img.shields.io/badge/coverage-57%25-yellow.svg)](#再現手順)
 
 > *“忘却とは削除ではない。解像度の低下である。”*
 
@@ -27,6 +27,202 @@
 <br />
 
 </div>
+
+---
+
+## 現在できること
+
+エージェントの背後に置ける、ローカルで監査可能なメモリ層です:
+
+- **出所付きで記憶する。** 対話ターンと事実を保存し、元の会話・メッセージと一緒に想起します。
+- **削除ではなく解像度で忘れる。** 逐語の `RAW` から `DEEP_LONG_TERM` までの6段階。必要になったときだけ詳細へ展開します。
+- **LLM なしで取り込む。** 書き込み経路の LLM 呼び出しは0回。正規表現、構文解析、トークン転置索引で処理します。
+- **モデルの回答を検査する。** `lethe ask --audit` が、引用箇所がモデルに渡したコンテキストへ遡れるかを確認します。
+- **どこにでも組み込める。** CLI、MCP サーバー、FastAPI サービスが同じコアを共有します。
+
+オフラインのクイックスタートは次にあります。コマンドの全体像はこの下に続きます。
+
+### MCP サーバー
+
+```bash
+python -m artificial_memory.mcp
+```
+
+ツール: `memory_remember`, `memory_recall`, `memory_expand`, `memory_trace`,
+`memory_timeline`, `memory_explain`, `memory_inspect`。
+
+### CLI
+
+クイックスタートのインストール後:
+
+```bash
+lethe start "Project/Akribeia"
+lethe user "We decided to target 9/30 for the initial release."
+lethe assistant "Understood. The release deadline is set to September 30."
+lethe end
+lethe recall "When is the release scheduled?"     # 新しいプロセスでも動く
+lethe ask "When is the release scheduled?"        # エビデンス + コンパイル済みコンテキスト
+lethe resume "Project/Akribeia"                   # 同じトピックを継続
+lethe timeline
+```
+
+`ask` はエージェントがモデルに渡す内容を返します。一致した記憶、その出所、
+コンパイル済み MSC コンテキストです。LLM は呼ばないため、生成された回答では
+ありません。`recall` / `timeline` はアクティブな会話を必要としなくなりました
+（`--topic` 指定がなければ直近のトピックにフォールバックします）。
+
+自分のモデルが書いた回答は、そのまま返して決定的に監査できます:
+
+```bash
+lethe ask "リリースはいつ？" \
+  --audit "チームのメモによると 9 月 30 日です。"
+```
+
+`--audit` は `grounded`（引用した箇所がモデルに渡したコンテキストにある）、
+`abstained`（断り、値を捏造していない）、`uncited`（証拠に何も遡れない）、
+`unsupported`（コンテキストにない数値・割合・比率にコミットしている。終了コード 1）
+を返します。ここでも LLM は呼びません。モデルが書き、Lethe が検査します。
+
+`grounded` は「たどれる」という意味で、「正しい」という意味ではありません。
+引用が実在しても別の事実を指していれば誤りです（M27 は保存済み回答のうち 2 件で
+これを計測しました）。`uncited` は「たどれない」という意味で、「誤り」では
+ありません。正しい回答でも引用がなかったり、証拠の言い回しが違ったりすれば
+`uncited` になります。監査が見るのはコンテキストへの帰属であり、真偽・関連性・
+網羅性ではありません。
+
+---
+
+## クイックスタート: 約1分でオフライン実行
+
+LLM・APIキー・ネットワークは不要です。SQLite に記憶を2件保存し、決定論的な
+検索／コンテキスト経路で1件を取得します。
+
+```bash
+git clone https://github.com/Yato-Works/Lethe-Akribeia.git
+cd Lethe-Akribeia
+python -m venv .venv
+.venv/Scripts/activate          # Windows（それ以外は source .venv/bin/activate）
+pip install -e .
+
+python examples/quickstart.py
+```
+
+期待される出力:
+
+```text
+retrieved 2 memories
+- The initial release is scheduled for 2026-09-30.
+- Alice owns the release checklist.
+```
+
+同じ処理を Python から:
+
+```python
+import asyncio
+from artificial_memory.runtime import RuntimeConfig, create_runtime
+
+async def main() -> None:
+    runtime = create_runtime(RuntimeConfig(database_path="memory.db"))
+    try:
+        await runtime.remember("The release is 2026-09-30.", topic="Project/Akribeia")
+        result = await runtime.recall("When is the release?", topic="Project/Akribeia")
+        for memory in result.memories:
+            print(memory.semantic_content.content)
+    finally:
+        runtime.close()
+
+asyncio.run(main())
+```
+
+CLI も同じコアを使います:
+
+```bash
+lethe start "Project/Akribeia"
+lethe user "We decided to target 9/30 for the initial release."
+lethe end
+lethe recall "When is the release scheduled?"
+lethe ask "When is the release scheduled?"   # 証拠＋コンパイル済みコンテキスト（LLM呼び出しなし）
+```
+
+`lethe ask` は回答を**生成しません**。モデルに渡す証拠とコンテキストを返します。
+生成はオプトインです（Ollama/OpenAI を設定して `lethe chat`）。依存関係ごとの
+実行範囲は [`docs/QUICKSTART.md`](docs/QUICKSTART.md)、実行例は
+[`examples/quickstart.py`](examples/quickstart.py) を参照してください。
+
+> [!NOTE]
+> `tiktoken` は初回利用時に BPE データをダウンロードします。オフライン環境で
+> 失敗した場合、ランタイムは決定論的な `len(text)//4` 推定にフォールバックし、
+> 警告を1回だけ出して起動を継続します。正確なカウントが必須な場合は
+> `LETHE_STRICT_TOKENS=1` を設定してください。
+
+---
+
+## 既知の制限
+
+いずれも現時点の、計測済みの制限です。多くは次のマイルストーンで対応予定です。
+以下の数値は、続く計測セクションで分解して説明します。
+
+- **実対話での記憶品質は中程度。** 公式 F1 54.94%。損失の大半は single-hop と
+  敵対カテゴリにあります。
+- **検索は合成アリーナで調整されており、トークン代は別問題。** レキシカル
+  チャネルは計測上より良い設定（11.5% → 53.0%）のため既定で有効ですが、
+  読み込みトークンは約3倍です。コストを優先する場合は `--no-lexical` または
+  `LETHE_LEXICAL_RECALL=0` で無効化してください。conflict surfacing は
+  製品経路への転移がまだ部分的なので既定オフのままです。
+- **言い換えを解決しない。** Evidence binding は節ローカルです。期間と事象が別の
+  カンマ節にある場合や、質問が事象を言い換えている場合（"creating art" と "painting"）、
+  エンジンは推測せずに辞退します。これは2つの明示的テスト（1つは pass、1つは厳格な
+  xfail）で固定されています。
+- **否定をモデル化しない。** "Nothing has been chosen yet" も、日本語と同じく
+  決定の手がかりとして扱われます。マーカーは決定論的な語彙一致であり、
+  パーサではありません。
+- **テストカバレッジは 59.12%。** `artificial_memory_gen` や `compiler/eval` の多くの
+  研究モジュールは、CI ではなくベンチマークスクリプトでしか実行されません。
+  CI の下限は `pyproject.toml` の 55% のままです。下限であって
+  目標ではありません。
+- **型検査はクリーンではない。** `mypy` は 1,067 件の指摘を出します（ベースライン 1,079、大半は
+  型注釈のないサードパーティデコレータと stub 不足）。ベースラインと
+  `scripts/check_mypy_ratchet.py` により**悪化は CI でブロック**し、件数が減った
+  ときにベースラインを下げます。Ruff はクリーンで、CI でブロックします。
+- **2つのスタックが1つのリポジトリに併存。** `artificial_memory` と
+  `artificial_memory_gen` は未統合です。99メソッド（公開92）のランタイムAPIは
+  5つの mixin（`facade_memory`、`facade_beliefs`、`facade_integrity`、
+  `facade_temporal`、`facade_research`）に分割され、部品の組み立ては
+  `runtime/composition.py` の順序付きフェーズ関数、設定は `runtime/config.py` に
+  移動しました。`facade.py` は約110行、公開APIは変更ありません。`compiler/stages` の10クラスはすべて既定パイプラインに
+  配線済みであることを計測で確認しました（死んだ stage は見つかっていません）。
+  依存は一方向で、CI で強制しています: 製品ランタイムは `artificial_memory_gen` を
+  import せず（許可されるのは `research/**` と `compiler/eval/**` のみ）、研究
+  パッケージは公表値の再現性のために凍結しています。物理的なパッケージ統合は保留し、
+  `tests/unit/hygiene/test_package_boundary.py` を契約とします。
+- **API の既定値はループバック限定ですが、本番配備用ではありません。** CORS は
+  既定で localhost のみです（`LETHE_ALLOW_ORIGINS="*"` はクレデンシャル無効時のみ）。
+  `python -m artificial_memory.api.server` は `127.0.0.1` にバインドします。
+  Docker イメージの `0.0.0.0` はコンテナ内部専用で、同梱の compose 2 ファイルは
+  `127.0.0.1:8000` にのみ公開します（LAN 公開はマッピングを明示的に変更）。
+  イメージは uvicorn 単一プロセスです。アプリケーションプロセスの負荷試験は実施済み
+  で（`docs/STATUS.md` の blocker #4 を参照）、2 worker は任意の容量レバーとして
+  記録されていますが、コンテナイメージ自体は未測定のため本番配備用ではありません。
+  `LETHE_ENABLE_AUTH=1` は公開ルート以外でセッションまたは API キーを
+  実際に検証します（この変更以前はフラグを立てても何も保護していませんでした）。
+  `/ws` もハンドシェイク時に同じ認証を要求します（ヘッダー、またはブラウザ用の
+  `?token=` / `?api_key=`）。任意の強化として `LETHE_RATE_LIMIT=<回/分>` で
+  プロセス内スライディングウィンドウ制限（ワーカー単位で分散なし）を有効化でき、
+  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` で uvicorn を TLS 配信にできます。
+  ただし `projects` / `topics` は `owner_id` を持ち、認証リクエストはトピックパス系
+  ルートと ID 直指定ルート（会話・メモリ・関連・信頼度）の両方で所有者にスコープ
+  されます。全体メトリクス・統合・ベクトルインデックスの各エンドポイントは admin
+  限定で、認証有効時のトピック未指定の recall/context/confidence は呼び出し元の
+  トピックだけにスコープされます。ベクトル検索は `LIMIT` の前に所有者で絞り込み
+  ますが、FAISS / pgvector のインデックス自体はユーザーごとに分かれず共有です。
+  認証テーブルと所有者スコープの
+  `projects` / `topics` 移行は SQLite / PostgreSQL の両方言に対応し、スクリプト化
+  した SQL のユニットテストに加えて、ライブテスト（`LETHE_POSTGRES_TEST_DSN`）を
+  PostgreSQL 18.6 で実施し、Linux CI ジョブでは PostgreSQL 16 + pgvector の
+  サービスに対して実行します。TLS とレート制限は実配備に対して CI で検証して
+  いません。
+- **ベンチマークスクリプトはローカルモデルを必要とします**（Ollama、Reader モデル、
+  必要に応じて埋め込み）。CI はユニットテストのみで、上の表は再現しません。
 
 ---
 
@@ -85,22 +281,6 @@ LongMemEval dev-250 で 250/250 を記録したものですが、56件（回答�
 ひとつだけ覚えるなら: 正直な見出しは、**2つの非デフォルト設定での公式 LoCoMo F1 54.94%**
 と、**1回限りの合成アリーナ200問で Simple RAG 51.0% に対する 53.0%** です。
 「Apex」でも「SOTA」でも「100%」でもありません。
-
----
-
-## このリポジトリに実際に入っているもの
-
-Python パッケージ2つ、CLI、MCP サーバー、そして上記の数値を出したベンチマークハーネスです。
-
-| パス | 内容 | 成熟度 |
-|:---|:---|:---|
-| `src/artificial_memory/` | 製品ランタイム: SQLite/Postgres ストア、解像度階層、MSC コンテキストコンパイラ、決定論的コプロセッサ、CLI（`lethe`）、MCP サーバー、FastAPI サービス | 動作する。既定設定は保守的（制限事項を参照） |
-| `src/artificial_memory_gen/` | 研究用コンパイラ（R6/R7/V4）: クエリアナライザ、closure エンジン、オペレータ、P2 アリーナのプレイヤー | 研究コード。**製品パッケージとは未統合** |
-| `scripts/benchmarks/` | 採点器、アリーナ、レジストリ検証、再現用エントリポイント | 多くのランはローカル Ollama + Reader モデルが必要 |
-| `tests/unit/` | CI のゲート | 1421 pass、4 skipped（任意の `[vector]` extra / faiss 不在、DSN 未設定時のライブ PostgreSQL）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
-
-学習コードもモデル重みもありません。取り込みはすべて決定論的で、モデルは回答時
-（および一部の研究用検索経路）にのみ使います。
 
 ---
 
@@ -246,119 +426,19 @@ Memory State Context にコンパイルします:
 
 ---
 
-## 現在できること
+## このリポジトリに実際に入っているもの
 
-### MCP サーバー
+Python パッケージ2つ、CLI、MCP サーバー、そして上記の数値を出したベンチマークハーネスです。
 
-```bash
-python -m artificial_memory.mcp
-```
+| パス | 内容 | 成熟度 |
+|:---|:---|:---|
+| `src/artificial_memory/` | 製品ランタイム: SQLite/Postgres ストア、解像度階層、MSC コンテキストコンパイラ、決定論的コプロセッサ、CLI（`lethe`）、MCP サーバー、FastAPI サービス | 動作する。既定設定は保守的（制限事項を参照） |
+| `src/artificial_memory_gen/` | 研究用コンパイラ（R6/R7/V4）: クエリアナライザ、closure エンジン、オペレータ、P2 アリーナのプレイヤー | 研究コード。**製品パッケージとは未統合** |
+| `scripts/benchmarks/` | 採点器、アリーナ、レジストリ検証、再現用エントリポイント | 多くのランはローカル Ollama + Reader モデルが必要 |
+| `tests/unit/` | CI のゲート | 1502 pass、4 skipped（任意の `[vector]` extra / faiss 不在、DSN 未設定時のライブ PostgreSQL）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
 
-ツール: `memory_remember`, `memory_recall`, `memory_expand`, `memory_trace`,
-`memory_timeline`, `memory_explain`, `memory_inspect`。
-
-### CLI
-
-```bash
-git clone https://github.com/Yato-Works/Lethe-Akribeia.git
-cd Lethe-Akribeia
-pip install -e ".[vector,llm]"
-
-lethe start "Project/Akribeia"
-lethe user "We decided to target 9/30 for the initial release."
-lethe assistant "Understood. The release deadline is set to September 30."
-lethe end
-lethe recall "When is the release scheduled?"     # 新しいプロセスでも動く
-lethe ask "When is the release scheduled?"        # エビデンス + コンパイル済みコンテキスト
-lethe resume "Project/Akribeia"                   # 同じトピックを継続
-lethe timeline
-```
-
-`ask` はエージェントがモデルに渡す内容を返します。一致した記憶、その出所、
-コンパイル済み MSC コンテキストです。LLM は呼ばないため、生成された回答では
-ありません。`recall` / `timeline` はアクティブな会話を必要としなくなりました
-（`--topic` 指定がなければ直近のトピックにフォールバックします）。
-
-自分のモデルが書いた回答は、そのまま返して決定的に監査できます:
-
-```bash
-lethe ask "リリースはいつ？" \
-  --audit "チームのメモによると 9 月 30 日です。"
-```
-
-`--audit` は `grounded`（引用した箇所がモデルに渡したコンテキストにある）、
-`abstained`（断り、値を捏造していない）、`uncited`（証拠に何も遡れない）、
-`unsupported`（コンテキストにない数値・割合・比率にコミットしている。終了コード 1）
-を返します。ここでも LLM は呼びません。モデルが書き、Lethe が検査します。
-
-`grounded` は「たどれる」という意味で、「正しい」という意味ではありません。
-引用が実在しても別の事実を指していれば誤りです（M27 は保存済み回答のうち 2 件で
-これを計測しました）。`uncited` は「たどれない」という意味で、「誤り」では
-ありません。正しい回答でも引用がなかったり、証拠の言い回しが違ったりすれば
-`uncited` になります。監査が見るのはコンテキストへの帰属であり、真偽・関連性・
-網羅性ではありません。
-
----
-
-## 既知の制限
-
-いずれも現時点の、計測済みの制限です。多くは次のマイルストーンで対応予定です。
-
-- **実対話での記憶品質は中程度。** 公式 F1 54.94%。損失の大半は single-hop と
-  敵対カテゴリにあります。
-- **検索は合成アリーナで調整されており、トークン代は別問題。** レキシカル
-  チャネルは計測上より良い設定（11.5% → 53.0%）のため既定で有効ですが、
-  読み込みトークンは約3倍です。コストを優先する場合は `--no-lexical` または
-  `LETHE_LEXICAL_RECALL=0` で無効化してください。conflict surfacing は
-  製品経路への転移がまだ部分的なので既定オフのままです。
-- **言い換えを解決しない。** Evidence binding は節ローカルです。期間と事象が別の
-  カンマ節にある場合や、質問が事象を言い換えている場合（"creating art" と "painting"）、
-  エンジンは推測せずに辞退します。これは2つの明示的テスト（1つは pass、1つは厳格な
-  xfail）で固定されています。
-- **否定をモデル化しない。** "Nothing has been chosen yet" も、日本語と同じく
-  決定の手がかりとして扱われます。マーカーは決定論的な語彙一致であり、
-  パーサではありません。
-- **テストカバレッジは 56%。** `artificial_memory_gen` や `compiler/eval` の多くの
-  研究モジュールは、CI ではなくベンチマークスクリプトでしか実行されません。
-  実測値は 55.76% で、CI の下限は `pyproject.toml` の 53% のままです。下限であって
-  目標ではありません。
-- **型検査はクリーンではない。** `mypy` は 1,073 件の指摘を出します（ベースライン 1,079、大半は
-  型注釈のないサードパーティデコレータと stub 不足）。ベースラインと
-  `scripts/check_mypy_ratchet.py` により**悪化は CI でブロック**し、件数が減った
-  ときにベースラインを下げます。Ruff はクリーンで、CI でブロックします。
-- **2つのスタックが1つのリポジトリに併存。** `artificial_memory` と
-  `artificial_memory_gen` は未統合で、`RuntimeFacade` は95メソッド（公開89）を
-  抱えています。`compiler/stages` の10クラスはすべて既定パイプラインに配線済み
-  であることを計測で確認しました（死んだ stage は見つかっていません）。統合は
-  計画であり、完了ではありません。
-- **API の既定値はループバック限定ですが、本番配備用ではありません。** CORS は
-  既定で localhost のみです（`LETHE_ALLOW_ORIGINS="*"` はクレデンシャル無効時のみ）。
-  `python -m artificial_memory.api.server` は `127.0.0.1` にバインドします。
-  Docker イメージの `0.0.0.0` はコンテナ内部専用で、同梱の compose 2 ファイルは
-  `127.0.0.1:8000` にのみ公開します（LAN 公開はマッピングを明示的に変更）。
-  イメージは uvicorn 単一プロセスです。アプリケーションプロセスの負荷試験は実施済み
-  で（`docs/STATUS.md` の blocker #4 を参照）、2 worker は任意の容量レバーとして
-  記録されていますが、コンテナイメージ自体は未測定のため本番配備用ではありません。
-  `LETHE_ENABLE_AUTH=1` は公開ルート以外でセッションまたは API キーを
-  実際に検証します（この変更以前はフラグを立てても何も保護していませんでした）。
-  `/ws` もハンドシェイク時に同じ認証を要求します（ヘッダー、またはブラウザ用の
-  `?token=` / `?api_key=`）。任意の強化として `LETHE_RATE_LIMIT=<回/分>` で
-  プロセス内スライディングウィンドウ制限（ワーカー単位で分散なし）を有効化でき、
-  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` で uvicorn を TLS 配信にできます。
-  ただし `projects` / `topics` は `owner_id` を持ち、認証リクエストはトピックパス系
-  ルートと ID 直指定ルート（会話・メモリ・関連・信頼度）の両方で所有者にスコープ
-  されます。全体メトリクス・統合・ベクトルインデックスの各エンドポイントは admin
-  限定で、認証有効時のトピック未指定の recall/context/confidence は呼び出し元の
-  トピックだけにスコープされます。ベクトル検索は `LIMIT` の前に所有者で絞り込み
-  ますが、FAISS / pgvector のインデックス自体はユーザーごとに分かれず共有です。
-  認証テーブルと所有者スコープの
-  `projects` / `topics` 移行は SQLite / PostgreSQL の両方言に対応し、スクリプト化
-  した SQL のユニットテストに加えて、ライブテスト（`LETHE_POSTGRES_TEST_DSN`）を
-  PostgreSQL 18.6 で実施し、Linux CI ジョブでは PostgreSQL 16 + pgvector の
-  サービスに対して実行します。TLS とレート制限は実配備に対して CI で検証して
-  いません。
-- **ベンチマークスクリプトはローカルモデルを必要とします**（Ollama、Reader モデル、
-  必要に応じて埋め込み）。CI はユニットテストのみで、上の表は再現しません。
+学習コードもモデル重みもありません。取り込みはすべて決定論的で、モデルは回答時
+（および一部の研究用検索経路）にのみ使います。
 
 ---
 
@@ -423,13 +503,15 @@ python scripts/benchmarks/locomo_smoke.py --compare \
 cross-encoder はこの開発機では一度も計測できていません（PyPI に到達できない）。つまり
 強いはずの道具は「反証された」のではなく**未計測**です。
 
+---
+
 ## 再現手順
 
 ```bash
-# 1. ユニットテスト（1421 pass, 4 skipped, 2 xfail, 2 xpass）
+# 1. ユニットテスト（1502 pass, 4 skipped, 2 xfail, 2 xpass）
 pytest tests/unit/
 
-# 2. カバレッジ（2026-11-07 計測で 55.76%。CI は 53% を下限として強制）
+# 2. カバレッジ（CI は 55% を下限として強制）
 pytest tests/unit/ --cov=artificial_memory --cov=artificial_memory_gen
 
 # 3. Lint
@@ -526,6 +608,8 @@ V4_PROGRAM に書かれた対応比較の計測で決めます。
   url = {https://github.com/Yato-Works/Lethe-Akribeia}
 }
 ```
+
+---
 
 ## ライセンス
 

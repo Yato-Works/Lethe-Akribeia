@@ -3,8 +3,6 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-import tiktoken
-
 from artificial_memory.core.interfaces import MemoryStore
 from artificial_memory.core.models import (
     Conversation,
@@ -28,7 +26,20 @@ class ConversationLogger:
 
     def __init__(self, store: MemoryStore, encoding_name: str = "cl100k_base"):
         self.store = store
-        self.encoding = tiktoken.get_encoding(encoding_name)
+        self.encoding_name = encoding_name
+        # Do not touch tiktoken here. Counting goes through
+        # ``core.tokens.bpe_tokens``, which is lazy and offline-safe; this
+        # attribute is kept only for callers that explicitly ask for it.
+        self._encoding: Any = None
+
+    @property
+    def encoding(self) -> Any:
+        """The tiktoken encoding, created on first explicit access."""
+        if self._encoding is None:
+            from artificial_memory.core.tokens import get_encoding
+
+            self._encoding = get_encoding(self.encoding_name)
+        return self._encoding
 
     def start_conversation(
         self,

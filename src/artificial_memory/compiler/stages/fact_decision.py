@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import re
 from datetime import datetime
 
 from artificial_memory.compiler.pipeline import (
@@ -9,6 +8,11 @@ from artificial_memory.compiler.pipeline import (
     CompilerContext,
     Diagnostic,
     DiagnosticSeverity,
+)
+from artificial_memory.compression.markers import (
+    has_decision,
+    has_important,
+    has_reason,
 )
 from artificial_memory.context.ir_models import IRUnit
 from artificial_memory.core.ir import (
@@ -32,20 +36,6 @@ class FactDecisionIntentStage(BaseStage):
 
     def __init__(self):
         super().__init__("fact_decision_intent")
-
-        # Decision patterns (from existing compiler)
-        self.decision_patterns = [
-            r'決めた|決定|採用|却下|選択|選んだ|決断',
-            r'decided|adopted|rejected|selected|chose|go with|settle on',
-        ]
-
-        # Important info patterns
-        self.important_patterns = [
-            r'重要|大事|クリティカル|必須|マスト',
-            r'理由|なぜなら|なぜ|懸念|リスク',
-            r'アーキテクチャ|設計|方針',
-            r'important|critical|must|reason|architecture|design',
-        ]
 
     def process(self, ctx: CompilerContext) -> CompilerContext:
         if not ctx.ir_units:
@@ -124,12 +114,12 @@ class FactDecisionIntentStage(BaseStage):
         return candidates
 
     def _contains_decision(self, content: str) -> bool:
-        content_lower = content.lower()
-        return any(re.search(p, content_lower) for p in self.decision_patterns)
+        return has_decision(content)
 
     def _contains_important_info(self, content: str) -> bool:
-        content_lower = content.lower()
-        return any(re.search(p, content_lower) for p in self.important_patterns)
+        # "Important" here deliberately includes stated reasons: the stage has
+        # always kept rationale-bearing turns as SEMANTIC memories.
+        return has_important(content) or has_reason(content)
 
     def _create_memory(
         self, msg: Message, ctx: CompilerContext,
@@ -159,7 +149,7 @@ class FactDecisionIntentStage(BaseStage):
                 compilation_chain=[],
             ),
             temporal_scope=TemporalScope(
-                valid_from=now,
+                valid_from=msg.created_at,
                 valid_until=None,
                 created_at=now,
                 updated_at=now,

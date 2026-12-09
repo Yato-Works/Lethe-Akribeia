@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from datetime import datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import click
 from rich.console import Console
@@ -10,41 +11,12 @@ from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 
-# Optional PostgreSQL support
-try:
-    from artificial_memory.storage import PostgresMemoryStore
-    _HAS_POSTGRES = True
-except ImportError:
-    PostgresMemoryStore = None  # type: ignore
-    _HAS_POSTGRES = False
-from artificial_memory.context.ir_compiler import IRCompressor
-from artificial_memory.core.tokens import estimate_tokens_raw
-from artificial_memory.memory.compiler import CompilerPipelineWrapper
-from artificial_memory.memory.file_writer import ConversationFileWriter, MemoryFileWriter
+if TYPE_CHECKING:
+    from artificial_memory.core.models import Conversation, Topic
 
-# Optional pgvector support
-try:
-    from artificial_memory.memory.pgvector_search import (
-        PgVectorSearchEngine,
-        create_pgvector_search_engine,
-    )
-    _HAS_PGVECTOR = True
-except ImportError:
-    PgVectorSearchEngine = None  # type: ignore
-    create_pgvector_search_engine = None  # type: ignore
-    _HAS_PGVECTOR = False
-from artificial_memory.core.models import (
-    Conversation,
-    ConversationStatus,
-    MemoryStatus,
-    MemoryType,
-    RecallLevel,
-    ResolutionLevel,
-    Topic,
-)
-from artificial_memory.memory.style import ConversationStyle
-from artificial_memory.recall.answer_audit import audit_answer
-from artificial_memory.runtime import ArtificialMemoryRuntime, RuntimeConfig
+# Everything the command bodies need (models, tiktoken, the memory package) is
+# imported inside the commands so `--help` and argument parsing stay light.
+# `import artificial_memory.cli.main` used to pull the whole runtime graph in.
 
 console = Console()
 
@@ -59,6 +31,16 @@ class ArtificialMemoryCLI:
         use_postgres: bool = False,
         lexical_recall: bool | None = None,
     ):
+        # Heavy imports are deferred to construction: `--help` and command
+        # parsing must not build the runtime graph or load psycopg/faiss.
+        from artificial_memory.context.ir_compiler import IRCompressor
+        from artificial_memory.memory.compiler import CompilerPipelineWrapper
+        from artificial_memory.memory.file_writer import (
+            ConversationFileWriter,
+            MemoryFileWriter,
+        )
+        from artificial_memory.runtime import ArtificialMemoryRuntime, RuntimeConfig
+
         self.db_path = db_path
         self.memory_files_path = memory_files_path
         self.use_postgres = use_postgres
@@ -106,6 +88,8 @@ class ArtificialMemoryCLI:
 
     def _load_active_conversation(self):
         """Load active conversation from database."""
+        from artificial_memory.core.models import ConversationStatus
+
         # Find the most recent active conversation
         conversations = self.store.list_conversations(status=ConversationStatus.ACTIVE)
         if conversations:
@@ -237,6 +221,8 @@ def resume(app: ArtificialMemoryCLI, topic_path: str, project: str, title: str |
 @click.pass_obj
 def user(app: ArtificialMemoryCLI, message: str):
     """Log a user message."""
+    from artificial_memory.core.models import MemoryStatus
+
     if not app._current_conversation:
         console.print("[red]No active conversation. Use 'start' first.[/red]")
         return
@@ -263,6 +249,8 @@ def user(app: ArtificialMemoryCLI, message: str):
 @click.pass_obj
 def assistant(app: ArtificialMemoryCLI, message: str):
     """Log an assistant message."""
+    from artificial_memory.core.models import MemoryStatus
+
     if not app._current_conversation:
         console.print("[red]No active conversation. Use 'start' first.[/red]")
         return
@@ -352,6 +340,8 @@ def update_hierarchy(app: ArtificialMemoryCLI, topic: str | None):
 @click.pass_obj
 def memory(app: ArtificialMemoryCLI):
     """Show current memory state (/memory command)."""
+    from artificial_memory.core.models import MemoryStatus
+
     if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
@@ -383,6 +373,8 @@ def memory(app: ArtificialMemoryCLI):
 @click.pass_obj
 def context(app: ArtificialMemoryCLI):
     """Show current context being sent to LLM (/context command)."""
+    from artificial_memory.core.models import MemoryStatus
+
     if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
@@ -420,6 +412,8 @@ def context(app: ArtificialMemoryCLI):
 @click.pass_obj
 def recall(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str, max_tokens: int):
     """Recall memories (/recall command)."""
+    from artificial_memory.core.models import RecallLevel
+
     target = app.resolve_topic(topic)
     if target is None:
         console.print("[red]No topic found. Use 'start' to log a conversation first.[/red]")
@@ -467,6 +461,9 @@ def ask(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str,
     a refusal, or does it commit to a value the context does not contain? The
     audit is deterministic and also makes no LLM call.
     """
+    from artificial_memory.core.models import RecallLevel
+    from artificial_memory.recall.answer_audit import audit_answer
+
     target = app.resolve_topic(topic)
     if target is None:
         console.print("[red]No topic found. Use 'start' to log a conversation first.[/red]")
@@ -537,6 +534,8 @@ def ask(app: ArtificialMemoryCLI, query: str, topic: str | None, level: str,
 @click.pass_obj
 def expand(app: ArtificialMemoryCLI, memory_id: int, target: str | None):
     """Expand memory to higher resolution (/expand command)."""
+    from artificial_memory.core.models import ResolutionLevel
+
     memory = app.store.get_memory(memory_id)
     if not memory:
         console.print(f"[red]Memory {memory_id} not found[/red]")
@@ -568,6 +567,8 @@ def expand(app: ArtificialMemoryCLI, memory_id: int, target: str | None):
 @click.pass_obj
 def timeline(app: ArtificialMemoryCLI, topic: str | None):
     """Show topic timeline (/timeline command)."""
+    from artificial_memory.core.models import MemoryStatus, MemoryType
+
     target = app.resolve_topic(topic)
     if target is None:
         console.print("[red]No topic found. Use 'start' to log a conversation first.[/red]")
@@ -655,6 +656,8 @@ def trace(app: ArtificialMemoryCLI, memory_id: int, full: bool):
 @click.pass_obj
 def dump_ir(app: ArtificialMemoryCLI, compile: bool, compress: bool, decompile: bool):
     """Dump Context IR (/dump_ir command)."""
+    from artificial_memory.core.tokens import estimate_tokens_raw
+
     if not app._current_conversation:
         console.print("[red]No active conversation.[/red]")
         return
@@ -1186,6 +1189,8 @@ def style_profile(app: ArtificialMemoryCLI, topic: str | None):
 @click.pass_obj
 def reconstruct_style(app: ArtificialMemoryCLI, memory_id: int, target_style: str):
     """Reconstruct memory text with a specific conversation style."""
+    from artificial_memory.memory.style import ConversationStyle
+
     memory = app.store.get_memory(memory_id)
     if not memory:
         console.print(f"[red]Memory {memory_id} not found[/red]")

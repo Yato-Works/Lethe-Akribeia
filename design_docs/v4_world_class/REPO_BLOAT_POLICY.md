@@ -50,7 +50,7 @@ a target; a legitimate addition must fit or raise the limit in the same commit.
 
 | Limit | Value |
 |---|---:|
-| Tracked files | **1,815** |
+| Tracked files | **1,850** |
 | Tracked bytes | **86,000,000** (82.0 MiB) |
 | Largest single file | **3,145,728** (3.0 MiB) |
 
@@ -112,7 +112,34 @@ gone".
 - Historical artifacts that are not byte-identical duplicates are **not**
   deleted by this change. Their retention is deliberate.
 
-## 7. Out of scope
+## 7. File-count ceiling raise (2026-12-08)
+
+The limit was raised from **1,815 to 1,850** tracked files, with the byte ceiling
+unchanged. The current tree projects to **1,833 files / 83.94 MB**: 1,810
+tracked plus 23 legitimate additions from the runtime split, the package
+boundary work, and the write-path unification. Bytes stay well under the
+86,000,000 ceiling, so only the file count needed headroom.
+
+The additions that must be tracked with this raise:
+
+- Runtime split (8): `runtime/composition.py`, `runtime/config.py`,
+  `runtime/facade_{memory,beliefs,integrity,temporal,research}.py`,
+  `runtime/facade_state.py`, `runtime/results.py`.
+- Guards (10): `tests/unit/hygiene/test_package_boundary.py`,
+  `test_cli_lazy_import.py`, `test_cue_unification.py`,
+  `test_offline_quickstart.py`, `test_offline_tokenizer.py`,
+  `test_runtime_composition.py`, `test_runtime_composition_phases.py`,
+  `test_runtime_config.py`, `test_runtime_facade_split.py`,
+  `test_runtime_lazy_import.py`.
+- Docs/example (3): `design_docs/v4_world_class/COMPILER_OVERLAP_AUDIT.md`,
+  `docs/QUICKSTART.md`, `examples/quickstart.py`.
+- Package marker (1): `src/artificial_memory_gen/__init__.py`.
+- Budget docs (1): this policy's limit table.
+
+The enforcer still fails on any further growth beyond 1,850 files, and the byte
+ceiling still requires externalization before a byte-level raise.
+
+## 8. Out of scope
 
 - Rewriting history or using Git LFS (no remote/LFS in this environment).
 - Deleting one-off scripts that reproduce nothing (measured as candidates, not

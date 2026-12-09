@@ -6,8 +6,6 @@ import math
 from collections.abc import Callable, Sequence
 from typing import Any, cast
 
-import tiktoken
-
 from artificial_memory.core.interfaces import ContextBuilder, MemoryStore
 from artificial_memory.core.ir import (
     BudgetAllocation,
@@ -119,7 +117,16 @@ class TokenCounter:
 
     def __init__(self, encoding_name: str = "cl100k_base"):
         self.encoding_name = encoding_name
-        self.encoding = tiktoken.get_encoding(encoding_name)
+        self._encoding: Any = None
+
+    @property
+    def encoding(self) -> Any:
+        """The tiktoken encoding, created on first explicit access."""
+        if self._encoding is None:
+            from artificial_memory.core.tokens import get_encoding
+
+            self._encoding = get_encoding(self.encoding_name)
+        return self._encoding
 
     def count(self, text: str) -> int:
         if self.encoding_name == "cl100k_base":

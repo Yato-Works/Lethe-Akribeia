@@ -38,6 +38,7 @@ from .impact_analysis import (
     ImpactPrediction,
     create_impact_analyzer,
 )
+from .temporal_compiler import CompiledTemporalState, TemporalCompiler
 from .time_travel import (
     TemporalChange,
     TemporalQuery,
@@ -49,6 +50,8 @@ from .time_travel import (
 )
 
 __all__ = [
+    "TemporalCompiler",
+    "CompiledTemporalState",
     "TimeTravelEngine",
     "TemporalQuery",
     "TemporalQueryType",

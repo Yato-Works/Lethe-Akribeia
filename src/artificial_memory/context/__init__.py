@@ -8,6 +8,13 @@ from artificial_memory.context.allocator import (
     RepresentationLevel,
     create_context_allocator,
 )
+from artificial_memory.context.budgeted_selection import (
+    BudgetedSelector,
+    SelectionCandidate,
+    SelectionResult,
+    memory_candidates,
+    select_memories,
+)
 from artificial_memory.context.builder import (
     BasicContextBuilder,
     TokenCounter,
@@ -30,12 +37,17 @@ __all__ = [
     "AllocatedPart",
     "AllocatorConfig",
     "BasicContextBuilder",
+    "BudgetedSelector",
     "ContextAllocation",
     "ContextAllocator",
     "RepresentationLevel",
+    "SelectionCandidate",
+    "SelectionResult",
     "TokenCounter",
     "create_context_allocator",
     "create_context_builder",
+    "memory_candidates",
+    "select_memories",
     "IRUnit",
     "IRSequence",
     "IRKey",

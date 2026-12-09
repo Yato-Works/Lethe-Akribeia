@@ -8,6 +8,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **CLI startup is ~4x faster and no longer builds the runtime graph for
+  `--help`.** `python -m artificial_memory --help` measured **1,002.2 ms →
+  259.7 ms** (best of 3); `import artificial_memory.cli.main` **1,011.8 →
+  245.6 ms** and `import artificial_memory` **340.6 → 147.5 ms**. The runtime
+  facade, memory package, core models, and tiktoken now load inside
+  `ArtificialMemoryCLI.__init__` / the command bodies instead of at module
+  import, the dead psycopg/pgvector probes were removed, and the top-level
+  `artificial_memory/__init__.py` resolves its model/interface exports lazily
+  via PEP 562. Public API unchanged; guarded by
+  `tests/unit/test_cli_lazy_import.py` (7 tests).
+- **Research package boundary is now enforced.** `artificial_memory_gen` is
+  declared a **frozen research compiler** with a one-way dependency contract:
+  the product runtime must not import it (only `research/**` and
+  `compiler/eval/**` may), and gen may import only the declared product kernel
+  (`core.ir`, `core.tokens`, `ontology`, `recall.temporal_resolver`,
+  `recall.hierarchical_evidence_index`, `temporal.temporal_compiler`).
+  `TemporalCompiler` moved out of `research/legacy_skills` so gen has no
+  product-research dependency. Guarded by
+  `tests/unit/hygiene/test_package_boundary.py` (4 tests), including a
+  subprocess check that `import artificial_memory[.runtime]` does not load gen.
+  A physical package merge is deferred; the contract is documented in
+  `CONTRIBUTING.md`, `docs/STATUS.md`, `README.md`, and `README.ja.md`.
 - **Release blocker #5 — repository size is bounded by a pre-registered budget
   and CI guard.** The tracked tree measured **1,809 files / 80.96 MiB**
   (`benchmark_results/` 777 files / 67.38 MiB, `scripts/` 432 / 3.37 MiB). The
@@ -41,7 +63,155 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `benchmark_results/load_test/20261204_133137_api_load_v2.json` (v2). Unit
   **1421**, full **1834**.
 
+### Changed
+- **Decision/important cues now have a single source of truth.** The stage
+  compiler (`compiler/stages/fact_decision.py`) and the keyword IR compiler
+  (`context/ir_compiler.py`) no longer declare their own cue regexes; both read
+  `compression/markers.py`. Markers now also exposes the span-aware
+  `DECISION_PATTERN` (for `finditer`-style consumers) and covers the `finalize`
+  family, and the stage keeps its historical "important includes reasons"
+  meaning via `has_important(...) or has_reason(...)`. Product-only: the frozen
+  `artificial_memory_gen` compiler and the 54.94% eval path are untouched.
+  Guarded by `tests/unit/test_cue_unification.py` (13 tests); unit **1,502**,
+  full **1,917**.
+- **The product now has one batch write compiler.** `runtime.memory_compiler`
+  is the same object as `runtime.pipeline_wrapper`, so the 10-stage pipeline
+  writes memories instead of being reachable only from the healer/debugger.
+  A parity probe found the stage wrapper had never stored anything: it used the
+  IR→legacy adapter in the wrong direction (`AttributeError`), `MemoryIR` has no
+  topic field so the adapter fell back to `conversation_id`, and the compression
+  stage records metrics but not version bodies. The wrapper now uses
+  `create_ir_memory_adapter`, binds `conversation.topic_id` (also fixed in
+  `MemoryHealer._recompile_memory`), and shares `_store_compressed_versions()`
+  with the legacy compiler so four resolution versions are always written.
+  `EpisodeConstructionStage` additionally emits the conversation-level LIGHT /
+  EPISODE / SEMANTIC summaries the legacy batch compiler produced, making the
+  stage path a superset. Public API and the frozen `artificial_memory_gen`
+  package are untouched; guarded by
+  `tests/test_phase2.py::test_write_compilers_share_storage_invariants` and
+  `test_runtime_uses_one_stage_write_compiler`; unit **1,502**, full **1,917**,
+  coverage **57.68% / 66.91%**, mypy **1,069**.
+- **Temporal supersession now runs on the write path.** `TemporalLinkingStage`
+  had a `pass` where gen's frozen `temporal_supersession_protein` orders states
+  by time. It now retires an earlier decision when a later one carries an
+  explicit change cue (`switch/change/move/migrate to`, `instead of`,
+  `no longer`, `now use`, `updated to`, `supersedes`, Japanese
+  `変更`/`切り替え`/`移行`/…) and shares a salient subject token; the gen
+  `(entity, property)` grouping has no `MemoryIR` equivalent, so the gate is
+  deliberately narrower. Retired decisions and their same-message
+  SEMANTIC/EPISODE siblings get `valid_until = successor.valid_from` and
+  `ARCHIVED`; the successor gets a `SUPERSEDES` edge. Stages run before
+  storage, so targets use negative batch-local ids on the IR that the wrapper
+  resolves after the batch is written (dedupe cannot shift them). This also
+  fixes a latent `OptimizationStage` crash (`MemoryIR` has no `metadata`) and
+  makes dedupe type-aware, so archived decisions are not resurrected to `HOT`.
+  Public API and `artificial_memory_gen` are untouched; guarded by
+  `tests/unit/test_temporal_supersession.py` (11 tests); unit **1,513**, full
+  **1,928**, coverage **58.89% / 67.01%**, mypy **1,068**.
+- **Content and fact-triple dedupe now run in `OptimizationStage`.** The stage
+  used to no-op after a latent crash (`MemoryIR` has no `metadata`). It now
+  removes exact content duplicates per memory type and fact duplicates by the
+  canonical `(type, entity, property, value)` key, reusing the product's
+  deterministic extractor (`recall.conflict_surface.project_subject` /
+  `iter_assertions`) instead of duplicating the frozen `evidence_fuser`. Three
+  conservative differences keep evidence safe: the memory type is part of the
+  key, a record is dropped only when *all* of its triples were already seen, and
+  conversation-level summaries (`message_id is None`) are exempt.
+  `_merge_similar` stays a documented no-op because merging merely-similar
+  records would need a semantic signal this deterministic stage does not have.
+  Public API and `artificial_memory_gen` are untouched; guarded by
+  `tests/unit/test_optimization_dedupe.py` (10 tests); unit **1,523**, full
+  **1,938**, coverage **58.92% / 67.03%**, mypy **1,068**.
+- **Budgeted context selection is now available in `context/`.** The product
+  context layer gains `context/budgeted_selection.py`, a deterministic
+  greedy-knapsack port of the frozen `BudgetedCognitiveCompiler`
+  (`density = gain / max(token_floor, tokens) ** 0.15`, query-term novelty,
+  session continuation, optional anchor pre-fill). It runs on an explicit
+  `SelectionCandidate` (plus a `memory_candidates` / `select_memories` adapter)
+  because `Memory` has no session/entity/anchor fields. The coverage term
+  defaults to `0.0` — the gen `CoverageAwareSelector` is a measured negative
+  (Dev-250: multi recall 37.4% vs 81.0%), so enabling it is a separate measured
+  decision. This is product code and does not import `artificial_memory_gen`;
+  the official 54.94% eval path still calls the frozen gen compiler directly
+  (`compiler/eval/phase0_runner`), so it is unaffected by construction. Not
+  wired into `EnhancedContextBuilder`'s defaults. Guarded by
+  `tests/unit/test_budgeted_selection.py` (14 tests); unit **1,537**, full
+  **1,952**, coverage **59.12% / 67.18%**, mypy **1,068**.
+- **Tracked-file ceiling raised 1,815 → 1,850 (byte ceiling unchanged).** The
+  runtime split, boundary work, and write-path unification add 23 legitimate
+  files (`src/artificial_memory/runtime/*`, ten guard tests, the audit doc /
+  quickstart, and the gen `__init__.py`), projecting **1,833 files / 83.94 MB**
+  against the previous **1,815** file cap. Bytes were already inside the
+  86,000,000 ceiling, so only the file count needed headroom. The limit and the
+  rationale are recorded in `benchmark_config/repo_budget.json` and
+  `design_docs/v4_world_class/REPO_BLOAT_POLICY.md` §7; the enforcer still
+  fails on any further growth.
+- **RuntimeFacade split into five mixins without changing the public API.**
+  `ArtificialMemoryRuntime` moved 93 methods out of the 1,733-line
+  `runtime/facade.py`: `facade_memory.py` (14), `facade_beliefs.py` (20),
+  `facade_integrity.py` (17), `facade_temporal.py` (17), and
+  `facade_research.py` (21). The concrete class still exposes the same 99
+  methods (92 public) through multiple inheritance; `facade.py` keeps
+  `__init__`, `_initialize_components`, the lazy `research`
+  property, `_store_snapshot`, `_build_context_ir`, and lifecycle methods.
+  Result dataclasses moved to `runtime/results.py` (re-exported
+  from `facade`), and shared attribute declarations live in
+  `runtime/facade_state.py`. Guarded by
+  `tests/unit/test_runtime_facade_split.py` (4 tests).
+- **Component wiring moved to a composition root.** The 200-line
+  `_initialize_components` became eight ordered phase functions in
+  `runtime/composition.py` (`build_storage`, `build_core`, `build_retrieval`,
+  `build_belief`, `build_integrity`, `build_temporal`, `build_governance`,
+  `build_llm`). The facade now delegates with `initialize_components(self)`, so
+  `facade.py` is ~285 lines (from 1,733) and construction order is pinned by
+  `tests/unit/test_runtime_composition.py` (5 tests). Public API and
+  construction order are unchanged.
+- **`RuntimeConfig` moved to its own module.** The 44-field dataclass (defaults,
+  `__post_init__` secret generation, and `from_env` parsing) now lives in
+  `runtime/config.py`. `facade.py` and `runtime/__init__.py` re-export the same
+  class object, so `from artificial_memory.runtime.facade import RuntimeConfig`
+  and `from artificial_memory.runtime import RuntimeConfig` keep working. The
+  facade is now ~110 lines (from 1,733) and config identity is pinned by
+  `tests/unit/test_runtime_config.py` (4 tests).
+- **`import artificial_memory.runtime` no longer builds the engine graph.**
+  `runtime/__init__.py` uses PEP 562 (`__getattr__` + `__dir__`) to resolve the
+  facade exports on first attribute access, while `RuntimeConfig` stays eager.
+  Measured on the same machine: import time **790 ms → 221 ms** and loaded
+  `artificial_memory.*` submodules **120 → 6**. `from artificial_memory.runtime
+  import ArtificialMemoryRuntime` and every other public import still work and
+  are cached after first use. Guarded by
+  `tests/unit/test_runtime_lazy_import.py` (5 tests).
+- **Composition phases are tested directly.** `tests/unit/test_runtime_composition_phases.py`
+  (11 tests) calls each phase on a plain stub object instead of a full runtime:
+  SQLite/PostgreSQL storage selection, classic/deepseek/deepseek_session recall
+  wiring, the null-vector-search fallback, belief→integrity→temporal wiring,
+  governance engines, and the Ollama-only / optional OpenAI+Auth LLM setup. This
+  makes phase regressions visible without constructing the facade.
+- **Onboarding now starts with a working quickstart, not the measurement
+  caveats.** `README.md` / `README.ja.md` gained a short offline Quickstart
+  (CLI, Python API, expected output) before the measurement-status section;
+  `docs/QUICKSTART.md` documents the dependency tiers, configuration flags, and
+  test commands. A runnable `examples/quickstart.py` stores two memories and
+  recalls them with no LLM or network.
+- **Test counts now point at the measured run.** The README badges/table and
+  `docs/STATUS.md` were re-measured on 2026-12-07: unit suite **1478 passed, 4
+  skipped, 2 xfailed, 2 xpassed**. Stale coverage/mypy/facade figures in the
+  README were corrected against `docs/STATUS.md` (57.65%, 1,067 findings,
+  99 methods / 92 public).
+- **Pytest markers registered** (`offline`, `network`, `postgres`, `vector`,
+  `llm`, `slow`) so environment-dependent tests can be selected explicitly.
+  The offline contract is pinned by `pytest tests/unit -q -m offline`.
+
 ### Fixed
+- **Offline startup no longer fails on tiktoken.** `ConversationLogger`,
+  `RuleBasedCompressor`, and `TokenCounter` used to call
+  `tiktoken.get_encoding()` in their constructors. On a fresh offline machine
+  that download fails and unrelated tests or CLI startup die before any memory
+  is touched. Initialisation is now lazy through `core.tokens`, and
+  `bpe_tokens` falls back to a deterministic `len(text)//4` estimate with one
+  `RuntimeWarning`. Set `LETHE_STRICT_TOKENS=1` to fail fast instead. Covered by
+  `tests/unit/test_offline_tokenizer.py` and
+  `tests/unit/test_offline_quickstart.py` (5 tests).
 - **Binary scorer — two false-credit channels removed.** A pre-registered
   protocol (`design_docs/v4_world_class/SCORER_DEFECT_PROTOCOL.md`) fixed the two
   gate-note scorer artefacts. (1) The fuzzy token rule matched non-content words

@@ -173,6 +173,14 @@ strict = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+markers = [
+    "offline: runs with no network and no optional extras",
+    "network: needs a live network service (Ollama, HTTP, ...)",
+    "postgres: needs a live PostgreSQL DSN",
+    "vector: needs the [vector] extra (faiss / sentence-transformers)",
+    "llm: needs a configured LLM provider",
+    "slow: long-running research or benchmark test",
+]
 
 [tool.coverage.run]
 source = ["artificial_memory", "artificial_memory_gen"]

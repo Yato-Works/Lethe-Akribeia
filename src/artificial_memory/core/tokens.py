@@ -31,7 +31,9 @@ auditable place.
 
 from __future__ import annotations
 
+import os
 import threading
+import warnings
 from typing import Any
 
 # ---------------------------------------------------------------------------
@@ -40,19 +42,72 @@ from typing import Any
 
 _LOCK = threading.Lock()
 _encoding = None
+_encoding_unavailable = False
+
+
+def _strict_tokens() -> bool:
+    """Whether tokenization failures should raise instead of fall back."""
+    return os.environ.get("LETHE_STRICT_TOKENS", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
 
 
 def _get_encoding() -> Any:
-    global _encoding
-    enc = _encoding
-    if enc is None:
-        with _LOCK:
-            if _encoding is None:
-                import tiktoken
+    """Return the cached cl100k_base encoding, or ``None`` if unavailable.
 
-                _encoding = tiktoken.get_encoding("cl100k_base")
-            enc = _encoding
-    return enc
+    ``tiktoken`` normally downloads the BPE ranks on first use. In an offline
+    environment that download fails, and the old eager construction in
+    ``ConversationLogger`` / ``RuleBasedCompressor`` / ``TokenCounter`` turned
+    an unrelated test or CLI start into a hard failure. The encoding is now
+    lazy here and the failure is cached, so the runtime keeps working with a
+    documented deterministic estimate (``len(text) // 4``).
+
+    Set ``LETHE_STRICT_TOKENS=1`` to restore fail-fast behaviour when exact
+    counts are required (for example in a benchmark harness).
+    """
+    global _encoding, _encoding_unavailable
+    enc = _encoding
+    if enc is not None:
+        return enc
+    if _encoding_unavailable:
+        return None
+    with _LOCK:
+        if _encoding is not None:
+            return _encoding
+        if _encoding_unavailable:
+            return None
+        try:
+            import tiktoken
+
+            _encoding = tiktoken.get_encoding("cl100k_base")
+        except Exception:
+            if _strict_tokens():
+                raise
+            _encoding_unavailable = True
+            warnings.warn(
+                "tiktoken cl100k_base is unavailable (offline first run or "
+                "missing BPE data); falling back to the deterministic "
+                "len(text)//4 estimate. Set LETHE_STRICT_TOKENS=1 to fail "
+                "instead.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+            return None
+        return _encoding
+
+
+def get_encoding(encoding_name: str) -> Any:
+    """Return a named tiktoken encoding, imported lazily.
+
+    Use this instead of a module-level ``import tiktoken`` so merely importing
+    a storage or context module does not touch the tokenizer data.
+    """
+    import tiktoken
+
+    return tiktoken.get_encoding(encoding_name)
 
 
 def bpe_tokens(text: str) -> int:
@@ -71,7 +126,12 @@ def bpe_tokens(text: str) -> int:
         raise TypeError(f"Expected str, got {type(text)}")
     if not text:
         return 0
-    return len(_get_encoding().encode(text))
+    enc = _get_encoding()
+    if enc is None:
+        # Offline fallback: same shape as ``estimate_tokens_en`` but never 0
+        # for non-empty text, so persisted usage counters stay monotonic.
+        return max(1, len(text) // 4)
+    return len(enc.encode(text))
 
 
 # ---------------------------------------------------------------------------

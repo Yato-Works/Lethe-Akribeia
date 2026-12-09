@@ -438,7 +438,7 @@ src/
 │   ├── skills/                 # committer, evidence binding, gates
 │   ├── topic/                  # classification
 │   └── compression/            # rule-based compressor
-└── artificial_memory_gen/      # research compiler (not merged)
+└── artificial_memory_gen/      # frozen research compiler (one-way dependency, not merged)
 ```
 
 ---
@@ -514,7 +514,10 @@ Status here is about **delivery evidence**, not code presence.
   reasoning; edge deployment optimization.
 
 ### Known work still queued
-1. Merge `artificial_memory` and `artificial_memory_gen`; shrink the 95-method facade.
+1. Consolidate `artificial_memory` and `artificial_memory_gen`. The dependency is
+   one-way and enforced by `tests/unit/hygiene/test_package_boundary.py` (the
+   product runtime never imports gen; gen is frozen for research reproducibility).
+   A physical merge is deferred; shrink the 95-method facade in the meantime.
 2. Per-user isolation across the stores. Projects/topics carry `owner_id`, the
    API scopes topic-path and direct-id routes to the caller, and the auth tables
    plus owner migration work on SQLite and PostgreSQL. A live test was run against

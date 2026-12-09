@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 
+from artificial_memory.compression.markers import DECISION_PATTERN
 from artificial_memory.context.ir_models import (
     IRKey,
     IRSequence,
@@ -24,11 +25,10 @@ class RuleBasedIRCompiler:
     def _compile_patterns(self):
         """Compile regex patterns for IR extraction."""
         self.patterns = {
-            # Decision patterns
-            'decision': re.compile(
-                r'(decid\w+|choos\w+|select\s+\w+|adopt\s+\w+|reject\s+\w+|go with|settle on|finaliz\w+)',
-                re.IGNORECASE
-            ),
+            # Decision patterns: single source of truth lives in
+            # ``compression.markers`` so the stage, the keyword IR compiler,
+            # and the incremental compiler cannot drift.
+            'decision': DECISION_PATTERN,
             # Reasoning patterns
             'reasoning': re.compile(
                 r'(because|reason|since|therefore|thus|logic|rationale|why)',

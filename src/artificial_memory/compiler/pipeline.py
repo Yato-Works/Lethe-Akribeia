@@ -160,6 +160,22 @@ class BaseStage:
         return []
 
 
+def provisional_memory_id(index: int) -> int:
+    """Return the batch-local id for the memory at ``index``.
+
+    Stages run before storage, so relations cannot reference the real
+    store-assigned id yet.  A negative id is safe: store ids start at 1, so a
+    provisional id can never collide with a persisted one.  The storage
+    wrapper rewrites these after the whole batch is stored.
+    """
+    return -(index + 1)
+
+
+def is_provisional_memory_id(memory_id: int) -> bool:
+    """True when ``memory_id`` is a :func:`provisional_memory_id` value."""
+    return memory_id < 0
+
+
 def create_compiler_pipeline(stages: list[CompilerStage] | None = None) -> CompilerPipeline:
     """Factory function to create compiler pipeline."""
     return CompilerPipeline(stages)

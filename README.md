@@ -11,8 +11,8 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#status-and-roadmap)
-[![Unit tests: 1421 passing](https://img.shields.io/badge/unit%20tests-1421%20passing-brightgreen.svg)](#reproduction)
-[![Coverage: 56%](https://img.shields.io/badge/coverage-56%25-yellow.svg)](#reproduction)
+[![Unit tests: 1502 passing](https://img.shields.io/badge/unit%20tests-1502%20passing-brightgreen.svg)](#reproduction)
+[![Coverage: 57%](https://img.shields.io/badge/coverage-57%25-yellow.svg)](#reproduction)
 
 > *“Forgetting is not deletion. It is loss of resolution.”*
 
@@ -27,6 +27,217 @@ A memory system that treats forgetting as progressive resolution loss rather tha
 <br />
 
 </div>
+
+---
+
+## What you can do today
+
+A local, auditable memory layer you can put behind an agent:
+
+- **Remember with provenance.** Store turns and facts, then recall them together
+  with the conversation and message they came from.
+- **Forget by resolution, not deletion.** Six levels, from verbatim `RAW` to
+  `DEEP_LONG_TERM`; retrieval expands only when it needs more detail.
+- **Ingest without an LLM.** The write path makes zero LLM calls: regex,
+  syntactic parsing, and a token inverted index.
+- **Check your model's answer.** `lethe ask --audit` verifies that quoted spans
+  trace back to the context the model was given.
+- **Embed it anywhere.** CLI, MCP server, and a FastAPI service share the same
+  core.
+
+The offline quickstart is next; the full command surface follows below.
+
+### MCP server
+
+```bash
+python -m artificial_memory.mcp
+```
+
+Tools: `memory_remember`, `memory_recall`, `memory_expand`, `memory_trace`,
+`memory_timeline`, `memory_explain`, `memory_inspect`.
+
+### CLI
+
+After the quickstart install:
+
+```bash
+lethe start "Project/Akribeia"
+lethe user "We decided to target 9/30 for the initial release."
+lethe assistant "Understood. The release deadline is set to September 30."
+lethe end
+lethe recall "When is the release scheduled?"     # works in a new process
+lethe ask "When is the release scheduled?"        # evidence + compiled context
+lethe resume "Project/Akribeia"                   # continue the same topic
+lethe timeline
+```
+
+`ask` returns what the agent would send to its model: the matching memories, their
+provenance, and the compiled MSC context. It does not call an LLM, so it is not a
+generated answer. `recall`/`timeline` no longer require an active conversation; they
+fall back to the most recent topic unless `--topic` is given.
+
+When your own model writes the answer, hand it back for a deterministic check:
+
+```bash
+lethe ask "When is the release scheduled?" \
+  --audit "It is set to September 30, per the team note."
+```
+
+`--audit` reports `grounded` (a quoted span is found in the context the model
+was given), `abstained` (it declines and invents no value), `uncited` (nothing
+traces back to the evidence), or `unsupported` (it commits to a number,
+percentage or ratio the context does not contain; exit code 1). Lethe still
+makes no LLM call: the model writes, Lethe checks.
+
+`grounded` means *traceable*, not *correct*: a quote can be real and still be
+the wrong fact, as M27 measured on two of the stored answers. `uncited` means
+*not traceable*, not *false*: an answer can be right and quote nothing, or
+phrase the evidence differently. The audit checks attribution to the context,
+not truth, relevance or completeness.
+
+---
+
+## Quickstart: run it offline in about a minute
+
+No LLM, no API key, no network. This stores two memories in SQLite and asks
+for one back through the deterministic retrieval/context path.
+
+```bash
+git clone https://github.com/Yato-Works/Lethe-Akribeia.git
+cd Lethe-Akribeia
+python -m venv .venv
+.venv/Scripts/activate          # Windows; use source .venv/bin/activate elsewhere
+pip install -e .
+
+python examples/quickstart.py
+```
+
+Expected output:
+
+```text
+retrieved 2 memories
+- The initial release is scheduled for 2026-09-30.
+- Alice owns the release checklist.
+```
+
+The same path from Python:
+
+```python
+import asyncio
+from artificial_memory.runtime import RuntimeConfig, create_runtime
+
+async def main() -> None:
+    runtime = create_runtime(RuntimeConfig(database_path="memory.db"))
+    try:
+        await runtime.remember("The release is 2026-09-30.", topic="Project/Akribeia")
+        result = await runtime.recall("When is the release?", topic="Project/Akribeia")
+        for memory in result.memories:
+            print(memory.semantic_content.content)
+    finally:
+        runtime.close()
+
+asyncio.run(main())
+```
+
+The CLI is the same core:
+
+```bash
+lethe start "Project/Akribeia"
+lethe user "We decided to target 9/30 for the initial release."
+lethe end
+lethe recall "When is the release scheduled?"
+lethe ask "When is the release scheduled?"   # evidence + compiled context, still no LLM call
+```
+
+`lethe ask` does **not** generate an answer; it returns the evidence and the
+compiled context your model would receive. Generation is opt-in (`lethe chat`
+with a configured Ollama/OpenAI provider). See
+[`docs/QUICKSTART.md`](docs/QUICKSTART.md) for the offline/optional-dependency
+matrix and [`examples/quickstart.py`](examples/quickstart.py) for the script
+above.
+
+> [!NOTE]
+> `tiktoken` normally downloads its BPE ranks on first use. If that download
+> fails (offline machine), the runtime falls back to a deterministic
+> `len(text)//4` estimate and warns once instead of failing at startup. Set
+> `LETHE_STRICT_TOKENS=1` when exact counts are mandatory.
+
+---
+
+## Known limitations
+
+These are current, measured, and mostly queued for the next milestones. The
+numbers below are unpacked in the measurement section that follows.
+
+- **Memory quality on real dialogue is modest.** 54.94% official F1, with the
+  single-hop and adversarial categories carrying most of the loss.
+- **Recall is tuned on a synthetic arena, not on your token bill.** The lexical
+  channel is on by default because it is the measured-better configuration
+  (11.5% → 53.0%), but it reads roughly 3× the tokens. Disable it with
+  `--no-lexical` or `LETHE_LEXICAL_RECALL=0` when budget matters more.
+  Conflict surfacing remains off; its product-path transfer is still partial.
+- **No paraphrase resolution.** Evidence binding is clause-local: if the duration
+  and the event sit in different comma-clauses, or the question paraphrases the
+  event ("creating art" vs "painting"), the engine declines rather than guesses.
+  This is covered by two explicit tests (one pass, one strict xfail).
+- **Cue detection does not model negation.** "Nothing has been chosen yet" still
+  registers as a decision cue, in Japanese and English alike. The markers are
+  deterministic word matches, not a parser.
+- **Test coverage is 59.12%.** Many research modules (`artificial_memory_gen`,
+  `compiler/eval`) are exercised only by benchmark scripts, not by CI. The CI
+  floor stays at 55% in `pyproject.toml`, and it is a floor, not a target.
+- **Type checking is not clean.** `mypy` reports 1,068 findings (baseline 1,079), dominated by
+  untyped third-party decorators and missing stubs. A committed baseline and
+  `scripts/check_mypy_ratchet.py` make **regressions blocking** while the existing
+  debt stays visible; the baseline is lowered whenever the count drops. Ruff is
+  clean and blocking.
+- **Two stacks, one repo.** `artificial_memory` and `artificial_memory_gen` are not
+  merged. The 99-method (92 public) runtime API is now split across five mixins
+  (`facade_memory`, `facade_beliefs`, `facade_integrity`, `facade_temporal`,
+  `facade_research`), component wiring lives in `runtime/composition.py` as
+  ordered phase functions, and `RuntimeConfig` lives in `runtime/config.py`.
+  `facade.py` is ~110 lines and the public API is unchanged.
+  All 10 `compiler/stages` classes are wired into the default pipeline — measured,
+  not dead — so the remaining work is consolidation, not deleting stage modules.
+  The dependency is one-way and enforced: the product runtime never imports
+  `artificial_memory_gen` (only `research/**` and `compiler/eval/**` may), and the
+  research package is frozen so the published measurements stay reproducible.
+  A physical package merge is deferred;
+  `tests/unit/hygiene/test_package_boundary.py` is the contract.
+- **API defaults are loopback-only, but the service is not a production deployment
+  target.** CORS defaults to localhost origins; `LETHE_ALLOW_ORIGINS="*"` is
+  accepted only with credentials disabled. `python -m artificial_memory.api.server`
+  binds `127.0.0.1`; the Docker image binds `0.0.0.0` only inside the container,
+  and both compose files publish on `127.0.0.1:8000` (change the mapping
+  explicitly to expose a LAN). The image runs a single uvicorn process. A
+  pre-registered load test of the application process measured **1,490 RPS at
+  C=16** and **1,391 RPS at C=64** on one worker, and a second worker raised
+  throughput **1.68×/1.88×** (median paired ratio, p99 not worse); the container
+  image itself is **unmeasured** (Docker is unavailable here), so it remains not
+  a production deployment target. Artifact
+  `benchmark_results/load_test/20261204_133137_api_load_v2.json`; protocol
+  `design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md`.
+  `LETHE_ENABLE_AUTH=1` now actually enforces a session or
+  API key on every non-public route (before this change the flag protected
+  nothing). `/ws` now enforces the same check on the handshake (headers, or
+  `?token=` / `?api_key=` for browsers, which cannot set WebSocket headers).
+  Optional hardening exists: `LETHE_RATE_LIMIT=<requests/minute>` enables an
+  in-process sliding-window limiter (per worker, not distributed), and
+  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS. Projects and
+  topics carry an `owner_id` with owner-scoped uniqueness, and authenticated
+  requests are scoped on both topic-path and direct-id routes (conversations,
+  memories, associations, confidence). Global metrics/consolidation/vector-index
+  endpoints require an admin, and topic-less recall/context/confidence ranks
+  only the caller's topics while auth is on. Vector retrieval filters by owner
+  before `LIMIT`, though the FAISS/pgvector index itself is still global rather
+  than one index per user. Auth tables and owner-scoped
+  projects/topics are dialect-aware on SQLite and PostgreSQL; scripted-SQL unit
+  tests cover both, and a live suite (`LETHE_POSTGRES_TEST_DSN`) was run against
+  PostgreSQL 18.6 and is wired into the Linux CI job with a PostgreSQL 16 +
+  pgvector service. TLS/rate limiting are still not exercised against a real
+  deployment in CI.
+- **Benchmark scripts need local models** (Ollama, a reader model, optionally
+  embeddings). CI runs unit tests only; it does not reproduce the tables.
 
 ---
 
@@ -98,24 +309,6 @@ extraction. The same three strings are not LoCoMo gold (0 matches in
 If you only remember one thing: the honest headline is **54.94% official LoCoMo F1**
 with two non-default settings, and **53.0% vs 51.0% for Simple RAG** on one
 200-question synthetic arena — not "Apex", not "state of the art", not "100%".
-
----
-
-## What this repository is
-
-Two Python packages, a CLI, an MCP server, and the benchmark harnesses that produced
-the numbers above.
-
-| Path | What it is | Maturity |
-|:---|:---|:---|
-| `src/artificial_memory/` | The product runtime: SQLite/Postgres store, resolution tiers, MSC context compiler, deterministic co-processors, CLI (`lethe`), MCP server, FastAPI service. | Works; default configuration is conservative (see limitations) |
-| `src/artificial_memory_gen/` | The research compiler (R6/R7/V4): query analyzer, closure engine, operators, P2 arena players. | Research code; **not merged** with the product package |
-| `scripts/benchmarks/` | Scorers, arena, registry verifier, reproduction entry points. | Required a local Ollama + reader model for most runs |
-| `tests/unit/` | The CI gate. | 1421 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
-
-There is no training code and no model weights in this repository. All ingestion is
-deterministic; models are used at answer time and, in some research paths, for
-retrieval assistance.
 
 ---
 
@@ -268,126 +461,21 @@ engine logic" a checked property rather than a claim.
 
 ---
 
-## What you can do today
+## What this repository is
 
-### MCP server
+Two Python packages, a CLI, an MCP server, and the benchmark harnesses that produced
+the numbers above.
 
-```bash
-python -m artificial_memory.mcp
-```
+| Path | What it is | Maturity |
+|:---|:---|:---|
+| `src/artificial_memory/` | The product runtime: SQLite/Postgres store, resolution tiers, MSC context compiler, deterministic co-processors, CLI (`lethe`), MCP server, FastAPI service. | Works; default configuration is conservative (see limitations) |
+| `src/artificial_memory_gen/` | The research compiler (R6/R7/V4): query analyzer, closure engine, operators, P2 arena players. | Research code; **not merged** with the product package |
+| `scripts/benchmarks/` | Scorers, arena, registry verifier, reproduction entry points. | Required a local Ollama + reader model for most runs |
+| `tests/unit/` | The CI gate. | 1502 pass, 4 skipped (optional `[vector]` extra / faiss absent, live PostgreSQL without a DSN), 2 xfail (documented non-capabilities), 2 xpass (rejected experiments that already pass) |
 
-Tools: `memory_remember`, `memory_recall`, `memory_expand`, `memory_trace`,
-`memory_timeline`, `memory_explain`, `memory_inspect`.
-
-### CLI
-
-```bash
-git clone https://github.com/Yato-Works/Lethe-Akribeia.git
-cd Lethe-Akribeia
-pip install -e ".[vector,llm]"
-
-lethe start "Project/Akribeia"
-lethe user "We decided to target 9/30 for the initial release."
-lethe assistant "Understood. The release deadline is set to September 30."
-lethe end
-lethe recall "When is the release scheduled?"     # works in a new process
-lethe ask "When is the release scheduled?"        # evidence + compiled context
-lethe resume "Project/Akribeia"                   # continue the same topic
-lethe timeline
-```
-
-`ask` returns what the agent would send to its model: the matching memories, their
-provenance, and the compiled MSC context. It does not call an LLM, so it is not a
-generated answer. `recall`/`timeline` no longer require an active conversation; they
-fall back to the most recent topic unless `--topic` is given.
-
-When your own model writes the answer, hand it back for a deterministic check:
-
-```bash
-lethe ask "When is the release scheduled?" \
-  --audit "It is set to September 30, per the team note."
-```
-
-`--audit` reports `grounded` (a quoted span is found in the context the model
-was given), `abstained` (it declines and invents no value), `uncited` (nothing
-traces back to the evidence), or `unsupported` (it commits to a number,
-percentage or ratio the context does not contain; exit code 1). Lethe still
-makes no LLM call: the model writes, Lethe checks.
-
-`grounded` means *traceable*, not *correct*: a quote can be real and still be
-the wrong fact, as M27 measured on two of the stored answers. `uncited` means
-*not traceable*, not *false*: an answer can be right and quote nothing, or
-phrase the evidence differently. The audit checks attribution to the context,
-not truth, relevance or completeness.
-
----
-
-## Known limitations
-
-These are current, measured, and mostly queued for the next milestones.
-
-- **Memory quality on real dialogue is modest.** 54.94% official F1, with the
-  single-hop and adversarial categories carrying most of the loss.
-- **Recall is tuned on a synthetic arena, not on your token bill.** The lexical
-  channel is on by default because it is the measured-better configuration
-  (11.5% → 53.0%), but it reads roughly 3× the tokens. Disable it with
-  `--no-lexical` or `LETHE_LEXICAL_RECALL=0` when budget matters more.
-  Conflict surfacing remains off; its product-path transfer is still partial.
-- **No paraphrase resolution.** Evidence binding is clause-local: if the duration
-  and the event sit in different comma-clauses, or the question paraphrases the
-  event ("creating art" vs "painting"), the engine declines rather than guesses.
-  This is covered by two explicit tests (one pass, one strict xfail).
-- **Cue detection does not model negation.** "Nothing has been chosen yet" still
-  registers as a decision cue, in Japanese and English alike. The markers are
-  deterministic word matches, not a parser.
-- **Test coverage is 56%.** Many research modules (`artificial_memory_gen`,
-  `compiler/eval`) are exercised only by benchmark scripts, not by CI. Measured
-  55.76%; the CI floor stays at 53% in `pyproject.toml`, and it is a floor, not a
-  target.
-- **Type checking is not clean.** `mypy` reports 1,073 findings (baseline 1,079), dominated by
-  untyped third-party decorators and missing stubs. A committed baseline and
-  `scripts/check_mypy_ratchet.py` make **regressions blocking** while the existing
-  debt stays visible; the baseline is lowered whenever the count drops. Ruff is
-  clean and blocking.
-- **Two stacks, one repo.** `artificial_memory` and `artificial_memory_gen` are not
-  merged; `RuntimeFacade` carries 95 methods (89 public). All 10 `compiler/stages`
-  classes are wired into the default pipeline — measured, not dead — so the
-  remaining work is the merge itself, not deleting stage modules. Merging is
-  planned work, not done work.
-- **API defaults are loopback-only, but the service is not a production deployment
-  target.** CORS defaults to localhost origins; `LETHE_ALLOW_ORIGINS="*"` is
-  accepted only with credentials disabled. `python -m artificial_memory.api.server`
-  binds `127.0.0.1`; the Docker image binds `0.0.0.0` only inside the container,
-  and both compose files publish on `127.0.0.1:8000` (change the mapping
-  explicitly to expose a LAN). The image runs a single uvicorn process. A
-  pre-registered load test of the application process measured **1,490 RPS at
-  C=16** and **1,391 RPS at C=64** on one worker, and a second worker raised
-  throughput **1.68×/1.88×** (median paired ratio, p99 not worse); the container
-  image itself is **unmeasured** (Docker is unavailable here), so it remains not
-  a production deployment target. Artifact
-  `benchmark_results/load_test/20261204_133137_api_load_v2.json`; protocol
-  `design_docs/v4_world_class/LOAD_TEST_PROTOCOL_V2.md`.
-  `LETHE_ENABLE_AUTH=1` now actually enforces a session or
-  API key on every non-public route (before this change the flag protected
-  nothing). `/ws` now enforces the same check on the handshake (headers, or
-  `?token=` / `?api_key=` for browsers, which cannot set WebSocket headers).
-  Optional hardening exists: `LETHE_RATE_LIMIT=<requests/minute>` enables an
-  in-process sliding-window limiter (per worker, not distributed), and
-  `LETHE_SSL_CERTFILE` + `LETHE_SSL_KEYFILE` make uvicorn serve TLS. Projects and
-  topics carry an `owner_id` with owner-scoped uniqueness, and authenticated
-  requests are scoped on both topic-path and direct-id routes (conversations,
-  memories, associations, confidence). Global metrics/consolidation/vector-index
-  endpoints require an admin, and topic-less recall/context/confidence ranks
-  only the caller's topics while auth is on. Vector retrieval filters by owner
-  before `LIMIT`, though the FAISS/pgvector index itself is still global rather
-  than one index per user. Auth tables and owner-scoped
-  projects/topics are dialect-aware on SQLite and PostgreSQL; scripted-SQL unit
-  tests cover both, and a live suite (`LETHE_POSTGRES_TEST_DSN`) was run against
-  PostgreSQL 18.6 and is wired into the Linux CI job with a PostgreSQL 16 +
-  pgvector service. TLS/rate limiting are still not exercised against a real
-  deployment in CI.
-- **Benchmark scripts need local models** (Ollama, a reader model, optionally
-  embeddings). CI runs unit tests only; it does not reproduce the tables.
+There is no training code and no model weights in this repository. All ingestion is
+deterministic; models are used at answer time and, in some research paths, for
+retrieval assistance.
 
 ---
 
@@ -456,10 +544,12 @@ answer, where the un-reranked run refused. The cross-encoder was never measured
 here (no PyPI access on the development machine), so the stronger instrument is
 untested, not refuted.
 
+---
+
 ## Reproduction
 
 ```bash
-# 1. Unit tests (1421 pass, 4 skipped, 2 xfail, 2 xpass)
+# 1. Unit tests (1502 pass, 4 skipped, 2 xfail, 2 xpass)
 pytest tests/unit/
 
 # 2. Coverage (measured 56.08%; CI floor 55%)
@@ -468,7 +558,7 @@ pytest tests/unit/ --cov=artificial_memory --cov=artificial_memory_gen
 # 3. Lint
 ruff check src/ tests/
 
-# 3b. mypy regression ratchet (committed baseline: 1,079 findings; currently 1,073)
+# 3b. mypy regression ratchet (committed baseline: 1,079 findings; currently 1,067)
 python scripts/check_mypy_ratchet.py
 
 # 4. Verify the 21 canonical v0.3.0 metrics and their artifacts
@@ -567,6 +657,8 @@ I still want to find out how far this architecture can go.
   url = {https://github.com/Yato-Works/Lethe-Akribeia}
 }
 ```
+
+---
 
 ## License
 

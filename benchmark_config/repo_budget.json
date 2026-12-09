@@ -153,7 +153,7 @@
   "limits": {
     "max_file_bytes": 3145728,
     "tracked_bytes": 86000000,
-    "tracked_files": 1815
+    "tracked_files": 1850
   },
   "policy": "design_docs/v4_world_class/REPO_BLOAT_POLICY.md",
   "schema": "lethe-repo-budget/1"

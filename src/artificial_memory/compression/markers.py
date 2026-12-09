@@ -5,9 +5,12 @@ sentence record a decision / a reason / a risk?" without an LLM.  Those tables u
 to be Japanese-only, which silently produced an empty ``decisions.md`` and a
 no-op semantic compression for English conversations.
 
-The markers live here so the two call sites cannot drift apart.  English matches
-are word-boundary regular expressions (``undecided`` must not match ``decided``);
-Japanese matches stay substring-based because the language has no word boundaries.
+The markers live here so the call sites cannot drift apart.  The stage pipeline
+(``compiler/stages/fact_decision``), the keyword IR compiler
+(``context/ir_compiler``), and the incremental compiler all read this module
+instead of declaring their own cue regexes.  English matches are word-boundary
+regular expressions (``undecided`` must not match ``decided``); Japanese matches
+stay substring-based because the language has no word boundaries.
 """
 
 from __future__ import annotations
@@ -29,6 +32,8 @@ DECISION_MARKERS_EN: tuple[str, ...] = (
     "settle", "settles", "settled", "settling",
     "sign off", "signed off", "go with", "going with", "went with",
     "we will", "we'll", "final answer",
+    "finalize", "finalizes", "finalized", "finalizing",
+    "finalise", "finalises", "finalised", "finalising",
 )
 
 REASON_MARKERS_JA: tuple[str, ...] = (
@@ -70,6 +75,11 @@ def _en_pattern(words: tuple[str, ...]) -> re.Pattern[str]:
 _DECISION_EN_RE = _en_pattern(DECISION_MARKERS_EN)
 _REASON_EN_RE = _en_pattern(REASON_MARKERS_EN)
 _IMPORTANT_EN_RE = _en_pattern(IMPORTANT_MARKERS_EN)
+
+# Public compiled matcher for span-aware consumers (e.g. ``context/ir_compiler``,
+# which needs ``match.start()``/``match.end()`` to slice surrounding context).
+# Boolean callers should prefer ``has_decision``.
+DECISION_PATTERN: re.Pattern[str] = _DECISION_EN_RE
 
 
 def has_decision(text: str) -> bool:

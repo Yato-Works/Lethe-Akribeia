@@ -1,62 +1,81 @@
 from __future__ import annotations
 
+import hashlib
+from collections.abc import Callable
+from datetime import datetime
+
 from artificial_memory.compiler.pipeline import (
     BaseStage,
     CompilerContext,
     Diagnostic,
 )
-from artificial_memory.core.ir import MemoryIR, MemoryType, ResolutionLevel
+from artificial_memory.compression.compressor import RuleBasedCompressor
+from artificial_memory.core.ir import (
+    AccessRecord,
+    ConfidenceProfile,
+    LifecycleState,
+    MemoryIdentity,
+    MemoryIR,
+    MemoryType,
+    ProvenanceChain,
+    ProvenanceLink,
+    ResolutionLevel,
+    SemanticContent,
+    TemporalScope,
+)
 
 
 class EpisodeConstructionStage(BaseStage):
-    """Group related IR units into episodic memories and create LIGHT/EPISODE summaries."""
+    """Create the conversation-level LIGHT/EPISODE/SEMANTIC summaries.
+
+    The legacy batch compiler always wrote these three summaries; the stage
+    pipeline used to write only LIGHT.  Producing all three here lets the stage
+    pipeline become the authoritative write path without losing the summaries
+    recall depends on.
+    """
 
     def __init__(self):
         super().__init__("episode_construction")
+        self.compressor = RuleBasedCompressor()
 
     def process(self, ctx: CompilerContext) -> CompilerContext:
-        # Create LIGHT compression of full conversation
-        light_memory = self._create_light_memory(ctx)
-        if light_memory:
-            ctx.memory_ir_list.append(light_memory)
+        if not ctx.messages:
+            return ctx
 
-        # Ensure EPISODE memories exist (may have been created in FactDecisionIntentStage)
-        # This stage mainly ensures proper episode-level organization
+        full_content = '\n'.join(
+            f"{m.role.value}: {m.content}" for m in ctx.messages
+        )
+        summaries: list[tuple[Callable[[str, dict], tuple[str, dict]],
+                              ResolutionLevel, float, float]] = [
+            (self.compressor.compress_light, ResolutionLevel.LIGHT, 0.70, 0.75),
+            (self.compressor.compress_episode, ResolutionLevel.EPISODE, 0.75, 0.80),
+            (self.compressor.compress_semantic, ResolutionLevel.SEMANTIC, 0.80, 0.85),
+        ]
+        for compress, resolution, importance, confidence in summaries:
+            content, _meta = compress(full_content, {})
+            ctx.memory_ir_list.append(self._create_summary_memory(
+                ctx, content, resolution, importance, confidence
+            ))
 
         return ctx
 
-    def _create_light_memory(self, ctx: CompilerContext) -> MemoryIR | None:
-        """Create LIGHT resolution memory from full conversation."""
-        if not ctx.messages:
-            return None
-
-        import hashlib
-        from datetime import datetime
-
-        from artificial_memory.compression.compressor import RuleBasedCompressor
-        from artificial_memory.core.ir import (
-            AccessRecord,
-            ConfidenceProfile,
-            LifecycleState,
-            MemoryIdentity,
-            ProvenanceChain,
-            ProvenanceLink,
-            SemanticContent,
-            TemporalScope,
-        )
-
-        compressor = RuleBasedCompressor()
-        full_content = '\n'.join([f"{m.role.value}: {m.content}" for m in ctx.messages])
-        light_content, light_meta = compressor.compress_light(full_content, {})
-
+    def _create_summary_memory(
+        self,
+        ctx: CompilerContext,
+        content: str,
+        resolution: ResolutionLevel,
+        importance: float,
+        confidence: float,
+    ) -> MemoryIR:
         now = datetime.now()
-        content_hash = hashlib.sha256(light_content.encode()).hexdigest()[:16]
+        content_hash = hashlib.sha256(content.encode()).hexdigest()[:16]
 
         return MemoryIR(
             identity=MemoryIdentity(memory_id=0, version=1, content_hash=content_hash),
-            type=MemoryType.EPISODE,
-            resolution=ResolutionLevel.LIGHT,
-            semantic_content=SemanticContent(content=light_content),
+            type=MemoryType.EPISODE if resolution != ResolutionLevel.SEMANTIC
+            else MemoryType.SEMANTIC,
+            resolution=resolution,
+            semantic_content=SemanticContent(content=content),
             source=ProvenanceChain(
                 source=ProvenanceLink(
                     conversation_id=ctx.conversation.id,
@@ -71,10 +90,13 @@ class EpisodeConstructionStage(BaseStage):
                 updated_at=now,
             ),
             confidence=ConfidenceProfile(
-                memory_confidence=0.75, retrieval_confidence=0.7,
-                temporal_confidence=1.0, source_confidence=0.9, overall=0.75
+                memory_confidence=confidence,
+                retrieval_confidence=importance,
+                temporal_confidence=1.0,
+                source_confidence=0.9,
+                overall=confidence,
             ),
-            importance=0.7,
+            importance=importance,
             dependencies=[], relations=[], compression_history=[],
             access_history=AccessRecord(),
             lifecycle_state=LifecycleState.HOT,

@@ -4,7 +4,7 @@ This skill provides deterministic date arithmetic and temporal reasoning
 for LoCoMo Category 2 (Temporal) and LongMemEval temporal-reasoning questions.
 
 Reuses and extends existing logic from:
-- temporal_compiler.py (TemporalCompiler) - session date anchoring
+- artificial_memory.temporal.temporal_compiler (TemporalCompiler) - session date anchoring
 - temporal_resolver.py (TemporalResolver) - complex multi-event calculations
 """
 
@@ -17,9 +17,9 @@ from dataclasses import dataclass
 
 from artificial_memory.core.ir.structured import StructuredIR
 from artificial_memory.recall.temporal_resolver import TemporalResolver, parse_date
+from artificial_memory.temporal.temporal_compiler import TemporalCompiler
 
 from .base import MemorySkill, SkillResult
-from .temporal_compiler import TemporalCompiler
 
 
 @dataclass

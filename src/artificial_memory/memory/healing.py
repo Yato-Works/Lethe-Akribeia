@@ -6,6 +6,7 @@ from enum import StrEnum
 from typing import Any
 
 from artificial_memory.compression.compressor import RuleBasedCompressor
+from artificial_memory.core.adapters import create_ir_memory_adapter
 from artificial_memory.core.interfaces import MemoryStore
 from artificial_memory.core.models import (
     CompressionEvent,
@@ -231,10 +232,12 @@ class MemoryHealer:
             memory_irs = self.compiler_pipeline.compile(conv, messages)
 
             # Find the one matching our memory
+            ir_adapter = create_ir_memory_adapter(self.store)
             for mem_ir in memory_irs:
                 if mem_ir.semantic_content.content == memory.content:
                     # Found match - update from new IR
-                    legacy_mem, versions, _, _ = self.compiler_pipeline.ir_adapter.to_legacy(mem_ir)
+                    legacy_mem, versions, _, _ = ir_adapter.to_legacy(mem_ir)
+                    legacy_mem.topic_id = conv.topic_id  # IR carries no topic
                     legacy_mem.id = memory.id  # Preserve ID
                     updated = self.store.update_memory(legacy_mem)
 

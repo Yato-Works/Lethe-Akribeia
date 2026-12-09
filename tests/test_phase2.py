@@ -205,5 +205,116 @@ class TestRuntimeFacade:
         runtime.close()
 
 
+def _seed_parity_conversation(store):
+    """Seed a conversation whose topic id differs from its conversation id.
+
+    The ids are deliberately different so a `topic_id == conversation_id`
+    adapter regression is visible (the IR has no topic field).
+    """
+    project = store.create_project(Project(name="parity-project"))
+    store.create_topic(
+        Topic(project_id=project.id, name="Noise", path="Projects/parity/Noise")
+    )
+    topic = store.create_topic(
+        Topic(project_id=project.id, name="Target", path="Projects/parity/Target")
+    )
+    conv = store.create_conversation(
+        Conversation(topic_id=topic.id, title="Parity", started_at=datetime.now())
+    )
+    turns = [
+        (MessageRole.USER, "We need to choose a database for the new project"),
+        (MessageRole.ASSISTANT,
+         "Let's adopt PostgreSQL for horizontal scaling. The reason is multi-region support."),
+        (MessageRole.USER, "What about SQLite for simplicity?"),
+        (MessageRole.ASSISTANT,
+         "SQLite is good for local dev but we decided on PostgreSQL for production. This decision is final."),
+        (MessageRole.ASSISTANT,
+         "データベースはPostgreSQLを採用する。理由はマルチリージョン対応のため。"),
+    ]
+    for seq, (role, content) in enumerate(turns, start=1):
+        store.add_message(Message(
+            conversation_id=conv.id, role=role, content=content, sequence_num=seq,
+        ))
+    return conv, topic
+
+
+def test_write_compilers_share_storage_invariants(tmp_path):
+    """Both write compilers must persist valid, provenance-linked memories.
+
+    This is a parity harness, not an equality check: the legacy compiler writes
+    conversation-level summaries, while the stage pipeline writes per-turn
+    decisions. The shared invariants (topic, provenance, versions) are what a
+    future unification must not lose.
+    """
+    from artificial_memory.compression.compressor import RuleBasedCompressor
+    from artificial_memory.core.models import MemoryType
+    from artificial_memory.memory.compiler import (
+        CompilerPipelineWrapper,
+        IncrementalMemoryCompiler,
+    )
+    from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
+    from artificial_memory.topic.classifier import RuleBasedTopicClassifier
+
+    stores = {
+        "legacy": SQLiteMemoryStore(tmp_path / "legacy.db"),
+        "stages": SQLiteMemoryStore(tmp_path / "stages.db"),
+    }
+    results = {}
+    try:
+        compressor = RuleBasedCompressor()
+        for label, store in stores.items():
+            conv, topic = _seed_parity_conversation(store)
+            assert topic.id != conv.id  # the old blind spot
+            if label == "legacy":
+                compiler = IncrementalMemoryCompiler(
+                    store, compressor, RuleBasedTopicClassifier(store)
+                )
+            else:
+                compiler = CompilerPipelineWrapper(
+                    store, compressor, RuleBasedTopicClassifier(store)
+                )
+            results[label] = (store, conv, topic, compiler.compile_conversation(conv))
+
+        for label, (store, conv, topic, stored) in results.items():
+            assert stored, label
+            memories = store.get_memories(topic_id=topic.id, limit=100)
+            assert len(memories) == len(stored), label
+            for memory in memories:
+                assert memory.topic_id == topic.id, label
+                assert memory.source_conversation_id == conv.id, label
+                assert memory.content.strip(), label
+                assert len(store.get_memory_versions(memory.id)) == 4, label
+
+        legacy_types = {m.memory_type for m in results["legacy"][3]}
+        stage_types = {m.memory_type for m in results["stages"][3]}
+        assert MemoryType.TIMELINE in legacy_types
+        assert MemoryType.TIMELINE in stage_types
+        assert MemoryType.SEMANTIC in legacy_types
+        assert MemoryType.SEMANTIC in stage_types
+        # Current divergence, kept visible: batch legacy writes summaries only,
+        # while the stage pipeline extracts per-turn decisions.
+        assert MemoryType.DECISION not in legacy_types
+        assert MemoryType.DECISION in stage_types
+    finally:
+        for store in stores.values():
+            store.close()
+
+
+def test_runtime_uses_one_stage_write_compiler(temp_db):
+    """The runtime must expose the stage pipeline as its only batch writer."""
+    from artificial_memory.core.models import MemoryType
+
+    runtime = ArtificialMemoryRuntime(RuntimeConfig(database_path=str(temp_db)))
+    try:
+        assert runtime.memory_compiler is runtime.pipeline_wrapper
+        conv, topic = _seed_parity_conversation(runtime.store)
+        stored = runtime.memory_compiler.compile_conversation(conv)
+        assert stored
+        assert any(m.memory_type == MemoryType.DECISION for m in stored)
+        assert all(m.topic_id == topic.id for m in stored)
+    finally:
+        runtime.close()
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

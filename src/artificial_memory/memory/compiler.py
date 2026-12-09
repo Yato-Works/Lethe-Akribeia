@@ -3,13 +3,14 @@ from __future__ import annotations
 from datetime import datetime
 
 from artificial_memory.compiler import create_compiler_pipeline
+from artificial_memory.compiler.pipeline import is_provisional_memory_id
 from artificial_memory.compression.compressor import RuleBasedCompressor
 from artificial_memory.compression.markers import (
     has_decision,
     has_important,
     labels_for,
 )
-from artificial_memory.core.adapters import create_memory_ir_adapter
+from artificial_memory.core.adapters import create_ir_memory_adapter
 from artificial_memory.core.interfaces import MemoryCompiler, MemoryStore
 from artificial_memory.core.ir import MemoryIR
 from artificial_memory.core.models import (
@@ -24,6 +25,83 @@ from artificial_memory.core.models import (
     ResolutionLevel,
 )
 from artificial_memory.topic.classifier import RuleBasedTopicClassifier
+
+
+def _store_compressed_versions(
+    store: MemoryStore,
+    compressor: RuleBasedCompressor,
+    memory: Memory,
+) -> None:
+    """Persist the four compressed resolutions and their events for ``memory``."""
+    compressor.count_tokens(memory.content)
+
+    # Light compression
+    light_content, light_meta = compressor.compress_light(memory.content, {})
+    light_version = MemoryVersion(
+        memory_id=memory.id,
+        resolution=ResolutionLevel.LIGHT,
+        content=light_content,
+        compression_ratio=light_meta.get('compression_ratio'),
+        created_at=datetime.now(),
+        source='auto',
+    )
+    store.add_memory_version(light_version)
+
+    # Episode compression
+    episode_content, episode_meta = compressor.compress_episode(memory.content, {})
+    episode_version = MemoryVersion(
+        memory_id=memory.id,
+        resolution=ResolutionLevel.EPISODE,
+        content=episode_content,
+        compression_ratio=episode_meta.get('compression_ratio'),
+        created_at=datetime.now(),
+        source='auto',
+    )
+    store.add_memory_version(episode_version)
+
+    # Semantic compression
+    semantic_content, semantic_meta = compressor.compress_semantic(memory.content, {})
+    semantic_version = MemoryVersion(
+        memory_id=memory.id,
+        resolution=ResolutionLevel.SEMANTIC,
+        content=semantic_content,
+        compression_ratio=semantic_meta.get('compression_ratio'),
+        created_at=datetime.now(),
+        source='auto',
+    )
+    store.add_memory_version(semantic_version)
+
+    # Long-term compression
+    longterm_content, longterm_meta = compressor.compress_long_term(memory.content, {})
+    longterm_version = MemoryVersion(
+        memory_id=memory.id,
+        resolution=ResolutionLevel.LONG_TERM,
+        content=longterm_content,
+        compression_ratio=longterm_meta.get('compression_ratio'),
+        created_at=datetime.now(),
+        source='auto',
+    )
+    store.add_memory_version(longterm_version)
+
+    # Log compression events
+    for method, meta in [
+        (CompressionMethod.LIGHT, light_meta),
+        (CompressionMethod.EPISODE, episode_meta),
+        (CompressionMethod.SEMANTIC, semantic_meta),
+        (CompressionMethod.LONG_TERM, longterm_meta),
+    ]:
+        event = CompressionEvent(
+            source_memory_id=memory.id,
+            target_memory_id=None,
+            from_resolution=ResolutionLevel.RAW,
+            to_resolution=ResolutionLevel[method.name.upper()],
+            original_tokens=meta['original_tokens'],
+            compressed_tokens=meta['compressed_tokens'],
+            compression_ratio=meta['compression_ratio'],
+            method=method,
+            created_at=datetime.now(),
+        )
+        store.log_compression(event)
 
 
 class IncrementalMemoryCompiler:
@@ -116,75 +194,7 @@ class IncrementalMemoryCompiler:
 
     def _create_compressed_versions(self, memory: Memory) -> None:
         """Create compressed versions of a memory."""
-        self.compressor.count_tokens(memory.content)
-
-        # Light compression
-        light_content, light_meta = self.compressor.compress_light(memory.content, {})
-        light_version = MemoryVersion(
-            memory_id=memory.id,
-            resolution=ResolutionLevel.LIGHT,
-            content=light_content,
-            compression_ratio=light_meta.get('compression_ratio'),
-            created_at=datetime.now(),
-            source='auto',
-        )
-        self.store.add_memory_version(light_version)
-
-        # Episode compression
-        episode_content, episode_meta = self.compressor.compress_episode(memory.content, {})
-        episode_version = MemoryVersion(
-            memory_id=memory.id,
-            resolution=ResolutionLevel.EPISODE,
-            content=episode_content,
-            compression_ratio=episode_meta.get('compression_ratio'),
-            created_at=datetime.now(),
-            source='auto',
-        )
-        self.store.add_memory_version(episode_version)
-
-        # Semantic compression
-        semantic_content, semantic_meta = self.compressor.compress_semantic(memory.content, {})
-        semantic_version = MemoryVersion(
-            memory_id=memory.id,
-            resolution=ResolutionLevel.SEMANTIC,
-            content=semantic_content,
-            compression_ratio=semantic_meta.get('compression_ratio'),
-            created_at=datetime.now(),
-            source='auto',
-        )
-        self.store.add_memory_version(semantic_version)
-
-        # Long-term compression
-        longterm_content, longterm_meta = self.compressor.compress_long_term(memory.content, {})
-        longterm_version = MemoryVersion(
-            memory_id=memory.id,
-            resolution=ResolutionLevel.LONG_TERM,
-            content=longterm_content,
-            compression_ratio=longterm_meta.get('compression_ratio'),
-            created_at=datetime.now(),
-            source='auto',
-        )
-        self.store.add_memory_version(longterm_version)
-
-        # Log compression events
-        for method, meta in [
-            (CompressionMethod.LIGHT, light_meta),
-            (CompressionMethod.EPISODE, episode_meta),
-            (CompressionMethod.SEMANTIC, semantic_meta),
-            (CompressionMethod.LONG_TERM, longterm_meta),
-        ]:
-            event = CompressionEvent(
-                source_memory_id=memory.id,
-                target_memory_id=None,
-                from_resolution=ResolutionLevel.RAW,
-                to_resolution=ResolutionLevel[method.name.upper()],
-                original_tokens=meta['original_tokens'],
-                compressed_tokens=meta['compressed_tokens'],
-                compression_ratio=meta['compression_ratio'],
-                method=method,
-                created_at=datetime.now(),
-            )
-            self.store.log_compression(event)
+        _store_compressed_versions(self.store, self.compressor, memory)
 
     def compile_conversation(self, conversation: Conversation) -> list[Memory]:
         """Compile entire conversation into memories (batch mode - legacy)."""
@@ -354,7 +364,7 @@ class CompilerPipelineWrapper:
         self.compressor = compressor
         self.topic_classifier = topic_classifier
         self.pipeline = create_compiler_pipeline()
-        self.ir_adapter = create_memory_ir_adapter(store)
+        self.ir_adapter = create_ir_memory_adapter(store)
 
     def compile_conversation(self, conversation: Conversation) -> list[Memory]:
         """Compile conversation using new pipeline, store as legacy Memory."""
@@ -363,30 +373,41 @@ class CompilerPipelineWrapper:
         # Run new pipeline to get MemoryIR
         memory_irs = self.pipeline.compile(conversation, messages)
 
-        # Convert and store as legacy Memory
+        # Convert and store as legacy Memory. Relations may point at
+        # not-yet-stored memories through provisional (negative) ids, so store
+        # the whole batch first and resolve associations afterwards.
         stored_memories = []
+        pending_associations = []
+        provisional_to_stored: dict[int, int] = {}
         for mem_ir in memory_irs:
-            legacy_mem, versions, associations, compressions = self.ir_adapter.to_legacy(mem_ir)
+            legacy_mem, _versions, associations, _compressions = self.ir_adapter.to_legacy(mem_ir)
+            # MemoryIR has no topic field; `to_legacy_dict` falls back to the
+            # conversation id, so bind the real topic here.
+            legacy_mem.topic_id = conversation.topic_id
             # Ensure IDs are set by store
             legacy_mem.id = None
             stored = self.store.create_memory(legacy_mem)
 
-            # Store versions
-            for ver in versions:
-                ver.memory_id = stored.id
-                self.store.add_memory_version(ver)
+            # Versions are regenerated from the stored content: CompressionStage
+            # records metrics only, so it cannot carry version bodies.
+            _store_compressed_versions(self.store, self.compressor, stored)
 
-            # Store associations
+            if stored.id is not None and mem_ir.identity.memory_id < 0:
+                provisional_to_stored[mem_ir.identity.memory_id] = stored.id
+            stored_memories.append(stored)
+            pending_associations.append(associations)
+
+        for stored, associations in zip(stored_memories, pending_associations):
             for assoc in associations:
                 assoc.source_memory_id = stored.id
+                if is_provisional_memory_id(assoc.target_memory_id):
+                    resolved = provisional_to_stored.get(assoc.target_memory_id)
+                    if resolved is None:
+                        continue
+                    assoc.target_memory_id = resolved
+                if assoc.target_memory_id <= 0:
+                    continue
                 self.store.create_association(assoc)
-
-            # Store compression events
-            for comp in compressions:
-                comp.source_memory_id = stored.id
-                self.store.log_compression(comp)
-
-            stored_memories.append(stored)
 
         return stored_memories
 
@@ -399,6 +420,10 @@ class CompilerPipelineWrapper:
         """Compile with full diagnostics."""
         messages = self.store.get_messages(conversation.id)
         return self.pipeline.compile_with_diagnostics(conversation, messages)
+
+    def _create_compressed_versions(self, memory: Memory) -> None:
+        """Create compressed versions of a memory."""
+        _store_compressed_versions(self.store, self.compressor, memory)
 
     def process_message(self, message: Message, conversation: Conversation,
                        current_memories: list[Memory]) -> list[Memory]:
