@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime
@@ -36,6 +37,8 @@ from artificial_memory.core.models import (
     Topic,
     monotonic_now,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class SQLiteMemoryStore:
@@ -348,9 +351,14 @@ class SQLiteMemoryStore:
         metadata = {}
         if row["metadata_json"]:
             try:
-                metadata = yaml.safe_load(row["metadata_json"]) or {}
-            except Exception:
-                pass
+                parsed = yaml.safe_load(row["metadata_json"])
+                metadata = parsed if isinstance(parsed, dict) else {}
+            except (yaml.YAMLError, TypeError, ValueError):
+                logger.warning(
+                    "Discarding unparseable conversation metadata (id=%s)",
+                    row["id"],
+                    exc_info=True,
+                )
         return Conversation(
             id=row["id"],
             topic_id=row["topic_id"],
@@ -367,9 +375,14 @@ class SQLiteMemoryStore:
         metadata = {}
         if row["metadata_json"]:
             try:
-                metadata = yaml.safe_load(row["metadata_json"]) or {}
-            except Exception:
-                pass
+                parsed = yaml.safe_load(row["metadata_json"])
+                metadata = parsed if isinstance(parsed, dict) else {}
+            except (yaml.YAMLError, TypeError, ValueError):
+                logger.warning(
+                    "Discarding unparseable message metadata (id=%s)",
+                    row["id"],
+                    exc_info=True,
+                )
         return Message(
             id=row["id"],
             conversation_id=row["conversation_id"],
@@ -419,9 +432,14 @@ class SQLiteMemoryStore:
         rejected = []
         if row["rejected_options"]:
             try:
-                rejected = json.loads(row["rejected_options"])
-            except Exception:
-                pass
+                parsed = json.loads(row["rejected_options"])
+                rejected = parsed if isinstance(parsed, list) else []
+            except (json.JSONDecodeError, TypeError, ValueError):
+                logger.warning(
+                    "Discarding unparseable decision options (id=%s)",
+                    row["id"],
+                    exc_info=True,
+                )
         return Decision(
             id=row["id"],
             topic_id=row["topic_id"],
@@ -782,7 +800,7 @@ class SQLiteMemoryStore:
         resolution: ResolutionLevel | None = None,
         status: MemoryStatus | None = None,
         is_current: bool | None = None,
-        limit: int = 100,
+        limit: int | None = None,
         offset: int = 0,
         owner_id: int | None = None,
     ) -> list[Memory]:
@@ -816,10 +834,28 @@ class SQLiteMemoryStore:
         # DESC`` returns the tie group in an unspecified order, so paged
         # reads and recall candidate order differ between processes.  Measured
         # on the 520-memory arena: 8 tie groups, largest 39 rows.
-        query += " ORDER BY updated_at DESC, id DESC LIMIT ? OFFSET ?"
-        params.extend([limit, offset])
+        query += " ORDER BY updated_at DESC, id DESC"
+        if limit is None:
+            # SQLite spells "no limit" as LIMIT -1; OFFSET still applies.
+            query += " LIMIT -1 OFFSET ?"
+            params.append(offset)
+        else:
+            query += " LIMIT ? OFFSET ?"
+            params.extend([limit, offset])
         rows = self._conn.execute(query, params).fetchall()
         return [self._row_to_memory(r) for r in rows]
+
+    def get_memories_by_ids(self, memory_ids: list[int]) -> list[Memory]:
+        """Batch-fetch memories, preserving the caller's id order."""
+        if not memory_ids:
+            return []
+        placeholders = ",".join("?" for _ in memory_ids)
+        rows = self._conn.execute(
+            f"SELECT * FROM memories WHERE id IN ({placeholders})",
+            list(memory_ids),
+        ).fetchall()
+        by_id = {row["id"]: self._row_to_memory(row) for row in rows}
+        return [by_id[memory_id] for memory_id in memory_ids if memory_id in by_id]
 
     def update_memory(self, memory: Memory) -> Memory:
         memory.updated_at = monotonic_now()

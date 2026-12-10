@@ -192,5 +192,15 @@ class RuntimeConfig:
             setattr(config, field_name, raw.strip().lower() not in {"0", "false", "no", "off"})
         raw_diversity = os.environ.get("LETHE_RELEVANCE_FIRST_DIVERSITY")
         if raw_diversity is not None and raw_diversity.strip():
-            config.relevance_first_diversity = float(raw_diversity)
+            try:
+                config.relevance_first_diversity = float(raw_diversity)
+            except ValueError:
+                import warnings as _warnings
+
+                _warnings.warn(
+                    "Ignoring invalid LETHE_RELEVANCE_FIRST_DIVERSITY="
+                    f"{raw_diversity!r}; keeping "
+                    f"{config.relevance_first_diversity}.",
+                    stacklevel=2,
+                )
         return config

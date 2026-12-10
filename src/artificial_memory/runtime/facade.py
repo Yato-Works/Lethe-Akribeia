@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -111,7 +112,25 @@ class ArtificialMemoryRuntime(
         )
 
     def close(self) -> None:
-        """Clean up resources."""
+        """Clean up resources.
+
+        HTTP clients need an event loop to close. When no loop is running
+        (CLI, ``with`` blocks, sync tests) we close them synchronously through
+        :meth:`aclose`; inside a running loop the caller must ``await``
+        :meth:`aclose` instead, so only the store is released here.
+        """
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            asyncio.run(self.aclose())
+        else:
+            self.store.close()
+
+    async def aclose(self) -> None:
+        """Asynchronously release the LLM HTTP clients and the store."""
+        llm_manager = getattr(self, "llm_manager", None)
+        if llm_manager is not None:
+            await llm_manager.aclose()
         self.store.close()
 
     def __enter__(self) -> ArtificialMemoryRuntime:

@@ -216,12 +216,7 @@ class DeepSeekRecallEngine(BasicRecallEngine):
     # ------------------------------------------------------------------
     def _memories_from_ids(self, ids: list[int]) -> list[Memory]:
         """Fetch memories in the plan's stored order (content always fresh)."""
-        memories: list[Memory] = []
-        for memory_id in ids:
-            memory = self.store.get_memory(memory_id)
-            if memory is not None:
-                memories.append(memory)
-        return memories
+        return self.store.get_memories_by_ids(ids)
 
     def _post_recall(
         self,

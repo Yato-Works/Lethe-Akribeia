@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import secrets
 from dataclasses import dataclass
 from datetime import datetime
@@ -80,7 +81,9 @@ def hash_password(password: str, salt: str | None = None) -> tuple[str, str]:
 def verify_password(password: str, hashed: str, salt: str) -> bool:
     """Verify a password against hash."""
     pwd_hash, _ = hash_password(password, salt)
-    return pwd_hash == hashed
+    # Constant-time comparison: ``==`` short-circuits on the first differing
+    # byte, leaking how much of the digest matched.
+    return hmac.compare_digest(pwd_hash, hashed)
 
 
 def generate_api_key() -> tuple[str, str]:

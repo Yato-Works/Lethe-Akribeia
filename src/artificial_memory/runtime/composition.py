@@ -11,6 +11,7 @@ runtime is only imported under ``TYPE_CHECKING`` for annotations.
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -71,6 +72,8 @@ from artificial_memory.temporal import (
     TimeTravelEngine,
 )
 from artificial_memory.topic.classifier import RuleBasedTopicClassifier
+
+logger = logging.getLogger(__name__)
 
 
 def build_storage(runtime: ArtificialMemoryRuntime) -> None:
@@ -175,8 +178,15 @@ def build_retrieval(runtime: ArtificialMemoryRuntime) -> None:
                 runtime.vector_search_engine = create_pgvector_search_engine(
                     runtime.store
                 )
+        except ImportError:
+            logger.debug(
+                "pgvector search is not installed; falling back to FAISS/null"
+            )
         except Exception:
-            pass
+            logger.warning(
+                "pgvector search failed to initialise; falling back to FAISS/null",
+                exc_info=True,
+            )
 
     if runtime.vector_search_engine is None:
         try:
@@ -189,7 +199,18 @@ def build_retrieval(runtime: ArtificialMemoryRuntime) -> None:
                 model_name=runtime.config.embedding_model,
                 index_path=Path(runtime.config.vector_index_path),
             )
+        except ImportError:
+            logger.debug(
+                "FAISS search is not installed; using NullVectorSearchEngine"
+            )
+            from artificial_memory.memory.null_search import NullVectorSearchEngine
+
+            runtime.vector_search_engine = NullVectorSearchEngine(runtime.store)
         except Exception:
+            logger.warning(
+                "FAISS search failed to initialise; using NullVectorSearchEngine",
+                exc_info=True,
+            )
             from artificial_memory.memory.null_search import NullVectorSearchEngine
 
             runtime.vector_search_engine = NullVectorSearchEngine(runtime.store)

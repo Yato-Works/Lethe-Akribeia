@@ -213,22 +213,37 @@ class AdaptiveRecallEngine:
         self,
         scored: list[UtilityScore],
         max_tokens: int,
+        memories_by_id: dict[int, Memory] | None = None,
     ) -> tuple[list[Memory], int]:
-        """Greedy selection by utility/token ratio."""
+        """Greedy selection by utility/token ratio.
+
+        ``memories_by_id`` lets a caller that already prefetched the candidate
+        set avoid a second round trip.  When omitted, all scored ids are
+        fetched in one batched query instead of one ``get_memory`` per score.
+        """
+        if memories_by_id is None:
+            memories_by_id = {
+                memory.id: memory
+                for memory in self.store.get_memories_by_ids(
+                    [score.memory_id for score in scored]
+                )
+                if memory.id is not None
+            }
+
         selected = []
         total_tokens = 0
         selected_ids = set()
 
         for score in scored:
             if total_tokens + score.token_cost <= max_tokens:
-                mem = self.store.get_memory(score.memory_id)
+                mem = memories_by_id.get(score.memory_id)
                 if mem and mem.id not in selected_ids:
                     selected.append(mem)
                     selected_ids.add(mem.id)
                     total_tokens += score.token_cost
             else:
                 # Try to fit a compressed version
-                mem = self.store.get_memory(score.memory_id)
+                mem = memories_by_id.get(score.memory_id)
                 if mem:
                     # Check if we have a lower resolution version
                     for res in [ResolutionLevel.LIGHT, ResolutionLevel.SEMANTIC,
@@ -279,7 +294,16 @@ class AdaptiveRecallEngine:
         scored = self._score_candidates(query, candidates, budget.weights)
         scored.sort(key=lambda x: -x.utility)
 
-        selected, total_tokens = self._select_within_budget(scored, budget.max_tokens)
+        memories_by_id = {
+            memory.id: memory
+            for memory in self.store.get_memories_by_ids(
+                [score.memory_id for score in scored]
+            )
+            if memory.id is not None
+        }
+        selected, total_tokens = self._select_within_budget(
+            scored, budget.max_tokens, memories_by_id
+        )
         selected_ids = {m.id for m in selected}
 
         explanation = {
@@ -294,7 +318,7 @@ class AdaptiveRecallEngine:
         }
 
         for score in scored:
-            mem = self.store.get_memory(score.memory_id)
+            mem = memories_by_id.get(score.memory_id)
             if not mem:
                 continue
 

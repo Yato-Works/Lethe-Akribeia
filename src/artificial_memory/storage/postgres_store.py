@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -35,6 +36,8 @@ from artificial_memory.core.models import (
     Topic,
 )
 from artificial_memory.storage.postgres_config import PostgresConfig
+
+logger = logging.getLogger(__name__)
 
 
 class PostgresMemoryStore:
@@ -165,7 +168,18 @@ class PostgresMemoryStore:
     def _row_to_conversation(self, row: dict) -> Conversation:
         metadata = {}
         if row["metadata_json"]:
-            metadata = row["metadata_json"] if isinstance(row["metadata_json"], dict) else json.loads(row["metadata_json"])
+            try:
+                metadata = (
+                    row["metadata_json"]
+                    if isinstance(row["metadata_json"], dict)
+                    else json.loads(row["metadata_json"])
+                )
+            except (json.JSONDecodeError, TypeError, ValueError):
+                logger.warning(
+                    "Discarding unparseable conversation metadata (id=%s)",
+                    row["id"],
+                    exc_info=True,
+                )
         return Conversation(
             id=row["id"],
             topic_id=row["topic_id"],
@@ -181,7 +195,18 @@ class PostgresMemoryStore:
     def _row_to_message(self, row: dict) -> Message:
         metadata = {}
         if row["metadata_json"]:
-            metadata = row["metadata_json"] if isinstance(row["metadata_json"], dict) else json.loads(row["metadata_json"])
+            try:
+                metadata = (
+                    row["metadata_json"]
+                    if isinstance(row["metadata_json"], dict)
+                    else json.loads(row["metadata_json"])
+                )
+            except (json.JSONDecodeError, TypeError, ValueError):
+                logger.warning(
+                    "Discarding unparseable message metadata (id=%s)",
+                    row["id"],
+                    exc_info=True,
+                )
         return Message(
             id=row["id"],
             conversation_id=row["conversation_id"],
@@ -628,7 +653,7 @@ class PostgresMemoryStore:
         resolution: ResolutionLevel | None = None,
         status: MemoryStatus | None = None,
         is_current: bool | None = None,
-        limit: int = 100,
+        limit: int | None = None,
         offset: int = 0,
         owner_id: int | None = None,
     ) -> list[Memory]:
@@ -654,10 +679,27 @@ class PostgresMemoryStore:
         if is_current is not None:
             query += " AND is_current = %s"
             params.append(is_current)
-        query += " ORDER BY updated_at DESC LIMIT %s OFFSET %s"
-        params.extend([limit, offset])
+        query += " ORDER BY updated_at DESC"
+        if limit is None:
+            # PostgreSQL spells "no limit" as LIMIT ALL; OFFSET still applies.
+            query += " LIMIT ALL OFFSET %s"
+            params.append(offset)
+        else:
+            query += " LIMIT %s OFFSET %s"
+            params.extend([limit, offset])
         rows = self._execute(query, tuple(params)).fetchall()
         return [self._row_to_memory(r) for r in rows]
+
+    def get_memories_by_ids(self, memory_ids: list[int]) -> list[Memory]:
+        """Batch-fetch memories, preserving the caller's id order."""
+        if not memory_ids:
+            return []
+        rows = self._execute(
+            "SELECT * FROM memories WHERE id = ANY(%s)",
+            (list(memory_ids),),
+        ).fetchall()
+        by_id = {row["id"]: self._row_to_memory(row) for row in rows}
+        return [by_id[memory_id] for memory_id in memory_ids if memory_id in by_id]
 
     def update_memory(self, memory: Memory) -> Memory:
         memory.updated_at = datetime.now()

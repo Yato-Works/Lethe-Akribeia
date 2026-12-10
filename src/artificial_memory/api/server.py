@@ -337,6 +337,9 @@ class AppState:
     def close(self) -> None:
         self.runtime.close()
 
+    async def aclose(self) -> None:
+        await self.runtime.aclose()
+
 
 app_state: AppState | None = None
 
@@ -453,7 +456,7 @@ async def lifespan(app: FastAPI):
             "behind your own gateway."
         )
     yield
-    app_state.close()
+    await app_state.aclose()
 
 
 app = FastAPI(

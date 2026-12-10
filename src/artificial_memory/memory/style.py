@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import random
 import re
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -312,12 +314,18 @@ class StyleEngine:
         }
 
     def reconstruct_style(self, base_text: str, target_style: ConversationStyle) -> str:
-        """Reconstruct text with target style characteristics."""
+        """Reconstruct text with target style characteristics.
+
+        Filler insertion is pseudo-random but seeded from ``base_text`` so the
+        same input always produces the same output (the previous unseeded
+        ``random`` calls made recall output non-reproducible run to run).
+        """
         # This is a simplified reconstruction - in practice would use more sophisticated NLP
         result = base_text
 
         # Add fillers if style has them
         if target_style.fillers:
+            rng = random.Random(hashlib.sha256(base_text.encode("utf-8")).digest())
             # Insert a filler at sentence boundaries occasionally
             sentences = re.split(r'([。！？.!?])', result)
             result_parts = []
@@ -325,9 +333,8 @@ class StyleEngine:
                 result_parts.append(part)
                 if part in '。！？.!?' and target_style.fillers:
                     # 20% chance to add filler
-                    import random
-                    if random.random() < 0.2:
-                        filler = random.choice(target_style.fillers)
+                    if rng.random() < 0.2:
+                        filler = rng.choice(target_style.fillers)
                         result_parts.append(f" {filler}")
             result = "".join(result_parts)
 

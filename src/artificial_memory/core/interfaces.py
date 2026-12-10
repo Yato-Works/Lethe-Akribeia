@@ -116,10 +116,26 @@ class MemoryStore(Protocol):
         resolution: ResolutionLevel | None = None,
         status: MemoryStatus | None = None,
         is_current: bool | None = None,
-        limit: int = 100,
+        limit: int | None = None,
         offset: int = 0,
         owner_id: int | None = None,
-    ) -> list[Memory]: ...
+    ) -> list[Memory]:
+        """List memories matching the filters.
+
+        ``limit=None`` (the default) returns every match.  Callers that want a
+        page must pass an explicit limit, so an omitted argument can no longer
+        silently truncate a full scan at 100 rows.  ``offset`` still applies.
+        """
+        ...
+
+    @abstractmethod
+    def get_memories_by_ids(self, memory_ids: list[int]) -> list[Memory]:
+        """Fetch several memories in one round trip, preserving input order.
+
+        Missing ids are skipped.  Used by recall to avoid an N+1 ``get_memory``
+        loop over the candidate set.
+        """
+        ...
 
     @abstractmethod
     def update_memory(self, memory: Memory) -> Memory: ...

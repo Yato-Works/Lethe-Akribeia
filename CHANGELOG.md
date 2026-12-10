@@ -219,6 +219,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   setting `topic_id = project_id`. (5) `delete_project` is implemented on both
   the SQLite and Postgres stores. Guarded by
   `tests/unit/test_audit_regressions.py` (5 tests); public API unchanged.
+- **Project-wide audit — medium-severity defects fixed.** `MemoryStore.get_memories`
+  now defaults to `limit=None` (unbounded) so an omitted limit cannot silently
+  truncate a scan at 100 rows; explicit pages still pass a limit and keep
+  `offset`. Recall fetches candidate ids through the new
+  `get_memories_by_ids` batch method (SQLite and Postgres) instead of a
+  `get_memory` loop, removing the N+1 in adaptive selection/explanation and
+  DeepSeek replay. `LLMProvider.aclose`/`LLMManager.aclose` close the Ollama and
+  OpenAI `httpx.AsyncClient`s; the API lifespan awaits them and the synchronous
+  `runtime.close()` closes them when no loop is running. Password verification
+  uses `hmac.compare_digest`, style reconstruction seeds its RNG from the input
+  text, vector-engine fallbacks and unparseable metadata are logged instead of
+  silently swallowed, and a malformed `LETHE_RELEVANCE_FIRST_DIVERSITY` warns and
+  keeps the default instead of crashing startup. Guarded by
+  `tests/unit/test_audit_regressions.py` (14 tests total).
 - **Offline startup no longer fails on tiktoken.** `ConversationLogger`,
   `RuleBasedCompressor`, and `TokenCounter` used to call
   `tiktoken.get_encoding()` in their constructors. On a fresh offline machine

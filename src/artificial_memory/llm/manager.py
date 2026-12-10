@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from abc import ABC, abstractmethod
 from collections.abc import AsyncGenerator
 from datetime import datetime
@@ -12,6 +13,8 @@ from artificial_memory.core.interfaces import MemoryStore, RecallEngine
 from artificial_memory.core.tokens import estimate_tokens_en
 from artificial_memory.metrics.collector import ContextMetrics, get_metrics_collector
 from artificial_memory.skills.deterministic_memory_engine import DeterministicMemoryEngine
+
+logger = logging.getLogger(__name__)
 
 _QUESTION_START = (
     "who", "what", "when", "where", "why", "how", "which", "whose",
@@ -52,6 +55,14 @@ class LLMProvider(ABC):
     async def count_tokens(self, text: str) -> int:
         """Count tokens in text."""
         pass
+
+    async def aclose(self) -> None:
+        """Release network resources held by the provider.
+
+        Providers that open an ``httpx.AsyncClient`` override this; stateless
+        providers inherit the no-op.
+        """
+        return None
 
 
 class OllamaProvider(LLMProvider):
@@ -143,6 +154,9 @@ class OllamaProvider(LLMProvider):
     async def count_tokens(self, text: str) -> int:
         # Approximation: 1 token ≈ 4 characters (canonical: core.tokens.estimate_tokens_en)
         return estimate_tokens_en(text)
+
+    async def aclose(self) -> None:
+        await self.client.aclose()
 
 
 class OpenAIProvider(LLMProvider):
@@ -236,6 +250,9 @@ class OpenAIProvider(LLMProvider):
         except Exception:
             return len(text) // 4
 
+    async def aclose(self) -> None:
+        await self.client.aclose()
+
 
 class LLMManager:
     """Manager for LLM providers with Context Runtime integration."""
@@ -266,6 +283,18 @@ class LLMManager:
         if name not in self.providers:
             raise ValueError(f"Provider '{name}' not found. Available: {list(self.providers.keys())}")
         return self.providers[name]
+
+    async def aclose(self) -> None:
+        """Close every provider's HTTP client.
+
+        Best-effort: one failing provider must not prevent the others (or the
+        store) from being released.
+        """
+        for name, provider in self.providers.items():
+            try:
+                await provider.aclose()
+            except Exception:
+                logger.warning("Failed to close LLM provider %r", name, exc_info=True)
 
     async def chat(
         self,

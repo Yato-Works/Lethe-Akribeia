@@ -46,7 +46,7 @@ async def main() -> None:
             for memory in result.memories:
                 print(f"- {memory.semantic_content.content}")
         finally:
-            runtime.close()
+            await runtime.aclose()
 
 
 if __name__ == "__main__":
