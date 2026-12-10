@@ -227,7 +227,8 @@ class FederatedMemoryEngine:
         filtered_memories = self._filter_by_trust(memories, trust_level)
 
         approved_ids = [m.id for m in filtered_memories]
-        rejected_ids = [m.id for m in request.memory_ids if m.id not in approved_ids]
+        approved_set = set(approved_ids)
+        rejected_ids = [mid for mid in request.memory_ids if mid not in approved_set]
 
         status = ExchangeStatus.APPROVED if approved_ids else ExchangeStatus.REJECTED
         reason = "" if approved_ids else "No memories matched trust level or topic filter"
@@ -338,9 +339,18 @@ class FederatedMemoryEngine:
         return history[-limit:]
 
     def _matches_topic(self, memory: Memory, topic_filter: str) -> bool:
-        """Check if memory matches topic filter."""
-        # In practice, would check topic hierarchy
-        return True  # Simplified
+        """Check if memory matches topic filter (id, name, or path).
+
+        A missing topic is treated as a non-match so an unowned/orphaned row
+        cannot slip through a topic-scoped export.
+        """
+        topic = self.store.get_topic(memory.topic_id)
+        if topic is None:
+            return False
+        normalized = topic_filter.strip()
+        if not normalized:
+            return True
+        return normalized in {str(topic.id), topic.name, topic.path}
 
     def _filter_by_trust(self, memories: list[Memory], trust_level: TrustLevel) -> list[Memory]:
         """Filter memories based on trust level."""

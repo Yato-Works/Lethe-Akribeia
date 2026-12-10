@@ -845,6 +845,12 @@ class SQLiteMemoryStore:
             cursor = conn.execute("DELETE FROM memories WHERE id = ?", (memory_id,))
             return cursor.rowcount > 0
 
+    def delete_project(self, project_id: int) -> bool:
+        """Delete a project and, via ``ON DELETE CASCADE``, its topics/memories."""
+        with self._transaction() as conn:
+            cursor = conn.execute("DELETE FROM projects WHERE id = ?", (project_id,))
+            return bool(cursor.rowcount > 0)
+
     # Memory version operations
     def add_memory_version(self, version: MemoryVersion) -> MemoryVersion:
         with self._transaction() as conn:

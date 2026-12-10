@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
@@ -10,6 +11,8 @@ from artificial_memory.core.ir import (
     MemoryIR,
 )
 from artificial_memory.core.models import Conversation, Message
+
+logger = logging.getLogger(__name__)
 
 
 class DiagnosticSeverity(StrEnum):
@@ -27,6 +30,9 @@ class Diagnostic:
     location: str | None = None
     suggestion: str | None = None
     timestamp: datetime = field(default_factory=datetime.now)
+    #: True when the stage raised an exception (as opposed to a validation
+    #: error). ``compile()`` refuses to return partial results for these.
+    fatal: bool = False
 
 
 @dataclass
@@ -41,10 +47,11 @@ class CompilerContext:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def add_diagnostic(self, stage: str, severity: DiagnosticSeverity, message: str,
-                       location: str = None, suggestion: str = None) -> None:
+                       location: str = None, suggestion: str = None,
+                       fatal: bool = False) -> None:
         self.diagnostics.append(Diagnostic(
             stage=stage, severity=severity, message=message,
-            location=location, suggestion=suggestion
+            location=location, suggestion=suggestion, fatal=fatal
         ))
 
     def has_errors(self) -> bool:
@@ -58,6 +65,24 @@ class CompilerStage(Protocol):
     def process(self, ctx: CompilerContext) -> CompilerContext: ...
 
     def validate_output(self, ctx: CompilerContext) -> list[Diagnostic]: ...
+
+
+class CompilerStageError(RuntimeError):
+    """Raised by :meth:`CompilerPipeline.compile` when a stage crashes.
+
+    ``compile_with_diagnostics`` still returns the partial IR list and the
+    diagnostics, which is useful for debugging. ``compile`` is the write-path
+    entry point and must not let a crashed stage masquerade as a successful
+    (but incomplete) compilation.
+    """
+
+    def __init__(self, diagnostics: list[Diagnostic]):
+        self.diagnostics = diagnostics
+        stages = sorted({d.stage for d in diagnostics})
+        summary = "; ".join(f"{d.stage}: {d.message}" for d in diagnostics)
+        super().__init__(
+            f"Compiler stage failure in {', '.join(stages)}: {summary}"
+        )
 
 
 class CompilerPipeline:
@@ -97,8 +122,15 @@ class CompilerPipeline:
         ]
 
     def compile(self, conversation: Conversation, messages: list[Message]) -> list[MemoryIR]:
-        """Run full pipeline on a conversation."""
-        ir_list, _ = self.compile_with_diagnostics(conversation, messages)
+        """Run full pipeline on a conversation.
+
+        Raises :class:`CompilerStageError` when a stage raises, instead of
+        returning partial results with the failure hidden in diagnostics.
+        """
+        ir_list, diagnostics = self.compile_with_diagnostics(conversation, messages)
+        fatal = [diagnostic for diagnostic in diagnostics if diagnostic.fatal]
+        if fatal:
+            raise CompilerStageError(fatal)
         return ir_list
 
     def compile_with_diagnostics(self, conversation: Conversation,
@@ -112,10 +144,14 @@ class CompilerPipeline:
                 for diag in stage.validate_output(ctx):
                     ctx.diagnostics.append(diag)
             except Exception as e:
+                logger.error(
+                    "compiler stage %s failed: %s", stage.name, e, exc_info=True
+                )
                 ctx.add_diagnostic(
                     stage=stage.name,
                     severity=DiagnosticSeverity.ERROR,
                     message=f"Stage failed: {e}",
+                    fatal=True,
                 )
             finally:
                 # Record stage execution for provenance (P0-6)

@@ -6,7 +6,7 @@ from enum import StrEnum
 from typing import Any
 
 from artificial_memory.core.interfaces import MemoryStore
-from artificial_memory.core.models import Project
+from artificial_memory.core.models import Project, Topic
 
 
 class TenantStatus(StrEnum):
@@ -147,6 +147,26 @@ class TenancyManager:
         tenant.config.updated_at = datetime.now()
         return tenant
 
+    def _tenant_topic(self, tenant_id: str, project_id: int) -> Topic | None:
+        """Return (or create) the topic that holds a tenant's memories.
+
+        ``Memory`` has no tenant field, so logical isolation uses the tenant's
+        topic under its project. Reusing a stable path keeps assignment
+        idempotent and keeps ``get_tenant_memories`` scoped to the project.
+        """
+        path = f"tenants/{tenant_id}"
+        topic = self.store.get_topic_by_path(path)
+        if topic is not None:
+            if topic.project_id != project_id:
+                return None
+            return topic
+        tenant = self.tenants.get(tenant_id)
+        return self.store.create_topic(Topic(
+            project_id=project_id,
+            name=tenant.name if tenant else tenant_id,
+            path=path,
+        ))
+
     def delete_tenant(self, tenant_id: str, force: bool = False) -> bool:
         tenant = self.tenants.get(tenant_id)
         if not tenant:
@@ -155,15 +175,24 @@ class TenancyManager:
         if tenant.current_memory_count > 0 and not force:
             raise ValueError(f"Tenant {tenant_id} has {tenant.current_memory_count} memories. Use force=True to delete anyway.")
 
-        # Delete all memories
+        # Delete only this tenant's memories. The project is the logical
+        # isolation boundary; a missing mapping means there is nothing safe to
+        # delete, never a licence to touch the whole store.
         if tenant.config.isolation_level == "logical":
             project_id = self._tenant_id_to_project.get(tenant_id)
             if project_id:
-                memories = self.store.get_memories(topic_id=None, limit=100000)  # Would need tenant filter
-                for mem in memories:
-                    self.store.delete_memory(mem.id)
+                for topic in self.store.list_topics(project_id=project_id):
+                    for memory in self.store.get_memories(
+                        topic_id=topic.id, limit=100000
+                    ):
+                        self.store.delete_memory(memory.id)
                 self.store.delete_project(project_id)
-                del self._tenant_id_to_project[tenant_id]
+            self._tenant_id_to_project.pop(tenant_id, None)
+            self._memory_tenant_cache = {
+                memory_id: cached_tenant
+                for memory_id, cached_tenant in self._memory_tenant_cache.items()
+                if cached_tenant != tenant_id
+            }
 
         del self.tenants[tenant_id]
         return True
@@ -183,12 +212,18 @@ class TenancyManager:
         if not tenant:
             return False
 
-        # Update memory with tenant info (would need tenant_id field in Memory model)
-        # For logical isolation, we use project_id
-        if self.tenants[tenant_id].config.isolation_level == "logical":
+        # Move the memory into the tenant's topic. The old code set
+        # ``topic_id = project_id``, which is not a topic id and corrupts the
+        # foreign key.
+        if tenant.config.isolation_level == "logical":
             project_id = self._tenant_id_to_project.get(tenant_id)
-            if project_id:
-                memory.topic_id = project_id  # Simplified
+            if not project_id:
+                return False
+            topic = self._tenant_topic(tenant_id, project_id)
+            if topic is None:
+                return False
+            if memory.topic_id != topic.id:
+                memory.topic_id = topic.id
                 self.store.update_memory(memory)
 
         self._memory_tenant_cache[memory_id] = tenant_id
@@ -201,8 +236,17 @@ class TenancyManager:
 
         if tenant.config.isolation_level == "logical":
             project_id = self._tenant_id_to_project.get(tenant_id)
-            if project_id:
-                return self.store.get_memories(topic_id=project_id, limit=limit)
+            if not project_id:
+                return []
+            memories: list = []
+            remaining = limit
+            for topic in self.store.list_topics(project_id=project_id):
+                if remaining <= 0:
+                    break
+                batch = self.store.get_memories(topic_id=topic.id, limit=remaining)
+                memories.extend(batch)
+                remaining -= len(batch)
+            return memories
 
         # For other isolation levels, would filter by tenant_id
         return []

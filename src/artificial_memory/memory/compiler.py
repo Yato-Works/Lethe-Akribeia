@@ -366,12 +366,37 @@ class CompilerPipelineWrapper:
         self.pipeline = create_compiler_pipeline()
         self.ir_adapter = create_ir_memory_adapter(store)
 
+    def _purge_conversation_memories(self, conversation: Conversation) -> int:
+        """Delete memories previously derived from ``conversation``.
+
+        The legacy per-message path writes incrementally, and recompiling a
+        conversation used to append a second full batch on top of it. Purging
+        the conversation's own rows before writing the stage-pipeline batch
+        makes ``compile_conversation`` idempotent without touching memories
+        that originated from other conversations in the same topic.
+        """
+        existing = self.store.get_memories(
+            topic_id=conversation.topic_id, limit=100000
+        )
+        removed = 0
+        for memory in existing:
+            if memory.source_conversation_id == conversation.id:
+                if self.store.delete_memory(memory.id):
+                    removed += 1
+        return removed
+
     def compile_conversation(self, conversation: Conversation) -> list[Memory]:
         """Compile conversation using new pipeline, store as legacy Memory."""
         messages = self.store.get_messages(conversation.id)
 
-        # Run new pipeline to get MemoryIR
+        # Run new pipeline to get MemoryIR. Do this before purging so a
+        # crashing stage leaves the previous batch intact.
         memory_irs = self.pipeline.compile(conversation, messages)
+
+        # Recompiling must replace this conversation's earlier output. Keep an
+        # empty conversation from wiping a previously compiled batch, though.
+        if messages:
+            self._purge_conversation_memories(conversation)
 
         # Convert and store as legacy Memory. Relations may point at
         # not-yet-stored memories through provisional (negative) ids, so store

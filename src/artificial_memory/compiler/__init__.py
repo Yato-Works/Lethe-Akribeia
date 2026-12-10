@@ -4,6 +4,7 @@ from .pipeline import (
     CompilerContext,
     CompilerPipeline,
     CompilerStage,
+    CompilerStageError,
     Diagnostic,
     create_compiler_pipeline,
 )
@@ -11,6 +12,7 @@ from .pipeline import (
 __all__ = [
     "CompilerPipeline",
     "CompilerStage",
+    "CompilerStageError",
     "CompilerContext",
     "Diagnostic",
     "create_compiler_pipeline",

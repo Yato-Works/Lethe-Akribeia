@@ -203,6 +203,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The offline contract is pinned by `pytest tests/unit -q -m offline`.
 
 ### Fixed
+- **Project-wide audit — five high-severity defects fixed.** (1) The API/CLI
+  write path stored per-message legacy memories and then appended a full stage
+  batch, and recompiling a conversation appended again; `compile_conversation`
+  now compiles first and replaces that conversation's own rows, so the flow is
+  idempotent (legacy rows 3 → batch 9 → total 9; a second compile stays 9).
+  (2) A stage exception was swallowed while `compile()` returned partial IRs;
+  it now logs, marks the diagnostic `fatal`, and raises `CompilerStageError`,
+  so the write path persists nothing. (3) Federation exchange crashed with
+  `AttributeError` once the source node was trusted (`memory_ids` are ints) and
+  its topic filter always matched; both are fixed. (4) Tenant teardown fetched
+  every tenant's memories and then called a non-existent `delete_project`;
+  deletion is now scoped to the tenant project, and
+  `assign_memory_to_tenant` moves a memory to a real tenant topic instead of
+  setting `topic_id = project_id`. (5) `delete_project` is implemented on both
+  the SQLite and Postgres stores. Guarded by
+  `tests/unit/test_audit_regressions.py` (5 tests); public API unchanged.
 - **Offline startup no longer fails on tiktoken.** `ConversationLogger`,
   `RuleBasedCompressor`, and `TokenCounter` used to call
   `tiktoken.get_encoding()` in their constructors. On a fresh offline machine
