@@ -11,7 +11,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Status: experimental](https://img.shields.io/badge/status-experimental-orange.svg)](#ステータスとロードマップ)
-[![Unit tests: 1502 passing](https://img.shields.io/badge/unit%20tests-1502%20passing-brightgreen.svg)](#再現手順)
+[![Unit tests: 1552 passing](https://img.shields.io/badge/unit%20tests-1552%20passing-brightgreen.svg)](#再現手順)
 [![Coverage: 57%](https://img.shields.io/badge/coverage-57%25-yellow.svg)](#再現手順)
 
 > *“忘却とは削除ではない。解像度の低下である。”*
@@ -45,11 +45,24 @@
 ### MCP サーバー
 
 ```bash
-python -m artificial_memory.mcp
+python -m pip install "lethe-akribeia[mcp]"
+lethe setup                         # 表示された設定をMCPクライアントへ登録
 ```
 
 ツール: `memory_remember`, `memory_recall`, `memory_expand`, `memory_trace`,
-`memory_timeline`, `memory_explain`, `memory_inspect`。
+`memory_timeline`, `memory_explain`, `memory_inspect`, `memory_forget`。
+`memory_forget`は派生メモリを検索対象から削除します。元の会話メッセージは保持されます。
+
+`lethe setup` は、このPython環境と保存先に合ったMCP設定を表示します。
+MCPクライアントへの登録例と、SQLiteの保存先指定・初回動作確認は
+[ローカルエージェント接続ガイド](docs/QUICKSTART.md#connect-a-local-agent-with-mcp)
+を参照してください。MCPサーバーは `DATABASE_PATH` を読み取り、同じDBを
+クライアント再起動後も使います。新規インストールの保存先はOSのユーザーデータ領域で、
+起動時の作業フォルダが変わっても記憶は維持されます。既存の `memory.db` は引き続き使います。
+
+CIで確認している範囲はWindows CPython 3.11（主対象）とUbuntu CPython 3.11/3.12です。
+macOSの保存先は実装していますが、CIでは未確認です。MCPはstdioプロトコルを自動確認しており、
+個別クライアントの画面操作・ツール選択までは認定していません。
 
 ### CLI
 
@@ -64,7 +77,11 @@ lethe recall "When is the release scheduled?"     # 新しいプロセスでも�
 lethe ask "When is the release scheduled?"        # エビデンス + コンパイル済みコンテキスト
 lethe resume "Project/Akribeia"                   # 同じトピックを継続
 lethe timeline
+lethe backup backups/lethe.db                    # SQLiteバックアップ
 ```
+
+復元は整合性を確認してから既存DBの置き換えを確認します。詳細は
+[ローカルデータのバックアップと復元](docs/QUICKSTART.md#back-up-and-restore-local-data)。
 
 `ask` はエージェントがモデルに渡す内容を返します。一致した記憶、その出所、
 コンパイル済み MSC コンテキストです。LLM は呼ばないため、生成された回答では
@@ -435,7 +452,7 @@ Python パッケージ2つ、CLI、MCP サーバー、そして上記の数値�
 | `src/artificial_memory/` | 製品ランタイム: SQLite/Postgres ストア、解像度階層、MSC コンテキストコンパイラ、決定論的コプロセッサ、CLI（`lethe`）、MCP サーバー、FastAPI サービス | 動作する。既定設定は保守的（制限事項を参照） |
 | `src/artificial_memory_gen/` | 研究用コンパイラ（R6/R7/V4）: クエリアナライザ、closure エンジン、オペレータ、P2 アリーナのプレイヤー | 研究コード。**製品パッケージとは未統合** |
 | `scripts/benchmarks/` | 採点器、アリーナ、レジストリ検証、再現用エントリポイント | 多くのランはローカル Ollama + Reader モデルが必要 |
-| `tests/unit/` | CI のゲート | 1502 pass、4 skipped（任意の `[vector]` extra / faiss 不在、DSN 未設定時のライブ PostgreSQL）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
+| `tests/unit/` | CI のゲート | 1552 pass、9 skipped（BPEキャッシュ、任意の `[vector]` extra / faiss、またはライブPostgreSQLが利用できない場合）、2 xfail（文書化された非能力）、2 xpass（既に通る却下済み実験） |
 
 学習コードもモデル重みもありません。取り込みはすべて決定論的で、モデルは回答時
 （および一部の研究用検索経路）にのみ使います。
@@ -508,7 +525,7 @@ cross-encoder はこの開発機では一度も計測できていません（PyP
 ## 再現手順
 
 ```bash
-# 1. ユニットテスト（1502 pass, 4 skipped, 2 xfail, 2 xpass）
+# 1. ユニットテスト（1552 pass, 9 skipped, 2 xfail, 2 xpass。2026-12-11 Windowsオフライン実行）
 pytest tests/unit/
 
 # 2. カバレッジ（CI は 55% を下限として強制）

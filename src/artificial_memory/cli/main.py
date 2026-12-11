@@ -1,6 +1,12 @@
 from __future__ import annotations
 
+import json
 import os
+import sqlite3
+import sys
+import tempfile
+from contextlib import closing
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -10,6 +16,8 @@ from rich.console import Console
 from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
+
+from artificial_memory.runtime.data_paths import resolve_local_data_paths
 
 if TYPE_CHECKING:
     from artificial_memory.core.models import Conversation, Topic
@@ -21,6 +29,40 @@ if TYPE_CHECKING:
 console = Console()
 
 
+@dataclass(frozen=True)
+class MCPSetupConfig:
+    """Resolved MCP settings; constructing them must not initialize storage."""
+
+    database_path: Path
+    memory_files_path: Path
+    vector_index_path: Path
+    use_postgres: bool
+
+
+def _verify_sqlite_database(path: Path) -> None:
+    """Reject corrupt or unrelated SQLite files before restore/backup success."""
+    try:
+        with closing(sqlite3.connect(path)) as database:
+            result = database.execute("PRAGMA integrity_check").fetchone()
+            tables = {
+                row[0]
+                for row in database.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                )
+            }
+    except sqlite3.Error as exc:
+        raise click.ClickException(f"Cannot read SQLite database: {exc}") from exc
+    if not result or result[0] != "ok":
+        raise click.ClickException(f"SQLite integrity check failed: {result}")
+    required_tables = {"memories", "topics", "conversations"}
+    missing = sorted(required_tables - tables)
+    if missing:
+        raise click.ClickException(
+            "This is not a Lethe database; required tables are missing: "
+            + ", ".join(missing)
+        )
+
+
 class ArtificialMemoryCLI:
     """Main CLI application."""
 
@@ -30,6 +72,7 @@ class ArtificialMemoryCLI:
         memory_files_path: Path,
         use_postgres: bool = False,
         lexical_recall: bool | None = None,
+        vector_index_path: Path | None = None,
     ):
         # Heavy imports are deferred to construction: `--help` and command
         # parsing must not build the runtime graph or load psycopg/faiss.
@@ -52,6 +95,7 @@ class ArtificialMemoryCLI:
             use_postgres=use_postgres,
             database_url=os.environ.get("DATABASE_URL") if use_postgres else None,
             memory_files_path=str(memory_files_path),
+            vector_index_path=str(vector_index_path or Path("vector_index")),
         )
         if lexical_recall is not None:
             config.lexical_recall = lexical_recall
@@ -131,8 +175,8 @@ class ArtificialMemoryCLI:
 
 
 @click.group()
-@click.option('--db', default='memory.db', help='Database file path (SQLite)')
-@click.option('--memory-dir', default='memory_files', help='Memory files directory')
+@click.option('--db', default=None, help='Database file path (SQLite)')
+@click.option('--memory-dir', default=None, help='Memory files directory')
 @click.option('--postgres/--sqlite', default=False, help='Use PostgreSQL instead of SQLite', envvar='USE_POSTGRES')
 @click.option(
     '--lexical/--no-lexical',
@@ -146,14 +190,133 @@ class ArtificialMemoryCLI:
 @click.pass_context
 def cli(ctx, db, memory_dir, postgres, lexical_recall):
     """Artificial Memory / Context Runtime - Cognitive Runtime for LLMs"""
-    db_path = Path(db) if not postgres else None
-    memory_files_path = Path(memory_dir)
+    paths = resolve_local_data_paths(database=db, files=memory_dir)
+    if ctx.invoked_subcommand == "setup":
+        ctx.obj = MCPSetupConfig(
+            paths.database, paths.files, paths.vector_index, postgres
+        )
+        return
+    db_path = paths.database if not postgres else None
+    memory_files_path = paths.files
 
     ctx.obj = ArtificialMemoryCLI(
         db_path, memory_files_path, use_postgres=postgres,
         lexical_recall=lexical_recall,
+        vector_index_path=paths.vector_index,
     )
     ctx.call_on_close(lambda: ctx.obj.close())
+
+
+@cli.command()
+@click.pass_obj
+def setup(app: MCPSetupConfig) -> None:
+    """Print a ready-to-copy MCP server entry for this Python environment."""
+    if app.use_postgres:
+        raise click.ClickException(
+            "MCP setup currently emits a local SQLite configuration. "
+            "Run without --postgres or configure PostgreSQL manually."
+        )
+    config = {
+        "mcpServers": {
+            "lethe-akribeia": {
+                "command": str(Path(sys.executable).resolve()),
+                "args": ["-m", "artificial_memory.mcp"],
+                "env": {
+                    "DATABASE_PATH": str(app.database_path.resolve()),
+                    "MEMORY_FILES_PATH": str(app.memory_files_path.resolve()),
+                    "VECTOR_INDEX_PATH": str(app.vector_index_path.resolve()),
+                },
+            }
+        }
+    }
+    try:
+        from importlib.util import find_spec
+
+        mcp_installed = find_spec("mcp") is not None
+    except (ImportError, ValueError):
+        mcp_installed = False
+    if not mcp_installed:
+        click.echo(
+            "MCP support is missing in this Python environment. Install it with:\n"
+            f'  "{sys.executable}" -m pip install "lethe-akribeia[mcp]"',
+            err=True,
+        )
+    click.echo(
+        "Copy this entry into your MCP client's configuration, then restart it:",
+        err=True,
+    )
+    click.echo(json.dumps(config, ensure_ascii=False, indent=2))
+
+
+@cli.command()
+@click.argument("destination", type=click.Path(path_type=Path, dir_okay=False))
+@click.pass_obj
+def backup(app: ArtificialMemoryCLI, destination: Path) -> None:
+    """Create a consistent SQLite backup at DESTINATION."""
+    if app.use_postgres or app.db_path is None:
+        raise click.ClickException("The backup command currently supports SQLite only.")
+    source_path = app.db_path.expanduser().resolve()
+    destination = destination.expanduser().resolve()
+    if source_path == destination:
+        raise click.ClickException("Backup destination must differ from the active database.")
+    if destination.exists() and not click.confirm(f"Replace existing backup {destination}?"):
+        raise click.Abort()
+
+    app._save_active_conversation()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            prefix=f".{destination.name}.",
+            suffix=".tmp",
+            dir=destination.parent,
+            delete=False,
+        ) as temporary_file:
+            temporary_path = Path(temporary_file.name)
+        with app.store._lock:
+            assert app.store._conn is not None
+            with closing(sqlite3.connect(temporary_path)) as target:
+                app.store._conn.backup(target)
+        _verify_sqlite_database(temporary_path)
+        os.replace(temporary_path, destination)
+    except (OSError, sqlite3.Error) as exc:
+        raise click.ClickException(f"Could not create backup: {exc}") from exc
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+    console.print(f"[green]Backup created and verified:[/green] {destination}")
+
+
+@cli.command()
+@click.argument("source", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--yes", is_flag=True, help="Skip the confirmation prompt.")
+@click.pass_obj
+def restore(app: ArtificialMemoryCLI, source: Path, yes: bool) -> None:
+    """Restore the active SQLite database from SOURCE (replaces its contents)."""
+    if app.use_postgres or app.db_path is None:
+        raise click.ClickException("The restore command currently supports SQLite only.")
+    source = source.expanduser().resolve()
+    destination = app.db_path.expanduser().resolve()
+    if source == destination:
+        raise click.ClickException("Restore source must differ from the active database.")
+    try:
+        _verify_sqlite_database(source)
+    except OSError as exc:
+        raise click.ClickException(f"Cannot read SQLite backup: {exc}") from exc
+    if not yes and not click.confirm(
+        f"Replace all data in {destination} with the verified backup {source}?"
+    ):
+        raise click.Abort()
+
+    app._save_active_conversation()
+    try:
+        with app.store._lock:
+            assert app.store._conn is not None
+            with closing(sqlite3.connect(source)) as backup_db:
+                backup_db.backup(app.store._conn)
+    except sqlite3.Error as exc:
+        raise click.ClickException(f"Could not restore backup: {exc}") from exc
+    console.print(f"[green]Database restored from:[/green] {source}")
 
 
 @cli.command()

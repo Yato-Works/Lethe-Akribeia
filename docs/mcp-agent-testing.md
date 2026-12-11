@@ -3,7 +3,7 @@
 Two levels of MCP verification exist in this repo:
 
 1. **Automated smoke test** (`scripts/mcp_smoke_test.py`) — spawns the real
-   MCP server as a subprocess and exercises all 7 tools end-to-end via the
+   MCP server as a subprocess and exercises all 8 tools end-to-end via the
    official MCP stdio client. CI-friendly:
 
    ```bash
@@ -16,47 +16,34 @@ Two levels of MCP verification exist in this repo:
    This is what the automated test cannot replace: the agent's tool-selection
    behavior, multi-turn memory usage, and latency feel.
 
-## Register with Cline (VS Code)
+## Register with an MCP client
 
-1. Build/install the package once:
+1. Install the package and MCP extra into the Python environment that will
+   run the server:
 
    ```bash
    pip install -e ".[mcp,vector]"
    ```
 
-2. Open the Cline MCP settings file:
+2. Generate a configuration entry for that exact environment:
+
+   ```bash
+   lethe setup
+   ```
+
+   Copy the JSON into your MCP client's server configuration. It pins the
+   Python executable and uses the OS-standard per-user data directory.
+
+3. In Cline, open the MCP settings file:
 
    `%APPDATA%\Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json`
 
-3. Add the server entry:
+4. Restart the client and confirm its MCP status reports the server connected.
+   Keep write tools under the client's normal approval policy.
 
-   ```json
-   {
-     "mcpServers": {
-       "artificial-memory": {
-         "command": "python",
-         "args": ["-m", "artificial_memory.mcp"],
-         "env": {},
-         "disabled": false,
-         "autoApprove": [
-           "memory_recall",
-           "memory_explain",
-           "memory_timeline",
-           "memory_trace",
-           "memory_inspect"
-         ]
-       }
-     }
-   }
-   ```
-
-   `autoApprove` for read-only tools avoids permission prompts; keep
-   `memory_remember` / `memory_expand` manually approved so writes stay intentional.
-
-   By default the server stores memories in `memory.db` under the working
-   directory where Cline launched it. To pin a specific location, point the
-   command at a small bootstrap script that constructs `RuntimeConfig` with
-   explicit paths (see `scripts/mcp_smoke_test.py` for a working example).
+Protocol smoke coverage does not certify a client's UI, tool selection, or
+multi-session behavior. Record the client name/version and run the checklist
+below before describing that combination as verified.
 
 ## Manual E2E checklist (any agent)
 
@@ -70,6 +57,7 @@ Run these as a *fresh conversation* per step to test real persistence:
 | 4 | "Show me where that memory came from." | Agent calls `memory_trace`, cites source conversation/timestamp |
 | 5 | "What do we know about the 0.2.0 release timeline?" | `memory_recall` or `memory_timeline` returns the November entry |
 | 6 | "Why would you recall these memories for that question?" | `memory_explain` returns mode/resolution/reasoning |
+| 7 | "Forget the release date memory." | Agent calls `memory_forget` and says the original conversation remains stored |
 
 Pass criteria: steps 3–6 succeed **across sessions**, and provenance in step 4
 traces back to the exact conversation from step 1.
@@ -78,6 +66,10 @@ traces back to the exact conversation from step 1.
 
 - The MCP server is stdio-based (`python -m artificial_memory.mcp`); HTTP
   transports are out of scope for V1.
+- The server stores data under the OS user data directory by default. Set
+  `DATABASE_PATH`, `MEMORY_FILES_PATH`, and `VECTOR_INDEX_PATH` to override it.
+- `scripts/real_agent_e2e.py` sets those paths to its own temporary directory;
+  it never uses the operator's normal Lethe database.
 - Requires `mcp>=1.0,<2.0` (the FastMCP API moved to a separate package in
   mcp 2.x — see `pyproject.toml`).
 - If a tool returns an error, re-run the smoke test first; it isolates server

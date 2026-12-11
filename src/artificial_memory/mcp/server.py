@@ -22,6 +22,7 @@ except ImportError:  # pragma: no cover - exercised only without [mcp] extra
     _MCP_AVAILABLE = False
 
 from artificial_memory.core.models import MemoryType, ResolutionLevel
+from artificial_memory.runtime.data_paths import resolve_local_data_paths
 from artificial_memory.runtime.facade import (
     ArtificialMemoryRuntime,
     RuntimeConfig,
@@ -82,9 +83,10 @@ def create_mcp_server(
     mcp = FastMCP(
         "artificial-memory",
         instructions=(
-            "Cognitive Memory Runtime: forgetting is resolution reduction, "
-            "not deletion. Remember durable facts/decisions, recall with "
-            "adaptive resolution, and inspect provenance/time-travel state."
+            "Cognitive Memory Runtime: recall can reduce resolution; "
+            "memory_forget explicitly deletes a derived memory record while "
+            "retaining its source messages. Remember durable facts/decisions, "
+            "recall with adaptive resolution, and inspect provenance."
         ),
     )
 
@@ -159,12 +161,33 @@ def create_mcp_server(
         result = await am.trace(memory_id)
         return _serialize(result)
 
+    @mcp.tool()
+    async def memory_forget(memory_id: int) -> str:
+        """Delete one derived memory record from recall.
+
+        The original conversation messages remain stored. Use this when the
+        memory itself should no longer be recalled; it does not erase sources.
+        """
+        return _serialize({"memory_id": memory_id, "deleted": am.forget(memory_id),
+                           "source_messages_retained": True})
+
     return mcp
 
 
+def runtime_config_from_env() -> RuntimeConfig:
+    """Build MCP runtime paths from environment variables."""
+    paths = resolve_local_data_paths()
+    return RuntimeConfig.from_env(
+        database_path=str(paths.database),
+        memory_files_path=str(paths.files),
+        vector_index_path=str(paths.vector_index),
+    )
+
+
 def main() -> None:
-    """Run the MCP server over stdio."""
-    server = create_mcp_server()
+    """Run the MCP server over stdio using the local runtime configuration."""
+    config = runtime_config_from_env()
+    server = create_mcp_server(config=config)
     server.run()
 
 

@@ -14,6 +14,9 @@ from artificial_memory.core.ir import (
     ContextIR,
     MemoryIR,
 )
+from artificial_memory.core.ir import (
+    ResolutionLevel as IRResolutionLevel,
+)
 from artificial_memory.core.models import (
     Memory,
     MemoryStatus,
@@ -46,6 +49,18 @@ from artificial_memory.runtime.results import (
 
 class MemoryFacadeMixin(RuntimeState):
     """Core memory API: ingest, recall, context, and memory mutation."""
+
+    def forget(self, memory_id: int) -> bool:
+        """Delete a derived memory and remove it from vector recall.
+
+        Original conversation messages remain in storage.
+        """
+        if self.store.get_memory(memory_id) is None:
+            return False
+        if not self.store.delete_memory(memory_id):
+            return False
+        self.vector_search_engine.remove_memory(memory_id)
+        return True
 
     async def chat(
         self,
@@ -246,7 +261,7 @@ class MemoryFacadeMixin(RuntimeState):
         # Convert to IR with expanded content
         ir = self.memory_ir_adapter.to_ir(memory)
         ir.semantic_content.content = expanded.content
-        ir.resolution = target_resolution
+        ir.resolution = IRResolutionLevel(target_resolution.value)
 
         return ir
 

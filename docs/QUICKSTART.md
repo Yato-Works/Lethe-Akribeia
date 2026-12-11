@@ -51,6 +51,86 @@ It is **not** merged into the product package, and most benchmark runs need a
 local Ollama reader. Treat every number as a development measurement unless
 `docs/STATUS.md` says otherwise.
 
+## Connect a local agent with MCP
+
+### Supported environments
+
+| Environment | Verification level |
+|---|---|
+| Windows, CPython 3.11 | Primary target; unit tests and installed-wheel/MCP smoke are configured in CI |
+| Ubuntu, CPython 3.11 and 3.12 | Unit tests run in CI; the installed-wheel smoke is Windows-only |
+| macOS | The path resolver supports macOS conventions, but macOS is not currently in CI |
+| MCP clients | The stdio protocol is exercised with the official MCP Python client; UI behavior in named clients is not yet certified |
+
+The Cline and Claude Desktop examples below show configuration shapes. Keep
+the client check in `docs/mcp-agent-testing.md` as the manual acceptance run
+before describing a specific client version as verified.
+
+The MCP server uses stdio and SQLite by default. New installs keep data in
+your OS-standard user data folder, so it remains available if the agent starts
+the server from a different working directory. Existing `memory.db` and
+`memory_files/` in the current directory are retained automatically. Install
+the MCP extra in the same Python environment that will run the server:
+
+```bash
+python -m pip install "lethe-akribeia[mcp]"
+```
+
+For a source checkout, use `python -m pip install -e ".[mcp]"` instead. Run
+`lethe setup` in that same environment. It prints an MCP configuration entry
+with the active Python executable and absolute data paths; copy it into your
+MCP client's configuration. If MCP support is missing, the command prints the
+install command for the current Python environment.
+
+Claude Desktop (`claude_desktop_config.json`) accepts an entry shaped like:
+
+```json
+{
+  "mcpServers": {
+    "lethe-akribeia": {
+      "command": "C:/Users/you/Lethe-Akribeia/.venv/Scripts/python.exe",
+      "args": ["-m", "artificial_memory.mcp"],
+      "env": {
+        "DATABASE_PATH": "C:/Users/you/.lethe-akribeia/memory.db",
+        "MEMORY_FILES_PATH": "C:/Users/you/.lethe-akribeia/files",
+        "VECTOR_INDEX_PATH": "C:/Users/you/.lethe-akribeia/vector-index"
+      }
+    }
+  }
+}
+```
+
+On macOS/Linux, set `command` to the virtual environment's
+`.venv/bin/python` and use absolute POSIX paths. If installed into a dedicated
+environment, use that environment's Python executable. Restart the MCP client
+after editing its configuration. Then call `memory_remember` with a durable
+fact and the same `topic` in `memory_recall`; the recalled result should
+include the stored fact. The database persists across client restarts. Set all
+three absolute paths so saved data does not depend on the MCP client's working
+directory.
+
+The server exposes `memory_remember`, `memory_recall`, `memory_expand`,
+`memory_trace`, `memory_explain`, `memory_timeline`, `memory_inspect`, and `memory_forget`.
+`memory_forget` deletes the derived memory record used by recall; original conversation messages remain stored.
+Keep the database path private to your account: local MCP tools can read and
+write that memory store.
+
+## Back up and restore local data
+
+The CLI can create a consistent SQLite backup while the database is open.
+Use the same `--db` value you use for normal CLI commands:
+
+```bash
+lethe backup backups/lethe-2026-12-11.db
+lethe restore backups/lethe-2026-12-11.db
+```
+
+These commands use the same default database as the other CLI commands.
+Restore checks SQLite integrity and asks before replacing the active database.
+Pass `--yes` only when you intend to skip that confirmation. Keep backups in a
+separate location (ideally another drive); the backup contains the full local
+memory database. These commands currently support SQLite, not PostgreSQL.
+
 ## Configuration flags
 
 | Variable | Default | Effect |
@@ -110,8 +190,13 @@ copy them into a second place.
 **`lethe: command not found`** — activate the venv, or run
 `python -m artificial_memory.cli.main`.
 
-**The database is in the wrong place** — `RuntimeConfig.database_path` and the
-`lethe --db` option are independent; the CLI flag wins for CLI commands.
+**The database is in the wrong place** — new installs use the OS user data
+directory (`%LOCALAPPDATA%/Lethe-Akribeia` on Windows,
+`~/Library/Application Support/Lethe-Akribeia` on macOS, and
+`$XDG_DATA_HOME/lethe-akribeia` or `~/.local/share/lethe-akribeia` on Linux).
+Set `DATABASE_PATH` for MCP and CLI, or pass `--db` to the CLI; an explicit
+`--db` takes precedence. Existing `memory.db` in the current directory remains
+the default until you choose another path.
 
 **You want an answer, not context** — configure a provider (`OLLAMA_BASE_URL`,
 `OLLAMA_MODEL`, or `OPENAI_API_KEY`) and use `lethe chat`. `lethe ask` is

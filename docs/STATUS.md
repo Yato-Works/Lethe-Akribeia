@@ -4,14 +4,59 @@ Single source of truth for measured numbers and phase progress. Update this
 file in the same change that moves a number; README, SPEC, and the V4 program
 log should link here instead of restating figures.
 
-Last updated: 2026-12-11 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions; after the binary-scorer fix the pre-registered 3-arm rule selects the neutral, subject-gated note (A 40 / B 41 / C 42), so `MinimumSufficientContextCompiler` calls the gate with `note_style="neutral"`; the official 54.94% path never calls the gate; the worker/load test is measured on the application process (a pre-registered v2 run passed calibration, G1/G1b scaling and G2 backpressure; the container image stays unmeasured); M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; #5 bounds the tracked tree with a pre-registered budget and removes only byte-identical duplicates (1,802 files / 79.76 MiB); the binary scorer's two false-credit channels are removed with a pre-registered re-score (51 flips, all false credits; 54.94% F1 unchanged); a pre-registered F3 broadened the offset guard to anchor-plus-extra-dates (3 stored false credits, 0 wrong→correct; gate-note A 39 / B 41 / C 42, C still selected; newest full run 962 → 961); version `0.3.3`; CLI startup was re-measured at 1,002 ms and cut to 260 ms for `--help` via lazy package exports and deferred command imports; decision/important cues were then consolidated into `compression/markers.py` so the stage compiler and keyword IR compiler share one matcher, guarded by 13 new tests; the two product write compilers were then unified (the stage pipeline is now the single batch writer, and `EpisodeConstructionStage` backfills the conversation-level LIGHT/EPISODE/SEMANTIC summaries), guarded by a parity harness; temporal supersession was then ported into `TemporalLinkingStage` (explicit change cue + shared subject, SUPERSEDES edges, validity bounds), and a latent crash in `OptimizationStage` dedupe was fixed; content and fact-triple dedupe were then ported into `OptimizationStage` (per-type keys, all-triples-only drop, summaries exempt); budgeted context selection was then ported into `context/budgeted_selection.py` as an opt-in, deterministic component (coverage term default off because the gen selector is a measured negative; the eval path still calls the frozen gen compiler directly) (unit **1,537** / full **1,952**); a project-wide audit then fixed five high-severity write-path, compiler-error, federation, and tenant-teardown defects, with regression tests (unit **1,542** / full **1,957**); a medium-severity pass then made `get_memories` unbounded by default, batched recall id lookups, closed LLM HTTP clients on shutdown, switched password verification to a constant-time comparison, seeded style reconstruction, surfaced vector-fallback and metadata-parse failures through logging, and made malformed `LETHE_RELEVANCE_FIRST_DIVERSITY` fall back with a warning (unit **1,551** / full **1,966**); the low-severity pass then serialised the shared SQLite connection with `busy_timeout` plus an `RLock`, made temporal history reconstruction use its own result/query/topic (and fixed its renderer), made retention hard deletes verify the store result and leave a content-free tombstone, and froze `scripts/` + `research/legacy` as an explicit lint scope so `ruff check .` is clean (unit **1,554** / full **1,969**).
+Last updated: 2026-12-11 (release blockers #1–#3 and #6 closed — canned date-anchor answers are now derived from the record, the undocumented `/ui` dashboard was removed, and Docker publishes the API on host loopback; the proposition integrity gate no longer special-cases a LoCoMo object, measured score-neutral; a full census found the remaining note fires on 111/1,986 adapter questions; after the binary-scorer fix the pre-registered 3-arm rule selects the neutral, subject-gated note (A 40 / B 41 / C 42), so `MinimumSufficientContextCompiler` calls the gate with `note_style="neutral"`; the official 54.94% path never calls the gate; the worker/load test is measured on the application process (a pre-registered v2 run passed calibration, G1/G1b scaling and G2 backpressure; the container image stays unmeasured); M31 kept the single pass; #6 removed the two unused dependencies (`sqlite-utils`, `pydantic-settings`), which had zero imports; #5 bounds the tracked tree with a pre-registered budget and removes only byte-identical duplicates (1,802 files / 79.76 MiB); the binary scorer's two false-credit channels are removed with a pre-registered re-score (51 flips, all false credits; 54.94% F1 unchanged); a pre-registered F3 broadened the offset guard to anchor-plus-extra-dates (3 stored false credits, 0 wrong→correct; gate-note A 39 / B 41 / C 42, C still selected; newest full run 962 → 961); version `0.3.3`; CLI startup was re-measured at 1,002 ms and cut to 260 ms for `--help` via lazy package exports and deferred command imports; decision/important cues were then consolidated into `compression/markers.py` so the stage compiler and keyword IR compiler share one matcher, guarded by 13 new tests; the two product write compilers were then unified (the stage pipeline is now the single batch writer, and `EpisodeConstructionStage` backfills the conversation-level LIGHT/EPISODE/SEMANTIC summaries), guarded by a parity harness; temporal supersession was then ported into `TemporalLinkingStage` (explicit change cue + shared subject, SUPERSEDES edges, validity bounds), and a latent crash in `OptimizationStage` dedupe was fixed; content and fact-triple dedupe were then ported into `OptimizationStage` (per-type keys, all-triples-only drop, summaries exempt); budgeted context selection was then ported into `context/budgeted_selection.py` as an opt-in, deterministic component (coverage term default off because the gen selector is a measured negative; the eval path still calls the frozen gen compiler directly) (unit **1,537** / full **1,952**); a project-wide audit then fixed five high-severity write-path, compiler-error, federation, and tenant-teardown defects, with regression tests (unit **1,542** / full **1,957**); a medium-severity pass then made `get_memories` unbounded by default, batched recall id lookups, closed LLM HTTP clients on shutdown, switched password verification to a constant-time comparison, seeded style reconstruction, surfaced vector-fallback and metadata-parse failures through logging, and made malformed `LETHE_RELEVANCE_FIRST_DIVERSITY` fall back with a warning (unit **1,551** / full **1,966**); the low-severity pass then serialised the shared SQLite connection with `busy_timeout` plus an `RLock`, made temporal history reconstruction use its own result/query/topic (and fixed its renderer), made retention hard deletes verify the store result and leave a content-free tombstone, and froze `scripts/` + `research/legacy` as an explicit lint scope so `ruff check .` is clean; the offline BPE exact-value checks now skip when tokenizer data is unavailable. Current Windows offline run: unit **1,549 passed / 9 skipped**, full **1,964 passed / 25 skipped**, both with **2 xfailed / 2 xpassed**).
 
 ## Measured baseline
 
+## Productization track
+
+The release decision gates and their current evidence are tracked in
+[`RELEASE_READINESS.md`](RELEASE_READINESS.md).
+
+### 1. Distribution artifact (Windows-first)
+
+The locally built wheel was installed into a separate non-editable virtual
+environment on Windows and exercised from outside the checkout. This exposed
+that `scripts/schema.sql` was absent from wheels, so a first database could not
+be initialized. The canonical schema now lives beside the SQLite store and is
+declared as package data. The rebuilt wheel initializes SQLite, its installed
+`lethe --help` works, and `lethe setup` emits parseable JSON without creating a
+database. The full `scripts/wheel_smoke_test.py` passed locally against the
+installed wheel, including MCP remember/forget. A Windows CI job now pins those
+checks; it has been added but still needs a hosted CI run. No public package was
+published.
+
+Next: run the clean-install smoke on hosted CI, then verify the exact release
+wheel and sdist against the release tag.
+
+### 2. Supported environments
+
+The documented support boundary matches current automated coverage: Windows
+with CPython 3.11 is the primary target, Ubuntu 3.11/3.12 is CI-tested, macOS
+is explicitly unverified, and named MCP clients require a recorded manual UI
+check. The generic stdio protocol is covered by MCP smoke tests.
+
+### 3. Local data safety
+
+SQLite backup/restore now has a CLI integration regression that creates a
+snapshot, rejects a corrupt source before replacement, and verifies a restore
+replaces the target contents. Full local verification passed; automatic
+regression coverage is in `tests/unit/test_cli_backup_restore.py`. Backups
+contain the SQLite database; generated files and vector indexes remain
+rebuildable artifacts, as documented in the quickstart.
+
+### 4. Release controls
+
+CI has read-only repository permissions by default. A release waits for the
+Windows installed-wheel smoke, requires its tag to match the project version,
+and runs `twine check` on the sdist and wheel. Dependabot checks Python and
+GitHub Actions dependencies weekly. PyPI publication is not configured; it
+should use Trusted Publishing after an owner configures the publisher.
+
 | Signal | Value | How to reproduce |
 |---|---|---|
-| Full test suite | **1969 passed, 20 skipped, 2 xfailed, 2 xpassed** (re-measured 2026-12-11) | `pytest -q` |
-| Unit suite (CI scope) | **1554 passed, 4 skipped, 2 xfailed, 2 xpassed** (re-measured 2026-12-11) | `pytest tests/unit -q` |
+| Full test suite | **1967 passed, 25 skipped, 2 xfailed, 2 xpassed** (re-measured 2026-12-11; offline Windows run) | `pytest -q` |
+| Unit suite (CI scope) | **1552 passed, 9 skipped, 2 xfailed, 2 xpassed** (re-measured 2026-12-11; offline Windows run) | `pytest tests/unit -q` |
 | CLI startup (`--help`) | **259.7 ms** (was 1,002.2 ms; `import artificial_memory.cli.main` 245.6 ms, `import artificial_memory` 147.5 ms; best of 3) | `python -m artificial_memory --help` |
 | Coverage (CI condition) | **60.06%** | `pytest tests/unit -q --cov=artificial_memory --cov=artificial_memory_gen` |
 | Full-suite coverage (reported, not gated) | **67.74%** | `pytest -q --cov=artificial_memory --cov=artificial_memory_gen` |

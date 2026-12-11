@@ -18,6 +18,7 @@ include pyproject.toml
 include uv.lock
 
 recursive-include src/artificial_memory/ontology/data *.yaml
+recursive-include src/artificial_memory/storage *.sql
 recursive-include tests *.py *.yaml
 recursive-include scripts *.py *.sql *.json
 recursive-include docs *.md *.jpg *.gif

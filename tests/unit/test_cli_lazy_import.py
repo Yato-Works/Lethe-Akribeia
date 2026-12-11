@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import json
 
 import pytest
 
@@ -66,6 +67,29 @@ def test_module_entrypoint_help_runs() -> None:
     )
     assert result.returncode == 0, result.stderr
     assert "Usage" in result.stdout
+
+
+def test_setup_prints_json_without_initializing_storage(tmp_path) -> None:
+    from click.testing import CliRunner
+    from artificial_memory.cli.main import cli
+
+    database = tmp_path / "setup-must-not-create.db"
+    result = CliRunner().invoke(
+        cli,
+        ["setup"],
+        env={
+            "DATABASE_PATH": str(database),
+            "MEMORY_FILES_PATH": str(tmp_path / "files"),
+            "VECTOR_INDEX_PATH": str(tmp_path / "vectors"),
+        },
+    )
+
+    assert result.exit_code == 0, result.output
+    config = json.loads(result.stdout)
+    assert config["mcpServers"]["lethe-akribeia"]["args"] == [
+        "-m", "artificial_memory.mcp"
+    ]
+    assert not database.exists()
 
 
 def test_attribute_is_cached_after_first_access() -> None:

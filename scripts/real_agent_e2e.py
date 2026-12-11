@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -62,11 +63,17 @@ def _log(event: dict) -> None:
 
 
 def _server_params(cwd: Path) -> StdioServerParameters:
-    """Same command/args the Cline registration uses (isolated cwd)."""
+    """Launch a server with a per-run database, independent of user data."""
+    data_dir = cwd / "lethe-data"
     return StdioServerParameters(
         command=sys.executable,
         args=["-m", "artificial_memory.mcp"],
         cwd=str(cwd),
+        env={
+            "DATABASE_PATH": str(data_dir / "memory.db"),
+            "MEMORY_FILES_PATH": str(data_dir / "files"),
+            "VECTOR_INDEX_PATH": str(data_dir / "vector-index"),
+        },
     )
 
 
@@ -223,7 +230,13 @@ async def run() -> int:
 
 
 
-    out_dir = REPO_ROOT / "benchmark_results"
+    evidence_path = Path(
+        os.environ.get(
+            "LETHE_REAL_AGENT_E2E_ARTIFACT",
+            str(REPO_ROOT / "benchmark_results" / "real_agent_e2e.json"),
+        )
+    ).expanduser()
+    out_dir = evidence_path.parent
     out_dir.mkdir(exist_ok=True)
     evidence = {
         "meta": {
@@ -236,7 +249,7 @@ async def run() -> int:
         "session_log": SESSION_LOG,
         "first_error": first_error,
     }
-    (out_dir / "real_agent_e2e.json").write_text(
+    evidence_path.write_text(
         json.dumps(evidence, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
@@ -261,7 +274,7 @@ async def run() -> int:
     print(f"\nOverall: {passed}/{total} PASS")
     if first_error:
         print(f"First error: {first_error}")
-    print(f"Evidence: {out_dir / 'real_agent_e2e.json'}")
+    print(f"Evidence: {evidence_path}")
     return 0 if passed == total else 1
 
 

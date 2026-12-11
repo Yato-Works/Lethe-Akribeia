@@ -8,8 +8,11 @@ values rather than only checking ``> 0``.
 
 from __future__ import annotations
 
+import warnings
+
 import pytest
 
+from artificial_memory.core import tokens
 from artificial_memory.core.tokens import (
     bpe_tokens,
     estimate_tokens,
@@ -33,6 +36,18 @@ ALL_COUNTERS = (
 
 class TestBpeTokens:
     """Exact BPE token counts using the cl100k_base encoding."""
+
+    @pytest.fixture(autouse=True)
+    def require_bpe_data(self) -> None:
+        """Exact-value checks need the optional first-use BPE data cache."""
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                encoding = tokens._get_encoding()
+        except Exception as exc:
+            pytest.skip(f"cl100k_base data is unavailable: {exc}")
+        if encoding is None:
+            pytest.skip("cl100k_base data is unavailable; fallback has separate tests")
 
     def test_empty_string(self) -> None:
         assert bpe_tokens("") == 0

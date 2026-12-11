@@ -50,6 +50,7 @@ EXPECTED_TOOLS = {
     "memory_explain",
     "memory_timeline",
     "memory_inspect",
+    "memory_forget",
 }
 
 TOPIC = "SmokeTest/mcp"
@@ -88,7 +89,7 @@ async def run() -> int:
                 missing = EXPECTED_TOOLS - names
                 if missing:
                     failures.append(f"missing tools: {sorted(missing)}")
-                print(f"[1/8] list_tools          -> {len(names)} tools found")
+                print(f"[1/9] list_tools          -> {len(names)} tools found")
 
                 remembered = []
                 for i, content in enumerate([
@@ -102,7 +103,7 @@ async def run() -> int:
                     if not r["ok"]:
                         failures.append(f"memory_remember #{i} failed: {r['text'][:200]}")
                     remembered.append(r)
-                print(f"[2/8] memory_remember     -> {len(remembered)} memories stored")
+                print(f"[2/9] memory_remember     -> {len(remembered)} memories stored")
 
 
                 r = await _call(session, "memory_recall", {
@@ -111,7 +112,7 @@ async def run() -> int:
                 })
                 if not r["ok"] or not r["text"].strip():
                     failures.append(f"memory_recall failed: {r['text'][:200]}")
-                print(f"[3/8] memory_recall       -> {len(r['text'])} chars returned")
+                print(f"[3/9] memory_recall       -> {len(r['text'])} chars returned")
 
                 r = await _call(session, "memory_explain", {
                     "query": "Which database do we use in production?",
@@ -119,12 +120,12 @@ async def run() -> int:
                 })
                 if not r["ok"]:
                     failures.append(f"memory_explain failed: {r['text'][:200]}")
-                print("[4/8] memory_explain      -> mode/resolution explained")
+                print("[4/9] memory_explain      -> mode/resolution explained")
 
                 r = await _call(session, "memory_timeline", {"topic": TOPIC, "limit": 10})
                 if not r["ok"]:
                     failures.append(f"memory_timeline failed: {r['text'][:200]}")
-                print("[5/8] memory_timeline     -> timeline returned")
+                print("[5/9] memory_timeline     -> timeline returned")
 
                 first_id = None
                 if remembered and remembered[0]["data"]:
@@ -140,19 +141,23 @@ async def run() -> int:
                     r = await _call(session, "memory_trace", {"memory_id": first_id})
                     if not r["ok"]:
                         failures.append(f"memory_trace failed: {r['text'][:200]}")
-                    print(f"[6/8] memory_trace        -> provenance chain for id={first_id}")
+                    print(f"[6/9] memory_trace        -> provenance chain for id={first_id}")
 
                     r = await _call(session, "memory_inspect", {"memory_id": first_id})
                     if not r["ok"]:
                         failures.append(f"memory_inspect failed: {r['text'][:200]}")
-                    print(f"[7/8] memory_inspect      -> full state for id={first_id}")
+                    print(f"[7/9] memory_inspect      -> full state for id={first_id}")
 
                     r = await _call(session, "memory_expand", {
                         "memory_id": first_id, "target_resolution": 0,
                     })
-                    print(f"[8/8] memory_expand       -> {'ok' if r['ok'] else r['text'][:120]}")
+                    print(f"[8/9] memory_expand       -> {'ok' if r['ok'] else r['text'][:120]}")
+                    r = await _call(session, "memory_forget", {"memory_id": first_id})
+                    if not r["ok"] or not r["data"].get("deleted"):
+                        failures.append(f"memory_forget failed: {r['text'][:200]}")
+                    print(f"[9/9] memory_forget       -> removed derived memory id={first_id}")
                 else:
-                    print("[6-8/8] skipped (no numeric id in remember response)")
+                    print("[6-9/9] skipped (no numeric id in remember response)")
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)

@@ -316,7 +316,7 @@ class SQLiteMemoryStore:
             conn.execute("PRAGMA foreign_keys = ON")
 
     def _apply_schema(self) -> None:
-        schema_path = Path(__file__).parent.parent.parent.parent / "scripts" / "schema.sql"
+        schema_path = Path(__file__).parent / "schema.sql"
         if schema_path.exists():
             with open(schema_path) as f:
                 script = f.read()
