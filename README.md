@@ -183,10 +183,10 @@ numbers below are unpacked in the measurement section that follows.
 - **Cue detection does not model negation.** "Nothing has been chosen yet" still
   registers as a decision cue, in Japanese and English alike. The markers are
   deterministic word matches, not a parser.
-- **Test coverage is 59.85%.** Many research modules (`artificial_memory_gen`,
+- **Test coverage is 60.06%.** Many research modules (`artificial_memory_gen`,
   `compiler/eval`) are exercised only by benchmark scripts, not by CI. The CI
   floor stays at 55% in `pyproject.toml`, and it is a floor, not a target.
-- **Type checking is not clean.** `mypy` reports 1,068 findings (baseline 1,079), dominated by
+- **Type checking is not clean.** `mypy` reports 1,034 findings (baseline 1,079), dominated by
   untyped third-party decorators and missing stubs. A committed baseline and
   `scripts/check_mypy_ratchet.py` make **regressions blocking** while the existing
   debt stays visible; the baseline is lowered whenever the count drops. Ruff is

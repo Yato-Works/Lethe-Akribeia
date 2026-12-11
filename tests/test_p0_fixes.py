@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import sqlite3
 import tempfile
+import threading
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -198,6 +199,7 @@ def test_migration_on_legacy_database(tmp_path):
     s.db_path = legacy_db
     conn.row_factory = sqlite3.Row
     s._conn = conn
+    s._lock = threading.RLock()
     s._migrate_schema()
 
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(memory_versions)")}

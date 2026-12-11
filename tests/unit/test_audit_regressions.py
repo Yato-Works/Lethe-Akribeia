@@ -12,12 +12,18 @@ These pin the defects found in the deep audit:
 The medium pass pins the unbounded `get_memories` default, batched id fetches,
 closed LLM clients, constant-time password checks, deterministic style output,
 metadata-parse guards, and invalid environment floats.
+
+The low pass pins SQLite thread serialisation / `busy_timeout`, history
+reconstruction using the requested query and topic, and retention deletes
+checking the store result and leaving a content-free tombstone.
 """
 
 from __future__ import annotations
 
+import hashlib
 import tempfile
-from datetime import datetime
+import threading
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -27,6 +33,12 @@ from artificial_memory.compiler.pipeline import (
     CompilerStageError,
 )
 from artificial_memory.compression.compressor import RuleBasedCompressor
+from artificial_memory.core.ir.context import (
+    BudgetAllocation,
+    ContextIR,
+    ContextPart,
+    ContextProvenance,
+)
 from artificial_memory.core.models import (
     Conversation,
     Memory,
@@ -39,6 +51,12 @@ from artificial_memory.core.models import (
     Topic,
 )
 from artificial_memory.auth.models import hash_password, verify_password
+from artificial_memory.governance.retention import (
+    RetentionAction,
+    RetentionPolicyEngine,
+    RetentionRule,
+    RetentionTriggerType,
+)
 from artificial_memory.governance.tenancy import create_tenancy_manager
 from artificial_memory.llm.manager import LLMManager, OllamaProvider
 from artificial_memory.memory.compiler import CompilerPipelineWrapper
@@ -56,6 +74,7 @@ from artificial_memory.recall.adaptive import AdaptiveRecallEngine, RecallBudget
 from artificial_memory.recall.deepseek_engine import DeepSeekRecallEngine
 from artificial_memory.recall.engine import BasicRecallEngine
 from artificial_memory.storage.sqlite_store import SQLiteMemoryStore
+from artificial_memory.temporal.context_reconstruction import ContextReconstructor
 from artificial_memory.topic.classifier import RuleBasedTopicClassifier
 
 
@@ -413,3 +432,121 @@ def test_invalid_diversity_env_warns_and_keeps_default(
     with pytest.warns(UserWarning):
         config = RuntimeConfig.from_env()
     assert config.relevance_first_diversity == 0.0
+
+
+def test_sqlite_serialises_concurrent_writes_and_sets_busy_timeout(
+    store: SQLiteMemoryStore,
+) -> None:
+    """One shared connection must not interleave transactions across threads."""
+    assert store._execute("PRAGMA busy_timeout").fetchone()[0] == 5000
+
+    _, topic, _ = _seed_conversation(store)
+    errors: list[BaseException] = []
+
+    def _worker(index: int) -> None:
+        try:
+            _memory(store, topic, f"concurrent note {index}")
+        except BaseException as exc:  # noqa: BLE001 - collect for the assertion
+            errors.append(exc)
+
+    threads = [threading.Thread(target=_worker, args=(i,)) for i in range(20)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    assert errors == []
+    assert len(store.get_memories(topic_id=topic.id, limit=1000)) == 20
+
+
+class _RecordingContextBuilder:
+    """Minimal builder that records how the reconstructor calls it."""
+
+    def __init__(self) -> None:
+        self.calls: list[dict[str, object]] = []
+
+    def build_context_ir(
+        self,
+        query: str,
+        topic_id: int | None = None,
+        max_tokens: int = 8000,
+        current_memories: list[Memory] | None = None,
+        owner_id: int | None = None,
+    ) -> ContextIR:
+        self.calls.append({"query": query, "topic_id": topic_id})
+        return ContextIR(
+            query=query,
+            budget=BudgetAllocation(high=max_tokens),
+            parts=[ContextPart(content="line", tokens=1, priority=1.0, source="note")],
+            provenance=ContextProvenance(
+                parts_provenance=[{"source": "note", "selected": True}]
+            ),
+        )
+
+
+def test_context_evolution_uses_query_topic_and_real_reconstruction(
+    store: SQLiteMemoryStore,
+) -> None:
+    """The history used to discard the result and hard-code ``topic_id=None``."""
+    _, topic, _ = _seed_conversation(store)
+    builder = _RecordingContextBuilder()
+    reconstructor = ContextReconstructor(store, BasicRecallEngine(store), builder)
+
+    start = datetime(2020, 1, 1)
+    contexts = reconstructor.reconstruct_context_evolution(
+        "database choice",
+        topic_id=topic.id,
+        start=start,
+        end=start + timedelta(days=2),
+        interval_days=1,
+    )
+
+    assert len(contexts) == 3
+    assert all(ctx.query == "database choice" for ctx in contexts)
+    assert all(ctx.context_ir is not None for ctx in contexts)
+    assert all(ctx.text.startswith("Context Reconstruction") for ctx in contexts)
+    assert [call["topic_id"] for call in builder.calls] == [topic.id] * 3
+
+    comparison = reconstructor.compare_contexts(
+        start, start + timedelta(days=1), "database choice", topic_id=topic.id
+    )
+    assert comparison["timestamp_a"] == start.isoformat()
+    assert builder.calls[-2]["topic_id"] == topic.id
+    assert builder.calls[-1]["topic_id"] == topic.id
+
+
+def test_retention_delete_records_tombstone_and_checks_result(
+    store: SQLiteMemoryStore,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Hard deletes need an audit trail and must honour the store's result."""
+    _, topic, _ = _seed_conversation(store)
+    engine = RetentionPolicyEngine(store)
+    rule = RetentionRule(
+        rule_id="delete_now",
+        name="Delete now",
+        description="test rule",
+        trigger_type=RetentionTriggerType.TIME_BASED,
+        condition={},
+        action=RetentionAction.DELETE,
+    )
+
+    memory = _memory(store, topic, "sensitive value")
+    plan = engine.create_action_plan(memory, rule)
+    result = engine.execute_action_plan(plan)
+
+    assert result == {"success": True, "action": "deleted"}
+    assert store.get_memory(memory.id) is None
+    assert len(engine.execution_history) == 1
+    tombstone = engine.execution_history[0]
+    assert tombstone["memory_id"] == memory.id
+    assert tombstone["content_sha256"] == hashlib.sha256(b"sensitive value").hexdigest()
+    assert "sensitive value" not in str(tombstone)
+
+    missing = _memory(store, topic, "already gone")
+    failed_plan = engine.create_action_plan(missing, rule)
+    monkeypatch.setattr(store, "delete_memory", lambda _memory_id: False)
+    failed = engine.execute_action_plan(failed_plan)
+
+    assert failed["success"] is False
+    assert failed_plan.status == "failed"

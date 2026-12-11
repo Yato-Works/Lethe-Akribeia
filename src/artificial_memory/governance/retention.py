@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import uuid
 from dataclasses import dataclass, field
@@ -404,11 +405,37 @@ class RetentionPolicyEngine:
         return {"success": True, "action": "compressed", "ratio": meta.get("compression_ratio")}
 
     def _delete_memory(self, plan: RetentionActionPlan, memory) -> dict[str, Any]:
-        self.store.delete_memory(memory.id)
+        # Record an auditable tombstone before the row disappears. Only a hash
+        # and the length of the content are kept, so the audit trail can prove
+        # *which* memory was removed without retaining the deleted text. The
+        # store's boolean result is checked: a concurrent delete must not be
+        # reported as a successful retention action.
+        content_bytes = memory.content.encode("utf-8")
+        tombstone = {
+            "plan_id": plan.plan_id,
+            "memory_id": memory.id,
+            "rule_id": plan.rule_id,
+            "topic_id": memory.topic_id,
+            "memory_type": memory.memory_type.value,
+            "created_at": memory.created_at.isoformat(),
+            "content_length": len(content_bytes),
+            "content_sha256": hashlib.sha256(content_bytes).hexdigest(),
+            "deleted_at": datetime.now().isoformat(),
+        }
 
+        if not self.store.delete_memory(memory.id):
+            plan.status = "failed"
+            plan.result = {"deleted": False, "tombstone": tombstone}
+            return {
+                "success": False,
+                "action": "deleted",
+                "error": "Memory not found at delete time",
+            }
+
+        self.execution_history.append(tombstone)
         plan.status = "completed"
         plan.executed_at = datetime.now()
-        plan.result = {"deleted": True}
+        plan.result = {"deleted": True, "tombstone": tombstone}
 
         return {"success": True, "action": "deleted"}
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
+import threading
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -49,20 +50,29 @@ class SQLiteMemoryStore:
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        # A single connection is shared across threads (``check_same_thread``
+        # is off). SQLite serialises individual statements, but a multi-
+        # statement transaction is not atomic from another thread's view, so
+        # every statement takes this re-entrant lock. RLock lets the code
+        # inside ``_transaction`` keep issuing statements on the held handle.
+        self._lock = threading.RLock()
         self._conn: sqlite3.Connection | None = None
         self._init_db()
 
     def _init_db(self) -> None:
         self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
-        self._conn.execute("PRAGMA foreign_keys = ON")
-        self._conn.execute("PRAGMA journal_mode = WAL")
-        self._conn.execute("PRAGMA synchronous = NORMAL")
+        self._execute("PRAGMA foreign_keys = ON")
+        self._execute("PRAGMA journal_mode = WAL")
+        self._execute("PRAGMA synchronous = NORMAL")
+        # Wait instead of failing immediately when another process holds the
+        # write lock; WAL still allows concurrent readers.
+        self._execute("PRAGMA busy_timeout = 5000")
         self._apply_schema_if_needed()
 
     def _apply_schema_if_needed(self) -> None:
         # Check if tables already exist
-        cursor = self._conn.execute(
+        cursor = self._execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name='projects'"
         )
         if cursor.fetchone() is None:
@@ -309,18 +319,34 @@ class SQLiteMemoryStore:
         schema_path = Path(__file__).parent.parent.parent.parent / "scripts" / "schema.sql"
         if schema_path.exists():
             with open(schema_path) as f:
-                self._conn.executescript(f.read())
+                script = f.read()
+            with self._lock:
+                assert self._conn is not None
+                self._conn.executescript(script)
         else:
             raise FileNotFoundError(f"Schema file not found: {schema_path}")
 
     @contextmanager
     def _transaction(self):
-        try:
-            yield self._conn
-            self._conn.commit()
-        except Exception:
-            self._conn.rollback()
-            raise
+        # Hold the lock for the whole transaction so another thread cannot
+        # slip a statement in between ``BEGIN`` and ``COMMIT``. This is an
+        # RLock, so the statements issued on the yielded connection below do
+        # not deadlock.
+        with self._lock:
+            try:
+                yield self._conn
+                assert self._conn is not None
+                self._conn.commit()
+            except Exception:
+                if self._conn is not None:
+                    self._conn.rollback()
+                raise
+
+    def _execute(self, sql: str, params: Any = ()) -> sqlite3.Cursor:
+        """Execute a statement on the shared connection under the lock."""
+        with self._lock:
+            assert self._conn is not None
+            return self._conn.execute(sql, params)
 
     def _row_to_project(self, row: sqlite3.Row) -> Project:
         return Project(
@@ -532,7 +558,7 @@ class SQLiteMemoryStore:
         if owner_id is not None:
             query += " AND owner_id = ?"
             params.append(owner_id)
-        row = self._conn.execute(query, params).fetchone()
+        row = self._execute(query, params).fetchone()
         return self._row_to_project(row) if row else None
 
     def get_project_by_name(self, name: str, owner_id: int | None = None) -> Project | None:
@@ -544,7 +570,7 @@ class SQLiteMemoryStore:
             query += " AND owner_id = ?"
             params.append(owner_id)
         query += " ORDER BY (owner_id IS NOT NULL), id LIMIT 1"
-        row = self._conn.execute(query, params).fetchone()
+        row = self._execute(query, params).fetchone()
         return self._row_to_project(row) if row else None
 
     def list_projects(self, active_only: bool = True, owner_id: int | None = None) -> list[Project]:
@@ -556,7 +582,7 @@ class SQLiteMemoryStore:
             query += " AND owner_id = ?"
             params.append(owner_id)
         query += " ORDER BY name"
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_project(r) for r in rows]
 
     def update_project(self, project: Project) -> Project:
@@ -636,7 +662,7 @@ class SQLiteMemoryStore:
         if owner_id is not None:
             query += " AND owner_id = ?"
             params.append(owner_id)
-        row = self._conn.execute(query, params).fetchone()
+        row = self._execute(query, params).fetchone()
         return self._row_to_topic(row) if row else None
 
     def get_topic_by_path(self, path: str, owner_id: int | None = None) -> Topic | None:
@@ -648,7 +674,7 @@ class SQLiteMemoryStore:
             query += " AND owner_id = ?"
             params.append(owner_id)
         query += " ORDER BY (owner_id IS NOT NULL), id LIMIT 1"
-        row = self._conn.execute(query, params).fetchone()
+        row = self._execute(query, params).fetchone()
         return self._row_to_topic(row) if row else None
 
     def list_topics(
@@ -669,7 +695,7 @@ class SQLiteMemoryStore:
             query += " AND owner_id = ?"
             params.append(owner_id)
         query += " ORDER BY path"
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_topic(r) for r in rows]
 
     def update_topic(self, topic: Topic) -> Topic:
@@ -699,7 +725,7 @@ class SQLiteMemoryStore:
         return conversation
 
     def get_conversation(self, conversation_id: int) -> Conversation | None:
-        row = self._conn.execute("SELECT * FROM conversations WHERE id = ?", (conversation_id,)).fetchone()
+        row = self._execute("SELECT * FROM conversations WHERE id = ?", (conversation_id,)).fetchone()
         return self._row_to_conversation(row) if row else None
 
     def list_conversations(self, topic_id: int | None = None, status: ConversationStatus | None = None) -> list[Conversation]:
@@ -713,7 +739,7 @@ class SQLiteMemoryStore:
             status_val = status.value if hasattr(status, "value") else status
             params.append(status_val)
         query += " ORDER BY started_at DESC"
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_conversation(r) for r in rows]
 
     def update_conversation(self, conversation: Conversation) -> Conversation:
@@ -761,11 +787,11 @@ class SQLiteMemoryStore:
         if limit:
             query += " LIMIT ? OFFSET ?"
             params.extend([limit, offset])
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_message(r) for r in rows]
 
     def get_message_count(self, conversation_id: int) -> int:
-        row = self._conn.execute(
+        row = self._execute(
             "SELECT COUNT(*) as cnt FROM messages WHERE conversation_id = ?", (conversation_id,)
         ).fetchone()
         return row["cnt"] if row else 0
@@ -790,7 +816,7 @@ class SQLiteMemoryStore:
         return memory
 
     def get_memory(self, memory_id: int) -> Memory | None:
-        row = self._conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+        row = self._execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
         return self._row_to_memory(row) if row else None
 
     def get_memories(
@@ -842,7 +868,7 @@ class SQLiteMemoryStore:
         else:
             query += " LIMIT ? OFFSET ?"
             params.extend([limit, offset])
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_memory(r) for r in rows]
 
     def get_memories_by_ids(self, memory_ids: list[int]) -> list[Memory]:
@@ -850,7 +876,7 @@ class SQLiteMemoryStore:
         if not memory_ids:
             return []
         placeholders = ",".join("?" for _ in memory_ids)
-        rows = self._conn.execute(
+        rows = self._execute(
             f"SELECT * FROM memories WHERE id IN ({placeholders})",
             list(memory_ids),
         ).fetchall()
@@ -901,13 +927,13 @@ class SQLiteMemoryStore:
         return version
 
     def get_memory_versions(self, memory_id: int) -> list[MemoryVersion]:
-        rows = self._conn.execute(
+        rows = self._execute(
             "SELECT * FROM memory_versions WHERE memory_id = ? ORDER BY resolution", (memory_id,)
         ).fetchall()
         return [self._row_to_memory_version(r) for r in rows]
 
     def get_memory_version(self, memory_id: int, resolution: ResolutionLevel) -> MemoryVersion | None:
-        row = self._conn.execute(
+        row = self._execute(
             "SELECT * FROM memory_versions WHERE memory_id = ? AND resolution = ?",
             (memory_id, resolution.value)
         ).fetchone()
@@ -936,7 +962,7 @@ class SQLiteMemoryStore:
         if current_only:
             query += " AND is_current = 1"
         query += " ORDER BY decided_at DESC"
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_decision(r) for r in rows]
 
     def update_decision(self, decision: Decision) -> Decision:
@@ -971,7 +997,7 @@ class SQLiteMemoryStore:
         if association_type:
             query += " AND association_type = ?"
             params.append(association_type.value)
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_association(r) for r in rows]
 
     def get_related_memories(self, memory_id: int, min_strength: float = 0.3) -> list[tuple[Memory, Association]]:
@@ -981,7 +1007,7 @@ class SQLiteMemoryStore:
             WHERE (a.source_memory_id = ? OR a.target_memory_id = ?) AND a.strength >= ? AND m.id != ?
         """
         params = [memory_id, memory_id, min_strength, memory_id]
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         results = []
         for row in rows:
             memory = self._row_to_memory(row)
@@ -1017,7 +1043,7 @@ class SQLiteMemoryStore:
             params.append(topic_id)
         query += " ORDER BY created_at DESC LIMIT ?"
         params.append(limit)
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_recall(r) for r in rows]
 
     # Compression event operations
@@ -1035,7 +1061,7 @@ class SQLiteMemoryStore:
         return event
 
     def get_compression_history(self, memory_id: int) -> list[CompressionEvent]:
-        rows = self._conn.execute(
+        rows = self._execute(
             "SELECT * FROM compression_events WHERE source_memory_id = ? ORDER BY created_at",
             (memory_id,)
         ).fetchall()
@@ -1054,7 +1080,7 @@ class SQLiteMemoryStore:
         return ir
 
     def get_context_ir(self, conversation_id: int) -> list[ContextIRRecord]:
-        rows = self._conn.execute(
+        rows = self._execute(
             "SELECT * FROM context_ir WHERE conversation_id = ? ORDER BY sequence_num",
             (conversation_id,)
         ).fetchall()
@@ -1082,7 +1108,7 @@ class SQLiteMemoryStore:
             query += " AND operation = ?"
             params.append(operation)
         query += " ORDER BY created_at DESC"
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         return [self._row_to_token_usage(r) for r in rows]
 
     # ==================== Belief state persistence (P0-4) ====================
@@ -1149,17 +1175,17 @@ class SQLiteMemoryStore:
         return belief
 
     def get_all_belief_states(self) -> list[BeliefState]:
-        rows = self._conn.execute("SELECT * FROM belief_states ORDER BY id").fetchall()
+        rows = self._execute("SELECT * FROM belief_states ORDER BY id").fetchall()
         return [self._row_to_belief_state(r) for r in rows]
 
     def get_belief_state_by_key(self, belief_key: str) -> BeliefState | None:
-        row = self._conn.execute(
+        row = self._execute(
             "SELECT * FROM belief_states WHERE belief_key = ?", (belief_key,)
         ).fetchone()
         return self._row_to_belief_state(row) if row else None
 
     def get_belief_state(self, belief_id: int) -> BeliefState | None:
-        row = self._conn.execute(
+        row = self._execute(
             "SELECT * FROM belief_states WHERE id = ?", (belief_id,)
         ).fetchone()
         return self._row_to_belief_state(row) if row else None
@@ -1202,7 +1228,7 @@ class SQLiteMemoryStore:
             params.append(operation)
         query += " ORDER BY created_at DESC LIMIT ?"
         params.append(limit)
-        rows = self._conn.execute(query, params).fetchall()
+        rows = self._execute(query, params).fetchall()
         events = []
         for row in rows:
             try:
@@ -1228,15 +1254,16 @@ class SQLiteMemoryStore:
     # Health/management
     def health_check(self) -> bool:
         try:
-            self._conn.execute("SELECT 1").fetchone()
+            self._execute("SELECT 1").fetchone()
             return True
         except Exception:
             return False
 
     def close(self) -> None:
-        if self._conn:
-            self._conn.close()
-            self._conn = None
+        with self._lock:
+            if self._conn:
+                self._conn.close()
+                self._conn = None
 
     def __enter__(self) -> SQLiteMemoryStore:
         return self

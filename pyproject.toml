@@ -148,6 +148,13 @@ include-package-data = true
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+# ``scripts/`` holds one-off research and analysis programs (LoCoMo probes,
+# M30/M31 experiments, benchmark reports). They are historical artifacts and
+# are frozen like ``artificial_memory_gen``: rewriting 500 of them would create
+# a large, review-hostile diff without changing the product. The maintained
+# tooling (``scripts/check_*.py``) is checked explicitly in CI alongside
+# ``src/``, ``tests/``, and ``tools/``; see docs/STATUS.md.
+extend-exclude = ["scripts", "research/legacy"]
 
 [tool.ruff.format]
 quote-style = "double"

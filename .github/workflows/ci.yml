@@ -51,7 +51,7 @@ jobs:
           pip install -e ".[dev,web,llm,vector,mcp,benchmarks,postgres]"
 
       - name: Lint with ruff (blocking)
-        run: ruff check src/ tests/
+        run: ruff check src/ tests/ tools/ scripts/check_mypy_ratchet.py scripts/check_repo_bloat.py
 
       - name: Type check with mypy (ratchet)
         # mypy is not clean yet: the committed baseline records the current
@@ -99,7 +99,7 @@ jobs:
           pip install -e ".[dev,web,llm,vector,mcp,benchmarks]"
 
       - name: Lint with ruff
-        run: ruff check src/ tests/
+        run: ruff check src/ tests/ tools/ scripts/check_mypy_ratchet.py scripts/check_repo_bloat.py
 
       # The development platform for this project is Windows; the Linux-only
       # matrix previously hid path and file-locking regressions.

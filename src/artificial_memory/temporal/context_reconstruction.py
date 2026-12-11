@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
@@ -12,6 +13,8 @@ from artificial_memory.core.models import (
     MemoryStatus,
 )
 from artificial_memory.recall.engine import RecallEngine
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -80,7 +83,7 @@ class ContextReconstructor:
         )
 
         # Generate text representation
-        text = self._context_ir_to_text(context_ir, config)
+        text = self._context_ir_to_text(context_ir, config, timestamp)
 
         # Collect provenance
         provenance = self._build_provenance(context_ir, timestamp)
@@ -116,21 +119,23 @@ class ContextReconstructor:
         current = start
         while current <= end:
             try:
-                self.reconstruct_context_at(
-                    timestamp=current,
-                    query="current state",  # Generic query for state reconstruction
-                    topic_id=None,  # Would need topic_id parameter
+                # Keep the reconstructed context itself: the old code called
+                # this method for its side effect only, discarded the result,
+                # hard-coded ``topic_id=None`` and then re-used the previous
+                # iteration's ``context_ir`` (always ``None`` on the first).
+                contexts.append(
+                    self.reconstruct_context_at(
+                        timestamp=current,
+                        query=query,
+                        topic_id=topic_id,
+                    )
                 )
-                contexts.append(ReconstructedContext(
-                    timestamp=current,
-                    query="current state",
-                    context_ir=contexts[-1].context_ir if contexts else None,
-                    text="",
-                    stats={},
-                    provenance={},
-                ))
-            except Exception:
-                pass  # Skip timestamps with errors
+            except Exception as exc:  # noqa: BLE001 - one bad point must not abort history
+                logger.warning(
+                    "Skipping context reconstruction at %s: %s",
+                    current.isoformat(),
+                    exc,
+                )
 
             current += timedelta(days=interval_days)
 
@@ -144,8 +149,8 @@ class ContextReconstructor:
         topic_id: int | None = None,
     ) -> dict[str, Any]:
         """Compare contexts at two different timestamps."""
-        ctx_a = self.reconstruct_context_at(timestamp_a, query, None)
-        ctx_b = self.reconstruct_context_at(timestamp_b, query, None)
+        ctx_a = self.reconstruct_context_at(timestamp_a, query, topic_id)
+        ctx_b = self.reconstruct_context_at(timestamp_b, query, topic_id)
 
         # Compare parts
         parts_a = {p.source: p for p in ctx_a.context_ir.parts}
@@ -212,7 +217,7 @@ class ContextReconstructor:
         topic_id: int | None = None,
     ) -> list[Memory]:
         """Get all memories that existed at a timestamp."""
-        if topic_id:
+        if topic_id is not None:
             memories = self.store.get_memories(topic_id=topic_id, limit=1000)
         else:
             memories = self.store.get_memories(limit=1000)
@@ -258,7 +263,8 @@ class ContextReconstructor:
                     "priority": p.priority,
                     "tokens": p.tokens,
                     "selected": True,
-                    "selection_reason": p.metadata.get("selection_reason", ""),
+                    "selection_reason": p.selection_reason
+                    or p.metadata.get("selection_reason", ""),
                 }
                 for p in context_ir.parts
             ],
@@ -279,26 +285,39 @@ class ContextReconstructor:
         self,
         context_ir: ContextIR,
         config: ContextReconstructionConfig,
+        timestamp: datetime | None = None,
     ) -> str:
         """Convert ContextIR to human-readable text."""
         lines = [
             "Context Reconstruction",
             f"Query: {context_ir.query}",
-            f"Timestamp: {context_ir.timestamp.isoformat()}",
+            f"Timestamp: {(timestamp or context_ir.temporal_snapshot).isoformat()}",
             f"Tokens: {context_ir.stats.effective_tokens}/{context_ir.stats.raw_tokens}",
             f"Compression: {context_ir.stats.compression_ratio:.2f}x",
             "",
             "Parts:",
         ]
 
+        # ``ContextStats`` is a pydantic model, not a dict, and it has no
+        # selected-content list. Selection is recorded in the IR provenance.
+        selected_sources = {
+            entry.get("source")
+            for entry in context_ir.provenance.parts_provenance
+            if entry.get("selected")
+        }
+
         for part in context_ir.parts:
-            marker = "✓" if part.content in context_ir.stats.get("selected_content", []) else "✗"
+            if selected_sources:
+                marker = "✓" if part.source in selected_sources else "✗"
+            else:
+                marker = "✓"
             lines.append(
                 f"  {marker} [{part.tier.value}] {part.source} "
                 f"(priority={part.priority:.2f}, {part.tokens} tokens)"
             )
-            if config.show_selection_reasons and part.metadata.get("selection_reason"):
-                lines.append(f"      Reason: {part.metadata['selection_reason']}")
+            reason = part.selection_reason or part.metadata.get("selection_reason")
+            if config.show_selection_reasons and reason:
+                lines.append(f"      Reason: {reason}")
             if config.include_truncated and len(part.content) > 200:
                 lines.append(f"      Content: {part.content[:200]}... [truncated]")
             elif not config.include_truncated:

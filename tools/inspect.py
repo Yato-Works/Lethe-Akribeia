@@ -1,7 +1,7 @@
 import json
 
 path = 'c:/Users/smily/Lethe-Akribeia/benchmark_results/pipeline_v4/lme_dev250_v4_pipeline.json'
-with open(path, 'r', encoding='utf-8') as f:
+with open(path, encoding='utf-8') as f:
     base = json.load(f)
 
 print('top keys:', list(base.keys()))

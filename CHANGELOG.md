@@ -233,6 +233,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   silently swallowed, and a malformed `LETHE_RELEVANCE_FIRST_DIVERSITY` warns and
   keeps the default instead of crashing startup. Guarded by
   `tests/unit/test_audit_regressions.py` (14 tests total).
+- **Project-wide audit — low-severity defects fixed.** The SQLite store's shared
+  connection (`check_same_thread=False`) now sets `PRAGMA busy_timeout = 5000`
+  and serialises every statement and transaction through an `RLock`, so
+  concurrent writers cannot interleave a transaction or fail immediately on a
+  locked database. Temporal history reconstruction now keeps the
+  `ReconstructedContext` it builds, passes the caller's `query` and `topic_id`
+  through `reconstruct_context_evolution`/`compare_contexts`, and no longer
+  crashes its renderer on the non-existent `ContextIR.timestamp` /
+  `ContextStats.get`; a failed point is logged and skipped instead of silently
+  swallowed, and the renderer shows the requested historical timestamp.
+  Retention hard deletes check `delete_memory`'s boolean result (a concurrent
+  delete is reported as a failure) and append a content-free tombstone
+  (memory/rule/topic ids, type, length, SHA-256, timestamp) to
+  `execution_history`. `scripts/` and `research/legacy/` are now an explicit
+  frozen lint scope (like `artificial_memory_gen`), CI additionally lints the
+  maintained `scripts/check_*.py`, and `ruff check .` is clean. Guarded by
+  `tests/unit/test_audit_regressions.py` (17 tests total).
 - **Offline startup no longer fails on tiktoken.** `ConversationLogger`,
   `RuleBasedCompressor`, and `TokenCounter` used to call
   `tiktoken.get_encoding()` in their constructors. On a fresh offline machine
