@@ -1,0 +1,3 @@
+# The dataset is sealed by its exact byte hash. Prevent Git's Windows checkout
+# from rewriting line endings and making the verified bytes platform-dependent.
+datasets/external/locomo10.json -text
